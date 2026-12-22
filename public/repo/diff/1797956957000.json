@@ -1,0 +1,18 @@
+{
+  "repo": {
+    "timestamp": 1797957126000
+  },
+  "packages": {
+    "com.companyname.FloatingTranslator": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/com.companyname.FloatingTranslator/en-US/icon_W3wPrkfPglrNhYX7a3k_RqIwIT7tWD7dNglr-dJhUlE=.png",
+            "sha256": "5b7c0fae47cf825acd8585fb6b793f46a230213eed583edd36096bf9d2615251",
+            "size": 7171
+          }
+        }
+      }
+    }
+  }
+}

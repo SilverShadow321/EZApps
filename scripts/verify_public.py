@@ -1,0 +1,77 @@
+"""Check the public deployment, signed index and every advertised file."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "public"
+REPO = SITE / "repo"
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def check_file(entry, parent=REPO):
+    path = (parent / entry["name"].lstrip("/")).resolve()
+    assert path.is_relative_to(parent.resolve()), "Path outside repository"
+    assert path.is_file(), f"Missing {path.name}"
+    assert path.stat().st_size == entry["size"], f"Size mismatch: {path.name}"
+    assert digest(path) == entry["sha256"], f"Hash mismatch: {path.name}"
+
+
+def main():
+    catalog = json.loads((SITE / "catalog.json").read_text(encoding="utf-8"))
+    index = json.loads((REPO / "index-v2.json").read_text(encoding="utf-8"))
+    result = subprocess.run(["jarsigner", "-verify", str(REPO / "entry.jar")], capture_output=True, text=True)
+    assert result.returncode == 0 and "jar verified" in result.stdout.lower(), "Repository signature failed"
+    cert = subprocess.run(["keytool", "-printcert", "-jarfile", str(REPO / "entry.jar")], capture_output=True, text=True, check=True).stdout
+    fingerprint = re.search(r"SHA256:\s*([A-Fa-f0-9:]+)", cert).group(1).replace(":", "").upper()
+    assert fingerprint == catalog["fingerprint"], "Repository key changed"
+    assert fingerprint == (ROOT / "repo-fingerprint.txt").read_text().strip(), "Repository trust pin changed"
+    with zipfile.ZipFile(REPO / "entry.jar") as signed:
+        entry = json.loads(signed.read("entry.json"))
+    check_file(entry["index"])
+    assert set(index["packages"]) == {app["package"] for app in catalog["apps"]}, "Catalog/index mismatch"
+    for app in catalog["apps"]:
+        path = SITE / app["download"]
+        assert digest(path) == app["sha256"]
+        assert (SITE / app["icon"]).is_file()
+        package = index["packages"][app["package"]]
+        versions = list(package["versions"].values())
+        assert len(versions) == 1
+        version = versions[0]
+        check_file(version["file"])
+        assert version["file"]["sha256"] == app["sha256"]
+        assert version["manifest"]["versionCode"] == app["versionCode"]
+        assert app["signer"] in version["manifest"]["signer"]["sha256"]
+        features = [feature["name"] for feature in version["manifest"].get("features", [])]
+        assert (app["platform"] == "Watch") == ("android.hardware.type.watch" in features)
+        if app["source"]:
+            assert (SITE / "sources" / app["source"].split("/")[-1]).is_file()
+    forbidden_names = re.compile(r"(^|/)(\.private|\.env|firebase-debug\.log|config\.yml)(/|$)|\.(jks|keystore|p12|pem)$", re.I)
+    token_patterns = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|1//[A-Za-z0-9_-]{50,}")
+    for path in SITE.rglob("*"):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(SITE).as_posix()
+        assert not forbidden_names.search(relative), f"Private file in deployment: {relative}"
+        if path.suffix in {".json", ".html", ".js", ".css", ".txt", ".yml", ".md"}:
+            assert not token_patterns.search(path.read_text(encoding="utf-8")), f"Credential-like content in {relative}"
+        if path.suffix == ".zip":
+            with zipfile.ZipFile(path) as source:
+                for item in source.infolist():
+                    assert item.filename == ".github/ISSUE_TEMPLATE/config.yml" or not forbidden_names.search(item.filename), "Private file in source archive"
+                    assert not item.filename.startswith("/") and ".." not in Path(item.filename).parts
+                    if Path(item.filename).suffix in {".kt", ".kts", ".java", ".json", ".xml", ".yml", ".properties", ".ps1", ".md", ".txt"}:
+                        assert not token_patterns.search(source.read(item).decode("utf-8", errors="replace")), "Credential-like content in source archive"
+    assert sum(p.stat().st_size for p in SITE.rglob("*") if p.is_file()) < 900 * 1024 * 1024
+    print(f"PASS: {len(catalog['apps'])} APKs, pinned repository signature, index hashes, app identities, watch metadata and public-file checks.")
+
+
+if __name__ == "__main__":
+    main()

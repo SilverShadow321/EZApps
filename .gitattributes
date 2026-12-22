@@ -1,0 +1,6 @@
+* text=auto eol=lf
+public/repo/** -text
+*.apk -text
+*.jar -text
+*.zip -text
+*.png -text

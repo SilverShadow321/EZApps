@@ -1,0 +1,111 @@
+{
+  "repo": {
+    "timestamp": 1797957126000
+  },
+  "packages": {
+    "app.devswitch.wear": {
+      "metadata": {
+        "added": 1797956956000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956956000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1-preview34-source.zip",
+        "webSite": "https://silvershadow321.github.io/EZApps/#DevSwitchWear",
+        "name": {
+          "en-US": "DevSwitch Wear"
+        },
+        "summary": {
+          "en-US": "Wireless debugging controls and keep-awake tools on your wrist."
+        },
+        "description": {
+          "en-US": "A Wear OS app and Tile with debugging controls, refresh, separate status messages and an optional timed keep-awake mode. A GPL adaptation of retransmit/DevSwitch. Firmware may restrict power holds.\n\nSetup: Requires a one-time user-granted ADB WRITE_SECURE_SETTINGS permission. Enable notification and battery access for optional keep-awake features. Installation alone does not grant these permissions.\n\nTesting preview. Device-specific behavior may require further validation.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1-preview34-source.zip"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/app.devswitch.wear/en-US/icon_TTlnZSQCRNJK32msDuJ7vFPuHTrhEk72ClB13SApHPg=.png",
+            "sha256": "4d396765240244d24adf69ac0ee27bbc53ee1d3ae1124ef60a5075dd20291cf8",
+            "size": 14771
+          }
+        },
+        "preferredSigner": "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387"
+      },
+      "versions": {
+        "8ba19661058fd86d973feaeb7d8ba85e6a99bc436877821da8d3c198f853ab81": {
+          "added": 1797956956000,
+          "file": {
+            "name": "/DevSwitchWear-0.1-preview34.apk",
+            "sha256": "8ba19661058fd86d973feaeb7d8ba85e6a99bc436877821da8d3c198f853ab81",
+            "size": 475652
+          },
+          "manifest": {
+            "versionName": "0.1-preview34",
+            "versionCode": 34,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 30,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.WRITE_SECURE_SETTINGS"
+              },
+              {
+                "name": "android.permission.ACCESS_WIFI_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.CHANGE_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "com.companyname.FloatingTranslator": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/com.companyname.FloatingTranslator/en-US/icon_W3wPrkfPglrNhYX7a3k_RqIwIT7tWD7dNglr-dJhUlE=.png",
+            "sha256": "5b7c0fae47cf825acd8585fb6b793f46a230213eed583edd36096bf9d2615251",
+            "size": 7171
+          }
+        }
+      }
+    }
+  }
+}

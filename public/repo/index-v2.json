@@ -1,0 +1,819 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "EZ Apps"
+    },
+    "description": {
+      "en-US": "Android apps for your phone, car head unit and Wear OS watch. Published by Silver Shadow."
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/repo-icon.png",
+        "sha256": "832792c9a15fc75d89755192a1568511602f408c35cf5591428fbe49bf56edf6",
+        "size": 4940
+      }
+    },
+    "address": "https://silvershadow321.github.io/EZApps/repo",
+    "timestamp": 1797957126000,
+    "categories": {
+      "System": {
+        "name": {
+          "en-US": "System"
+        }
+      },
+      "Utilities": {
+        "name": {
+          "en-US": "Utilities"
+        }
+      }
+    }
+  },
+  "packages": {
+    "app.devswitch.wear": {
+      "metadata": {
+        "added": 1797956956000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956956000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1-preview34-source.zip",
+        "webSite": "https://silvershadow321.github.io/EZApps/#DevSwitchWear",
+        "name": {
+          "en-US": "DevSwitch Wear"
+        },
+        "summary": {
+          "en-US": "Wireless debugging controls and keep-awake tools on your wrist."
+        },
+        "description": {
+          "en-US": "A Wear OS app and Tile with debugging controls, refresh, separate status messages and an optional timed keep-awake mode. A GPL adaptation of retransmit/DevSwitch. Firmware may restrict power holds.\n\nSetup: Requires a one-time user-granted ADB WRITE_SECURE_SETTINGS permission. Enable notification and battery access for optional keep-awake features. Installation alone does not grant these permissions.\n\nTesting preview. Device-specific behavior may require further validation.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1-preview34-source.zip"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/app.devswitch.wear/en-US/icon_TTlnZSQCRNJK32msDuJ7vFPuHTrhEk72ClB13SApHPg=.png",
+            "sha256": "4d396765240244d24adf69ac0ee27bbc53ee1d3ae1124ef60a5075dd20291cf8",
+            "size": 14771
+          }
+        },
+        "preferredSigner": "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387"
+      },
+      "versions": {
+        "8ba19661058fd86d973feaeb7d8ba85e6a99bc436877821da8d3c198f853ab81": {
+          "added": 1797956956000,
+          "file": {
+            "name": "/DevSwitchWear-0.1-preview34.apk",
+            "sha256": "8ba19661058fd86d973feaeb7d8ba85e6a99bc436877821da8d3c198f853ab81",
+            "size": 475652
+          },
+          "manifest": {
+            "versionName": "0.1-preview34",
+            "versionCode": 34,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 30,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.WRITE_SECURE_SETTINGS"
+              },
+              {
+                "name": "android.permission.ACCESS_WIFI_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.CHANGE_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "com.companyname.FloatingTranslator": {
+      "metadata": {
+        "added": 1797956684000,
+        "categories": [
+          "Utilities"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956684000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZTranslate",
+        "name": {
+          "en-US": "EZ Translate"
+        },
+        "summary": {
+          "en-US": "Translate and improve selected text without switching apps."
+        },
+        "description": {
+          "en-US": "Select text in another app, open EZ Translate, review alternative translations or rewrites, then replace or copy your preferred result.\n\nSetup: Configure your own supported AI provider and credentials in the app. Provider access and usage charges are separate. Selected text is sent to the provider you choose."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.companyname.FloatingTranslator/en-US/icon_W3wPrkfPglrNhYX7a3k_RqIwIT7tWD7dNglr-dJhUlE=.png",
+            "sha256": "5b7c0fae47cf825acd8585fb6b793f46a230213eed583edd36096bf9d2615251",
+            "size": 7171
+          }
+        },
+        "preferredSigner": "ba7f9caeb84a04def0969869e99a9d76e76d00ae249b8785e8dc7980f6e44f68"
+      },
+      "versions": {
+        "2e75dcd8887f867912579ac75f79c5c5d91a8120c8ee1271e60f317a17c0f3fc": {
+          "added": 1797956684000,
+          "file": {
+            "name": "/EZTranslate-1.0.17.apk",
+            "sha256": "2e75dcd8887f867912579ac75f79c5c5d91a8120c8ee1271e60f317a17c0f3fc",
+            "size": 10114464
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "versionName": "1.0.17",
+            "versionCode": 18,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "ba7f9caeb84a04def0969869e99a9d76e76d00ae249b8785e8dc7980f6e44f68"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezcallerid": {
+      "metadata": {
+        "added": 1797956680000,
+        "categories": [
+          "Utilities"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956680000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZCallerId",
+        "name": {
+          "en-US": "EZ Caller ID"
+        },
+        "summary": {
+          "en-US": "A floating caller card for eligible Israeli mobile calls."
+        },
+        "description": {
+          "en-US": "Shows available WhatsApp profile information for eligible incoming calls, with manual lookup and configurable caller cards. Works on the phone after setup. Profile availability varies; results are not verified identity or scam detection.\n\nSetup: Requires caller-ID/overlay permissions and your own linked WhatsApp account. The integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested.\n\nTesting preview. Device-specific behavior may require further validation."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezcallerid/en-US/icon_C-gLpVio1wkHSIKsI2D7IFS5JJ-9QuNOJpOxOCnkxcs=.png",
+            "sha256": "0be80ba558a8d709074882ac2360fb2054b9249fbd42e34e2693b13829e4c5cb",
+            "size": 8244
+          }
+        },
+        "preferredSigner": "f9dc16aafa0de6e5bba33b10e6f9b065054f217cdff215389e4a55a546e8d574"
+      },
+      "versions": {
+        "524dc2c6c82e79c5e175ef06c07c1d25a06b80c49dd3a11e22871009031da417": {
+          "added": 1797956680000,
+          "file": {
+            "name": "/EZCallerId-0.3.4.apk",
+            "sha256": "524dc2c6c82e79c5e175ef06c07c1d25a06b80c49dd3a11e22871009031da417",
+            "size": 22023893
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "versionName": "0.3.4",
+            "versionCode": 24,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "f9dc16aafa0de6e5bba33b10e6f9b065054f217cdff215389e4a55a546e8d574"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.READ_PHONE_STATE"
+              },
+              {
+                "name": "android.permission.READ_CONTACTS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezfloatingstocks": {
+      "metadata": {
+        "added": 1797956681000,
+        "categories": [
+          "Utilities"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956681000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZFloatingStocks",
+        "name": {
+          "en-US": "EZ Floating Stocks"
+        },
+        "summary": {
+          "en-US": "Keep stocks, crypto and charts visible above other apps."
+        },
+        "description": {
+          "en-US": "A draggable floating window with configurable tickers, charts, colors and text sizes. Displays quotes from external providers with data-age and availability indicators. Prices may be delayed or unavailable.\n\nSetup: Allow display over other apps. Internet access is required for market data; provider availability and delays vary."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezfloatingstocks/en-US/icon_zytCdNAWCbk5-vCSO0fTfYLEZzANCO8rBUfTU8uz5mE=.png",
+            "sha256": "cf2b4274d01609b939faf0923b47d37d82c467300d08ef2b0547d353cbb3e661",
+            "size": 6548
+          }
+        },
+        "preferredSigner": "413df91b2a3bdd939411d655aa56fae53895273eb0f582fc596cc5506ddb6673"
+      },
+      "versions": {
+        "b3c812c1cef177f61f00e563cbf0507defd49b84388ff0c3ede0ef487ebe6838": {
+          "added": 1797956681000,
+          "file": {
+            "name": "/EZFloatingStocks-0.1.57.apk",
+            "sha256": "b3c812c1cef177f61f00e563cbf0507defd49b84388ff0c3ede0ef487ebe6838",
+            "size": 13586372
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "versionName": "0.1.57",
+            "versionCode": 58,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "413df91b2a3bdd939411d655aa56fae53895273eb0f582fc596cc5506ddb6673"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezroute": {
+      "metadata": {
+        "added": 1797956683000,
+        "categories": [
+          "Utilities"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956683000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZRoute",
+        "name": {
+          "en-US": "EZ Route"
+        },
+        "summary": {
+          "en-US": "Draw, save and simulate routes for location testing."
+        },
+        "description": {
+          "en-US": "Build routes and simulate movement at a chosen speed using Android mock location. Includes saved routes and simulation controls.\n\nSetup: Requires Google Play services and selection as the mock-location app in Android Developer options. Intended for location testing."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezroute/en-US/icon_XWv7V9gD5sTrATF8SvC-cqdHRUl2ZUV56bW4ANLpcVY=.png",
+            "sha256": "5d6bfb57d803e6c4eb01317c4af0be72a747454976654579e9b5b800d2e97156",
+            "size": 8064
+          }
+        },
+        "preferredSigner": "32bb7735e795b3623c13fd1dfb00d3e27bb3de63592aefb33013a82fd634ba41"
+      },
+      "versions": {
+        "410d8c4df388e5c1c0ce44227d2b867ab06422b71ddb9c67c1427359156b43e8": {
+          "added": 1797956683000,
+          "file": {
+            "name": "/EZRoute-0.5.8.apk",
+            "sha256": "410d8c4df388e5c1c0ce44227d2b867ab06422b71ddb9c67c1427359156b43e8",
+            "size": 31439102
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "versionName": "0.5.8",
+            "versionCode": 36,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "32bb7735e795b3623c13fd1dfb00d3e27bb3de63592aefb33013a82fd634ba41"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_COARSE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_FINE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_MOCK_LOCATION"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_LOCATION"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "com.silvershadow.ezroute.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezsystemmonitor": {
+      "metadata": {
+        "added": 1797956683000,
+        "categories": [
+          "Utilities"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956683000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZSystemMonitor",
+        "name": {
+          "en-US": "EZ System Monitor"
+        },
+        "summary": {
+          "en-US": "Floating CPU and estimated battery monitoring."
+        },
+        "description": {
+          "en-US": "View system activity, battery history and estimates in a customizable floating window. Diagnostic detail depends on Android permissions and the device.\n\nSetup: Allow overlay access. Some diagnostics need user-granted ADB or Shizuku access. Battery attribution is an estimate; physical overnight validation remains outstanding.\n\nTesting preview. Device-specific behavior may require further validation."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezsystemmonitor/en-US/icon_KUW9owUfNfYiRdfOeKMmhKhFVB_PLuzG3Hs44rm-t2w=.png",
+            "sha256": "2945bda3051f35f62245d7ce78a32684a845541fcf2eecc6dc7b38e2b9beb76c",
+            "size": 4316
+          }
+        },
+        "preferredSigner": "a4a0743ef58d3dfb89307c4d69f9af733a0750806c1b8bc525293d274f69eb60"
+      },
+      "versions": {
+        "6c09c60c3fe6cb394ab6c3213e343e759120fc66e6530d3a6c542435fa427094": {
+          "added": 1797956683000,
+          "file": {
+            "name": "/EZSystemMonitor-0.1.0-preview19.apk",
+            "sha256": "6c09c60c3fe6cb394ab6c3213e343e759120fc66e6530d3a6c542435fa427094",
+            "size": 10352790
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "versionName": "0.1.0-preview19",
+            "versionCode": 19,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "a4a0743ef58d3dfb89307c4d69f9af733a0750806c1b8bc525293d274f69eb60"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.DUMP"
+              },
+              {
+                "name": "android.permission.BATTERY_STATS"
+              },
+              {
+                "name": "android.permission.PACKAGE_USAGE_STATS"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezvolumeslider": {
+      "metadata": {
+        "added": 1797956686000,
+        "categories": [
+          "Utilities"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956686000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZVolumeSlider",
+        "name": {
+          "en-US": "EZ Volume Slider"
+        },
+        "summary": {
+          "en-US": "A floating volume slider for your Android head unit."
+        },
+        "description": {
+          "en-US": "Resizable horizontal or vertical volume controls, themes, transparency and a movable grip. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.\n\nSetup: Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls.\n\nTesting preview. Device-specific behavior may require further validation."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezvolumeslider/en-US/icon_3zPAQNqzR9ttDTVj2h-xTRmyUQhyDHWQyOMHDxRQ7lo=.png",
+            "sha256": "df33c040dab347db6d0d3563da1fb14d19b25108720c7590c8e3070f1450ee5a",
+            "size": 3706
+          }
+        },
+        "preferredSigner": "ba559173e6609ee3f08fd59bcfd335105ef2f82cf57ea1cad27e2eb23c619a71"
+      },
+      "versions": {
+        "b6cd9afd2c4fd2d04bd1651d89f3258f705307c22158f52f0871ac8c48ec244e": {
+          "added": 1797956686000,
+          "file": {
+            "name": "/EZVolumeSlider-0.1-preview10.apk",
+            "sha256": "b6cd9afd2c4fd2d04bd1651d89f3258f705307c22158f52f0871ac8c48ec244e",
+            "size": 19211129
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86_64"
+            ],
+            "versionName": "0.1-preview10",
+            "versionCode": 10,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "ba559173e6609ee3f08fd59bcfd335105ef2f82cf57ea1cad27e2eb23c619a71"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "com.silvershadow.ezvolumeslider.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezwatchface1": {
+      "metadata": {
+        "added": 1797956686000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956686000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace1",
+        "name": {
+          "en-US": "EZ Watch Face 1"
+        },
+        "summary": {
+          "en-US": "A bold split-digit digital face with steps and battery."
+        },
+        "description": {
+          "en-US": "A resource-only Watch Face Format design with a black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nTesting preview. Device-specific behavior may require further validation."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface1/en-US/icon_zIuTR9VUnx3UmUnSQIXBFCXhNu62EOza-WTXl0VTlms=.png",
+            "sha256": "cc8b9347d5549f1dd49949d24085c11425e136eeb610ecdaf964d7974553966b",
+            "size": 25161
+          }
+        },
+        "preferredSigner": "7a00bc3d4b6f9a320f1d3e250adad9c2dcea03d4cdf69b8d6fbdd01600806239"
+      },
+      "versions": {
+        "13c950c31fa4d4a9fb966edec977c3c1ac27e3498abb5bf032f13c1eb71028f4": {
+          "added": 1797956686000,
+          "file": {
+            "name": "/EZWatchFace1-0.1.15-preview16.apk",
+            "sha256": "13c950c31fa4d4a9fb966edec977c3c1ac27e3498abb5bf032f13c1eb71028f4",
+            "size": 31739
+          },
+          "manifest": {
+            "versionName": "0.1.15-preview16",
+            "versionCode": 16,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "7a00bc3d4b6f9a320f1d3e250adad9c2dcea03d4cdf69b8d6fbdd01600806239"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezwatchface2": {
+      "metadata": {
+        "added": 1797956687000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956687000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace2",
+        "name": {
+          "en-US": "EZ Watch Face 2"
+        },
+        "summary": {
+          "en-US": "Large digital time, date, day, steps and battery."
+        },
+        "description": {
+          "en-US": "A clean resource-only Watch Face Format design with solid hours, outlined minutes, gray steps and a time-only always-on display. Unavailable or redacted steps show a dash.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nTesting preview. Device-specific behavior may require further validation."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface2/en-US/icon_NTgn2sBulyd7e-h8wAJ9zKzY_Zf0_XuAvaajh59Uuk8=.png",
+            "sha256": "353827dac06e97277b7be87cc0027dccacd8fd97f4fd7b80bda6a3879f54ba4f",
+            "size": 22713
+          }
+        },
+        "preferredSigner": "be2d45c4cee3f026b20cee5361d06c6c201c85cf50ea3684fb5d949ad2faa95b"
+      },
+      "versions": {
+        "493502855fc39ea7fe2262c687040ce6b6f73305a957d08a56a1702e3c2bcbde": {
+          "added": 1797956687000,
+          "file": {
+            "name": "/EZWatchFace2-0.1.18-preview19.apk",
+            "sha256": "493502855fc39ea7fe2262c687040ce6b6f73305a957d08a56a1702e3c2bcbde",
+            "size": 28943
+          },
+          "manifest": {
+            "versionName": "0.1.18-preview19",
+            "versionCode": 19,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "be2d45c4cee3f026b20cee5361d06c6c201c85cf50ea3684fb5d949ad2faa95b"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezwatchmonitor": {
+      "metadata": {
+        "added": 1797956687000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1797956687000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchMonitor",
+        "name": {
+          "en-US": "EZ Watch Monitor"
+        },
+        "summary": {
+          "en-US": "Battery history and device diagnostics for Wear OS."
+        },
+        "description": {
+          "en-US": "Watch battery history, available temperature/current readings, estimated usage and visible-screen CPU diagnostics. Includes battery complications.\n\nSetup: Grant the permissions requested in the app. Detailed attribution depends on device support and optional diagnostic access. Overnight battery accuracy and overhead remain unverified.\n\nTesting preview. Device-specific behavior may require further validation."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchmonitor/en-US/icon_Ken5S0mRmLxxZVwTiYDkDJbdL9G0hp2DyaPT2-x2WUo=.png",
+            "sha256": "29e9f94b499198bc71655c138980e40c96dd2fd1b4869d83c9a3d3dbec76594a",
+            "size": 23373
+          }
+        },
+        "preferredSigner": "b1985c4e4853dfdd7685c6bbf3870f5b4cc5fe6faa4fcff4c461010724ea7d3f"
+      },
+      "versions": {
+        "27b30bf279274a3827220de7e93e37f2e8a57844c8f420e787da94835bcba2bd": {
+          "added": 1797956687000,
+          "file": {
+            "name": "/EZWatchMonitor-0.5.4-preview11.apk",
+            "sha256": "27b30bf279274a3827220de7e93e37f2e8a57844c8f420e787da94835bcba2bd",
+            "size": 3259738
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.5.4-preview11",
+            "versionCode": 11,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 30,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "b1985c4e4853dfdd7685c6bbf3870f5b4cc5fe6faa4fcff4c461010724ea7d3f"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.DUMP"
+              },
+              {
+                "name": "android.permission.BATTERY_STATS"
+              },
+              {
+                "name": "android.permission.PACKAGE_USAGE_STATS"
+              },
+              {
+                "name": "com.silvershadow.ezwatchmonitor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
