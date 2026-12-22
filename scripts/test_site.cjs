@@ -12,6 +12,7 @@ const path = require('node:path');
   const base = process.env.CATALOG_URL || 'http://127.0.0.1:8765/';
   await page.goto(base);
   await page.waitForSelector('.app-card');
+  await page.evaluate(()=>Promise.all([...document.images].map(image=>image.decode().catch(()=>{}))));
   const catalog = await (await page.request.get(new URL('catalog.json', base).href)).json();
   assert.equal(await page.locator('.app-card').count(), catalog.apps.length);
   await page.screenshot({path:path.join(__dirname,'../.private/site-desktop.png'),fullPage:true});

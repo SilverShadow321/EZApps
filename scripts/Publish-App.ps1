@@ -10,6 +10,10 @@ $locked=$false
 try {
     $locked=$mutex.WaitOne([TimeSpan]::FromMinutes(10))
     if(-not $locked){throw 'Another catalog publication is still running; retry this publication later.'}
+    if(-not $PrepareOnly){
+        $pending=@(& git -C $root status --porcelain)
+        if($LASTEXITCODE -ne 0 -or $pending.Count -gt 0){throw 'The catalog has uncommitted work. Review and commit it before automated publication.'}
+    }
     $catalogPath=Join-Path $root 'catalog.json'
     $catalog=Get-Content -Raw -LiteralPath $catalogPath | ConvertFrom-Json
     $app=@($catalog.apps | Where-Object project -eq $Project)
