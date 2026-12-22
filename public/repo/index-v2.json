@@ -9,12 +9,12 @@
     "icon": {
       "en-US": {
         "name": "/icons/repo-icon.png",
-        "sha256": "832792c9a15fc75d89755192a1568511602f408c35cf5591428fbe49bf56edf6",
-        "size": 4940
+        "sha256": "a9720bd7c9321be99685419a7affc04e15c4faa4d2d3a6d5dea51b624bb16305",
+        "size": 4978
       }
     },
     "address": "https://silvershadow321.github.io/EZApps/repo",
-    "timestamp": 1797957126000,
+    "timestamp": 1797960477000,
     "categories": {
       "System": {
         "name": {
@@ -31,14 +31,14 @@
   "packages": {
     "app.devswitch.wear": {
       "metadata": {
-        "added": 1797956956000,
+        "added": 1797960471000,
         "categories": [
           "System"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1797956956000,
+        "lastUpdated": 1797960471000,
         "license": "GPL-3.0-or-later",
-        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1-preview34-source.zip",
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.1-source.zip",
         "webSite": "https://silvershadow321.github.io/EZApps/#DevSwitchWear",
         "name": {
           "en-US": "DevSwitch Wear"
@@ -47,7 +47,7 @@
           "en-US": "Wireless debugging controls and keep-awake tools on your wrist."
         },
         "description": {
-          "en-US": "A Wear OS app and Tile with debugging controls, refresh, separate status messages and an optional timed keep-awake mode. A GPL adaptation of retransmit/DevSwitch. Firmware may restrict power holds.\n\nSetup: Requires a one-time user-granted ADB WRITE_SECURE_SETTINGS permission. Enable notification and battery access for optional keep-awake features. Installation alone does not grant these permissions.\n\nTesting preview. Device-specific behavior may require further validation.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1-preview34-source.zip"
+          "en-US": "A Wear OS app and Tile with debugging controls, refresh, separate status messages and an optional timed keep-awake mode. A GPL adaptation of retransmit/DevSwitch. Firmware may restrict power holds.\n\nSetup: Requires a one-time user-granted ADB WRITE_SECURE_SETTINGS permission. Enable notification and battery access for optional keep-awake features. Installation alone does not grant these permissions.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.1-source.zip"
         },
         "icon": {
           "en-US": {
@@ -59,16 +59,16 @@
         "preferredSigner": "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387"
       },
       "versions": {
-        "8ba19661058fd86d973feaeb7d8ba85e6a99bc436877821da8d3c198f853ab81": {
-          "added": 1797956956000,
+        "01787264b07112909e1b8a2cf1c3e0c1fd9fd3a1c4f9a5a7e17ae334b8b54894": {
+          "added": 1797960471000,
           "file": {
-            "name": "/DevSwitchWear-0.1-preview34.apk",
-            "sha256": "8ba19661058fd86d973feaeb7d8ba85e6a99bc436877821da8d3c198f853ab81",
-            "size": 475652
+            "name": "/DevSwitchWear-0.1.1.apk",
+            "sha256": "01787264b07112909e1b8a2cf1c3e0c1fd9fd3a1c4f9a5a7e17ae334b8b54894",
+            "size": 475628
           },
           "manifest": {
-            "versionName": "0.1-preview34",
-            "versionCode": 34,
+            "versionName": "0.1.1",
+            "versionCode": 35,
             "features": [
               {
                 "name": "android.hardware.type.watch"
@@ -200,7 +200,7 @@
           "en-US": "A floating caller card for eligible Israeli mobile calls."
         },
         "description": {
-          "en-US": "Shows available WhatsApp profile information for eligible incoming calls, with manual lookup and configurable caller cards. Works on the phone after setup. Profile availability varies; results are not verified identity or scam detection.\n\nSetup: Requires caller-ID/overlay permissions and your own linked WhatsApp account. The integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested.\n\nTesting preview. Device-specific behavior may require further validation."
+          "en-US": "Shows available WhatsApp profile information for eligible incoming calls, with manual lookup and configurable caller cards. Works on the phone after setup. Profile availability varies; results are not verified identity or scam detection.\n\nSetup: Requires caller-ID/overlay permissions and your own linked WhatsApp account. The integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested."
         },
         "icon": {
           "en-US": {
@@ -443,12 +443,12 @@
     },
     "com.silvershadow.ezsystemmonitor": {
       "metadata": {
-        "added": 1797956683000,
+        "added": 1797960472000,
         "categories": [
           "Utilities"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1797956683000,
+        "lastUpdated": 1797960472000,
         "license": "LicenseRef-Proprietary",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZSystemMonitor",
         "name": {
@@ -458,7 +458,7 @@
           "en-US": "Floating CPU and estimated battery monitoring."
         },
         "description": {
-          "en-US": "View system activity, battery history and estimates in a customizable floating window. Diagnostic detail depends on Android permissions and the device.\n\nSetup: Allow overlay access. Some diagnostics need user-granted ADB or Shizuku access. Battery attribution is an estimate; physical overnight validation remains outstanding.\n\nTesting preview. Device-specific behavior may require further validation."
+          "en-US": "View system activity, battery history and estimates in a customizable floating window. Diagnostic detail depends on Android permissions and the device.\n\nSetup: Allow overlay access. Some diagnostics need user-granted ADB or Shizuku access. Battery attribution is an estimate; physical overnight validation remains outstanding."
         },
         "icon": {
           "en-US": {
@@ -470,20 +470,20 @@
         "preferredSigner": "a4a0743ef58d3dfb89307c4d69f9af733a0750806c1b8bc525293d274f69eb60"
       },
       "versions": {
-        "6c09c60c3fe6cb394ab6c3213e343e759120fc66e6530d3a6c542435fa427094": {
-          "added": 1797956683000,
+        "1d6f54948edcaf11c2defb36f304b247c00ccc15ff4351c054ad2c750023ff1d": {
+          "added": 1797960472000,
           "file": {
-            "name": "/EZSystemMonitor-0.1.0-preview19.apk",
-            "sha256": "6c09c60c3fe6cb394ab6c3213e343e759120fc66e6530d3a6c542435fa427094",
-            "size": 10352790
+            "name": "/EZSystemMonitor-0.1.1.apk",
+            "sha256": "1d6f54948edcaf11c2defb36f304b247c00ccc15ff4351c054ad2c750023ff1d",
+            "size": 10352878
           },
           "manifest": {
             "nativecode": [
               "arm64-v8a",
               "x86_64"
             ],
-            "versionName": "0.1.0-preview19",
-            "versionCode": 19,
+            "versionName": "0.1.1",
+            "versionCode": 20,
             "usesSdk": {
               "minSdkVersion": 29,
               "targetSdkVersion": 36
@@ -531,12 +531,12 @@
     },
     "com.silvershadow.ezvolumeslider": {
       "metadata": {
-        "added": 1797956686000,
+        "added": 1797960474000,
         "categories": [
           "Utilities"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1797956686000,
+        "lastUpdated": 1797960474000,
         "license": "LicenseRef-Proprietary",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZVolumeSlider",
         "name": {
@@ -546,7 +546,7 @@
           "en-US": "A floating volume slider for your Android head unit."
         },
         "description": {
-          "en-US": "Resizable horizontal or vertical volume controls, themes, transparency and a movable grip. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.\n\nSetup: Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls.\n\nTesting preview. Device-specific behavior may require further validation."
+          "en-US": "Resizable horizontal or vertical volume controls, themes, transparency and a movable grip. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.\n\nSetup: Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls."
         },
         "icon": {
           "en-US": {
@@ -558,11 +558,11 @@
         "preferredSigner": "ba559173e6609ee3f08fd59bcfd335105ef2f82cf57ea1cad27e2eb23c619a71"
       },
       "versions": {
-        "b6cd9afd2c4fd2d04bd1651d89f3258f705307c22158f52f0871ac8c48ec244e": {
-          "added": 1797956686000,
+        "4e862fae29ac66ddcd9e71820d66587dfa8625c3f75127e9183fc11da20dab01": {
+          "added": 1797960474000,
           "file": {
-            "name": "/EZVolumeSlider-0.1-preview10.apk",
-            "sha256": "b6cd9afd2c4fd2d04bd1651d89f3258f705307c22158f52f0871ac8c48ec244e",
+            "name": "/EZVolumeSlider-0.1.1.apk",
+            "sha256": "4e862fae29ac66ddcd9e71820d66587dfa8625c3f75127e9183fc11da20dab01",
             "size": 19211129
           },
           "manifest": {
@@ -571,8 +571,8 @@
               "armeabi-v7a",
               "x86_64"
             ],
-            "versionName": "0.1-preview10",
-            "versionCode": 10,
+            "versionName": "0.1.1",
+            "versionCode": 11,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 36
@@ -614,12 +614,12 @@
     },
     "com.silvershadow.ezwatchface1": {
       "metadata": {
-        "added": 1797956686000,
+        "added": 1797960474000,
         "categories": [
           "System"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1797956686000,
+        "lastUpdated": 1797960474000,
         "license": "LicenseRef-Proprietary",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace1",
         "name": {
@@ -629,7 +629,7 @@
           "en-US": "A bold split-digit digital face with steps and battery."
         },
         "description": {
-          "en-US": "A resource-only Watch Face Format design with a black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nTesting preview. Device-specific behavior may require further validation."
+          "en-US": "A resource-only Watch Face Format design with a black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary."
         },
         "icon": {
           "en-US": {
@@ -641,16 +641,16 @@
         "preferredSigner": "7a00bc3d4b6f9a320f1d3e250adad9c2dcea03d4cdf69b8d6fbdd01600806239"
       },
       "versions": {
-        "13c950c31fa4d4a9fb966edec977c3c1ac27e3498abb5bf032f13c1eb71028f4": {
-          "added": 1797956686000,
+        "7f0a1b0046532b1b093f92205509031b5744b8aa28767b22a9bf5df666302ecc": {
+          "added": 1797960474000,
           "file": {
-            "name": "/EZWatchFace1-0.1.15-preview16.apk",
-            "sha256": "13c950c31fa4d4a9fb966edec977c3c1ac27e3498abb5bf032f13c1eb71028f4",
-            "size": 31739
+            "name": "/EZWatchFace1-0.1.16.apk",
+            "sha256": "7f0a1b0046532b1b093f92205509031b5744b8aa28767b22a9bf5df666302ecc",
+            "size": 31731
           },
           "manifest": {
-            "versionName": "0.1.15-preview16",
-            "versionCode": 16,
+            "versionName": "0.1.16",
+            "versionCode": 17,
             "features": [
               {
                 "name": "android.hardware.type.watch"
@@ -671,12 +671,12 @@
     },
     "com.silvershadow.ezwatchface2": {
       "metadata": {
-        "added": 1797956687000,
+        "added": 1797960475000,
         "categories": [
           "System"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1797956687000,
+        "lastUpdated": 1797960475000,
         "license": "LicenseRef-Proprietary",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace2",
         "name": {
@@ -686,7 +686,7 @@
           "en-US": "Large digital time, date, day, steps and battery."
         },
         "description": {
-          "en-US": "A clean resource-only Watch Face Format design with solid hours, outlined minutes, gray steps and a time-only always-on display. Unavailable or redacted steps show a dash.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nTesting preview. Device-specific behavior may require further validation."
+          "en-US": "A clean resource-only Watch Face Format design with solid hours, outlined minutes, gray steps and a time-only always-on display. Unavailable or redacted steps show a dash.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary."
         },
         "icon": {
           "en-US": {
@@ -698,16 +698,16 @@
         "preferredSigner": "be2d45c4cee3f026b20cee5361d06c6c201c85cf50ea3684fb5d949ad2faa95b"
       },
       "versions": {
-        "493502855fc39ea7fe2262c687040ce6b6f73305a957d08a56a1702e3c2bcbde": {
-          "added": 1797956687000,
+        "76018fd7a8fa6351d45c5b998562d76e0b41b1a9f7579a3bb241d5bf588e97ec": {
+          "added": 1797960475000,
           "file": {
-            "name": "/EZWatchFace2-0.1.18-preview19.apk",
-            "sha256": "493502855fc39ea7fe2262c687040ce6b6f73305a957d08a56a1702e3c2bcbde",
-            "size": 28943
+            "name": "/EZWatchFace2-0.1.19.apk",
+            "sha256": "76018fd7a8fa6351d45c5b998562d76e0b41b1a9f7579a3bb241d5bf588e97ec",
+            "size": 28935
           },
           "manifest": {
-            "versionName": "0.1.18-preview19",
-            "versionCode": 19,
+            "versionName": "0.1.19",
+            "versionCode": 20,
             "features": [
               {
                 "name": "android.hardware.type.watch"
@@ -728,12 +728,12 @@
     },
     "com.silvershadow.ezwatchmonitor": {
       "metadata": {
-        "added": 1797956687000,
+        "added": 1797960475000,
         "categories": [
           "System"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1797956687000,
+        "lastUpdated": 1797960475000,
         "license": "LicenseRef-Proprietary",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchMonitor",
         "name": {
@@ -743,7 +743,7 @@
           "en-US": "Battery history and device diagnostics for Wear OS."
         },
         "description": {
-          "en-US": "Watch battery history, available temperature/current readings, estimated usage and visible-screen CPU diagnostics. Includes battery complications.\n\nSetup: Grant the permissions requested in the app. Detailed attribution depends on device support and optional diagnostic access. Overnight battery accuracy and overhead remain unverified.\n\nTesting preview. Device-specific behavior may require further validation."
+          "en-US": "Watch battery history, available temperature/current readings, estimated usage and visible-screen CPU diagnostics. Includes battery complications.\n\nSetup: Grant the permissions requested in the app. Detailed attribution depends on device support and optional diagnostic access. Overnight battery accuracy and overhead remain unverified."
         },
         "icon": {
           "en-US": {
@@ -755,12 +755,12 @@
         "preferredSigner": "b1985c4e4853dfdd7685c6bbf3870f5b4cc5fe6faa4fcff4c461010724ea7d3f"
       },
       "versions": {
-        "27b30bf279274a3827220de7e93e37f2e8a57844c8f420e787da94835bcba2bd": {
-          "added": 1797956687000,
+        "f4c221f4a46c13470684efcf5bbd702edad3f077cf0043c005d55c00d197fafd": {
+          "added": 1797960475000,
           "file": {
-            "name": "/EZWatchMonitor-0.5.4-preview11.apk",
-            "sha256": "27b30bf279274a3827220de7e93e37f2e8a57844c8f420e787da94835bcba2bd",
-            "size": 3259738
+            "name": "/EZWatchMonitor-0.5.5.apk",
+            "sha256": "f4c221f4a46c13470684efcf5bbd702edad3f077cf0043c005d55c00d197fafd",
+            "size": 3259718
           },
           "manifest": {
             "nativecode": [
@@ -769,8 +769,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "0.5.4-preview11",
-            "versionCode": 11,
+            "versionName": "0.5.5",
+            "versionCode": 12,
             "features": [
               {
                 "name": "android.hardware.type.watch"

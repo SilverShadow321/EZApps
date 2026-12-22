@@ -43,6 +43,7 @@ try {
     $app.sha256=$hash
     $app.versionCode=$versionCode
     $app.version=$identity.Groups[3].Value
+    $app.preview=$app.version -match '(?i)preview'
     if($app.sourceArchive){
         $receiptPath=Join-Path (Split-Path $expectedRoot -Parent) '.private\validated-delivery.json'
         $receipt=Get-Content -Raw -LiteralPath $receiptPath | ConvertFrom-Json

@@ -8,7 +8,7 @@ Public Android app catalog for phone, standalone car head unit and Wear OS watch
 
 Install [Myzel](https://apps.needanapp.de/de.needanapp.myzel/) and add the catalog under Repositories. Myzel requires Android 12+. Watch setup uses wireless debugging once, followed by Bluetooth transfer through its phone companion. Watch faces require Wear OS 5+; physical OnePlus installation through Myzel has not yet been verified.
 
-This catalog hosts original signed release APKs. App source repositories remain private except for explicitly published corresponding source such as GPL DevSwitch Wear. Existing Firebase delivery continues separately. Preview apps remain testing previews.
+This catalog hosts original signed release APKs. App source repositories remain private except for explicitly published corresponding source such as GPL DevSwitch Wear. Existing Firebase delivery continues separately. Device-specific validation limits remain documented.
 
 ## Maintainer workflow
 
