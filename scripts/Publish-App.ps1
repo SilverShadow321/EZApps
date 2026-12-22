@@ -5,6 +5,10 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
+& git -C $root config --local user.name 'Silver Shadow'
+if($LASTEXITCODE -ne 0){throw 'Unable to configure public author alias.'}
+& git -C $root config --local user.email '287698938+SilverShadow321@users.noreply.github.com'
+if($LASTEXITCODE -ne 0){throw 'Unable to configure public no-reply identity.'}
 $mutex=[Threading.Mutex]::new($false,'Local\EZAppsCatalogPublish')
 $locked=$false
 try {

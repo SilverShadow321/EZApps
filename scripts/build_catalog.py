@@ -13,6 +13,7 @@ import zipfile
 
 import yaml
 import qrcode
+from public_privacy import export_source
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -179,7 +180,8 @@ def main():
             if sha(source) != app["sourceSha256"]:
                 raise RuntimeError("Corresponding source hash mismatch")
             (PUBLIC / "sources").mkdir(exist_ok=True)
-            shutil.copy2(source, PUBLIC / "sources" / source.name)
+            # Keep the exact private receipt input; export a documented privacy-only derivative.
+            export_source(source, PUBLIC / "sources" / source.name)
             source_url = catalog["baseUrl"] + "/sources/" + source.name
             meta["SourceCode"] = source_url
             description += "\n\nCorresponding source: " + source_url

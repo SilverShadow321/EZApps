@@ -25,6 +25,8 @@ For an updated app, first complete its existing build, tests and Firebase distri
 
 The repository signing key and its password configuration are generated once under `.private/`. Keep a secure private backup of that entire directory. Do not upload it, add it to Git, or regenerate it for routine updates. No repository/app signing credentials are sent to GitHub Actions.
 
+Public commits use the Silver Shadow alias and GitHub no-reply email. The build verifies the original private GPL source receipt, then creates a privacy-cleaned public archive without changing app implementation or licensing. Its `PUBLIC-SOURCE-NOTICE.md` lists the documentation, distribution-script and test-fixture substitutions. Private release workflows and recipient lists are unchanged.
+
 `public/` is the only deployed directory. The workflow verifies the signed index, APK hashes and identities before deployment. The site has no external fonts, JavaScript dependencies, analytics or account system.
 
 ## Checks and limitations
