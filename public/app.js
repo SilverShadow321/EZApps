@@ -1,45 +1,246 @@
-'use strict';
+"use strict";
+
 let catalog;
-let filter = 'All';
-const grid = document.querySelector('#app-grid');
-const search = document.querySelector('#search');
-const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
+let filter = "All";
+const grid = document.querySelector("#app-grid");
+const search = document.querySelector("#search");
+const dialog = document.querySelector("#app-details");
+const el = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const size = (app) =>
+  `${(app.bytes / 1048576).toFixed(app.bytes < 1048576 ? 2 : 1)} MB`;
+
+function openDetails(app) {
+  document.querySelector("#detail-title").textContent = app.name;
+  document.querySelector("#detail-platform").textContent = app.platform;
+  document.querySelector("#detail-icon").src = app.icon;
+  const body = document.querySelector("#detail-body");
+  const summary = el("p", "detail-summary", app.summary);
+  summary.id = "detail-summary";
+  const metadata = el("dl", "detail-metadata");
+  for (const [label, value] of [
+    ["Version", `${app.version} · ${size(app)}`],
+    ["Minimum Android API", `${app.minSdk}`],
+    ["Package", app.package],
+  ])
+    metadata.append(el("dt", "", label), el("dd", "", value));
+  body.replaceChildren(
+    summary,
+    el("p", "", app.description),
+    el("h3", "", "Before you install"),
+    el("p", "", app.setup),
+    metadata,
+  );
+  if (app.source) {
+    const source = el("a", "source-link", "Download corresponding source");
+    source.href = app.source;
+    source.setAttribute("download", "");
+    body.append(source);
+  }
+  const hashes = el("details", "technical");
+  hashes.append(
+    el("summary", "", "Verify this download"),
+    el("p", "", `APK SHA-256: ${app.sha256}`),
+    el("p", "", `Signing certificate SHA-256: ${app.signer}`),
+  );
+  body.append(hashes);
+  const download = document.querySelector("#detail-download");
+  download.href = app.download;
+  download.setAttribute(
+    "aria-label",
+    `Download ${app.name} ${app.version} APK`,
+  );
+  dialog.showModal();
+  document.body.classList.add("dialog-open");
+  body.scrollTop = 0;
+}
+
+document
+  .querySelectorAll("[data-close-dialog]")
+  .forEach((button) => button.addEventListener("click", () => dialog.close()));
+dialog.addEventListener("close", () => {
+  if (!dialog.open) document.body.classList.remove("dialog-open");
+});
+dialog.addEventListener("keydown", (event) => {
+  if (event.key !== "Tab") return;
+  const controls = [
+    ...dialog.querySelectorAll(
+      'a[href],button:not(:disabled),summary,input:not(:disabled),[tabindex]:not([tabindex="-1"])',
+    ),
+  ].filter((node) => node.getClientRects().length > 0);
+  const first = controls[0],
+    last = controls[controls.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+// Do not dismiss after a drag that starts inside the sheet and ends outside it.
+let backdropPress = false;
+function outsideDialog(event) {
+  const box = dialog.getBoundingClientRect();
+  return (
+    event.target === dialog &&
+    (event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom)
+  );
+}
+dialog.addEventListener("pointerdown", (event) => {
+  backdropPress = outsideDialog(event);
+});
+dialog.addEventListener("pointerup", (event) => {
+  if (backdropPress && outsideDialog(event)) dialog.close();
+  backdropPress = false;
+});
+dialog.addEventListener("pointercancel", () => {
+  backdropPress = false;
+});
+
 function render() {
   const term = search.value.trim().toLocaleLowerCase();
-  const apps = catalog.apps.filter(app => app.showInCollection !== false && (filter === 'All' || app.platform === filter) && `${app.name} ${app.summary} ${app.description}`.toLocaleLowerCase().includes(term))
-    .sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity:'base'}));
-  grid.replaceChildren();
+  const apps = catalog.apps
+    .filter(
+      (app) =>
+        app.showInCollection !== false &&
+        (filter === "All" || app.platform === filter) &&
+        `${app.name} ${app.summary} ${app.description}`
+          .toLocaleLowerCase()
+          .includes(term),
+    )
+    .sort((a, b) =>
+      a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
+    );
+  const cards = document.createDocumentFragment();
   for (const app of apps) {
-    const card = el('article', 'app-card'); card.id = app.project;
-    const top = el('div', 'app-card-top');
-    const icon = el('img', 'app-icon'); icon.src = app.icon; icon.alt = ''; icon.width = 58; icon.height = 58; top.append(icon);
-    const badges = el('div', 'badges'); badges.append(el('span', 'badge', app.platform)); if (app.preview) badges.append(el('span', 'badge preview', 'Preview')); top.append(badges);
-    card.append(top, el('h3', '', app.name), el('p', 'summary', app.summary));
-    card.append(el('p', 'release-line', `v${app.version} · ${(app.bytes / 1048576).toFixed(app.bytes < 1048576 ? 2 : 1)} MB`));
-    const download = el('a', 'download', 'Download APK'); download.href = app.download; download.setAttribute('download', ''); download.setAttribute('aria-label', `Download ${app.name} ${app.version} APK`); download.append(el('span', '', '↓')); card.append(download);
-    const details = el('details'); details.append(el('summary', '', 'About & setup'), el('p', '', app.description), el('p', '', app.setup));
-    const tech = el('p', 'technical', `Android API ${app.minSdk}+ · ${app.package}`); details.append(tech);
-    if (app.source) { const source = el('a', '', 'Download corresponding source'); source.href = app.source; details.append(source); }
-    const hashes = el('details', 'technical'); hashes.append(el('summary', '', 'Verify this download'), el('p', '', `APK SHA-256: ${app.sha256}`), el('p', '', `Signing certificate SHA-256: ${app.signer}`)); details.append(hashes);
-    card.append(details); grid.append(card);
+    const card = el("article", "app-card");
+    card.id = app.project;
+    const top = el("div", "app-card-top");
+    const icon = el("img", "app-icon");
+    icon.src = app.icon;
+    icon.alt = "";
+    icon.width = 44;
+    icon.height = 44;
+    icon.loading = "lazy";
+    icon.decoding = "async";
+    const heading = el("div", "app-heading");
+    heading.append(el("h3", "", app.name));
+    const badges = el("div", "badges");
+    badges.append(el("span", "badge", app.platform));
+    if (app.preview) badges.append(el("span", "badge preview", "Preview"));
+    heading.append(badges);
+    top.append(icon, heading);
+    card.append(top, el("p", "summary", app.summary));
+    const actions = el("div", "card-actions");
+    actions.append(el("p", "release-line", `v${app.version} · ${size(app)}`));
+    const download = el("a", "download", "Download APK");
+    download.href = app.download;
+    download.setAttribute("download", "");
+    download.setAttribute(
+      "aria-label",
+      `Download ${app.name} ${app.version} APK`,
+    );
+    const details = el("button", "details-button", "Details & setup");
+    details.type = "button";
+    details.setAttribute("aria-label", `Details and setup for ${app.name}`);
+    details.setAttribute("aria-haspopup", "dialog");
+    details.setAttribute("aria-controls", "app-details");
+    details.addEventListener("click", () => openDetails(app));
+    actions.append(download, details);
+    card.append(actions);
+    cards.append(card);
   }
-  document.querySelector('#count').textContent = `${apps.length} ${apps.length === 1 ? 'app' : 'apps'}${filter === 'All' && !term ? ' · Made for everyday use' : ' found'}`;
-  document.querySelector('#empty').hidden = apps.length !== 0;
+  grid.replaceChildren(cards);
+  grid.setAttribute("aria-busy", "false");
+  document.querySelector("#count").textContent =
+    `${apps.length} ${apps.length === 1 ? "app" : "apps"}${filter === "All" && !term ? "" : " found"}`;
+  document.querySelector("#empty").hidden = apps.length !== 0;
 }
-document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { filter = button.dataset.filter; document.querySelectorAll('[data-filter]').forEach(other => { const selected = other === button; other.classList.toggle('selected', selected); other.setAttribute('aria-pressed', String(selected)); }); if (catalog) render(); }));
-search.addEventListener('input', () => { if (catalog) render(); });
-document.querySelector('#copy-repo').addEventListener('click', async () => {
-  const status = document.querySelector('#copy-status');
-  try { await navigator.clipboard.writeText(catalog.addUrl); status.textContent = 'Copied. Paste it into Myzel → Repositories → Add.'; }
-  catch { const input = document.querySelector('#repo-url'); input.closest('details').open = true; input.focus(); input.select(); status.textContent = 'Select and copy the repository link below.'; }
+
+function setFilter(value) {
+  filter = value;
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    const selected = button.dataset.filter === value;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  if (catalog) render();
+}
+document
+  .querySelectorAll("[data-filter]")
+  .forEach((button) =>
+    button.addEventListener("click", () => setFilter(button.dataset.filter)),
+  );
+search.addEventListener("input", () => {
+  if (catalog) render();
 });
-fetch('catalog.json', {cache: 'no-cache'}).then(response => { if (!response.ok) throw new Error('Catalog unavailable'); return response.json(); }).then(data => {
-  catalog = data; render();
-  document.querySelector('#repo-url').value = data.addUrl; document.querySelector('#fingerprint').textContent = data.fingerprint;
-  document.querySelector('#copy-repo').disabled = false;
-  const link = document.querySelector('#open-repo'); link.href = data.addUrl.replace(/^https:\/\//, 'fdroidrepos://'); link.hidden = false;
-  const fragment = decodeURIComponent(location.hash.slice(1));
-  const target = document.getElementById(fragment);
-  if (target?.classList.contains('app-card')) target.scrollIntoView();
-  else if (data.apps.some(app => app.project === fragment && app.showInCollection === false)) document.querySelector('#install').scrollIntoView();
-}).catch(() => { document.querySelector('#error').hidden = false; document.querySelector('#count').textContent = 'Catalog unavailable'; });
+document.querySelector("#reset-search").addEventListener("click", () => {
+  search.value = "";
+  setFilter("All");
+  search.focus();
+});
+document
+  .querySelector("#retry-catalog")
+  .addEventListener("click", () => location.reload());
+
+document.querySelector("#copy-repo").addEventListener("click", async () => {
+  if (!catalog) return;
+  const status = document.querySelector("#copy-status");
+  try {
+    await navigator.clipboard.writeText(catalog.addUrl);
+    status.textContent =
+      "Copied. Paste it into your client’s Add repository screen.";
+  } catch {
+    const input = document.querySelector("#repo-url");
+    input.closest("details").open = true;
+    input.focus();
+    input.select();
+    status.textContent = "Select and copy the repository link below.";
+  }
+});
+
+fetch("catalog.json", { cache: "no-cache" })
+  .then((response) => {
+    if (!response.ok) throw new Error("Catalog unavailable");
+    return response.json();
+  })
+  .then((data) => {
+    if (!Array.isArray(data.apps)) throw new Error("Invalid catalog");
+    catalog = data;
+    render();
+    document.querySelector("#repo-url").value = data.addUrl;
+    document.querySelector("#fingerprint").textContent = data.fingerprint;
+    document.querySelector("#copy-repo").disabled = false;
+    const link = document.querySelector("#open-repo");
+    link.href = data.addUrl.replace(/^https:\/\//, "fdroidrepos://");
+    link.hidden = false;
+    // Invalid URL encoding must not mark an otherwise healthy catalog as unavailable.
+    let fragment;
+    try {
+      fragment = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      fragment = "";
+    }
+    const target = document.getElementById(fragment);
+    if (target?.classList.contains("app-card")) target.scrollIntoView();
+    else if (
+      data.apps.some(
+        (app) => app.project === fragment && app.showInCollection === false,
+      )
+    ) {
+      document.querySelector("#install").scrollIntoView();
+    }
+  })
+  .catch(() => {
+    grid.setAttribute("aria-busy", "false");
+    document.querySelector("#error").hidden = false;
+    document.querySelector("#count").textContent = "Catalog unavailable";
+  });
