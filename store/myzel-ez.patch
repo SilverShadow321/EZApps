@@ -1,5 +1,5 @@
 diff --git a/app/myzel.gradle b/app/myzel.gradle
-index c524124..2b067bd 100644
+index c524124..9f7f1b9 100644
 --- a/app/myzel.gradle
 +++ b/app/myzel.gradle
 @@ -20,10 +20,10 @@ def keystoreProperties = new File(signingDir, "keystore.properties")
@@ -11,7 +11,7 @@ index c524124..2b067bd 100644
          minSdk 31
          versionCode myzelVersionCode
 -        versionName myzelVersionName
-+        versionName "${myzelVersionName}-ez3"
++        versionName "${myzelVersionName}-ez4"
          buildConfigField "String", "FDROID_VERSION_NAME", "\"${fdroidVersionName}\""
      }
  
@@ -483,6 +483,19 @@ index ac46649..cfb1450 100644
  }
  
  // PackageInstaller.PACKAGE_SOURCE_* (API 33), hier ohne Versionsprüfung nutzbar
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverSnapshot.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverSnapshot.kt
+index 8e136ac..9533142 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverSnapshot.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverSnapshot.kt
+@@ -184,7 +184,7 @@ constructor(
+           if (isInstalled) PackageName(app.packageName, imageModel as? DownloadRequest)
+           else imageModel,
+       )
+-    }
++    }.sortedBy { it.name.lowercase(java.util.Locale.ROOT) }
+   }
+ }
+ 
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
 index 928e090..6510428 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
@@ -514,6 +527,25 @@ index 4ce44b6..693e327 100644
        } else {
          val installed = hello?.appVersionCode ?: watch.wearVersionCode
          val latest = wearSource.latest(hello?.sdk ?: watch.sdk)
+diff --git a/app/src/main/kotlin/org/fdroid/App.kt b/app/src/main/kotlin/org/fdroid/App.kt
+index dd078de..b5b9ace 100644
+--- a/app/src/main/kotlin/org/fdroid/App.kt
++++ b/app/src/main/kotlin/org/fdroid/App.kt
+@@ -52,6 +52,14 @@ class App : Application(), Configuration.Provider, SingletonImageLoader.Factory
+     if (BuildConfig.DEBUG) {
+       Composer.setDiagnosticStackTraceMode(ComposeStackTraceMode.SourceInformation)
+     }
++    // Apply the requested alphabetical order once on upgrade; preserve every
++    // other setting and allow later explicit sort choices.
++    if (!settingsManager.prefs.getBoolean("ezAlphabeticalListsV1", false)) {
++      settingsManager.prefs.edit()
++        .putString("appListSortOrder", "name")
++        .putString("myAppsSortOrder", "name")
++        .putBoolean("ezAlphabeticalListsV1", true).apply()
++    }
+     applyNewTheme(settingsManager.theme)
+     // Myzel: Myzel's defaults, read the appearance early, so the first screen doesn't wait for it
+     prepareMyzelAppearance(this)
 diff --git a/app/src/main/kotlin/org/fdroid/MainActivity.kt b/app/src/main/kotlin/org/fdroid/MainActivity.kt
 index 4f8adad..b2a7c41 100644
 --- a/app/src/main/kotlin/org/fdroid/MainActivity.kt
@@ -555,6 +587,61 @@ index 7d895da..ba97fb0 100644
      addRepositories(db.getRepositoryDao(), loadExtraRepos(context)) // Myzel
      // "system" can be removed when minSdk is 28
      for (root in listOf("/system", "/system_ext", "/product", "/vendor")) {
+diff --git a/app/src/main/kotlin/org/fdroid/settings/SettingsConstants.kt b/app/src/main/kotlin/org/fdroid/settings/SettingsConstants.kt
+index 6175091..a0b20e0 100644
+--- a/app/src/main/kotlin/org/fdroid/settings/SettingsConstants.kt
++++ b/app/src/main/kotlin/org/fdroid/settings/SettingsConstants.kt
+@@ -66,7 +66,7 @@ object SettingsConstants {
+   const val PREF_DEFAULT_SHOW_INCOMPATIBLE = true
+ 
+   const val PREF_KEY_APP_LIST_SORT_ORDER = "appListSortOrder"
+-  const val PREF_DEFAULT_APP_LIST_SORT_ORDER = "lastUpdated"
++  const val PREF_DEFAULT_APP_LIST_SORT_ORDER = "name"
+ 
+   const val PREF_KEY_PRIVILEGED_EXTENSION_NEEDS_MIGRATION = "privilegedExtensionNeedsMigration"
+   // Myzel: war nie mit der Privileged Extension installiert (eigene App-ID), nichts umzustellen
+@@ -74,8 +74,8 @@ object SettingsConstants {
+ 
+   fun getAppListSortOrder(s: String?) =
+     when (s) {
+-      "name" -> AppListSortOrder.NAME
+-      else -> AppListSortOrder.LAST_UPDATED
++      "lastUpdated" -> AppListSortOrder.LAST_UPDATED
++      else -> AppListSortOrder.NAME
+     }
+ 
+   fun AppListSortOrder.toSettings() =
+diff --git a/app/src/main/kotlin/org/fdroid/ui/discover/DiscoverPresenter.kt b/app/src/main/kotlin/org/fdroid/ui/discover/DiscoverPresenter.kt
+index 51d580b..b2060d3 100644
+--- a/app/src/main/kotlin/org/fdroid/ui/discover/DiscoverPresenter.kt
++++ b/app/src/main/kotlin/org/fdroid/ui/discover/DiscoverPresenter.kt
+@@ -85,9 +85,9 @@ fun DiscoverPresenter(
+     // we start showing it on screen and update when other lists load.
+     // This is to speed up the time to first content on initial screen.
+     LoadedDiscoverModel(
+-      newApps = newApps ?: emptyList(),
+-      recentlyUpdatedApps = recentlyUpdatedApps ?: emptyList(),
+-      mostDownloadedApps = mostDownloadedApps,
++      newApps = newApps?.sortedBy { it.name.lowercase(java.util.Locale.ROOT) } ?: emptyList(),
++      recentlyUpdatedApps = recentlyUpdatedApps?.sortedBy { it.name.lowercase(java.util.Locale.ROOT) } ?: emptyList(),
++      mostDownloadedApps = mostDownloadedApps?.sortedBy { it.name.lowercase(java.util.Locale.ROOT) },
+       categories = categories?.groupBy { it.group },
+       hasRepoIssues = hasRepoIssuesFlow.collectAsState(false).value,
+       newAppsLoaded = newApps != null, // Myzel
+diff --git a/app/src/main/kotlin/org/fdroid/ui/lists/AppListViewModel.kt b/app/src/main/kotlin/org/fdroid/ui/lists/AppListViewModel.kt
+index 136e177..c5d856b 100644
+--- a/app/src/main/kotlin/org/fdroid/ui/lists/AppListViewModel.kt
++++ b/app/src/main/kotlin/org/fdroid/ui/lists/AppListViewModel.kt
+@@ -168,7 +168,8 @@ constructor(
+       AppListItem(
+         repoId = it.repoId,
+         packageName = it.packageName,
+-        name = it.getName(localeList) ?: "Unknown App",
++        name = if (isWatchList && it.packageName == app.packageName) "EZ Wear Store"
++          else it.getName(localeList) ?: "Unknown App",
+         summary = it.getSummary(localeList) ?: "",
+         lastUpdated = it.lastUpdated,
+         isInstalled = isInstalled,
 diff --git a/app/src/main/kotlin/org/fdroid/ui/settings/AppIcon.kt b/app/src/main/kotlin/org/fdroid/ui/settings/AppIcon.kt
 index 262c398..e164bbf 100644
 --- a/app/src/main/kotlin/org/fdroid/ui/settings/AppIcon.kt
@@ -1450,7 +1537,7 @@ index d643686..221e2b3 100644
  /** Die Rechte, die Myzel Link zur Laufzeit braucht. */
  val linkPermissions: Array<String> = if (SDK_INT >= 31) arrayOf(BLUETOOTH_CONNECT) else emptyArray()
 diff --git a/myzel/version.properties b/myzel/version.properties
-index 91124cf..9746307 100644
+index 91124cf..b0779b3 100644
 --- a/myzel/version.properties
 +++ b/myzel/version.properties
 @@ -3,4 +3,4 @@
@@ -1458,9 +1545,9 @@ index 91124cf..9746307 100644
  # der Paketquelle unter denen von Myzel liegen (bis 0.10.0 hatten beide 1 … 22).
  versionName=0.24.3
 -versionCode=1048
-+versionCode=1050
++versionCode=1051
 diff --git a/myzel/wear/build.gradle.kts b/myzel/wear/build.gradle.kts
-index a688ef0..eb4570c 100644
+index a688ef0..e41879c 100644
 --- a/myzel/wear/build.gradle.kts
 +++ b/myzel/wear/build.gradle.kts
 @@ -13,12 +13,7 @@ plugins {
@@ -1477,7 +1564,7 @@ index a688ef0..eb4570c 100644
  
  // derselbe Release-Schlüssel wie bei Myzel (app/myzel.gradle); fehlt er, bleibt der Release wie
  // dort unsigniert (so baut ihn F-Droid und signiert selbst)
-@@ -34,21 +29,12 @@ android {
+@@ -34,21 +29,15 @@ android {
    compileSdk = libs.versions.compileSdk.get().toInt()
  
    defaultConfig {
@@ -1497,12 +1584,15 @@ index a688ef0..eb4570c 100644
 -        it - wearVersionOffset
 -      }
 -    versionName = myzelVersion.getProperty("versionName")
-+    versionCode = 49
-+    versionName = "0.1.0"
++    // Emulator-only predecessor builds are never staged by the release workflow.
++    val testCode = providers.gradleProperty("ez.wear.testVersionCode").orNull?.toInt()
++    check(testCode == null || testCode in 1..49)
++    versionCode = testCode ?: 50
++    versionName = if (testCode == null) "0.1.1" else "0.1.1-test"
    }
  
    signingConfigs {
-@@ -91,11 +77,14 @@ kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }
+@@ -91,11 +80,14 @@ kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }
  
  dependencies {
    implementation(project(":myzel-link"))

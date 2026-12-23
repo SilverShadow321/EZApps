@@ -103,3 +103,40 @@ particular permission/prompt branch was not exercised in this run.
 Nova-specific cache behaviour and physical-phone UI were not tested. No physical
 watch change is needed for this phone-only release. Upstream Myzel/F-Droid
 attribution remains.
+
+## Phone edition 0.24.3-ez4 and watch 0.1.1 review
+
+Reviewed 2026-12-23. Scope: alphabetical browsing, watch-store self-discovery,
+shared phone/watch package publication and the full-width installation block.
+
+| Round | Grade | Outcome |
+| --- | --- | --- |
+| Initial review | 7/10 | The watch excluded itself, publication assumed one APK per package, existing phone sort preferences overrode alphabetical defaults, and cached discovery cards retained their old order. |
+| Repeat review and final-APK emulator checks | 9/10 | Device selection precedes version comparison; only the reviewed same-signer store pair may share a package; every variant is matched by its own hash. Alphabetical ordering covers the phone lists, cached discovery cards, watch list and website. No known critical/high defect in the changed paths. |
+
+- Fifteen watch catalog tests, eight publication-rule tests, five branding/sort
+  regressions and four privacy tests pass. Mixed phone code 1051/watch code 50
+  selection and alphabetical order have explicit regression coverage.
+- The final phone APK updates in place, migrates only the two sort preferences
+  once, retains the single pinned repository and loads all eleven unique packages
+  after a cold restart. Other preferences are not cleared; later user-selected
+  sorting remains respected.
+- The final watch APK passes live catalog refresh, round-screen navigation,
+  offline cache retention, permission denial, pending-install process reclamation,
+  cancellation, retry and actual system-confirmed installation. Android attributes
+  the install to the store. No observed runtime crash or leaked download service
+  or temporary wake lock. These prepublication tests used the then-live four-app
+  watch catalog; publication adds the store itself as the fifth watch entry.
+- A separate fdroidserver integration probe retains both signed APK variants
+  under the existing package. The generator checks each advertised variant, and
+  the website keeps separate phone/watch download records. Package names,
+  signing identities, repository pin and the ten other APKs are unchanged.
+- The watch self-entry uses its watch-specific name and EZ artwork. Existing
+  0.1.0 hides itself and needs one initial update through phone setup or the
+  direct watch installer. Version 0.1.1 enables subsequent on-watch self-updates.
+- The QR installation panel is removed; buttons and descriptions use the full
+  block width. The complete corresponding GPL source remains available. Previous
+  source archives are retained.
+
+The 9/10 grade is for code review and emulator evidence, not a physical-device
+production certification. No physical watch was changed for this release.

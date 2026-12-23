@@ -49,6 +49,8 @@ const path = require('node:path');
   await page.evaluate(()=>Promise.all([...document.images].map(image=>image.decode().catch(()=>{}))));
   const catalog = await (await page.request.get(new URL('catalog.json', base).href)).json();
   assert.equal(await page.locator('.app-card').count(), catalog.apps.length);
+  const names = await page.locator('.app-card h3').allTextContents();
+  assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})),'Catalog must be alphabetical');
   assert.equal(await page.locator('.badge.preview').count(), catalog.apps.filter(app=>app.preview).length);
   await page.screenshot({path:path.join(__dirname,'../.private/site-desktop.png'),fullPage:true});
   for (const type of ['Phone','Car','Watch']) {
@@ -69,6 +71,15 @@ const path = require('node:path');
   assert.equal(await page.locator('#store-source').getAttribute('href'),store.source);
   assert.equal(await page.locator('#download-wear-store').getAttribute('href'),store.wearDownload);
   assert.equal(store.wearStandalone,true);
+  assert.equal(await page.locator('#install .qr-card, #store-qr').count(),0,'Installer QR panel must be removed');
+  for (const selector of ['#download-store','#download-wear-store']) {
+    const geometry = await page.locator(selector).evaluate(node => ({
+      button:node.getBoundingClientRect().width,
+      row:node.parentElement.getBoundingClientRect().width,
+      block:node.closest('#install').firstElementChild.getBoundingClientRect().width
+    }));
+    assert.ok(Math.abs(geometry.button-geometry.row)<2 && Math.abs(geometry.row-geometry.block)<2,'Download row must span installation content width');
+  }
   const self = catalog.apps.find(app=>app.project==='EZAppsStore');
   if (self) {
     for (const field of ['package','versionCode','version','sha256','signer','bytes']) assert.equal(self[field],store[field]);

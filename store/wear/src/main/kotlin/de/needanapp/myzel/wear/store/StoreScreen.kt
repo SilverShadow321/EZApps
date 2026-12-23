@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -210,6 +211,10 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
 @Composable
 private fun StoreIcon(app: WatchApp) {
   val context = LocalContext.current
+    if (app.packageName == context.packageName) {
+      Image(painterResource(de.needanapp.myzel.wear.R.drawable.ic_ez_wear), null, Modifier.size(32.dp))
+      return
+    }
   val image = remember(app.packageName) {
     runCatching { context.assets.open("watch-icons/${app.packageName}.png").use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
   }

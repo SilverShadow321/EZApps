@@ -58,6 +58,18 @@ class BrandingTests(unittest.TestCase):
         self.assertIn("Myzel is made by needanapp.de", about)
         self.assertTrue((WORK / "LICENSE").is_file())
 
+    def test_alphabetical_defaults_and_upgrade_are_scoped(self):
+        constants = (WORK / "app/src/main/kotlin/org/fdroid/settings/SettingsConstants.kt").read_text(encoding="utf-8")
+        self.assertIn('PREF_DEFAULT_APP_LIST_SORT_ORDER = "name"', constants)
+        app = (WORK / "app/src/main/kotlin/org/fdroid/App.kt").read_text(encoding="utf-8")
+        self.assertIn('getBoolean("ezAlphabeticalListsV1", false)', app)
+        self.assertIn('.putString("appListSortOrder", "name")', app)
+        self.assertNotIn('.clear()', app)
+        for relative in ["org/fdroid/ui/discover/DiscoverPresenter.kt",
+                         "de/needanapp/myzel/ui/discover/DiscoverSnapshot.kt"]:
+            source = (WORK / "app/src/main/kotlin" / relative).read_text(encoding="utf-8")
+            self.assertIn("it.name.lowercase(java.util.Locale.ROOT)", source)
+
 
 if __name__ == "__main__":
     unittest.main()

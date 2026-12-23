@@ -2,6 +2,25 @@
 import re
 
 
+def validate_package_variants(apps):
+    """Only the reviewed phone/watch store pair may share a package identity."""
+    packages = {}
+    for app in apps:
+        packages.setdefault(app["package"], []).append(app)
+    for package, variants in packages.items():
+        if len(variants) == 1:
+            continue
+        if (package != "com.silvershadow.ezappsstore" or len(variants) != 2 or
+                {a["project"] for a in variants} != {"EZAppsStore", "EZWearStore"} or
+                {a["platform"] for a in variants} != {"Phone", "Watch"} or
+                len({a["signer"] for a in variants}) != 1):
+            raise ValueError("Unreviewed duplicate package or mismatched signing identity")
+        phone = next(a for a in variants if a["project"] == "EZAppsStore")
+        watch = next(a for a in variants if a["project"] == "EZWearStore")
+        if phone["platform"] != "Phone" or watch["platform"] != "Watch" or not 0 < watch["versionCode"] < phone["versionCode"]:
+            raise ValueError("Store variant classification/version codes are inconsistent")
+
+
 def validate_enrollment(apps):
     for field in ["project", "apk"]:
         values = [app[field] for app in apps]

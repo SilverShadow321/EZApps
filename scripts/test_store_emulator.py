@@ -89,6 +89,11 @@ def main():
     assert "EZ Apps Store" in texts and "myzel" not in texts, "Old product wordmark"
     installed = adb("shell", "dumpsys", "package", PACKAGE).stdout.decode()
     assert "versionCode=" + str(config["versionCode"]) + " " in installed
+    if config["versionCode"] >= 1051:
+        preferences = adb("exec-out", "su", "0", "cat",
+                          f"/data/user/0/{PACKAGE}/shared_prefs/{PACKAGE}_preferences.xml").stdout
+        prefs = {node.get("name"): node.text for node in ET.fromstring(preferences).findall("string")}
+        assert prefs["appListSortOrder"] == "name" and prefs["myAppsSortOrder"] == "name", "Alphabetical upgrade/default missing"
     (OUTPUT / "fresh.png").write_bytes(adb("exec-out", "screencap", "-p").stdout)
     packages = snapshot("fresh-db")
     launch()

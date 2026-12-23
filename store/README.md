@@ -10,16 +10,16 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez3`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez4`. It installs beside
 regular Myzel. Phone/head unit requires Android 12+. The bundled watch app is now
-**EZ Wear Store 0.1.0**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
+**EZ Wear Store 0.1.1**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
 can update without uninstalling or losing their phone pairing.
 
 EZ Wear Store browses the pinned signed EZ Apps catalog directly from the watch,
 filters it to watch apps and offers downloads, system-confirmed installs, installed
-version checks and updates. Initially it shows EZ Watch Face 1, EZ Watch Face 2,
-DevSwitch Wear and EZ Watch Monitor. Future published watch apps appear after
+version checks and updates. It shows EZ Watch Face 1, EZ Watch Face 2,
+DevSwitch Wear, EZ Watch Monitor and EZ Wear Store itself. Future published watch apps appear after
 refresh without hard-coding a new list into the APK. Installing a face never
 changes the selected watch face. Individual app permissions still need their
 documented setup; the store cannot grant DevSwitch's secure-settings permission.
@@ -97,7 +97,13 @@ or supply your own signing files. Git LFS screenshot reference pointers are
 retained as upstream published them; they are not used in the release build.
 
 The public website provides the APK, corresponding source, license and hashes.
+Both stores are enrolled as device-specific versions of their existing shared
+package, with the same signing identity. The watch always selects the watch-feature
+APK, never the higher-code phone version. Version 0.1.0 hid its own catalog entry:
+update it once from the phone store or watch download to enable on-watch self-updates.
+An emulator-only predecessor can be built with -Pez.wear.testVersionCode=49; it is
+not a delivery and is rejected by release identity/version verification.
 The shared corresponding-source archive includes both editions, the complete
 watch overlay, bundled signed catalog and test fixtures. The watch APK is also
-published separately as `EZWearStore-0.1.0.apk`. Existing GPL source archives are
+published separately as `EZWearStore-0.1.1.apk`. Existing GPL source archives are
 retained when delivery APKs are replaced.

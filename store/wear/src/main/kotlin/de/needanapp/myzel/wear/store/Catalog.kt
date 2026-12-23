@@ -12,6 +12,7 @@ import java.util.zip.ZipOutputStream
 import java.util.zip.ZipEntry
 import org.fdroid.index.IndexParser
 import org.fdroid.index.v2.EntryVerifier
+import org.fdroid.index.v2.PackageVersionV2
 
 const val REPO_URL = "https://silvershadow321.github.io/EZApps/repo"
 const val REPO_PIN = "7476e695b4236d0dfd21da3846c729fcf606aef08cd7facaf3bf7e569e7e57ff"
@@ -44,6 +45,11 @@ data class WatchApp(
 
 data class Catalog(val timestamp: Long, val apps: List<WatchApp>)
 data class CatalogBytes(val entry: ByteArray, val index: ByteArray)
+
+/** Filter by device before comparing codes: the paired phone APK has a higher code. */
+internal fun newestWatchVersion(versions: Collection<PackageVersionV2>): PackageVersionV2? =
+  versions.filter { v -> v.manifest.features.any { it.name == "android.hardware.type.watch" } &&
+    v.releaseChannels.isEmpty() && !v.hasKnownVulnerability }.maxByOrNull { it.versionCode }
 
 fun formatApkSize(bytes: Long): String = when {
   bytes < 1024 -> "$bytes B"
@@ -110,11 +116,7 @@ fun decodeCatalog(files: CatalogBytes, work: File, ownPackage: String): Catalog 
   fun text(values: Map<String, String>?, fallback: String = "") =
     values?.get("en-US") ?: values?.get("en") ?: values?.values?.firstOrNull() ?: fallback
   val apps = index.packages.mapNotNull { (pkg, item) ->
-    if (pkg == ownPackage) return@mapNotNull null
-    val version = item.versions.values
-      .filter { v -> v.manifest.features.any { it.name == "android.hardware.type.watch" } &&
-        v.releaseChannels.isEmpty() && !v.hasKnownVulnerability }
-      .maxByOrNull { it.versionCode } ?: return@mapNotNull null
+    val version = newestWatchVersion(item.versions.values) ?: return@mapNotNull null
     require(pkg.matches(Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+")))
     val size = version.file.size ?: error("Missing APK size")
     require(size in 1..MAX_APK_BYTES && version.versionCode > 0)
@@ -122,12 +124,15 @@ fun decodeCatalog(files: CatalogBytes, work: File, ownPackage: String): Catalog 
     val signers = version.signer?.sha256.orEmpty()
     require(signers.isNotEmpty() && signers.all { it.matches(Regex("[a-fA-F0-9]{64}")) })
     repositoryUrl(version.file.name)
-    WatchApp(pkg, text(item.metadata.name, pkg), text(item.metadata.summary),
-      text(item.metadata.description), version.versionName, version.versionCode,
+    val self = pkg == ownPackage
+    WatchApp(pkg, if (self) "EZ Wear Store" else text(item.metadata.name, pkg),
+      if (self) "Browse, install and update apps on this watch." else text(item.metadata.summary),
+      if (self) "The watch edition of EZ Apps Store. Updates preserve settings. Android may ask for confirmation. The store may close while it updates; reopen it afterward."
+      else text(item.metadata.description), version.versionName, version.versionCode,
       version.manifest.minSdkVersion ?: 30, version.manifest.maxSdkVersion,
       version.manifest.nativecode, version.file.name, version.file.sha256.lowercase(), size,
       signers.map { it.lowercase() })
-  }.sortedWith(compareBy<WatchApp> { !it.isFace }.thenBy { it.name })
+  }.sortedWith(compareBy<WatchApp> { it.name.lowercase(java.util.Locale.ROOT) }.thenBy { it.packageName })
   return Catalog(entry.timestamp, apps)
 }
 

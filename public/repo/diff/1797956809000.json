@@ -6,7 +6,7 @@
         "size": 4978
       }
     },
-    "timestamp": 1798030057000
+    "timestamp": 1798032174000
   },
   "packages": {
     "app.devswitch.wear": {
@@ -115,23 +115,24 @@
     },
     "com.silvershadow.ezappsstore": {
       "metadata": {
-        "added": 1798030055000,
+        "added": 1798032171000,
         "categories": [
+          "System",
           "Utilities"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1798030055000,
+        "lastUpdated": 1798032172000,
         "license": "GPL-3.0-or-later",
-        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez3-source.zip",
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez4-source.zip",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZAppsStore",
         "name": {
           "en-US": "EZ Apps Store"
         },
         "summary": {
-          "en-US": "Browse, install and update EZ apps on phones and car head units."
+          "en-US": "EZ Apps Store for phone/car; EZ Wear Store for watches."
         },
         "description": {
-          "en-US": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 12+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez3-source.zip"
+          "en-US": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 12+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez4-source.zip\n\nWatch edition: A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.\n\nSetup: Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez4-source.zip"
         },
         "icon": {
           "en-US": {
@@ -143,12 +144,12 @@
         "preferredSigner": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51"
       },
       "versions": {
-        "caf0b08f259d90579b86ae89ee798502391ebf9b459c43628fa67226c488fee0": {
-          "added": 1798030055000,
+        "5af9ed764c170834f7304e1ad0227a18e947ab1f298193dd546d3506f842061f": {
+          "added": 1798032171000,
           "file": {
-            "name": "/EZAppsStore-0.24.3-ez3.apk",
-            "sha256": "caf0b08f259d90579b86ae89ee798502391ebf9b459c43628fa67226c488fee0",
-            "size": 36360607
+            "name": "/EZAppsStore-0.24.3-ez4.apk",
+            "sha256": "5af9ed764c170834f7304e1ad0227a18e947ab1f298193dd546d3506f842061f",
+            "size": 36381795
           },
           "manifest": {
             "nativecode": [
@@ -157,8 +158,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "0.24.3-ez3",
-            "versionCode": 1050,
+            "versionName": "0.24.3-ez4",
+            "versionCode": 1051,
             "usesSdk": {
               "minSdkVersion": 31,
               "targetSdkVersion": 37
@@ -234,6 +235,79 @@
               },
               {
                 "name": "android.permission.CAMERA"
+              }
+            ]
+          }
+        },
+        "fb0c6f2752d2882c77943cf65bf55e9819c50be6fa0f5b1183e9463432a503bc": {
+          "added": 1798032172000,
+          "file": {
+            "name": "/EZWearStore-0.1.1.apk",
+            "sha256": "fb0c6f2752d2882c77943cf65bf55e9819c50be6fa0f5b1183e9463432a503bc",
+            "size": 3267659
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.1",
+            "versionCode": 50,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 30,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "com.silvershadow.ezappsstore.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
               }
             ]
           }

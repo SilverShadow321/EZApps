@@ -1,6 +1,6 @@
 """Publication guards shared by website, phone/car store and watch store."""
 import unittest
-from catalog_rules import validate_enrollment, validate_update
+from catalog_rules import validate_enrollment, validate_update, validate_package_variants
 
 
 class CatalogWorkflowTest(unittest.TestCase):
@@ -38,6 +38,22 @@ class CatalogWorkflowTest(unittest.TestCase):
         for code in [6, 7]:
             with self.assertRaises(ValueError):
                 validate_update(self.previous(), "example.app", code, "certificate", "changed")
+
+    def variants(self):
+        common = {"package": "com.silvershadow.ezappsstore", "signer": "same"}
+        return [{**common, "project": "EZAppsStore", "platform": "Phone", "versionCode": 1051},
+                {**common, "project": "EZWearStore", "platform": "Watch", "versionCode": 50}]
+
+    def test_reviewed_store_device_variants_allowed(self):
+        validate_package_variants(self.variants())
+
+    def test_unrelated_duplicate_signer_and_platform_mixups_rejected(self):
+        for change in [{"project": "Unrelated"}, {"signer": "other"},
+                       {"platform": "Phone"}, {"versionCode": 1052}]:
+            apps = self.variants()
+            apps[1].update(change)
+            with self.assertRaises(ValueError):
+                validate_package_variants(apps)
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ import zipfile
 import yaml
 import qrcode
 from public_privacy import export_source
-from catalog_rules import validate_enrollment, validate_update
+from catalog_rules import validate_enrollment, validate_update, validate_package_variants
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -74,7 +74,7 @@ def vector_svg(path):
 
 def icon_for(app, home, target):
     project = home / app["project"]
-    if app["project"] == "EZAppsStore":
+    if app["project"] in {"EZAppsStore", "EZWearStore"}:
         import cairosvg
         cairosvg.svg2png(url=str(ROOT / "public/logo.svg"), write_to=str(target),
                         output_width=256, output_height=256)
@@ -136,7 +136,7 @@ def main():
     validate_enrollment(apps)
     prior = json.loads((PUBLIC / "catalog.json").read_text(encoding="utf-8"))["apps"] if (PUBLIC / "catalog.json").exists() else []
     previous = {app["project"]: app for app in prior}
-    seen_packages = set()
+    metadata = {}
     PUBLIC.mkdir(exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
     import cairosvg
@@ -151,14 +151,16 @@ def main():
     (PUBLIC / "icons").mkdir(exist_ok=True)
     output = []
     for app in apps:
-        store = app["project"] == "EZAppsStore"
+        store = app["project"] in {"EZAppsStore", "EZWearStore"}
         if store:
             # A store release must pass its delivery gates before catalog enrollment.
             from verify_store import main as verify_store
             verify_store()
             release = json.loads((PUBLIC / "installers/store.json").read_text(encoding="utf-8"))
-            assert release["download"] == "installers/" + app["apk"]
-            assert release["sha256"] == app["sha256"]
+            field = "wearDownload" if app["project"] == "EZWearStore" else "download"
+            hash_field = "wearSha256" if app["project"] == "EZWearStore" else "sha256"
+            assert release[field] == "installers/" + app["apk"]
+            assert release[hash_field] == app["sha256"]
         apk = (PUBLIC / "installers" if store else home / app["project"] / "artifacts") / app["apk"]
         cert = run(["apksigner", "verify", "--print-certs", str(apk)])
         signer = re.search(r"Signer #1 certificate SHA-256 digest: ([a-f0-9]+)", cert).group(1)
@@ -172,9 +174,6 @@ def main():
             raise RuntimeError(f"Watch classification mismatch: {pkg}")
         digest = sha(apk)
         validate_update(previous.get(app["project"]), pkg, int(code), signer, digest)
-        if pkg in seen_packages:
-            raise ValueError("Multiple catalog apps declare the same package")
-        seen_packages.add(pkg)
         if app["platform"] == "Watch" and apk.stat().st_size > 100 * 1024 * 1024:
             raise ValueError("Watch APK exceeds EZ Wear Store's 100 MiB download limit")
         # Once an APK is enrolled, publishing cannot silently change its bytes/version identity.
@@ -187,7 +186,7 @@ def main():
         icon = PUBLIC / "icons" / (app["project"] + ".png")
         icon_for(app, home, icon)
         localized = WORK / "metadata" / pkg / "en-US" / "images"
-        localized.mkdir(parents=True)
+        localized.mkdir(parents=True, exist_ok=True)
         shutil.copy2(icon, localized / "icon.png")
         description = app["description"] + "\n\nSetup: " + app["setup"]
         if app["preview"]:
@@ -216,13 +215,26 @@ def main():
             meta["SourceCode"] = source_url
             description += "\n\nCorresponding source: " + source_url
             meta["Description"] = description
-        (WORK / "metadata" / (pkg + ".yml")).write_text(yaml.safe_dump(meta, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        if pkg in metadata:
+            # F-Droid has one metadata record per package, with phone/watch APK
+            # versions below it. Keep the phone's canonical name and both setups.
+            other = metadata[pkg]
+            primary, secondary = (meta, other) if meta["CurrentVersionCode"] > other["CurrentVersionCode"] else (other, meta)
+            primary["Categories"] = sorted(set(primary["Categories"] + secondary["Categories"]))
+            primary["Summary"] = "EZ Apps Store for phone/car; EZ Wear Store for watches."
+            primary["Description"] += "\n\nWatch edition: " + secondary["Description"]
+            metadata[pkg] = primary
+        else:
+            metadata[pkg] = meta
         result = {k: app[k] for k in ["project", "name", "platform", "preview", "summary", "description", "setup", "license", "signer", "package", "versionCode", "version", "sha256"]}
         result.update({"download": "repo/" + app["apk"], "bytes": apk.stat().st_size,
                        "minSdk": int(re.search(r"sdkVersion:'(\d+)'", badging).group(1)),
                        "icon": "icons/" + icon.name, "source": source_url})
         output.append(result)
         print(f"Verified {app['name']} {version}: {digest[:12]}", flush=True)
+    validate_package_variants(output)
+    for pkg, meta in metadata.items():
+        (WORK / "metadata" / (pkg + ".yml")).write_text(yaml.safe_dump(meta, allow_unicode=True, sort_keys=False), encoding="utf-8")
     key = signing_config(catalog["baseUrl"])
     command = ["fdroid", "update", "--pretty"]
     if not key.exists():
@@ -238,9 +250,10 @@ def main():
     for app in output:
         entry = index["packages"][app["package"]]
         versions = list(entry["versions"].values())
-        if len(versions) != 1 or versions[0]["file"]["sha256"] != app["sha256"]:
+        expected = {a["sha256"] for a in output if a["package"] == app["package"]}
+        if {v["file"]["sha256"] for v in versions} != expected:
             raise RuntimeError("Index APK hash mismatch")
-        manifest = versions[0]["manifest"]
+        manifest = next(v["manifest"] for v in versions if v["file"]["sha256"] == app["sha256"])
         features = [feature["name"] for feature in manifest.get("features", [])]
         if (app["platform"] == "Watch") != ("android.hardware.type.watch" in features):
             raise RuntimeError("Watch metadata missing from signed index")

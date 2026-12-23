@@ -2,7 +2,6 @@
 import json
 import shutil
 import xml.etree.ElementTree as ET
-import qrcode
 from verify_store import ROOT, SITE, badging, digest, main as verify, signer
 from catalog_rules import validate_update
 
@@ -17,7 +16,7 @@ def main():
     assert receipt["sourceSha256"] == digest(source)
     assert receipt["repositories"] == ["https://silvershadow321.github.io/EZApps/repo"]
     catalog = json.loads((SITE / "catalog.json").read_text(encoding="utf-8"))
-    assert receipt["catalogPackages"] == len(catalog["apps"]) and receipt["coldRestartVerified"]
+    assert receipt["catalogPackages"] == len({app["package"] for app in catalog["apps"]}) and receipt["coldRestartVerified"]
     http = ET.parse(ROOT / ".private/myzel-upstream/libs/download/build/test-results/jvmTest/TEST-org.fdroid.download.HttpManagerTest.xml").getroot()
     assert http.get("failures") == "0" and http.get("errors") == "0"
     assert int(http.get("tests")) >= 15
@@ -55,10 +54,6 @@ def main():
         "license": "GPL-3.0-or-later", "licenseFile": "installers/COPYING.txt",
     }
     (installers / "store.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-    qr = qrcode.QRCode(box_size=8, border=3)
-    qr.add_data("https://silvershadow321.github.io/EZApps/" + metadata["download"])
-    qr.make(fit=True)
-    qr.make_image(fill_color="#173b68", back_color="#ffffff").save(installers / "store-qr.png")
     verify()
     # One maintainer catalog also carries the phone store's own compatible updates.
     path = ROOT / "catalog.json"
@@ -78,8 +73,21 @@ def main():
     catalog["apps"] = [record if app["project"] == "EZAppsStore" else app for app in catalog["apps"]]
     if previous is None:
         catalog["apps"].append(record)
+    wear_record = {
+        **record, "project": "EZWearStore", "apk": wear.name, "name": "EZ Wear Store",
+        "platform": "Watch", "version": config["wearVersion"], "versionCode": config["wearVersionCode"],
+        "sha256": digest(wear),
+        "summary": "Browse, install and update EZ watch apps directly on your wrist.",
+        "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
+        "setup": "Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.",
+    }
+    previous_wear = next((app for app in catalog["apps"] if app["project"] == "EZWearStore"), None)
+    validate_update(previous_wear, config["package"], config["wearVersionCode"], config["signer"], digest(wear))
+    catalog["apps"] = [wear_record if app["project"] == "EZWearStore" else app for app in catalog["apps"]]
+    if previous_wear is None:
+        catalog["apps"].append(wear_record)
     path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("Prepared tested store download, QR code and corresponding source for Pages")
+    print("Prepared tested store downloads and corresponding source for Pages")
     print("Store self-update enrolled; rebuild and verify the signed catalog before publishing")
 
 

@@ -130,7 +130,7 @@ def main():
         launch()
         assert wait_text(count_label), "Cached apps disappeared offline"
         screenshot("offline")
-        results.append("offline refresh retains four apps and reports failure")
+        results.append(f"offline refresh retains {watch_count} watch apps and reports failure")
         shell("cmd", "connectivity", "airplane-mode", "disable")
         time.sleep(3)
         assert tap("Refresh", exact=True)

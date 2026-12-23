@@ -24,6 +24,15 @@ class CatalogTest {
     val original = files()
     assertThrows(Exception::class.java) { decode(CatalogBytes(original.entry, original.index + 0)) }
   }
+  @Test fun selfUpdateSelectsWatchVariantNotHigherPhoneVersion() {
+    val version = org.fdroid.index.IndexParser.parseV2(fixture("index-v2.json").toString(Charsets.UTF_8))
+      .packages.getValue("com.silvershadow.ezappsstore").versions.values.first()
+    val phone = version.copy(manifest = version.manifest.copy(versionCode = 1051, features = emptyList()))
+    val watch = version.copy(manifest = version.manifest.copy(versionCode = 50,
+      features = listOf(org.fdroid.index.v2.FeatureV2("android.hardware.type.watch"))))
+    assertEquals(50L, newestWatchVersion(listOf(phone, watch))!!.versionCode)
+    assertNull(newestWatchVersion(listOf(phone)))
+  }
   @Test fun missingRepositorySignatureIsRejected() {
     assertThrows(Exception::class.java) { decode(CatalogBytes(byteArrayOf(1, 2, 3), fixture("index-v2.json"))) }
   }
@@ -48,10 +57,15 @@ class CatalogTest {
     assertEquals(10, ByteArrayInputStream(ByteArray(10)).readBounded(10).size)
   }
   @Test fun facesRemainVisibleButAreIncompatibleOnOlderWatches() {
-    val face = decode().apps.first()
+    val face = decode().apps.first { it.isFace }
     assertTrue(face.isFace)
     assertNotNull(face.incompatibility(30, listOf("arm64-v8a")))
     assertNull(face.incompatibility(36, listOf("arm64-v8a")))
+  }
+  @Test fun appListIsAlphabeticalWithoutFacePriority() {
+    val names = decode().apps.map { it.name.lowercase(java.util.Locale.ROOT) }
+    assertEquals(names.sorted(), names)
+    assertEquals("DevSwitch Wear", decode().apps.first().name)
   }
   @Test fun nativeArchitectureIsChecked() {
     val app = decode().apps.last().copy(abis = listOf("arm64-v8a"))

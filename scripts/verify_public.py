@@ -6,6 +6,7 @@ import re
 import subprocess
 import zipfile
 from public_privacy import assert_public_text
+from catalog_rules import validate_package_variants
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "public"
@@ -28,6 +29,7 @@ def check_file(entry, parent=REPO):
 def main():
     catalog = json.loads((SITE / "catalog.json").read_text(encoding="utf-8"))
     index = json.loads((REPO / "index-v2.json").read_text(encoding="utf-8"))
+    validate_package_variants(catalog["apps"])
     result = subprocess.run(["jarsigner", "-verify", str(REPO / "entry.jar")], capture_output=True, text=True)
     assert result.returncode == 0 and "jar verified" in result.stdout.lower(), "Repository signature failed"
     cert = subprocess.run(["keytool", "-printcert", "-jarfile", str(REPO / "entry.jar")], capture_output=True, text=True, check=True).stdout
@@ -44,8 +46,9 @@ def main():
         assert (SITE / app["icon"]).is_file()
         package = index["packages"][app["package"]]
         versions = list(package["versions"].values())
-        assert len(versions) == 1
-        version = versions[0]
+        expected = {a["sha256"] for a in catalog["apps"] if a["package"] == app["package"]}
+        assert {v["file"]["sha256"] for v in versions} == expected
+        version = next(v for v in versions if v["file"]["sha256"] == app["sha256"])
         check_file(version["file"])
         assert version["file"]["sha256"] == app["sha256"]
         assert version["manifest"]["versionCode"] == app["versionCode"]
@@ -79,13 +82,18 @@ def main():
     if (SITE / "installers/store.json").exists():
         from verify_store import main as verify_store
         verify_store()
+        installer = json.loads((SITE / "installers/store.json").read_text(encoding="utf-8"))
         store = next((app for app in catalog["apps"] if app["project"] == "EZAppsStore"), None)
         if store is not None:
-            installer = json.loads((SITE / "installers/store.json").read_text(encoding="utf-8"))
             for field in ["package", "versionCode", "version", "sha256", "signer", "bytes"]:
                 assert store[field] == installer[field], "Store/catalog self-update metadata mismatch"
             assert (SITE / store["download"]).read_bytes() == (SITE / installer["download"]).read_bytes()
             assert store["source"].endswith("/" + installer["source"]), "Store/catalog source mismatch"
+        wear = next((app for app in catalog["apps"] if app["project"] == "EZWearStore"), None)
+        if wear is not None:
+            assert wear["platform"] == "Watch" and wear["versionCode"] == installer["wearVersionCode"]
+            assert wear["sha256"] == installer["wearSha256"] and wear["version"] == installer["wearVersion"]
+            assert (SITE / wear["download"]).read_bytes() == (SITE / installer["wearDownload"]).read_bytes()
     assert sum(p.stat().st_size for p in SITE.rglob("*") if p.is_file()) < 900 * 1024 * 1024
     print(f"PASS: {len(catalog['apps'])} APKs, pinned repository signature, index hashes, app identities, watch metadata and public-file checks.")
 

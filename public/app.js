@@ -6,7 +6,8 @@ const search = document.querySelector('#search');
 const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
 function render() {
   const term = search.value.trim().toLocaleLowerCase();
-  const apps = catalog.apps.filter(app => (filter === 'All' || app.platform === filter) && `${app.name} ${app.summary} ${app.description}`.toLocaleLowerCase().includes(term));
+  const apps = catalog.apps.filter(app => (filter === 'All' || app.platform === filter) && `${app.name} ${app.summary} ${app.description}`.toLocaleLowerCase().includes(term))
+    .sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity:'base'}));
   grid.replaceChildren();
   for (const app of apps) {
     const card = el('article', 'app-card'); card.id = app.project;
