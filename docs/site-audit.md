@@ -4,6 +4,8 @@ Reviewed on 2026-12-24. Scope: the shared public website served on ezapp.store a
 
 ## Screenshot and privacy follow-up
 
+- Representative-image revision: replaced Translate's provider setup with its native results sheet, System Monitor's appearance settings with its native floating CPU list, and both Volume Slider settings images with horizontal/vertical floating controls. Isolated emulator-only test packages linked unchanged production UI, with local responses/readings and the existing QF test interface. Captions explicitly identify these as demos, not live AI, car audio or diagnostic measurements. Translate's actual Replace action and both native slider interactions were exercised. Test APKs and fixtures remain private and are not downloads or new releases. Existing representative galleries and unavailable-data disclosures remain intact.
+
 - Opened all 12 current release variants in Android emulators: phone/car apps, Wear apps, both Watch Face Format designs and both stores. Captured and visually reviewed 15 original PNGs, about 2 MiB combined. No physical device was contacted.
 - Added one or two thumbnails per app inside its Details dialog, with descriptive alternative text, original-resolution links, captions and the captured app version. Store previews use the same dialog without restoring duplicate collection cards. Galleries load only when their dialog is opened; cards do not grow.
 - Account-dependent apps use setup screens or a built-in no-lookup sample. No paid AI request was made. Example routes, quote snapshots and simulated watch steps are identified; unavailable sensors, car hardware and diagnostic readings are not represented as working physical-device integrations.

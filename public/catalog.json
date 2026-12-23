@@ -26,20 +26,20 @@
       "source": null,
       "screenshots": [
         {
-          "src": "screenshots/EZVolumeSlider/layout.png",
+          "src": "screenshots/EZVolumeSlider/horizontal.png",
           "width": 1280,
           "height": 720,
           "version": "0.1.3",
-          "alt": "EZ Volume Slider horizontal pill and orientation controls in the layout editor",
-          "caption": "Layout editor with a simulated 50% preview. QF car hardware is unavailable in the emulator."
+          "alt": "EZ Volume Slider floating horizontal control adjusted to 59 percent above Android home",
+          "caption": "Horizontal floating control in use. Native UI demo with a simulated QF interface; no real car audio changed."
         },
         {
-          "src": "screenshots/EZVolumeSlider/sizing.png",
+          "src": "screenshots/EZVolumeSlider/vertical.png",
           "width": 1280,
           "height": 720,
           "version": "0.1.3",
-          "alt": "Independent width and height controls beside the full-size slider preview",
-          "caption": "Size controls beside the full-size, pannable preview."
+          "alt": "EZ Volume Slider floating vertical control adjusted to 84 percent with its drag handle below",
+          "caption": "Vertical floating control in use. Native UI demo with a simulated QF interface; no real car audio changed."
         }
       ]
     },
@@ -65,12 +65,12 @@
       "source": null,
       "screenshots": [
         {
-          "src": "screenshots/EZTranslate/settings.png",
+          "src": "screenshots/EZTranslate/results.png",
           "width": 720,
           "height": 1280,
           "version": "1.0.18",
-          "alt": "EZ Translate provider, output language and model settings with no visible API key",
-          "caption": "Provider and output-language settings. No API key is shown; no paid request was made."
+          "alt": "EZ Translate results for a sample sentence with corrected and natural alternatives and Replace and Copy actions",
+          "caption": "Native results and Replace/Copy actions using local sample responses. Demo, not a live AI request."
         }
       ]
     },
@@ -197,12 +197,12 @@
       "source": null,
       "screenshots": [
         {
-          "src": "screenshots/EZSystemMonitor/settings.png",
+          "src": "screenshots/EZSystemMonitor/operation.png",
           "width": 720,
           "height": 1280,
           "version": "0.1.1",
-          "alt": "EZ System Monitor appearance settings for CPU, battery units and visible rows",
-          "caption": "Display settings. Per-app readings require diagnostic access; emulator results are not battery-accuracy evidence."
+          "alt": "EZ System Monitor floating CPU list with sample browser, navigation and music processes, marked Local demo",
+          "caption": "Native floating CPU list with illustrative local sample readings. Not real measurements or a battery-accuracy claim."
         }
       ]
     },
