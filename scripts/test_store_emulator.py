@@ -40,6 +40,9 @@ def main():
     else:
         install = adb("install", "-r", str(apk)).stdout.decode()
         assert "Success" in install
+    # Normalize the launch even when installed-only verification starts on a
+    # different retained tab; never clear app data or replace install attribution.
+    adb("shell", "am", "force-stop", PACKAGE)
     adb("logcat", "-c")
 
     def launch():
