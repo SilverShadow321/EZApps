@@ -1,6 +1,2 @@
-* text=auto eol=lf
-public/repo/** -text
-*.apk -text
-*.jar -text
-*.zip -text
-*.png -text
+# Unified patch context represents an empty source line with one literal space.
+store/*.patch whitespace=-blank-at-eol

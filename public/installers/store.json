@@ -1,0 +1,20 @@
+{
+  "name": "EZ Apps Store",
+  "version": "0.24.3-ez1",
+  "package": "com.silvershadow.ezappsstore",
+  "versionCode": 1048,
+  "minSdk": 31,
+  "download": "installers/EZAppsStore-0.24.3-ez1.apk",
+  "sha256": "13093d161630148de5183e208af2baedeea701e36c9af520e58dc9affd325462",
+  "bytes": 35678783,
+  "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
+  "source": "sources/EZAppsStore-0.24.3-ez1-source.zip",
+  "sourceSha256": "97faff34c623f073180020071e42c87d3928cf259b942254d554ae8b89ca013f",
+  "sourceBytes": 14324039,
+  "wearSha256": "18e0bdb505e8e7b64ed40d4d69bf345ba808020b51690bbfd3c80c7f18928715",
+  "wearVersionCode": 48,
+  "upstream": "https://github.com/needanapp-de/myzel.git",
+  "upstreamCommit": "6cd25eddb242024ad428679bea6c0553a4c08f26",
+  "license": "GPL-3.0-or-later",
+  "licenseFile": "installers/COPYING.txt"
+}

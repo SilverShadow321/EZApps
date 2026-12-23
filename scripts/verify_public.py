@@ -65,6 +65,10 @@ def main():
             assert_public_text(path.read_text(encoding="utf-8"), relative)
             assert not token_patterns.search(path.read_text(encoding="utf-8")), f"Credential-like content in {relative}"
         if path.suffix == ".zip":
+            if path.name == "EZAppsStore-0.24.3-ez1-source.zip":
+                from verify_store import verify_source
+                verify_source(path)
+                continue
             with zipfile.ZipFile(path) as source:
                 for item in source.infolist():
                     assert item.filename == ".github/ISSUE_TEMPLATE/config.yml" or not forbidden_names.search(item.filename), "Private file in source archive"
@@ -72,6 +76,9 @@ def main():
                     if Path(item.filename).suffix in {".kt", ".kts", ".java", ".json", ".xml", ".yml", ".properties", ".ps1", ".md", ".txt"}:
                         assert_public_text(source.read(item).decode("utf-8", errors="replace"), item.filename, source_archive=True)
                         assert not token_patterns.search(source.read(item).decode("utf-8", errors="replace")), "Credential-like content in source archive"
+    if (SITE / "installers/store.json").exists():
+        from verify_store import main as verify_store
+        verify_store()
     assert sum(p.stat().st_size for p in SITE.rglob("*") if p.is_file()) < 900 * 1024 * 1024
     print(f"PASS: {len(catalog['apps'])} APKs, pinned repository signature, index hashes, app identities, watch metadata and public-file checks.")
 

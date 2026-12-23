@@ -1,0 +1,113 @@
+"""Verify the separately hosted Myzel edition and complete matching GPL source."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import zipfile
+from public_privacy import assert_public_text
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "public"
+PACKAGE = "com.silvershadow.ezappsstore"
+REPOSITORY = "https://silvershadow321.github.io/EZApps/repo"
+
+
+def android_tool(name):
+    installed = shutil.which(name)
+    if installed:
+        return installed
+    filename = name + (".bat" if name == "apksigner" else ".exe") if os.name == "nt" else name
+    for root in [os.environ.get("ANDROID_HOME"), os.environ.get("ANDROID_SDK_ROOT"), "/usr/local/lib/android/sdk"]:
+        if not root:
+            continue
+        candidates = sorted((Path(root) / "build-tools").glob("*/" + filename), reverse=True)
+        if candidates:
+            return str(candidates[0])
+    raise RuntimeError(f"Android SDK tool unavailable: {name}")
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def badging(apk):
+    return subprocess.run([android_tool("aapt"), "dump", "badging", str(apk)], capture_output=True, text=True, check=True).stdout
+
+
+def signer(apk):
+    text = subprocess.run([android_tool("apksigner"), "verify", "--print-certs", str(apk)], capture_output=True, text=True, check=True).stdout
+    return re.search(r"certificate SHA-256 digest: ([a-f0-9]+)", text).group(1)
+
+
+def check_repositories(repos, extras):
+    assert len(repos) == 1 and repos[0]["name"] == "EZ Apps"
+    assert repos[0]["address"] == REPOSITORY and repos[0]["enabled"] is True
+    assert extras == [], "Unwanted extra repository"
+    pin = hashlib.sha256(bytes.fromhex(repos[0]["certificate"])).hexdigest().upper()
+    assert pin == (ROOT / "repo-fingerprint.txt").read_text().strip()
+
+
+def verify_source(path):
+    with zipfile.ZipFile(path) as archive:
+        assert archive.testzip() is None
+        names = archive.namelist()
+        assert len(names) == len(set(names))
+        for required in ["upstream/LICENSE", "upstream/libs/LICENSE", "upstream/gradlew",
+                         "upstream/app/myzel.gradle", "upstream/myzel/wear/build.gradle.kts",
+                         "upstream/myzel/needanapp-design/LICENSE", "store/README.md", "store/myzel-ez.patch"]:
+            assert required in names, f"Missing corresponding source: {required}"
+        for item in archive.infolist():
+            assert not item.filename.startswith("/") and ".." not in Path(item.filename).parts
+            assert not re.search(r"(^|/)(\.private|\.git|\.gradle|build)(/|$)|\.(jks|keystore|p12|pem)$|(^|/)(local|keystore)\.properties$", item.filename)
+            if Path(item.filename).suffix.lower() in {".kt", ".kts", ".java", ".json", ".xml", ".yml", ".yaml", ".properties", ".py", ".patch", ".md", ".txt", ".gradle", ".js", ".html", ".css"}:
+                text = archive.read(item).decode("utf-8", errors="replace")
+                # Preserve the original third-party copyright notice verbatim.
+                # The source is upstream's public fixture data, not local diagnostics.
+                if item.filename == "upstream/app/src/full/java/org/fdroid/fdroid/Hasher.java":
+                    assert hashlib.sha256(text.replace("\r\n", "\n").encode()).hexdigest() == "d95c4250b1c6f828cb119ada73e1321642fdc7532af3bc6bb67e20356ec59b8a"
+                    text = text.replace("tunedal@gmail.com", "upstream-author@example.invalid")
+                assert_public_text(text, item.filename)
+                assert not re.search(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|C:[/\\]Users[/\\]", text), item.filename
+        check_repositories(json.loads(archive.read("upstream/app/src/ez/assets/default_repos.json")),
+                           json.loads(archive.read("upstream/app/src/ez/assets/needanapp_repos.json")))
+
+
+def main():
+    metadata = json.loads((SITE / "installers/store.json").read_text(encoding="utf-8"))
+    config = json.loads((ROOT / "store/source.json").read_text(encoding="utf-8"))
+    assert metadata["signer"] == config["signer"], "Store signing identity changed"
+    apk, source = SITE / metadata["download"], SITE / metadata["source"]
+    assert digest(apk) == metadata["sha256"] and apk.stat().st_size == metadata["bytes"]
+    assert digest(source) == metadata["sourceSha256"] and source.stat().st_size == metadata["sourceBytes"]
+    info = badging(apk)
+    assert f"package: name='{PACKAGE}' versionCode='{metadata['versionCode']}' versionName='{metadata['version']}'" in info
+    assert "sdkVersion:'31'" in info and "application-debuggable" not in info
+    assert "application-label:'EZ Apps Store'" in info
+    assert signer(apk) == metadata["signer"]
+    with zipfile.ZipFile(apk) as archive:
+        check_repositories(json.loads(archive.read("assets/default_repos.json")),
+                           json.loads(archive.read("assets/needanapp_repos.json")))
+        wear_bytes = archive.read("assets/myzel-wear.apk")
+    assert hashlib.sha256(wear_bytes).hexdigest() == metadata["wearSha256"]
+    with tempfile.TemporaryDirectory() as directory:
+        companion = Path(directory) / "wear.apk"
+        companion.write_bytes(wear_bytes)
+        wear_info = badging(companion)
+        assert f"package: name='{PACKAGE}' versionCode='{metadata['wearVersionCode']}'" in wear_info
+        assert "android.hardware.type.watch" in wear_info and "application-debuggable" not in wear_info
+        assert signer(companion) == metadata["signer"], "Phone/companion signing mismatch"
+    verify_source(source)
+    print("PASS: EZ-only store, pinned repository, release identity, signed embedded watch companion and corresponding GPL source")
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--source-only":
+        verify_source(Path(sys.argv[2]))
+        print("PASS: complete store source, repository certificate and public-file checks")
+    else:
+        main()

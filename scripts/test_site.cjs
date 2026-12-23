@@ -61,8 +61,17 @@ const path = require('node:path');
   await page.locator('#search').fill('no-such-ez-app-1729');
   assert.equal(await page.locator('#empty').isVisible(),true);
   await page.locator('#search').fill('');
+  await page.locator('#existing-store > summary').click();
   await page.locator('#copy-repo').click();
   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),catalog.addUrl);
+  const store = await (await page.request.get(new URL('installers/store.json',base).href)).json();
+  assert.equal(await page.locator('#download-store').getAttribute('href'),store.download);
+  assert.equal(await page.locator('#store-source').getAttribute('href'),store.source);
+  for (const file of [{name:store.download,bytes:store.bytes},{name:store.source,bytes:store.sourceBytes}]) {
+    const response=await page.request.head(new URL(file.name,base).href);
+    assert.equal(response.status(),200,file.name);
+    assert.equal(Number(response.headers()['content-length']),file.bytes,file.name);
+  }
   for (const app of catalog.apps) {
     const response = await page.request.head(new URL(app.download, base).href);
     assert.equal(response.status(),200,app.name);

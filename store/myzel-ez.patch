@@ -1,0 +1,602 @@
+diff --git a/app/myzel.gradle b/app/myzel.gradle
+index c524124..dd29527 100644
+--- a/app/myzel.gradle
++++ b/app/myzel.gradle
+@@ -20,10 +20,10 @@ def keystoreProperties = new File(signingDir, "keystore.properties")
+ 
+ android {
+     defaultConfig {
+-        applicationId "de.needanapp.myzel"
++        applicationId "com.silvershadow.ezappsstore"
+         minSdk 31
+         versionCode myzelVersionCode
+-        versionName myzelVersionName
++        versionName "${myzelVersionName}-ez1"
+         buildConfigField "String", "FDROID_VERSION_NAME", "\"${fdroidVersionName}\""
+     }
+ 
+@@ -90,6 +90,7 @@ android {
+         }
+         basicDefaultRelease {
+             res.srcDirs += "src/myzel/res"
++            assets.srcDirs += "src/ez/assets"
+             manifest.srcFile "src/myzel/AndroidManifest.xml"
+         }
+         basicDefaultProfiling {
+@@ -134,7 +135,19 @@ def copyMyzelWearDebug = tasks.register("copyMyzelWearDebug", CopyMyzelWear) {
+     outputDir.set(layout.buildDirectory.dir("generated/myzel-wear/debug"))
+ }
+ 
++// EZ Apps edition: include the signed companion so watch setup needs no other repository.
++def copyMyzelWearRelease = tasks.register("copyMyzelWearRelease", CopyMyzelWear) {
++    dependsOn ":myzel-wear:assembleRelease"
++    apkDir.set(project(":myzel-wear").layout.buildDirectory.dir("outputs/apk/release"))
++    outputDir.set(layout.buildDirectory.dir("generated/myzel-wear/release"))
++}
++
+ androidComponents {
++    onVariants(selector().withBuildType("release")) { variant ->
++        if (variant.flavorName == "basicDefault") {
++            variant.sources.assets?.addGeneratedSourceDirectory(copyMyzelWearRelease) { it.outputDir }
++        }
++    }
+     // das Profil wird nur für Myzel selbst erzeugt
+     beforeVariants(selector().withBuildType("profiling")) { variant ->
+         variant.enable = variant.flavorName == "basicDefault"
+diff --git a/app/src/main/kotlin/org/fdroid/MainActivity.kt b/app/src/main/kotlin/org/fdroid/MainActivity.kt
+index 4f8adad..b2a7c41 100644
+--- a/app/src/main/kotlin/org/fdroid/MainActivity.kt
++++ b/app/src/main/kotlin/org/fdroid/MainActivity.kt
+@@ -14,8 +14,6 @@ import androidx.appcompat.app.AppCompatActivity
+ import androidx.core.content.ContextCompat
+ import androidx.lifecycle.lifecycleScope
+ import dagger.hilt.android.AndroidEntryPoint
+-import de.needanapp.myzel.repo.NeedanappRepoMove
+-import de.needanapp.myzel.repo.RemovedRepoCleanup
+ import javax.inject.Inject
+ import kotlinx.coroutines.launch
+ import mu.KotlinLogging
+@@ -35,14 +33,10 @@ class MainActivity : AppCompatActivity() {
+ 
+   @Inject lateinit var settingsManager: SettingsManager
+   @Inject lateinit var notificationManager: NotificationManager
+-  @Inject lateinit var removedRepoCleanup: RemovedRepoCleanup // Myzel
+-  @Inject lateinit var needanappRepoMove: NeedanappRepoMove // Myzel
+ 
+   override fun onCreate(savedInstanceState: Bundle?) {
+     super.onCreate(savedInstanceState)
+     log.info { "onCreate($savedInstanceState)" }
+-    removedRepoCleanup.run() // Myzel: früher mitgebrachte Repos einmal entfernen
+-    needanappRepoMove.run() // Myzel: einmal auf apps.needanapp.de umziehen
+ 
+     // clear intent if we are restoring from a saved state, to avoid re-processing it
+     // intents while we are still running get passed directly to onNewIntent
+diff --git a/app/src/main/kotlin/org/fdroid/repo/RepoPreLoader.kt b/app/src/main/kotlin/org/fdroid/repo/RepoPreLoader.kt
+index 7d895da..ba97fb0 100644
+--- a/app/src/main/kotlin/org/fdroid/repo/RepoPreLoader.kt
++++ b/app/src/main/kotlin/org/fdroid/repo/RepoPreLoader.kt
+@@ -37,6 +37,8 @@ class RepoPreLoader(
+   @OptIn(ExperimentalSerializationApi::class)
+   fun addPreloadedRepositories(db: FDroidDatabase) {
+     addRepositories(db.getRepositoryDao(), getDefaultRepos())
++    // EZ edition starts with its pinned catalog only, including on vendor ROMs.
++    if (context.packageName == "com.silvershadow.ezappsstore") return
+     addRepositories(db.getRepositoryDao(), loadExtraRepos(context)) // Myzel
+     // "system" can be removed when minSdk is 28
+     for (root in listOf("/system", "/system_ext", "/product", "/vendor")) {
+diff --git a/app/src/main/res/values-de/myzel_strings.xml b/app/src/main/res/values-de/myzel_strings.xml
+index 8960630..8f878a6 100644
+--- a/app/src/main/res/values-de/myzel_strings.xml
++++ b/app/src/main/res/values-de/myzel_strings.xml
+@@ -149,41 +149,41 @@
+     <string name="myzel_details_watch_install">Auf der Uhr installieren</string>
+     <string name="myzel_details_watch_set_up_first">Um sie auf die Uhr zu bringen, richte die Uhr im Menü unter „Uhr“ ein.</string>
+     <string name="myzel_details_watch_no_version">Keine Uhr-Version läuft auf deiner Uhr (API-Stufe %1$d).</string>
+-    <string name="myzel_details_watch_checking">Myzel sucht die Uhr …</string>
++    <string name="myzel_details_watch_checking">EZ Apps Store sucht die Uhr …</string>
+     <string name="myzel_details_watch_ready">%1$s ist bereit.</string>
+     <string name="myzel_details_watch_waiting">Sobald die Uhr antwortet, wird der Knopf frei.</string>
+     <string name="myzel_details_watch_connecting">Verbinde mit der Uhr …</string>
+     <string name="myzel_details_watch_sending">Wird an die Uhr gesendet … %1$d %%</string>
+     <string name="myzel_details_watch_confirm">Bestätige die Installation auf der Uhr.</string>
+-    <string name="myzel_details_watch_confirm_notification">Bestätige die Installation auf der Uhr: Tippe dort auf die Benachrichtigung von Myzel.</string>
++    <string name="myzel_details_watch_confirm_notification">Bestätige die Installation auf der Uhr: Tippe dort auf die Benachrichtigung von EZ Apps Store.</string>
+     <string name="myzel_details_watch_installed">Version %1$s ist auf der Uhr installiert.</string>
+     <string name="myzel_details_watch_failed_download">Herunterladen fehlgeschlagen.</string>
+-    <string name="myzel_details_watch_failed_check">Die heruntergeladene Datei passt nicht zur Paketquelle; Myzel hat sie nicht an die Uhr geschickt.</string>
++    <string name="myzel_details_watch_failed_check">Die heruntergeladene Datei passt nicht zur Paketquelle; EZ Apps Store hat sie nicht an die Uhr geschickt.</string>
+     <string name="myzel_details_watch_failed_install">Die Uhr hat die App nicht installiert.</string>
+-    <string name="myzel_details_watch_unconfirmed">Auf der Uhr noch nicht bestätigt. Bestätigst du dort später, zeigt Myzel die App bei der nächsten Abfrage.</string>
++    <string name="myzel_details_watch_unconfirmed">Auf der Uhr noch nicht bestätigt. Bestätigst du dort später, zeigt EZ Apps Store die App bei der nächsten Abfrage.</string>
+     <string name="myzel_details_watch_update_available">Auf der Uhr ist Version %1$s installiert, %2$s ist neuer.</string>
+-    <string name="myzel_details_watch_other_signer_installed">Auf der Uhr ist Version %1$s installiert, aber anders signiert. Myzel kann sie nicht aktualisieren; entferne sie zuerst.</string>
++    <string name="myzel_details_watch_other_signer_installed">Auf der Uhr ist Version %1$s installiert, aber anders signiert. EZ Apps Store kann sie nicht aktualisieren; entferne sie zuerst.</string>
+     <string name="myzel_details_watch_update">Aktualisieren</string>
+     <string name="myzel_details_watch_remove_short">Entfernen</string>
+     <string name="myzel_details_watch_remove">Von der Uhr entfernen</string>
+     <string name="myzel_details_watch_removing">Wird von der Uhr entfernt …</string>
+     <string name="myzel_details_watch_confirm_removal">Bestätige das Entfernen auf der Uhr.</string>
+-    <string name="myzel_details_watch_confirm_removal_notification">Bestätige das Entfernen auf der Uhr: Tippe dort auf die Benachrichtigung von Myzel.</string>
++    <string name="myzel_details_watch_confirm_removal_notification">Bestätige das Entfernen auf der Uhr: Tippe dort auf die Benachrichtigung von EZ Apps Store.</string>
+     <string name="myzel_details_watch_failed_uninstall">Die Uhr hat die App nicht entfernt.</string>
+-    <string name="myzel_details_watch_unconfirmed_removal">Entfernen auf der Uhr noch nicht bestätigt. Bestätigst du dort später, sieht Myzel das bei der nächsten Abfrage.</string>
++    <string name="myzel_details_watch_unconfirmed_removal">Entfernen auf der Uhr noch nicht bestätigt. Bestätigst du dort später, sieht EZ Apps Store das bei der nächsten Abfrage.</string>
+     <string name="myzel_details_wear_on_watch">Auf der Uhr</string>
+     <string name="myzel_details_wear_code">Versionscode %1$d</string>
+-    <string name="myzel_details_wear_text">Auf der Uhr läuft Myzel als Myzel Wear. Es kommt mit der Einrichtung der Uhr dorthin und hält sich danach selbst aktuell.</string>
++    <string name="myzel_details_wear_text">Auf der Uhr läuft EZ Apps Store als EZ Apps Store. Es kommt mit der Einrichtung der Uhr dorthin und hält sich danach selbst aktuell.</string>
+     <string name="myzel_details_wear_set_up">Noch keine Uhr eingerichtet.</string>
+     <string name="myzel_details_wear_set_up_button">Uhr einrichten</string>
+-    <string name="myzel_details_wear_update_due">Version %1$s kommt auf die Uhr, sobald Myzel sich das nächste Mal mit ihr verbindet.</string>
+-    <string name="myzel_details_wear_current">Myzel Wear auf %1$s ist aktuell.</string>
+-    <string name="myzel_details_wear_unknown">Welche Version auf der Uhr ist, erfährt Myzel bei der nächsten Verbindung mit ihr.</string>
++    <string name="myzel_details_wear_update_due">Version %1$s kommt auf die Uhr, sobald EZ Apps Store sich das nächste Mal mit ihr verbindet.</string>
++    <string name="myzel_details_wear_current">EZ Apps Store auf %1$s ist aktuell.</string>
++    <string name="myzel_details_wear_unknown">Welche Version auf der Uhr ist, erfährt EZ Apps Store bei der nächsten Verbindung mit ihr.</string>
+     <string name="myzel_my_apps_watch">Auf der Uhr</string>
+     <string name="myzel_my_apps_watch_checked">%1$s · Stand %2$s</string>
+     <string name="myzel_my_apps_watch_never">%1$s · noch nicht abgefragt</string>
+     <string name="myzel_my_apps_watch_check">Abfragen</string>
+-    <string name="myzel_my_apps_watch_hint">Öffne Myzel auf der Uhr und tippe auf „Abfragen“, dann zeigt Myzel hier die Apps auf der Uhr.</string>
++    <string name="myzel_my_apps_watch_hint">Öffne EZ Apps Store auf der Uhr und tippe auf „Abfragen“, dann zeigt EZ Apps Store hier die Apps auf der Uhr.</string>
+     <string name="myzel_my_apps_watch_empty">Auf der Uhr ist keine App aus deinen Paketquellen.</string>
+     <string name="myzel_my_apps_watch_update_all">Alle auf der Uhr aktualisieren</string>
+     <string name="myzel_my_apps_watch_other_signer">andere Signatur</string>
+@@ -192,24 +192,24 @@
+     <string name="myzel_details_watch_signer">Signatur: %1$s</string>
+     <string name="myzel_details_watch_signer_repos">So signiert in: %1$s</string>
+     <string name="myzel_details_watch_signer_no_repo">Keine deiner Paketquellen hat eine Uhr-Version mit dieser Signatur.</string>
+-    <string name="myzel_watch_wear_update">Myzel auf der Uhr</string>
+-    <string name="myzel_watch_wear_update_downloading">Neues Myzel für die Uhr wird geladen … %1$d %%</string>
+-    <string name="myzel_watch_wear_update_sending">Myzel auf der Uhr wird aktualisiert … %1$d %%</string>
+-    <string name="myzel_watch_wear_update_confirm">Bestätige das Update von Myzel auf der Uhr.</string>
+-    <string name="myzel_watch_wear_update_confirm_notification">Bestätige das Update von Myzel auf der Uhr: Tippe dort auf die Benachrichtigung von Myzel.</string>
+-    <string name="myzel_watch_wear_update_restarting">Myzel auf der Uhr startet neu …</string>
+-    <string name="myzel_watch_wear_update_failed">Myzel auf der Uhr ließ sich nicht aktualisieren.</string>
++    <string name="myzel_watch_wear_update">EZ Apps Store auf der Uhr</string>
++    <string name="myzel_watch_wear_update_downloading">Neues EZ Apps Store für die Uhr wird geladen … %1$d %%</string>
++    <string name="myzel_watch_wear_update_sending">EZ Apps Store auf der Uhr wird aktualisiert … %1$d %%</string>
++    <string name="myzel_watch_wear_update_confirm">Bestätige das Update von EZ Apps Store auf der Uhr.</string>
++    <string name="myzel_watch_wear_update_confirm_notification">Bestätige das Update von EZ Apps Store auf der Uhr: Tippe dort auf die Benachrichtigung von EZ Apps Store.</string>
++    <string name="myzel_watch_wear_update_restarting">EZ Apps Store auf der Uhr startet neu …</string>
++    <string name="myzel_watch_wear_update_failed">EZ Apps Store auf der Uhr ließ sich nicht aktualisieren.</string>
+     <string name="myzel_watch_wear_update_retry">Tippen, um es erneut zu versuchen.</string>
+-    <string name="myzel_details_watch_waiting_for_watch">Wartet auf die Uhr … Öffne Myzel auf der Uhr.</string>
++    <string name="myzel_details_watch_waiting_for_watch">Wartet auf die Uhr … Öffne EZ Apps Store auf der Uhr.</string>
+     <string name="myzel_watch_ask_title">Auch auf der Uhr installieren?</string>
+     <string name="myzel_watch_ask_update_title">Auch auf der Uhr aktualisieren?</string>
+-    <string name="myzel_watch_ask_text">%1$s gibt es auch für Wear-OS-Uhren. Myzel kann Version %2$s auf %3$s bringen.</string>
+-    <string name="myzel_watch_ask_open">Öffne dazu Myzel auf der Uhr; Myzel wartet bis zu fünf Minuten darauf.</string>
++    <string name="myzel_watch_ask_text">%1$s gibt es auch für Wear-OS-Uhren. EZ Apps Store kann Version %2$s auf %3$s bringen.</string>
++    <string name="myzel_watch_ask_open">Öffne dazu EZ Apps Store auf der Uhr; EZ Apps Store wartet bis zu fünf Minuten darauf.</string>
+     <string name="myzel_watch_ask_confirm">Auf die Uhr</string>
+     <string name="myzel_watch_ask_later">Nicht jetzt</string>
+     <string name="myzel_watch_ask_never">Nie fragen</string>
+     <string name="myzel_watch_ask_setting">Nach Installationen fragen</string>
+-    <string name="myzel_watch_ask_setting_summary">Installierst du auf dem Handy eine App mit Uhr-Version, fragt Myzel, ob sie auch auf die Uhr soll.</string>
++    <string name="myzel_watch_ask_setting_summary">Installierst du auf dem Handy eine App mit Uhr-Version, fragt EZ Apps Store, ob sie auch auf die Uhr soll.</string>
+     <!-- App-Details als Karten (ui/details/AppDetailsPage.kt) -->
+     <string name="myzel_details_by">Von %s</string>
+     <string name="myzel_details_versions">Versionen</string>
+@@ -278,10 +278,10 @@
+ 
+     <!-- Uhr: Einrichtung und Verbindung (de.needanapp.myzel.watch) -->
+     <string name="myzel_watch">Uhr</string>
+-    <string name="myzel_watch_intro">Myzel installiert Apps über Bluetooth auf deiner Wear-OS-Uhr. Zum einmaligen Einrichten braucht es „Debugging über WLAN“ auf der Uhr; danach schaltet Myzel es wieder ab.</string>
++    <string name="myzel_watch_intro">EZ Apps Store installiert Apps über Bluetooth auf deiner Wear-OS-Uhr. Zum einmaligen Einrichten braucht es „Debugging über WLAN“ auf der Uhr; danach schaltet EZ Apps Store es wieder ab.</string>
+     <string name="myzel_watch_howto">Auf der Uhr</string>
+     <string name="myzel_watch_howto_steps">1. Einstellungen → System → Info → 7-mal auf „Build-Nummer“ tippen.\n2. Entwickleroptionen: „ADB-Debugging“ und „Debugging über WLAN“ einschalten.\n3. Die Uhr mit demselben WLAN wie dieses Handy verbinden.\n4. Debugging über WLAN → „Neues Gerät koppeln“: den Code stehen lassen.</string>
+-    <string name="myzel_watch_permission">Myzel braucht das Recht „Geräte in der Nähe“, um die Uhr zu finden und über Bluetooth zu erreichen.</string>
++    <string name="myzel_watch_permission">EZ Apps Store braucht das Recht „Geräte in der Nähe“, um die Uhr zu finden und über Bluetooth zu erreichen.</string>
+     <string name="myzel_watch_permission_grant">Erlauben</string>
+     <string name="myzel_watch_found">Uhren mit Debugging über WLAN</string>
+     <string name="myzel_watch_searching">Suche läuft …</string>
+@@ -305,10 +305,10 @@
+     <string name="myzel_watch_progress">Einrichtung</string>
+     <string name="myzel_watch_step_pair">Koppeln</string>
+     <string name="myzel_watch_step_connect">Über WLAN verbinden</string>
+-    <string name="myzel_watch_step_install">Myzel auf der Uhr installieren</string>
++    <string name="myzel_watch_step_install">EZ Apps Store auf der Uhr installieren</string>
+     <string name="myzel_watch_step_permissions">Rechte erteilen</string>
+     <string name="myzel_watch_step_key">Schlüssel übergeben</string>
+-    <string name="myzel_watch_step_start">Myzel auf der Uhr starten</string>
++    <string name="myzel_watch_step_start">EZ Apps Store auf der Uhr starten</string>
+     <string name="myzel_watch_step_bluetooth">Uhr über Bluetooth finden</string>
+     <string name="myzel_watch_step_test">Verbindung testen</string>
+     <string name="myzel_watch_step_wifi_off">Debugging über WLAN abschalten</string>
+@@ -318,9 +318,9 @@
+     <string name="myzel_watch_problem_pairing_failed">Koppeln fehlgeschlagen. Prüfe den Code und versuche es noch einmal.</string>
+     <string name="myzel_watch_problem_not_reachable">Die Uhr antwortet nicht. Wecke sie auf, prüfe WLAN und Debugging über WLAN und versuche es noch einmal.</string>
+     <string name="myzel_watch_problem_not_paired">Das Gerät lässt dieses Handy nicht zu, weil die beiden nicht gekoppelt sind. Ist es deine Uhr: dort unter Debugging über WLAN „Neues Gerät koppeln“ öffnen und den Code oben eingeben. Ist es keine Uhr: ausblenden.</string>
+-    <string name="myzel_watch_problem_no_wear_apk">Myzel für die Uhr steht in keiner eingeschalteten Paketquelle. Schalte die Paketquelle von needanapp.de ein, aktualisiere die Paketquellen und versuche es noch einmal.</string>
+-    <string name="myzel_watch_problem_wear_download_failed">Myzel für die Uhr ließ sich nicht laden. Prüfe die Internetverbindung und versuche es noch einmal.</string>
+-    <string name="myzel_watch_problem_install_failed">Myzel ließ sich nicht auf der Uhr installieren.</string>
++    <string name="myzel_watch_problem_no_wear_apk">Die enthaltene Uhren-App fehlt. Installiere EZ Apps Store von der EZ-Apps-Website erneut und richte die Uhr noch einmal ein.</string>
++    <string name="myzel_watch_problem_wear_download_failed">EZ Apps Store für die Uhr ließ sich nicht laden. Prüfe die Internetverbindung und versuche es noch einmal.</string>
++    <string name="myzel_watch_problem_install_failed">EZ Apps Store ließ sich nicht auf der Uhr installieren.</string>
+     <string name="myzel_watch_problem_key_failed">Die Uhr hat den Schlüssel nicht angenommen.</string>
+     <string name="myzel_watch_problem_not_bonded">Die Uhr ist nicht über Bluetooth mit diesem Handy gekoppelt.</string>
+     <string name="myzel_watch_problem_failed">Die Einrichtung ist fehlgeschlagen.</string>
+@@ -332,17 +332,17 @@
+     <string name="myzel_watch_checking">Verbinde …</string>
+     <string name="myzel_watch_check_ok">Verbunden mit %1$s in %2$d ms</string>
+     <string name="myzel_watch_reason_not_set_up">Es ist keine Uhr eingerichtet.</string>
+-    <string name="myzel_watch_reason_no_permission">Myzel braucht das Recht „Geräte in der Nähe“.</string>
++    <string name="myzel_watch_reason_no_permission">EZ Apps Store braucht das Recht „Geräte in der Nähe“.</string>
+     <string name="myzel_watch_reason_bluetooth_off">Bluetooth ist aus.</string>
+-    <string name="myzel_watch_reason_unreachable">Myzel auf der Uhr antwortet nicht. Öffne Myzel auf der Uhr und halte sie in der Nähe.</string>
++    <string name="myzel_watch_reason_unreachable">EZ Apps Store auf der Uhr antwortet nicht. Öffne EZ Apps Store auf der Uhr und halte sie in der Nähe.</string>
+     <string name="myzel_watch_reason_refused">Die Uhr kennt den Schlüssel dieses Handys nicht. Richte die Uhr neu ein.</string>
+-    <string name="myzel_watch_reason_version">Myzel auf der Uhr hat eine andere Version und ließ sich nicht über Bluetooth aktualisieren. Richte die Uhr neu ein.</string>
+-    <string name="myzel_watch_hint_open">Bevor Myzel etwas an die Uhr schickt, öffne Myzel auf der Uhr.</string>
++    <string name="myzel_watch_reason_version">EZ Apps Store auf der Uhr hat eine andere Version und ließ sich nicht über Bluetooth aktualisieren. Richte die Uhr neu ein.</string>
++    <string name="myzel_watch_hint_open">Bevor EZ Apps Store etwas an die Uhr schickt, öffne EZ Apps Store auf der Uhr.</string>
+     <string name="myzel_watch_set_up_again">Neu einrichten</string>
+-    <string name="myzel_watch_set_up_again_summary">Neu koppeln, Myzel auf der Uhr neu installieren und einen neuen Schlüssel übergeben</string>
++    <string name="myzel_watch_set_up_again_summary">Neu koppeln, EZ Apps Store auf der Uhr neu installieren und einen neuen Schlüssel übergeben</string>
+     <string name="myzel_watch_forget">Uhr entfernen</string>
+     <string name="myzel_watch_forget_summary">Uhr und Schlüssel vergessen</string>
+-    <string name="myzel_watch_forget_text">Myzel vergisst die Uhr und ihren Schlüssel. Myzel bleibt auf der Uhr installiert, nimmt aber nichts mehr von diesem Handy an.</string>
++    <string name="myzel_watch_forget_text">EZ Apps Store vergisst die Uhr und ihren Schlüssel. EZ Apps Store bleibt auf der Uhr installiert, nimmt aber nichts mehr von diesem Handy an.</string>
+     <plurals name="myzel_repos_with_issues">
+         <item quantity="one">%1$s · %2$d mit Fehler</item>
+         <item quantity="other">%1$s · %2$d mit Fehlern</item>
+diff --git a/app/src/main/res/values/myzel_strings.xml b/app/src/main/res/values/myzel_strings.xml
+index 5352a69..46609ce 100644
+--- a/app/src/main/res/values/myzel_strings.xml
++++ b/app/src/main/res/values/myzel_strings.xml
+@@ -159,35 +159,35 @@
+     <string name="myzel_details_watch_connecting">Connecting to the watch …</string>
+     <string name="myzel_details_watch_sending">Sending to the watch … %1$d %%</string>
+     <string name="myzel_details_watch_confirm">Confirm the installation on the watch.</string>
+-    <string name="myzel_details_watch_confirm_notification">Confirm the installation on the watch: tap Myzel’s notification there.</string>
++    <string name="myzel_details_watch_confirm_notification">Confirm the installation on the watch: tap EZ Apps Store’s notification there.</string>
+     <string name="myzel_details_watch_installed">Version %1$s is installed on the watch.</string>
+     <string name="myzel_details_watch_failed_download">Download failed.</string>
+-    <string name="myzel_details_watch_failed_check">The downloaded file doesn’t match the repository; Myzel didn’t send it to the watch.</string>
++    <string name="myzel_details_watch_failed_check">The downloaded file doesn’t match the repository; EZ Apps Store didn’t send it to the watch.</string>
+     <string name="myzel_details_watch_failed_install">The watch didn’t install the app.</string>
+-    <string name="myzel_details_watch_unconfirmed">Not confirmed on the watch yet. If you confirm there later, Myzel shows the app at the next check.</string>
++    <string name="myzel_details_watch_unconfirmed">Not confirmed on the watch yet. If you confirm there later, EZ Apps Store shows the app at the next check.</string>
+     <string name="myzel_details_watch_update_available">Version %1$s is installed on the watch; %2$s is newer.</string>
+-    <string name="myzel_details_watch_other_signer_installed">Version %1$s is installed on the watch, but signed differently. Myzel can\'t update it; remove it first.</string>
++    <string name="myzel_details_watch_other_signer_installed">Version %1$s is installed on the watch, but signed differently. EZ Apps Store can\'t update it; remove it first.</string>
+     <string name="myzel_details_watch_update">Update</string>
+     <string name="myzel_details_watch_remove_short">Remove</string>
+     <string name="myzel_details_watch_remove">Remove from the watch</string>
+     <string name="myzel_details_watch_removing">Removing from the watch …</string>
+     <string name="myzel_details_watch_confirm_removal">Confirm the removal on the watch.</string>
+-    <string name="myzel_details_watch_confirm_removal_notification">Confirm the removal on the watch: tap Myzel’s notification there.</string>
++    <string name="myzel_details_watch_confirm_removal_notification">Confirm the removal on the watch: tap EZ Apps Store’s notification there.</string>
+     <string name="myzel_details_watch_failed_uninstall">The watch didn’t remove the app.</string>
+-    <string name="myzel_details_watch_unconfirmed_removal">Removal not confirmed on the watch yet. If you confirm there later, Myzel sees it at the next check.</string>
++    <string name="myzel_details_watch_unconfirmed_removal">Removal not confirmed on the watch yet. If you confirm there later, EZ Apps Store sees it at the next check.</string>
+     <string name="myzel_details_wear_on_watch">On the watch</string>
+     <string name="myzel_details_wear_code">version code %1$d</string>
+-    <string name="myzel_details_wear_text">On the watch, Myzel runs as Myzel Wear. It gets there when you set up the watch and keeps itself up to date after that.</string>
++    <string name="myzel_details_wear_text">On the watch, EZ Apps Store runs as EZ Apps Store. It gets there when you set up the watch and keeps itself up to date after that.</string>
+     <string name="myzel_details_wear_set_up">No watch set up yet.</string>
+     <string name="myzel_details_wear_set_up_button">Set up watch</string>
+-    <string name="myzel_details_wear_update_due">Version %1$s goes to the watch the next time Myzel connects to it.</string>
+-    <string name="myzel_details_wear_current">Myzel Wear on %1$s is up to date.</string>
+-    <string name="myzel_details_wear_unknown">Myzel learns which version is on the watch the next time it connects to it.</string>
++    <string name="myzel_details_wear_update_due">Version %1$s goes to the watch the next time EZ Apps Store connects to it.</string>
++    <string name="myzel_details_wear_current">EZ Apps Store on %1$s is up to date.</string>
++    <string name="myzel_details_wear_unknown">EZ Apps Store learns which version is on the watch the next time it connects to it.</string>
+     <string name="myzel_my_apps_watch">On the watch</string>
+     <string name="myzel_my_apps_watch_checked">%1$s · as of %2$s</string>
+     <string name="myzel_my_apps_watch_never">%1$s · not checked yet</string>
+     <string name="myzel_my_apps_watch_check">Check</string>
+-    <string name="myzel_my_apps_watch_hint">Open Myzel on the watch and tap “Check” to see the apps on the watch here.</string>
++    <string name="myzel_my_apps_watch_hint">Open EZ Apps Store on the watch and tap “Check” to see the apps on the watch here.</string>
+     <string name="myzel_my_apps_watch_empty">No app from your repositories is on the watch.</string>
+     <string name="myzel_my_apps_watch_update_all">Update all on the watch</string>
+     <string name="myzel_my_apps_watch_other_signer">different signature</string>
+@@ -196,24 +196,24 @@
+     <string name="myzel_details_watch_signer">Signature: %1$s</string>
+     <string name="myzel_details_watch_signer_repos">Signed like this in: %1$s</string>
+     <string name="myzel_details_watch_signer_no_repo">None of your repositories has a watch version with this signature.</string>
+-    <string name="myzel_watch_wear_update">Myzel on the watch</string>
+-    <string name="myzel_watch_wear_update_downloading">Downloading the new Myzel for the watch … %1$d %%</string>
+-    <string name="myzel_watch_wear_update_sending">Updating Myzel on the watch … %1$d %%</string>
+-    <string name="myzel_watch_wear_update_confirm">Confirm the update of Myzel on the watch.</string>
+-    <string name="myzel_watch_wear_update_confirm_notification">Confirm the update of Myzel on the watch: tap Myzel’s notification there.</string>
+-    <string name="myzel_watch_wear_update_restarting">Myzel on the watch is restarting …</string>
+-    <string name="myzel_watch_wear_update_failed">Couldn’t update Myzel on the watch.</string>
++    <string name="myzel_watch_wear_update">EZ Apps Store on the watch</string>
++    <string name="myzel_watch_wear_update_downloading">Downloading the new EZ Apps Store for the watch … %1$d %%</string>
++    <string name="myzel_watch_wear_update_sending">Updating EZ Apps Store on the watch … %1$d %%</string>
++    <string name="myzel_watch_wear_update_confirm">Confirm the update of EZ Apps Store on the watch.</string>
++    <string name="myzel_watch_wear_update_confirm_notification">Confirm the update of EZ Apps Store on the watch: tap EZ Apps Store’s notification there.</string>
++    <string name="myzel_watch_wear_update_restarting">EZ Apps Store on the watch is restarting …</string>
++    <string name="myzel_watch_wear_update_failed">Couldn’t update EZ Apps Store on the watch.</string>
+     <string name="myzel_watch_wear_update_retry">Tap to try again.</string>
+-    <string name="myzel_details_watch_waiting_for_watch">Waiting for the watch … Open Myzel on the watch.</string>
++    <string name="myzel_details_watch_waiting_for_watch">Waiting for the watch … Open EZ Apps Store on the watch.</string>
+     <string name="myzel_watch_ask_title">Install on the watch too?</string>
+     <string name="myzel_watch_ask_update_title">Update on the watch too?</string>
+-    <string name="myzel_watch_ask_text">%1$s is also available for Wear OS watches. Myzel can bring version %2$s to %3$s.</string>
+-    <string name="myzel_watch_ask_open">Open Myzel on the watch for this; Myzel waits up to five minutes.</string>
++    <string name="myzel_watch_ask_text">%1$s is also available for Wear OS watches. EZ Apps Store can bring version %2$s to %3$s.</string>
++    <string name="myzel_watch_ask_open">Open EZ Apps Store on the watch for this; EZ Apps Store waits up to five minutes.</string>
+     <string name="myzel_watch_ask_confirm">To the watch</string>
+     <string name="myzel_watch_ask_later">Not now</string>
+     <string name="myzel_watch_ask_never">Never ask</string>
+     <string name="myzel_watch_ask_setting">Ask after installs</string>
+-    <string name="myzel_watch_ask_setting_summary">When you install an app with a watch version on the phone, Myzel asks whether it should go to the watch too.</string>
++    <string name="myzel_watch_ask_setting_summary">When you install an app with a watch version on the phone, EZ Apps Store asks whether it should go to the watch too.</string>
+     <!-- App-Details als Karten (ui/details/AppDetailsPage.kt) -->
+     <string name="myzel_details_by">By %s</string>
+     <string name="myzel_details_versions">Versions</string>
+@@ -283,10 +283,10 @@
+ 
+     <!-- Uhr: Einrichtung und Verbindung (de.needanapp.myzel.watch) -->
+     <string name="myzel_watch">Watch</string>
+-    <string name="myzel_watch_intro">Myzel installs apps on your Wear OS watch over Bluetooth. Setting it up once needs “Wireless debugging” on the watch; Myzel turns it off again afterwards.</string>
++    <string name="myzel_watch_intro">EZ Apps Store installs apps on your Wear OS watch over Bluetooth. Setting it up once needs “Wireless debugging” on the watch; EZ Apps Store turns it off again afterwards.</string>
+     <string name="myzel_watch_howto">On the watch</string>
+     <string name="myzel_watch_howto_steps">1. Settings → System → About → tap “Build number” 7 times.\n2. Developer options: turn on “ADB debugging” and “Wireless debugging”.\n3. Connect the watch to the same Wi-Fi as this phone.\n4. Wireless debugging → “Pair new device”: leave the code on screen.</string>
+-    <string name="myzel_watch_permission">Myzel needs the permission “Nearby devices” to find the watch and reach it over Bluetooth.</string>
++    <string name="myzel_watch_permission">EZ Apps Store needs the permission “Nearby devices” to find the watch and reach it over Bluetooth.</string>
+     <string name="myzel_watch_permission_grant">Allow</string>
+     <string name="myzel_watch_found">Watches with wireless debugging</string>
+     <string name="myzel_watch_searching">Searching …</string>
+@@ -310,10 +310,10 @@
+     <string name="myzel_watch_progress">Setup</string>
+     <string name="myzel_watch_step_pair">Pair</string>
+     <string name="myzel_watch_step_connect">Connect over Wi-Fi</string>
+-    <string name="myzel_watch_step_install">Install Myzel on the watch</string>
++    <string name="myzel_watch_step_install">Install EZ Apps Store on the watch</string>
+     <string name="myzel_watch_step_permissions">Grant permissions</string>
+     <string name="myzel_watch_step_key">Hand over the key</string>
+-    <string name="myzel_watch_step_start">Start Myzel on the watch</string>
++    <string name="myzel_watch_step_start">Start EZ Apps Store on the watch</string>
+     <string name="myzel_watch_step_bluetooth">Find the watch via Bluetooth</string>
+     <string name="myzel_watch_step_test">Test the connection</string>
+     <string name="myzel_watch_step_wifi_off">Turn off wireless debugging</string>
+@@ -323,9 +323,9 @@
+     <string name="myzel_watch_problem_pairing_failed">Pairing failed. Check the code and try again.</string>
+     <string name="myzel_watch_problem_not_reachable">The watch doesn’t answer. Wake it up, check its Wi-Fi and wireless debugging, then try again.</string>
+     <string name="myzel_watch_problem_not_paired">The device doesn’t let this phone in because they aren’t paired. If it’s your watch, open “Pair new device” under wireless debugging there and enter the code above. If it isn’t a watch, hide it.</string>
+-    <string name="myzel_watch_problem_no_wear_apk">None of your enabled repositories has Myzel for the watch. Enable the needanapp.de repository, update the repositories and try again.</string>
+-    <string name="myzel_watch_problem_wear_download_failed">Myzel for the watch couldn’t be downloaded. Check your internet connection and try again.</string>
+-    <string name="myzel_watch_problem_install_failed">Installing Myzel on the watch failed.</string>
++    <string name="myzel_watch_problem_no_wear_apk">The included watch companion is missing. Reinstall EZ Apps Store from the EZ Apps website and try setup again.</string>
++    <string name="myzel_watch_problem_wear_download_failed">EZ Apps Store for the watch couldn’t be downloaded. Check your internet connection and try again.</string>
++    <string name="myzel_watch_problem_install_failed">Installing EZ Apps Store on the watch failed.</string>
+     <string name="myzel_watch_problem_key_failed">The watch didn’t accept the key.</string>
+     <string name="myzel_watch_problem_not_bonded">The watch isn’t paired with this phone via Bluetooth.</string>
+     <string name="myzel_watch_problem_failed">The setup failed.</string>
+@@ -337,17 +337,17 @@
+     <string name="myzel_watch_checking">Connecting …</string>
+     <string name="myzel_watch_check_ok">Connected to %1$s in %2$d ms</string>
+     <string name="myzel_watch_reason_not_set_up">No watch is set up.</string>
+-    <string name="myzel_watch_reason_no_permission">Myzel needs the permission “Nearby devices”.</string>
++    <string name="myzel_watch_reason_no_permission">EZ Apps Store needs the permission “Nearby devices”.</string>
+     <string name="myzel_watch_reason_bluetooth_off">Bluetooth is off.</string>
+-    <string name="myzel_watch_reason_unreachable">Myzel on the watch doesn’t answer. Open Myzel on the watch and keep it close.</string>
++    <string name="myzel_watch_reason_unreachable">EZ Apps Store on the watch doesn’t answer. Open EZ Apps Store on the watch and keep it close.</string>
+     <string name="myzel_watch_reason_refused">The watch doesn’t know the key of this phone. Set the watch up again.</string>
+-    <string name="myzel_watch_reason_version">Myzel on the watch is a different version and couldn’t be updated over Bluetooth. Set the watch up again.</string>
+-    <string name="myzel_watch_hint_open">Before Myzel sends something to the watch, open Myzel on the watch.</string>
++    <string name="myzel_watch_reason_version">EZ Apps Store on the watch is a different version and couldn’t be updated over Bluetooth. Set the watch up again.</string>
++    <string name="myzel_watch_hint_open">Before EZ Apps Store sends something to the watch, open EZ Apps Store on the watch.</string>
+     <string name="myzel_watch_set_up_again">Set up again</string>
+-    <string name="myzel_watch_set_up_again_summary">Pair again, reinstall Myzel on the watch and hand over a new key</string>
++    <string name="myzel_watch_set_up_again_summary">Pair again, reinstall EZ Apps Store on the watch and hand over a new key</string>
+     <string name="myzel_watch_forget">Remove watch</string>
+     <string name="myzel_watch_forget_summary">Forget the watch and its key</string>
+-    <string name="myzel_watch_forget_text">Myzel forgets the watch and its key. Myzel stays installed on the watch but no longer accepts anything from this phone.</string>
++    <string name="myzel_watch_forget_text">EZ Apps Store forgets the watch and its key. EZ Apps Store stays installed on the watch but no longer accepts anything from this phone.</string>
+     <plurals name="myzel_repos_with_issues">
+         <item quantity="one">%1$s · %2$d failing</item>
+         <item quantity="other">%1$s · %2$d failing</item>
+diff --git a/app/src/myzel/res/values-de/strings.xml b/app/src/myzel/res/values-de/strings.xml
+index e6c4539..5e83921 100644
+--- a/app/src/myzel/res/values-de/strings.xml
++++ b/app/src/myzel/res/values-de/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="about_title_full">Über Myzel</string>
+-    <string name="about_title_basic">Über Myzel</string>
+-    <string name="about_text">Myzel ist ein App-Store für freie und quelloffene Software aus F-Droid-Paketquellen. Er stammt von needanapp.de und basiert auf dem F-Droid-Client.\n\nWie F-Droid selbst ist Myzel freie Software unter der GNU General Public License, Version 3 oder neuer.</string>
++    <string name="about_title_full">Über EZ Apps Store</string>
++    <string name="about_title_basic">Über EZ Apps Store</string>
++    <string name="about_text">EZ Apps Store ist eine angepasste Ausgabe von Myzel mit dem vorkonfigurierten EZ-Apps-Katalog. Der Katalog enthält proprietäre EZ-Apps und DevSwitch Wear unter der GPL.\n\nMyzel stammt von needanapp.de und basiert auf dem F-Droid-Client. Silver Shadow veröffentlicht diese geänderte Ausgabe unter der GNU General Public License, Version 3 oder neuer. Quellcode und Bauanleitung: https://silvershadow321.github.io/EZApps/#install</string>
+     <string name="app_details_anti_features_text">Manche Apps weisen Funktionen auf, um die du nicht gebeten hast – und die du vielleicht gar nicht willst. Dazu gehören beispielsweise Werbung, Tracking oder die Abhängigkeit von proprietären Diensten. Diese werden als „unerwünschte Merkmale“ bezeichnet.\n\nApps in Myzel sind deutlich gekennzeichnet, wenn sie unerwünschte Merkmale enthalten, damit du eine fundierte Entscheidung treffen kannst.</string>
+     <!-- Texte von F-Droid in der Wortwahl von Myzel: „Paketquelle“ statt „Repository“ -->
+     <string name="app_issue_not_available_text">Die App wurde vielleicht entfernt oder stammte aus einer Paketquelle, die du entfernt oder ausgeschaltet hast.</string>
+diff --git a/app/src/myzel/res/values/strings.xml b/app/src/myzel/res/values/strings.xml
+index 614e731..4de5c91 100644
+--- a/app/src/myzel/res/values/strings.xml
++++ b/app/src/myzel/res/values/strings.xml
+@@ -2,10 +2,10 @@
+ <!-- Myzel: Texte von F-Droid, in denen die App von sich selbst spricht. Überschreibt die gleichnamigen
+      Einträge aus src/main/res, ohne Dateien von F-Droid zu ändern. -->
+ <resources>
+-    <string name="app_name" translatable="false">Myzel</string>
+-    <string name="about_title_full">About Myzel</string>
+-    <string name="about_title_basic">About Myzel</string>
+-    <string name="about_text">Myzel is an app store for free and open source software from F-Droid repositories. It is made by needanapp.de and based on the F-Droid client.\n\nLike F-Droid itself, Myzel is free software under the GNU General Public License, version 3 or later.</string>
++    <string name="app_name" translatable="false">EZ Apps Store</string>
++    <string name="about_title_full">About EZ Apps Store</string>
++    <string name="about_title_basic">About EZ Apps Store</string>
++    <string name="about_text">EZ Apps Store is a customized edition of Myzel, preconfigured with the EZ Apps catalog. The catalog includes proprietary EZ apps and GPL-licensed DevSwitch Wear.\n\nMyzel is made by needanapp.de and based on the F-Droid client. This modified store is published by Silver Shadow under the GNU General Public License, version 3 or later. Corresponding source and build instructions: https://silvershadow321.github.io/EZApps/#install</string>
+     <string name="app_details_anti_features_text">Some apps come with behaviors you didn’t ask for — and might not want. Things like ads, tracking, or dependence on proprietary services. These are called Anti-Features. \n\nApps in Myzel are clearly labeled when they contain Anti-Features, so you can make an informed choice.</string>
+     <!-- Texte von F-Droid in der Wortwahl von Myzel: „repository“ statt „repo“, Myzel statt F-Droid -->
+     <string name="app_issue_not_available_text">The app may have been removed or came from a repository you removed or turned off.</string>
+diff --git a/gradle/verification-metadata.xml b/gradle/verification-metadata.xml
+index c812b03..a2a8701 100644
+--- a/gradle/verification-metadata.xml
++++ b/gradle/verification-metadata.xml
+@@ -3687,6 +3687,9 @@
+          <artifact name="aapt2-9.2.1-15009934-linux.jar">
+             <sha256 value="755f6727fb3f4cce5e319eac0f3618ed4b36b49a46d4bb2cbb6fa8e9175a54d6" origin="Generated by Gradle"/>
+          </artifact>
++         <artifact name="aapt2-9.2.1-15009934-windows.jar">
++            <sha256 value="ac25e699c4830b5179f138736fd6200567aa1d73acc4dff0b0ba2b73013a8cdb" origin="Verified against the Google Maven SHA-256, 2026-12-23"/>
++         </artifact>
+       </component>
+       <component group="com.android.tools.build" name="aapt2-proto" version="9.0.1-14304508">
+          <artifact name="aapt2-proto-9.0.1-14304508.jar">
+diff --git a/libs/download/src/commonMain/kotlin/org/fdroid/download/HttpManager.kt b/libs/download/src/commonMain/kotlin/org/fdroid/download/HttpManager.kt
+index 82896c8..7767f24 100644
+--- a/libs/download/src/commonMain/kotlin/org/fdroid/download/HttpManager.kt
++++ b/libs/download/src/commonMain/kotlin/org/fdroid/download/HttpManager.kt
+@@ -21,6 +21,7 @@ import io.ktor.client.statement.HttpResponse
+ import io.ktor.client.statement.HttpStatement
+ import io.ktor.client.statement.bodyAsChannel
+ import io.ktor.http.HttpHeaders.ContentType
++import io.ktor.http.HttpHeaders.AcceptEncoding
+ import io.ktor.http.HttpHeaders.ETag
+ import io.ktor.http.HttpHeaders.LastModified
+ import io.ktor.http.HttpHeaders.Range
+@@ -113,6 +114,10 @@ constructor(
+           resetProxyIfNeeded(request.proxy, mirror)
+           log.debug { "HEAD $url" }
+           httpClient.head(url) {
++            // HEAD has no body. Ktor 3.5 otherwise tries to inflate the empty
++            // response when GitHub Pages advertises gzip (KTOR-9934).
++            // Keep compressed GET downloads; negotiate identity for metadata.
++            header(AcceptEncoding, "identity")
+             addQueryParameters()
+             // add authorization header from username / password if set
+             basicAuth(request)
+diff --git a/libs/download/src/commonTest/kotlin/org/fdroid/download/HttpManagerTest.kt b/libs/download/src/commonTest/kotlin/org/fdroid/download/HttpManagerTest.kt
+index 5e4d1b9..d74abdf 100644
+--- a/libs/download/src/commonTest/kotlin/org/fdroid/download/HttpManagerTest.kt
++++ b/libs/download/src/commonTest/kotlin/org/fdroid/download/HttpManagerTest.kt
+@@ -16,6 +16,8 @@ import io.ktor.client.plugins.ServerResponseException
+ import io.ktor.http.HttpHeaders.AcceptEncoding
+ import io.ktor.http.HttpHeaders.Authorization
+ import io.ktor.http.HttpHeaders.ETag
++import io.ktor.http.HttpHeaders.ContentLength
++import io.ktor.http.HttpMethod
+ import io.ktor.http.HttpHeaders.UserAgent
+ import io.ktor.http.HttpStatusCode.Companion.Forbidden
+ import io.ktor.http.HttpStatusCode.Companion.InternalServerError
+@@ -60,10 +62,24 @@ internal class HttpManagerTest {
+ 
+     mockEngine.requestHistory.forEach { request ->
+       assertEquals(userAgent, request.headers[UserAgent])
+-      assertEquals("deflate,gzip", request.headers[AcceptEncoding])
++      assertEquals(if (request.method == HttpMethod.Head) "identity" else "deflate,gzip", request.headers[AcceptEncoding])
+     }
+   }
+ 
++  @Test
++  fun testBodylessHeadMetadata() = runSuspend {
++    val mockEngine = MockEngine { request ->
++      assertEquals(HttpMethod.Head, request.method)
++      assertEquals("identity", request.headers[AcceptEncoding])
++      respond("", OK, headersOf(ContentLength to listOf("30153"), ETag to listOf("ez-catalog")))
++    }
++    val manager = HttpManager(userAgent, null, httpClientEngineFactory = get(mockEngine))
++    val info = manager.head(downloadRequest)
++    assertNotNull(info)
++    assertEquals(30153L, info.contentLength)
++    assertEquals("ez-catalog", info.eTag)
++  }
++
+   @Test
+   fun testQueryString() = runSuspend {
+     val id = getRandomString()
+diff --git a/myzel/link/src/main/kotlin/de/needanapp/myzel/link/android/Rfcomm.kt b/myzel/link/src/main/kotlin/de/needanapp/myzel/link/android/Rfcomm.kt
+index d643686..221e2b3 100644
+--- a/myzel/link/src/main/kotlin/de/needanapp/myzel/link/android/Rfcomm.kt
++++ b/myzel/link/src/main/kotlin/de/needanapp/myzel/link/android/Rfcomm.kt
+@@ -19,10 +19,10 @@ import java.util.UUID
+  * Prototyp (myzel-link-prototype) hat eine andere, damit beide Uhr-Apps nebeneinander lauschen
+  * können.
+  */
+-val MYZEL_LINK_UUID: UUID = UUID.fromString("a95286dd-f392-4355-8332-3bff728a9244")
++val MYZEL_LINK_UUID: UUID = UUID.fromString("f1b3c356-c939-4f2d-986b-e6fc9eb0a312")
+ 
+ /** Name des Dienstes im SDP-Verzeichnis, nur zur Anzeige. */
+-const val MYZEL_LINK_NAME = "Myzel Link"
++const val MYZEL_LINK_NAME = "EZ Apps Store Link"
+ 
+ /** Die Rechte, die Myzel Link zur Laufzeit braucht. */
+ val linkPermissions: Array<String> = if (SDK_INT >= 31) arrayOf(BLUETOOTH_CONNECT) else emptyArray()
+diff --git a/myzel/wear/build.gradle.kts b/myzel/wear/build.gradle.kts
+index a688ef0..1f8ab11 100644
+--- a/myzel/wear/build.gradle.kts
++++ b/myzel/wear/build.gradle.kts
+@@ -34,7 +34,7 @@ android {
+   compileSdk = libs.versions.compileSdk.get().toInt()
+ 
+   defaultConfig {
+-    applicationId = "de.needanapp.myzel"
++    applicationId = "com.silvershadow.ezappsstore"
+     // Wear OS 3 (Galaxy Watch 4) und neuer
+     minSdk = 30
+     targetSdk = 37
+@@ -48,7 +48,7 @@ android {
+         }
+         it - wearVersionOffset
+       }
+-    versionName = myzelVersion.getProperty("versionName")
++    versionName = myzelVersion.getProperty("versionName") + "-ez1"
+   }
+ 
+   signingConfigs {
+diff --git a/myzel/wear/src/main/res/values-de/strings.xml b/myzel/wear/src/main/res/values-de/strings.xml
+index cdec7e8..8305502 100644
+--- a/myzel/wear/src/main/res/values-de/strings.xml
++++ b/myzel/wear/src/main/res/values-de/strings.xml
+@@ -5,10 +5,10 @@
+     <string name="status_last_phone">Zuletzt verbunden: %1$s, %2$s</string>
+     <string name="status_starting">Startet …</string>
+     <string name="status_paused">Pausiert</string>
+-    <string name="status_no_key">Noch nicht eingerichtet. Richte die Uhr in Myzel auf dem Handy ein.</string>
++    <string name="status_no_key">Noch nicht eingerichtet. Richte die Uhr in EZ Apps Store auf dem Handy ein.</string>
+     <string name="status_bluetooth_off">Bluetooth ist aus</string>
+     <string name="status_no_permission">Das Recht „Geräte in der Nähe“ fehlt</string>
+-    <string name="status_cannot_install">Installieren ist nicht erlaubt. Richte die Uhr in Myzel neu ein.</string>
++    <string name="status_cannot_install">Installieren ist nicht erlaubt. Richte die Uhr in EZ Apps Store neu ein.</string>
+     <string name="task_test">Verbindungstest</string>
+     <string name="task_receiving">Empfängt %1$s</string>
+     <string name="task_installing">Installiert %1$s …</string>
+@@ -35,7 +35,7 @@
+     <string name="event_uninstalled">%1$s entfernt</string>
+     <string name="event_uninstall_failed">%1$s: Entfernen fehlgeschlagen</string>
+     <string name="event_key">Schlüssel vom Handy übernommen</string>
+-    <string name="event_updated">Myzel Wear aktualisiert</string>
++    <string name="event_updated">EZ Apps Store aktualisiert</string>
+     <string name="event_error">Fehler: %1$s</string>
+     <string name="event_bluetooth_off">Bluetooth ist aus</string>
+     <string name="event_idle">Pausiert nach %1$d Minuten ohne Handy</string>
+diff --git a/myzel/wear/src/main/res/values/strings.xml b/myzel/wear/src/main/res/values/strings.xml
+index 16038f2..f321b5a 100644
+--- a/myzel/wear/src/main/res/values/strings.xml
++++ b/myzel/wear/src/main/res/values/strings.xml
+@@ -1,16 +1,16 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name" translatable="false">Myzel</string>
++    <string name="app_name" translatable="false">EZ Apps Store</string>
+ 
+     <string name="status_connected">Connected to %1$s</string>
+     <string name="status_listening">Reachable for your phone</string>
+     <string name="status_last_phone">Last connected: %1$s, %2$s</string>
+     <string name="status_starting">Starting …</string>
+     <string name="status_paused">Paused</string>
+-    <string name="status_no_key">Not set up yet. Set up the watch in Myzel on your phone.</string>
++    <string name="status_no_key">Not set up yet. Set up the watch in EZ Apps Store on your phone.</string>
+     <string name="status_bluetooth_off">Bluetooth is off</string>
+     <string name="status_no_permission">The permission “Nearby devices” is missing</string>
+-    <string name="status_cannot_install">Installing apps is not allowed. Set up the watch again in Myzel.</string>
++    <string name="status_cannot_install">Installing apps is not allowed. Set up the watch again in EZ Apps Store.</string>
+     <string name="task_test">Connection test</string>
+     <string name="task_receiving">Receiving %1$s</string>
+     <string name="task_installing">Installing %1$s …</string>
+@@ -37,7 +37,7 @@
+     <string name="event_uninstalled">%1$s removed</string>
+     <string name="event_uninstall_failed">%1$s: removal failed</string>
+     <string name="event_key">Key from the phone received</string>
+-    <string name="event_updated">Myzel Wear updated</string>
++    <string name="event_updated">EZ Apps Store updated</string>
+     <string name="event_error">Error: %1$s</string>
+     <string name="event_bluetooth_off">Bluetooth is off</string>
+     <string name="event_idle">Paused after %1$d minutes without phone</string>

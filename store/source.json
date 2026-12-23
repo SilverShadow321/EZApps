@@ -1,0 +1,11 @@
+{
+  "upstream": "https://github.com/needanapp-de/myzel.git",
+  "commit": "6cd25eddb242024ad428679bea6c0553a4c08f26",
+  "designCommit": "27ab1224214dcfc0d58b6eff47b76539bfeb14e4",
+  "version": "0.24.3-ez1",
+  "package": "com.silvershadow.ezappsstore",
+  "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
+  "versionCode": 1048,
+  "wearVersionCode": 48,
+  "minSdk": 31
+}

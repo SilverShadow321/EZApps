@@ -1,0 +1,160 @@
+"""Build the pinned EZ-only Myzel edition; all signing material stays private."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+PRIVATE = ROOT / ".private"
+WORK = PRIVATE / "myzel-upstream"
+CONFIG = json.loads((ROOT / "store/source.json").read_text(encoding="utf-8"))
+
+
+def run(args, cwd=None, **kwargs):
+    result = subprocess.run([str(x) for x in args], cwd=cwd, check=False, **kwargs)
+    if result.returncode:
+        raise RuntimeError(f"{Path(str(args[0])).name} failed ({result.returncode}); see private build log")
+    return result
+
+
+def output(args, cwd=None):
+    return run(args, cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.decode().strip()
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def prepare():
+    PRIVATE.mkdir(exist_ok=True)
+    os.environ["GIT_LFS_SKIP_SMUDGE"] = "1"
+    if not WORK.exists():
+        run(["git", "clone", "--no-checkout", CONFIG["upstream"], WORK])
+        run(["git", "checkout", CONFIG["commit"]], WORK)
+    if output(["git", "rev-parse", "HEAD"], WORK) != CONFIG["commit"]:
+        raise RuntimeError("Unexpected Myzel revision; use the pinned source")
+    run(["git", "submodule", "update", "--init", "--depth", "1"], WORK)
+    design = WORK / "myzel/needanapp-design"
+    if output(["git", "rev-parse", "HEAD"], design) != CONFIG["designCommit"]:
+        raise RuntimeError("Unexpected design revision")
+    patch = ROOT / "store/myzel-ez.patch"
+    applied = subprocess.run(["git", "apply", "--reverse", "--check", str(patch)], cwd=WORK, capture_output=True)
+    if applied.returncode:
+        run(["git", "apply", "--check", patch], WORK)
+        run(["git", "apply", patch], WORK)
+    actual = output(["git", "diff", "--binary", "--no-ext-diff"], WORK)
+    if actual.replace("\r\n", "\n") != patch.read_text(encoding="utf-8").strip():
+        raise RuntimeError("Unexpected tracked source changes in build checkout")
+    certificate = ET.parse(ROOT / "public/repo/index.xml").getroot().find("repo").attrib["pubkey"]
+    fingerprint = (ROOT / "repo-fingerprint.txt").read_text().strip()
+    if hashlib.sha256(bytes.fromhex(certificate)).hexdigest().upper() != fingerprint:
+        raise RuntimeError("Repository certificate differs from the published trust pin")
+    asset = WORK / "app/src/ez/assets"
+    asset.mkdir(parents=True, exist_ok=True)
+    (asset / "default_repos.json").write_text(json.dumps([{
+        "name": "EZ Apps", "address": "https://silvershadow321.github.io/EZApps/repo",
+        "description": "EZ apps for Android phones, car head units and Wear OS watches.",
+        "certificate": certificate, "enabled": True,
+    }], indent=2) + "\n", encoding="utf-8")
+    (asset / "needanapp_repos.json").write_text("[]\n", encoding="utf-8")
+
+
+def signing(java):
+    directory = PRIVATE / "store-signing"
+    directory.mkdir(exist_ok=True)
+    properties = directory / "keystore.properties"
+    key = directory / "release.p12"
+    if properties.exists() and key.exists():
+        return directory
+    if properties.exists() or key.exists() or (ROOT / "public/installers/store.json").exists():
+        raise RuntimeError("Restore the existing store signing files; do not replace an established identity")
+    password = secrets.token_urlsafe(40)
+    environment = os.environ.copy()
+    environment["EZ_STORE_KEY_PASSWORD"] = password
+    run([java / "bin/keytool", "-genkeypair", "-keystore", key, "-storetype", "PKCS12",
+         "-storepass:env", "EZ_STORE_KEY_PASSWORD", "-keypass:env", "EZ_STORE_KEY_PASSWORD",
+         "-alias", "ez-apps-store", "-keyalg", "RSA", "-keysize", "3072", "-validity", "10000",
+         "-dname", "CN=EZ Apps Store, O=Silver Shadow"], env=environment,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    properties.write_text(f"storeFile=release.p12\nkeyAlias=ez-apps-store\nstorePassword={password}\nkeyPassword={password}\n", encoding="utf-8")
+    return directory
+
+
+def export_source(destination):
+    # Track inputs explicitly; never include build caches, local properties or signing files.
+    files = output(["git", "ls-files"], WORK).splitlines()
+    design = WORK / "myzel/needanapp-design"
+    files = [f for f in files if f != "myzel/needanapp-design"]
+    files += ["myzel/needanapp-design/" + f for f in output(["git", "ls-files"], design).splitlines()]
+    files += ["app/src/ez/assets/default_repos.json", "app/src/ez/assets/needanapp_repos.json"]
+    with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for relative in sorted(set(files)):
+            path = WORK / relative
+            if path.is_symlink():
+                # Preserve upstream locale-directory links as links, not missing files.
+                info = zipfile.ZipInfo("upstream/" + relative, (2026, 12, 23, 0, 0, 0))
+                info.create_system = 3
+                info.external_attr = 0o120777 << 16
+                repository = design if relative.startswith("myzel/needanapp-design/") else WORK
+                tracked = relative.removeprefix("myzel/needanapp-design/") if repository == design else relative
+                target = output(["git", "show", "HEAD:" + tracked], repository)
+                if Path(target).is_absolute() or ".." in Path(target).parts:
+                    raise RuntimeError("Unexpected upstream source link target")
+                archive.writestr(info, target)
+                continue
+            if not path.is_file():
+                raise RuntimeError(f"Missing tracked source: {relative}")
+            info = zipfile.ZipInfo("upstream/" + relative, (2026, 12, 23, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = (0o100755 if relative == "gradlew" else 0o100644) << 16
+            archive.writestr(info, path.read_bytes())
+        for relative in ["store/README.md", "store/source.json", "store/myzel-ez.patch", "scripts/build_store.py", "repo-fingerprint.txt"]:
+            archive.write(ROOT / relative, relative)
+
+
+def main():
+    prepare()
+    if "--prepare-only" in sys.argv:
+        print("Prepared pinned EZ-only source and repository certificate")
+        return
+    java = Path(os.environ["JAVA_HOME"])
+    directory = signing(java)
+    gradle = os.environ.get("EZ_STORE_GRADLE", "gradlew.bat" if os.name == "nt" else "./gradlew")
+    platform_args = []
+    if os.name == "nt" and any(c.isspace() for c in str(Path.home())):
+        # KSP rejects spaces even in upstream's Room-schema link directory.
+        # Use the existing short alias of the same home, without moving user data.
+        import ctypes
+        buffer = ctypes.create_unicode_buffer(32768)
+        if not ctypes.windll.kernel32.GetShortPathNameW(str(Path.home()), buffer, len(buffer)):
+            raise RuntimeError("A space-free Java user.home alias is needed by KSP")
+        if any(c.isspace() for c in buffer.value):
+            raise RuntimeError("KSP needs a space-free home alias on this Windows installation")
+        platform_args.append("-Duser.home=" + buffer.value)
+    log = PRIVATE / "store-build.log"
+    tasks = [":libs:download:jvmTest", "--tests", "org.fdroid.download.HttpManagerTest",
+             ":app:assembleBasicDefaultRelease"]
+    with log.open("w", encoding="utf-8") as stream:
+        run([gradle, *tasks, "--console=plain", "--max-workers=4",
+             "-Pneedanapp.signingDir=" + str(directory), *platform_args], WORK, stdout=stream, stderr=subprocess.STDOUT)
+    destination = PRIVATE / "store-delivery"
+    destination.mkdir(exist_ok=True)
+    phone = WORK / "app/build/outputs/apk/basicDefault/release/app-basic-default-release.apk"
+    wear = WORK / "myzel/wear/build/outputs/apk/release/myzel-wear-release.apk"
+    for source, name in [(phone, "EZAppsStore-" + CONFIG["version"] + ".apk"),
+                         (wear, "EZAppsStore-Wear-" + CONFIG["version"] + ".apk")]:
+        if not source.is_file():
+            raise RuntimeError("Missing expected release output")
+        shutil.copy2(source, destination / name)
+    export_source(destination / ("EZAppsStore-" + CONFIG["version"] + "-source.zip"))
+    print("Built store and companion; outputs require emulator and signature verification before publication")
+
+
+if __name__ == "__main__":
+    main()

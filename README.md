@@ -6,7 +6,9 @@ Public Android app catalog for phone, standalone car head unit and Wear OS watch
 - Myzel/F-Droid repository: https://silvershadow321.github.io/EZApps/repo
 - The website's **Copy repository link** button includes the signing fingerprint.
 
-Install [Myzel](https://apps.needanapp.de/de.needanapp.myzel/) and add the catalog under Repositories. Myzel requires Android 12+. Watch setup uses wireless debugging once, followed by Bluetooth transfer through its phone companion. Watch faces require Wear OS 5+; physical OnePlus installation through Myzel has not yet been verified.
+Install **EZ Apps Store** from the website. It is a customized Myzel edition for Android 12+ that starts with only the pinned EZ Apps catalog and includes its signed watch companion. It installs alongside upstream Myzel. No repository setup is needed. Watch setup uses wireless debugging once, followed by Bluetooth transfer through its phone companion. Watch faces require Wear OS 5+; physical OnePlus installation through this edition has not yet been verified.
+
+Existing Myzel/F-Droid users can still add the repository using the website's optional repository link. A link can add a repository but cannot remove the client's other defaults. The custom edition and complete corresponding GPL source are hosted separately under `public/installers/` and `public/sources/`; the ten app APKs and their signatures remain unchanged. See [store/README.md](store/README.md) for source provenance and build instructions.
 
 This catalog hosts original signed release APKs. App source repositories remain private except for explicitly published corresponding source such as GPL DevSwitch Wear. Existing Firebase delivery continues separately. Device-specific validation limits remain documented.
 
