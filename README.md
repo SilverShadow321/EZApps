@@ -6,15 +6,30 @@ Public Android app catalog for phone, standalone car head unit and Wear OS watch
 - Myzel/F-Droid repository: https://silvershadow321.github.io/EZApps/repo
 - The website's **Copy repository link** button includes the signing fingerprint.
 
-Install **EZ Apps Store** from the website. It is a customized Myzel edition for Android 12+ that starts with only the pinned EZ Apps catalog and includes its signed watch companion. It installs alongside upstream Myzel. No repository setup is needed. Watch setup uses wireless debugging once, followed by Bluetooth transfer through its phone companion. Watch faces require Wear OS 5+; physical OnePlus installation through this edition has not yet been verified.
+Install **EZ Apps Store** from the website. It is a customized Myzel edition for Android 12+ that starts with only the pinned EZ Apps catalog and includes **EZ Wear Store**, a standalone Wear OS 3+ client. It installs alongside upstream Myzel. No repository setup is needed. Watch setup uses wireless debugging once to install the watch store and allow app installation; later watch downloads and system-confirmed installs can run directly on the watch. Optional Bluetooth transfer through the phone remains available. Watch faces require Wear OS 5+; physical OnePlus installation through this edition has not yet been verified.
 
 Existing Myzel/F-Droid users can still add the repository using the website's optional repository link. A link can add a repository but cannot remove the client's other defaults. The custom edition and complete corresponding GPL source are hosted separately under `public/installers/` and `public/sources/`; the ten app APKs and their signatures remain unchanged. See [store/README.md](store/README.md) for source provenance and build instructions.
+
+The watch store's release checks, review grades and physical-device limitations are recorded in [store/AUDIT.md](store/AUDIT.md).
 
 This catalog hosts original signed release APKs. App source repositories remain private except for explicitly published corresponding source such as GPL DevSwitch Wear. Existing Firebase delivery continues separately. Device-specific validation limits remain documented.
 
 ## Maintainer workflow
 
 The source of public app descriptions, APK filenames and signing pins is `catalog.json`. Build tools copy only these allowlisted releases from sibling project `artifacts/` directories. Verified APK hashes and package IDs are pinned on first enrollment.
+
+### One catalog, three consumers
+
+Keep the editable `catalog.json` in this PC checkout. Publish its generated outputs to GitHub Pages, not a server on the PC. The website reads `public/catalog.json`; EZ Apps Store and EZ Wear Store read the corresponding signed F-Droid repository under `public/repo/`. Both outputs are generated together from the same allowlist, never hand-maintained independently. The PC can be off while people browse or install.
+
+Routine maintenance is part of the Codex release workflow, not a separate task for the owner:
+
+- Existing app: complete its verified release/Firebase workflow, then invoke `scripts/Publish-App.ps1 -Project PROJECT -Apk FULL_APK_PATH`. This updates all three consumers with one publication; no store rebuild is required.
+- New app: review and add one `catalog.json` record with platform, package, original signing certificate, release artifact, license, description and setup. Supply a reviewed icon through `icon_for` in `build_catalog.py` when needed. Run the same catalog build and verification before committing/pushing. GPL apps must include matching authorized source.
+- New watch apps must declare `android.hardware.type.watch` in their APK. The build checks this against platform `Watch`; EZ Wear Store discovers them automatically on refresh. It checks OS/CPU compatibility before installation. Unknown icons have a text fallback.
+- The site fetches on page load. The watch store loads its verified cache/bundled catalog immediately and checks online on startup (and on resume when older than five minutes), with manual Refresh. The phone client retains its upstream repository refresh controls. Offline browsing uses cached data; downloads still require connectivity.
+
+Do not edit `public/catalog.json` or signed indexes by hand. Additions/removals and first enrollment remain deliberate reviewed publications, not automatic discovery of arbitrary files. Store installer updates use `scripts/build_store.py`, emulator checks and `scripts/prepare_store_delivery.py`; they do not belong among the catalog's regular app APKs.
 
 Dependencies in WSL Ubuntu: `fdroidserver aapt apksigner default-jre-headless python3-qrcode python3-cairosvg` (fdroidserver supplies YAML/Pillow dependencies).
 

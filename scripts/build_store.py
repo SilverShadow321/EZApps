@@ -31,6 +31,18 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def source_inputs_digest():
+    files = [ROOT / name for name in ["store/source.json", "store/README.md", "store/myzel-ez.patch",
+                                      "scripts/build_store.py", "repo-fingerprint.txt",
+                                      "public/repo/entry.jar", "public/repo/index-v2.json", "public/catalog.json"]]
+    files += [path for path in (ROOT / "store/wear").rglob("*") if path.is_file()]
+    digest = hashlib.sha256()
+    for path in sorted(files):
+        digest.update(path.relative_to(ROOT).as_posix().encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
 def prepare():
     PRIVATE.mkdir(exist_ok=True)
     os.environ["GIT_LFS_SKIP_SMUDGE"] = "1"
@@ -63,6 +75,28 @@ def prepare():
         "certificate": certificate, "enabled": True,
     }], indent=2) + "\n", encoding="utf-8")
     (asset / "needanapp_repos.json").write_text("[]\n", encoding="utf-8")
+    # Standalone watch additions are maintained in this public overlay, not a private fork.
+    for source in (ROOT / "store/wear").rglob("*"):
+        if source.is_file():
+            target = WORK / "myzel/wear" / source.relative_to(ROOT / "store/wear")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+    assets = WORK / "myzel/wear/src/main/assets"
+    fixtures = WORK / "myzel/wear/src/test/resources/catalog"
+    for directory in [assets / "catalog", fixtures]:
+        directory.mkdir(parents=True, exist_ok=True)
+        for name in ["entry.jar", "index-v2.json"]:
+            shutil.copy2(ROOT / "public/repo" / name, directory / name)
+    catalog = json.loads((ROOT / "public/catalog.json").read_text(encoding="utf-8"))
+    (fixtures / "expected-watch-packages.txt").write_text("\n".join(sorted(
+        app["package"] for app in catalog["apps"] if app["platform"] == "Watch"
+    )) + "\n", encoding="utf-8")
+    for app in catalog["apps"]:
+        if app["platform"] != "Watch":
+            continue
+        icon = assets / "watch-icons" / (app["package"] + ".png")
+        icon.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / "public" / app["icon"], icon)
 
 
 def signing(java):
@@ -93,6 +127,10 @@ def export_source(destination):
     files = [f for f in files if f != "myzel/needanapp-design"]
     files += ["myzel/needanapp-design/" + f for f in output(["git", "ls-files"], design).splitlines()]
     files += ["app/src/ez/assets/default_repos.json", "app/src/ez/assets/needanapp_repos.json"]
+    files += ["myzel/wear/" + path.relative_to(ROOT / "store/wear").as_posix()
+              for path in (ROOT / "store/wear").rglob("*") if path.is_file()]
+    for directory in [WORK / "myzel/wear/src/main/assets", WORK / "myzel/wear/src/test/resources"]:
+        files += [path.relative_to(WORK).as_posix() for path in directory.rglob("*") if path.is_file()]
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for relative in sorted(set(files)):
             path = WORK / relative
@@ -116,6 +154,9 @@ def export_source(destination):
             archive.writestr(info, path.read_bytes())
         for relative in ["store/README.md", "store/source.json", "store/myzel-ez.patch", "scripts/build_store.py", "repo-fingerprint.txt"]:
             archive.write(ROOT / relative, relative)
+        for path in (ROOT / "store/wear").rglob("*"):
+            if path.is_file():
+                archive.write(path, path.relative_to(ROOT).as_posix())
 
 
 def main():
@@ -124,8 +165,9 @@ def main():
         print("Prepared pinned EZ-only source and repository certificate")
         return
     java = Path(os.environ["JAVA_HOME"])
+    inputs_before_build = source_inputs_digest()
     directory = signing(java)
-    gradle = os.environ.get("EZ_STORE_GRADLE", "gradlew.bat" if os.name == "nt" else "./gradlew")
+    gradle = os.environ.get("EZ_STORE_GRADLE", str(WORK / "gradlew.bat") if os.name == "nt" else "./gradlew")
     platform_args = []
     if os.name == "nt" and any(c.isspace() for c in str(Path.home())):
         # KSP rejects spaces even in upstream's Room-schema link directory.
@@ -139,16 +181,30 @@ def main():
         platform_args.append("-Duser.home=" + buffer.value)
     log = PRIVATE / "store-build.log"
     tasks = [":libs:download:jvmTest", "--tests", "org.fdroid.download.HttpManagerTest",
-             ":app:assembleBasicDefaultRelease"]
+             ":myzel-wear:testDebugUnitTest", ":app:assembleBasicDefaultRelease"]
+    if "--check-wear" in sys.argv:
+        tasks = [":myzel-wear:testDebugUnitTest", ":myzel-wear:assembleRelease"]
     with log.open("w", encoding="utf-8") as stream:
         run([gradle, *tasks, "--console=plain", "--max-workers=4",
              "-Pneedanapp.signingDir=" + str(directory), *platform_args], WORK, stdout=stream, stderr=subprocess.STDOUT)
+    if "--check-wear" in sys.argv:
+        print("Watch unit tests and release build passed; no delivery was staged")
+        return
+    if source_inputs_digest() != inputs_before_build:
+        raise RuntimeError("Build inputs changed during compilation; rebuild before delivery")
+    if output(["git", "diff", "--binary", "--no-ext-diff"], WORK).replace("\r\n", "\n") != (ROOT / "store/myzel-ez.patch").read_text(encoding="utf-8").strip():
+        raise RuntimeError("Tracked build source changed during compilation; rebuild before delivery")
+    for source in (ROOT / "store/wear").rglob("*"):
+        if source.is_file():
+            compiled = WORK / "myzel/wear" / source.relative_to(ROOT / "store/wear")
+            if source.read_bytes() != compiled.read_bytes():
+                raise RuntimeError("Watch source changed during the build; rebuild before staging a delivery")
     destination = PRIVATE / "store-delivery"
     destination.mkdir(exist_ok=True)
     phone = WORK / "app/build/outputs/apk/basicDefault/release/app-basic-default-release.apk"
     wear = WORK / "myzel/wear/build/outputs/apk/release/myzel-wear-release.apk"
     for source, name in [(phone, "EZAppsStore-" + CONFIG["version"] + ".apk"),
-                         (wear, "EZAppsStore-Wear-" + CONFIG["version"] + ".apk")]:
+                         (wear, "EZWearStore-" + CONFIG["wearVersion"] + ".apk")]:
         if not source.is_file():
             raise RuntimeError("Missing expected release output")
         shutil.copy2(source, destination / name)

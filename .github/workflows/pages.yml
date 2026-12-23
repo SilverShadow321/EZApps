@@ -21,6 +21,7 @@ jobs:
       - name: Verify signed repository and public files
         run: |
           python3 scripts/test_privacy.py
+          python3 scripts/test_catalog_workflow.py
           python3 scripts/verify_public.py
           python3 scripts/check_public_identity.py
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa

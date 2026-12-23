@@ -1,0 +1,235 @@
+"""Exercise the release watch store on an existing emulator; never touches a physical watch."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = "com.silvershadow.ezappsstore"
+MONITOR = "com.silvershadow.ezwatchmonitor"
+ACTIVITY = PACKAGE + "/de.needanapp.myzel.wear.MainActivity"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--serial", required=True)
+    parser.add_argument("--apk", required=True, type=Path)
+    parser.add_argument("--adb", default="adb")
+    args = parser.parse_args()
+    catalog = json.loads((ROOT / "public/catalog.json").read_text(encoding="utf-8"))
+    watch_count = len([app for app in catalog["apps"] if app["platform"] == "Watch"])
+    count_label = f"{watch_count} watch apps"
+    assert args.serial.startswith("emulator-"), "Physical-device testing is not authorized by this script"
+    output = ROOT / ".private/wear-store-tests"
+    output.mkdir(exist_ok=True)
+    (output / "tests.json").unlink(missing_ok=True)
+
+    def adb(*command, check=True):
+        return subprocess.run([args.adb, "-s", args.serial, *map(str, command)], capture_output=True, check=check, timeout=45)
+
+    def shell(*command, check=True):
+        return adb("shell", *command, check=check).stdout.decode(errors="replace")
+
+    def tree(name="screen"):
+        result = shell("uiautomator", "dump", "/sdcard/ez-wear-store.xml", check=False)
+        if "dumped" not in result:
+            return ET.Element("hierarchy")
+        xml = adb("exec-out", "cat", "/sdcard/ez-wear-store.xml").stdout
+        (output / (name + ".xml")).write_bytes(xml)
+        return ET.fromstring(xml)
+
+    def texts(root):
+        return "\n".join(n.get("text", "") + " " + n.get("content-desc", "") for n in root.iter())
+
+    size = shell("wm", "size")
+    width, height = map(int, re.findall(r"(\d+)x(\d+)", size)[-1])
+
+    def scroll(down=True):
+        start, end = ((0.78, 0.28) if down else (0.28, 0.78))
+        shell("input", "swipe", str(width // 2), str(int(height * start)), str(width // 2), str(int(height * end)), "350")
+
+    def tap(label, exact=False, seek=True):
+        for attempt in range(14 if seek else 1):
+            root = tree()
+            parents = {c: p for p in root.iter() for c in p}
+            for node in root.iter():
+                values = [node.get("text", ""), node.get("content-desc", "")]
+                if not any(value == label if exact else label in value for value in values):
+                    continue
+                target = node
+                while target.get("clickable") != "true" and target in parents:
+                    target = parents[target]
+                if target.get("clickable") != "true" or target.get("enabled") != "true":
+                    continue
+                coords = list(map(int, re.findall(r"\d+", target.get("bounds", ""))))
+                if len(coords) == 4:
+                    x, y = (coords[0] + coords[2]) // 2, (coords[1] + coords[3]) // 2
+                    if 0.12 * height < y < 0.88 * height:
+                        shell("input", "tap", x, y)
+                        return True
+            if seek:
+                scroll(attempt < 7)
+        return False
+
+    def wait_text(value, seconds=45):
+        deadline = time.monotonic() + seconds
+        while time.monotonic() < deadline:
+            if value in texts(tree()):
+                return True
+            time.sleep(0.5)
+        return False
+
+    def see(value):
+        for _ in range(9):
+            if value in texts(tree()):
+                return True
+            scroll()
+        return False
+
+    def launch():
+        shell("am", "start", "-W", "-f", "0x10008000", "-n", ACTIVITY)
+        time.sleep(1)
+
+    def screenshot(name):
+        (output / (name + ".png")).write_bytes(adb("exec-out", "screencap", "-p").stdout)
+
+    original_timeout = shell("settings", "get", "system", "screen_off_timeout").strip()
+    original_airplane = shell("settings", "get", "global", "airplane_mode_on").strip()
+    backup = None
+    monitor_removed = False
+    results = []
+    try:
+        shell("settings", "put", "system", "screen_off_timeout", "600000")
+        shell("input", "keyevent", "KEYCODE_WAKEUP")
+        shell("wm", "dismiss-keyguard")
+        assert "Success" in adb("install", "-r", args.apk).stdout.decode()
+        adb("logcat", "-c")
+        launch()
+        assert wait_text(count_label), "Watch-only catalog did not load"
+        assert wait_text("Checked", 60), "Live signed catalog refresh did not complete"
+        screenshot("home")
+        results.append(f"exactly {watch_count} watch apps; signed live catalog refreshed")
+        assert tap("EZ Watch Face 1"), "Face 1 card missing"
+        assert see("After installing"), "Face setup guidance missing"
+        screenshot("face-detail")
+        shell("input", "keyevent", "KEYCODE_BACK")
+        assert tap("Settings", exact=True)
+        screenshot("settings")
+        assert tap("Back to apps", exact=True)
+        results.append("round-screen app details, face guidance, scrollable settings and navigation")
+
+        # Offline refresh must retain the verified catalog rather than replacing it with an empty list.
+        shell("cmd", "connectivity", "airplane-mode", "enable")
+        assert tap("Refresh", exact=True)
+        launch()
+        assert wait_text("Could not refresh", 65), "Offline error did not finish correctly"
+        launch()
+        assert wait_text(count_label), "Cached apps disappeared offline"
+        screenshot("offline")
+        results.append("offline refresh retains four apps and reports failure")
+        shell("cmd", "connectivity", "airplane-mode", "disable")
+        time.sleep(3)
+        assert tap("Refresh", exact=True)
+        launch()
+        assert wait_text("Checked", 60)
+
+        # Match the upstream one-time permission grant, explicitly restricted to this emulator.
+        shell("appops", "set", PACKAGE, "REQUEST_INSTALL_PACKAGES", "allow")
+        shell("pm", "grant", PACKAGE, "android.permission.POST_NOTIFICATIONS", check=False)
+        shell("am", "force-stop", PACKAGE)
+        launch()
+        assert wait_text(count_label)
+        results.append("cold restart retains catalog and refreshed permission state")
+
+        existing = shell("pm", "path", MONITOR, check=False).strip()
+        if existing.startswith("package:"):
+            backup = output / "monitor-before-test.apk"
+            adb("pull", existing.split("package:", 1)[1], backup)
+            assert "Success" in adb("uninstall", MONITOR).stdout.decode()
+            monitor_removed = True
+        shell("am", "force-stop", PACKAGE)
+        launch()
+        assert tap("EZ Watch Monitor"), "Monitor card missing"
+        shell("appops", "set", PACKAGE, "REQUEST_INSTALL_PACKAGES", "deny")
+        shell("am", "force-stop", PACKAGE)
+        launch()
+        assert tap("EZ Watch Monitor")
+        assert see("Allow installs"), "Missing install-permission action"
+        screenshot("permission-required")
+        shell("appops", "set", PACKAGE, "REQUEST_INSTALL_PACKAGES", "allow")
+        shell("am", "force-stop", PACKAGE)
+        launch()
+        assert tap("EZ Watch Monitor")
+        assert tap("Install", exact=True)
+        deadline = time.monotonic() + 100
+        pending = False
+        while time.monotonic() < deadline:
+            root = tree("pending-confirmation")
+            if "packageinstaller" in ET.tostring(root, encoding="unicode"):
+                pending = True
+                break
+            time.sleep(0.5)
+        assert pending, "First download did not reach system confirmation"
+        # Simulate process reclamation, not force-stop (which intentionally revokes PendingIntents).
+        shell("input", "keyevent", "KEYCODE_HOME")
+        time.sleep(1)
+        shell("am", "kill", PACKAGE)
+        time.sleep(1)
+        assert not shell("pidof", PACKAGE, check=False).strip(), "Store was not eligible for background process reclamation"
+        launch()
+        assert wait_text("Confirm installation"), "Pending session did not survive process recreation"
+        screenshot("recovered-installation")
+        assert tap("Cancel", exact=True), "Recovered session cannot be cancelled"
+        assert wait_text("Installation cancelled"), "Cancel did not clear pending installation"
+        assert not shell("pm", "path", MONITOR, check=False).strip().startswith("package:"), "Cancelled app was installed"
+        results.append("install-permission denial is actionable; pending confirmation survives process death and cancels cleanly")
+        launch()
+        assert tap("EZ Watch Monitor")
+        assert tap("Install", exact=True), "Install action missing"
+        deadline = time.monotonic() + 100
+        installed = False
+        while time.monotonic() < deadline:
+            if shell("pm", "path", MONITOR, check=False).strip().startswith("package:"):
+                installed = True
+                break
+            root = tree("install-progress")
+            if "com.google.android.packageinstaller" in ET.tostring(root, encoding="unicode") or "com.android.packageinstaller" in ET.tostring(root, encoding="unicode"):
+                if not tap("Install", exact=True, seek=False):
+                    scroll()
+            elif "Confirm install" in texts(root):
+                tap("Confirm install", exact=True, seek=False)
+            time.sleep(0.5)
+        assert installed, "Direct download/system installation did not finish; inspect private artifacts"
+        owner = shell("pm", "list", "packages", "-i", MONITOR)
+        assert "installer=" + PACKAGE in owner, owner
+        launch()
+        assert wait_text("installed", 15) or wait_text("Installed", 15)
+        screenshot("installed")
+        results.append("direct HTTPS APK download, package/hash/signer validation, system confirmation and installer attribution")
+        services = shell("dumpsys", "activity", "services", PACKAGE)
+        assert "StoreDownloadService" not in services, "Download service leaked after completion"
+        power = shell("dumpsys", "power")
+        active_locks = re.search(r"Wake Locks:.*?(?=Suspend Blockers:)", power, re.S)
+        assert active_locks and "EZWearStore:download" not in active_locks.group(), "Download wake lock leaked"
+        results.append("download service stops and temporary wake lock is released")
+        log = adb("logcat", "-d", "-s", "AndroidRuntime:E").stdout
+        (output / "runtime.log").write_bytes(log)
+        assert b"FATAL EXCEPTION" not in log, "Runtime crash"
+        receipt = {"result": "passed", "apkSha256": hashlib.sha256(args.apk.read_bytes()).hexdigest(),
+                   "checks": results, "serial": args.serial, "physicalWatchTested": False}
+        (output / "tests.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        print("PASS: " + "; ".join(results))
+    finally:
+        if original_airplane != "1":
+            shell("cmd", "connectivity", "airplane-mode", "disable", check=False)
+        shell("settings", "put", "system", "screen_off_timeout", original_timeout, check=False)
+        if monitor_removed and backup and backup.is_file():
+            adb("install", "-r", backup, check=False)
+
+
+if __name__ == "__main__":
+    main()

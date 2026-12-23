@@ -67,7 +67,11 @@ const path = require('node:path');
   const store = await (await page.request.get(new URL('installers/store.json',base).href)).json();
   assert.equal(await page.locator('#download-store').getAttribute('href'),store.download);
   assert.equal(await page.locator('#store-source').getAttribute('href'),store.source);
-  for (const file of [{name:store.download,bytes:store.bytes},{name:store.source,bytes:store.sourceBytes}]) {
+  assert.equal(await page.locator('#download-wear-store').getAttribute('href'),store.wearDownload);
+  assert.equal(store.wearStandalone,true);
+  assert.deepEqual(await page.locator('main > section').evaluateAll(nodes=>nodes.map(n=>n.id||n.className)),
+    ['hero','installation-notes','install','apps']);
+  for (const file of [{name:store.download,bytes:store.bytes},{name:store.source,bytes:store.sourceBytes},{name:store.wearDownload,bytes:store.wearBytes}]) {
     const response=await page.request.head(new URL(file.name,base).href);
     assert.equal(response.status(),200,file.name);
     assert.equal(Number(response.headers()['content-length']),file.bytes,file.name);
@@ -81,10 +85,12 @@ const path = require('node:path');
   }
   for (const width of [360,390,768,1280]) {
     await page.setViewportSize({width,height:900});
+    await page.locator('#wear-setup').evaluate(node=>{node.open=true});
     const overflow = await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>`${e.tagName}.${e.className}: ${e.getBoundingClientRect().right}`));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Overflow at ${width}: ${overflow.join(', ')}`);
     await checkDeviceLabels();
     if(width===390) await page.screenshot({path:path.join(__dirname,'../.private/site-mobile.png'),fullPage:true});
+    await page.locator('#wear-setup').evaluate(node=>{node.open=false});
   }
   await page.emulateMedia({colorScheme:'dark'});
   await checkTheme();

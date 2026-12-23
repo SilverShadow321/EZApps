@@ -65,7 +65,7 @@ def main():
             assert_public_text(path.read_text(encoding="utf-8"), relative)
             assert not token_patterns.search(path.read_text(encoding="utf-8")), f"Credential-like content in {relative}"
         if path.suffix == ".zip":
-            if path.name == "EZAppsStore-0.24.3-ez1-source.zip":
+            if path.name.startswith("EZAppsStore-") and path.name.endswith("-source.zip"):
                 from verify_store import verify_source
                 verify_source(path)
                 continue

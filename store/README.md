@@ -10,11 +10,53 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Package: `com.silvershadow.ezappsstore`, version `0.24.3-ez1`. It installs beside
-regular Myzel. Phone/head unit requires Android 12+; the bundled companion requires
-Wear OS 3+. Set up the watch once from this edition's Watch page. Companion
-installation and later Bluetooth transfers follow the upstream Myzel workflow.
-Real OnePlus watch compatibility remains a device check.
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez2`. It installs beside
+regular Myzel. Phone/head unit requires Android 12+. The bundled watch app is now
+**EZ Wear Store 0.1.0**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
+It keeps the companion's package and signing identity, so existing installations
+can update without uninstalling or losing their phone pairing.
+
+EZ Wear Store browses the pinned signed EZ Apps catalog directly from the watch,
+filters it to watch apps and offers downloads, system-confirmed installs, installed
+version checks and updates. Initially it shows EZ Watch Face 1, EZ Watch Face 2,
+DevSwitch Wear and EZ Watch Monitor. Future published watch apps appear after
+refresh without hard-coding a new list into the APK. Installing a face never
+changes the selected watch face. Individual app permissions still need their
+documented setup; the store cannot grant DevSwitch's secure-settings permission.
+
+All three destinations share the root `catalog.json` maintainer workflow: one
+local reviewed app record/release generates the website catalog and the signed
+repository used by both stores. Runtime clients read GitHub Pages, not this PC.
+Publishing another app or APK does not require rebuilding either store. The watch
+checks the live catalog on startup and offers manual Refresh, retaining verified
+cached data offline. See the root README for enrollment and publication steps.
+
+## First watch installation
+
+Install the phone edition and use its Watch page once, or sideload the watch APK
+with Android's normal ADB installation tools. The phone setup installs EZ Wear Store
+and grants installation access. Some watches do not expose an on-watch
+"Allow unknown apps" settings page; in that case the one-time ADB app-op is:
+
+```
+adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow
+```
+
+After setup, open EZ Wear Store on the watch, refresh, select an app and tap Install
+or Update. Normal downloads do not require a PC or wireless debugging. Android may
+ask for confirmation. Phone-to-watch Bluetooth installation remains available
+under Settings -> Phone link. OnePlus-specific permission and installation behavior
+still needs physical-device testing; emulator results are not a OnePlus guarantee.
+
+## Integrity and recovery
+
+The store uses F-Droid's existing `EntryVerifier`, pinned to the established EZ
+repository certificate, then checks index and APK sizes/hashes and APK identity.
+It rejects older catalogs, incompatible APKs and downgrades. Offline refresh retains
+the last verified catalog and its actual last-check time. A signed bundled catalog
+is available on first launch, even offline. User-started downloads use a temporary
+foreground service; confirmation and installation results survive process recreation.
+No user data, installed-app inventory or analytics are uploaded by the store.
 
 The release includes the signed watch companion, so no additional repository is
 needed for watch setup. The companion uses the same package and signing identity
@@ -35,8 +77,10 @@ python scripts/build_store.py
 ```
 
 The script checks out the pinned upstream and design commits, applies
-`store/myzel-ez.patch`, generates the pinned repository asset, and builds the
-release phone APK with its signed companion after running the HTTP request tests.
+`store/myzel-ez.patch`, copies the public `store/wear` source overlay and generates
+the pinned catalog assets. It builds the release phone APK and watch APK after the
+HTTP request tests and watch catalog unit tests. `--check-wear` runs the watch tests
+and release build without staging a delivery.
 The initial build creates a separate
 local release key in `.private/store-signing/`; retain this folder privately for
 future compatible updates. No key or password is part of the source archive.
@@ -51,3 +95,7 @@ or supply your own signing files. Git LFS screenshot reference pointers are
 retained as upstream published them; they are not used in the release build.
 
 The public website provides the APK, corresponding source, license and hashes.
+The shared corresponding-source archive includes both editions, the complete
+watch overlay, bundled signed catalog and test fixtures. The watch APK is also
+published separately as `EZWearStore-0.1.0.apk`. Existing GPL source archives are
+retained when delivery APKs are replaced.

@@ -74,15 +74,30 @@ def verify_source(path):
                 assert not re.search(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|C:[/\\]Users[/\\]", text), item.filename
         check_repositories(json.loads(archive.read("upstream/app/src/ez/assets/default_repos.json")),
                            json.loads(archive.read("upstream/app/src/ez/assets/needanapp_repos.json")))
+        config = json.loads(archive.read("store/source.json"))
+        if config.get("wearVersion"):
+            for item in names:
+                if item.startswith("store/wear/") and not item.endswith("/"):
+                    compiled = "upstream/myzel/wear/" + item.removeprefix("store/wear/")
+                    assert compiled in names and archive.read(item) == archive.read(compiled), "Watch source overlay differs from compiled source"
+            assert "upstream/myzel/wear/src/main/assets/catalog/entry.jar" in names
+            assert "upstream/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/store/StoreScreen.kt" in names
 
 
 def main():
     metadata = json.loads((SITE / "installers/store.json").read_text(encoding="utf-8"))
     config = json.loads((ROOT / "store/source.json").read_text(encoding="utf-8"))
     assert metadata["signer"] == config["signer"], "Store signing identity changed"
+    for field in ["version", "versionCode", "wearVersionCode"]:
+        assert metadata[field] == config[field], "Published store version differs from release configuration"
+    if metadata.get("wearStandalone"):
+        assert metadata["wearVersion"] == config["wearVersion"]
     apk, source = SITE / metadata["download"], SITE / metadata["source"]
     assert digest(apk) == metadata["sha256"] and apk.stat().st_size == metadata["bytes"]
     assert digest(source) == metadata["sourceSha256"] and source.stat().st_size == metadata["sourceBytes"]
+    with zipfile.ZipFile(source) as archive:
+        for relative in ["store/source.json", "store/myzel-ez.patch"]:
+            assert archive.read(relative).decode("utf-8").replace("\r\n", "\n") == (ROOT / relative).read_text(encoding="utf-8"), "Corresponding source differs from release inputs"
     info = badging(apk)
     assert f"package: name='{PACKAGE}' versionCode='{metadata['versionCode']}' versionName='{metadata['version']}'" in info
     assert "sdkVersion:'31'" in info and "application-debuggable" not in info
@@ -100,6 +115,13 @@ def main():
         assert f"package: name='{PACKAGE}' versionCode='{metadata['wearVersionCode']}'" in wear_info
         assert "android.hardware.type.watch" in wear_info and "application-debuggable" not in wear_info
         assert signer(companion) == metadata["signer"], "Phone/companion signing mismatch"
+        if metadata.get("wearStandalone"):
+            published_wear = SITE / metadata["wearDownload"]
+            assert published_wear.read_bytes() == wear_bytes, "Standalone download differs from bundled watch app"
+            assert published_wear.stat().st_size == metadata["wearBytes"]
+            assert "application-label:'EZ Wear Store'" in wear_info and "sdkVersion:'30'" in wear_info
+            assert f"versionName='{metadata['wearVersion']}'" in wear_info
+            assert "android.permission.INTERNET" in wear_info
     verify_source(source)
     print("PASS: EZ-only store, pinned repository, release identity, signed embedded watch companion and corresponding GPL source")
 

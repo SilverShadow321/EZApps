@@ -15,7 +15,8 @@ def main():
     assert receipt["result"] == "passed" and receipt["apkSha256"] == digest(apk)
     assert receipt["sourceSha256"] == digest(source)
     assert receipt["repositories"] == ["https://silvershadow321.github.io/EZApps/repo"]
-    assert receipt["catalogPackages"] == 10 and receipt["coldRestartVerified"]
+    catalog = json.loads((SITE / "catalog.json").read_text(encoding="utf-8"))
+    assert receipt["catalogPackages"] == len(catalog["apps"]) and receipt["coldRestartVerified"]
     http = ET.parse(ROOT / ".private/myzel-upstream/libs/download/build/test-results/jvmTest/TEST-org.fdroid.download.HttpManagerTest.xml").getroot()
     assert http.get("failures") == "0" and http.get("errors") == "0"
     assert int(http.get("tests")) >= 15
@@ -27,7 +28,12 @@ def main():
     shutil.copy2(apk, installers / apk.name)
     shutil.copy2(source, SITE / "sources" / source.name)
     shutil.copy2(ROOT / ".private/myzel-upstream/LICENSE", installers / "COPYING.txt")
-    wear = delivery / ("EZAppsStore-Wear-" + config["version"] + ".apk")
+    wear = delivery / ("EZWearStore-" + config["wearVersion"] + ".apk")
+    wear_receipt = json.loads((ROOT / ".private/wear-store-tests/tests.json").read_text(encoding="utf-8"))
+    assert wear_receipt["result"] == "passed" and wear_receipt["apkSha256"] == digest(wear)
+    wear_tests = ET.parse(ROOT / ".private/myzel-upstream/myzel/wear/build/test-results/testDebugUnitTest/TEST-de.needanapp.myzel.wear.store.CatalogTest.xml").getroot()
+    assert wear_tests.get("failures") == "0" and wear_tests.get("errors") == "0" and wear_tests.get("skipped") == "0" and int(wear_tests.get("tests")) >= 13
+    shutil.copy2(wear, installers / wear.name)
     metadata = {
         "name": "EZ Apps Store", "version": config["version"], "package": config["package"],
         "versionCode": config["versionCode"], "minSdk": config["minSdk"],
@@ -35,6 +41,9 @@ def main():
         "signer": signer(apk), "source": "sources/" + source.name,
         "sourceSha256": digest(source), "sourceBytes": source.stat().st_size,
         "wearSha256": digest(wear), "wearVersionCode": config["wearVersionCode"],
+        "wearName": "EZ Wear Store", "wearVersion": config["wearVersion"], "wearMinSdk": 30,
+        "wearDownload": "installers/" + wear.name, "wearBytes": wear.stat().st_size,
+        "wearStandalone": True, "wearEmulatorTested": True, "wearPhysicalWatchTested": False,
         "upstream": config["upstream"], "upstreamCommit": config["commit"],
         "license": "GPL-3.0-or-later", "licenseFile": "installers/COPYING.txt",
     }

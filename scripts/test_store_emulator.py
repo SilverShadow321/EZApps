@@ -22,6 +22,7 @@ def main():
     config = json.loads((ROOT / "store/source.json").read_text(encoding="utf-8"))
     apk = OUTPUT / ("EZAppsStore-" + config["version"] + ".apk")
     source = OUTPUT / ("EZAppsStore-" + config["version"] + "-source.zip")
+    (OUTPUT / "emulator-tests.json").unlink(missing_ok=True)
 
     def adb(*command, check=True):
         return subprocess.run([args.adb, "-s", args.serial, *command], capture_output=True, check=check)
@@ -58,7 +59,7 @@ def main():
         assert [r[0] for r in repos] == ["https://silvershadow321.github.io/EZApps/repo"], repos
         assert enabled == [(1,)], enabled
         assert hashlib.sha256(bytes.fromhex(repos[0][1])).hexdigest().upper() == (ROOT / "repo-fingerprint.txt").read_text().strip()
-        expected = {a["package"] for a in json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["apps"]}
+        expected = {a["package"] for a in json.loads((ROOT / "public/catalog.json").read_text(encoding="utf-8"))["apps"]}
         assert packages == expected, f"Catalog packages differ: {packages ^ expected}"
         return packages
 
@@ -88,7 +89,7 @@ def main():
                "freshInstallVerified": not bool(existing.strip()), "serial": args.serial}
     (OUTPUT / "emulator-tests.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     launch()
-    print("PASS: release APK fresh install; exactly one pinned EZ Apps repository; all ten packages loaded; cold restart retained only that repository; no runtime crash")
+    print(f"PASS: release APK {'update' if existing.strip() else 'fresh install'}; exactly one pinned EZ Apps repository; all {len(packages)} packages loaded; cold restart retained only that repository; no runtime crash")
 
 
 if __name__ == "__main__":

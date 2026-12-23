@@ -1,0 +1,241 @@
+/* EZ Wear Store additions. Copyright 2026 Silver Shadow. GPL-3.0-or-later. */
+package de.needanapp.myzel.wear.store
+
+import android.Manifest
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import androidx.core.text.HtmlCompat
+import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
+import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
+import androidx.wear.compose.material3.AppScaffold
+import androidx.wear.compose.material3.CircularProgressIndicator
+import androidx.wear.compose.material3.FilledTonalButton
+import androidx.wear.compose.material3.ListHeader
+import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+import androidx.wear.compose.material3.lazy.transformedHeight
+import java.text.DateFormat
+import java.util.Date
+
+private val Blue = Color(0xFFA9CEFF)
+private val Dim = Color(0xFFB3BCCB)
+private val Green = Color(0xFF9ED5AC)
+private val Red = Color(0xFFFFB4AB)
+
+@Composable
+fun StoreScreen(onPhoneLink: () -> Unit) {
+  val context = LocalContext.current
+  val state by StoreModel.state.collectAsState()
+  var selected by rememberSaveable { mutableStateOf<String?>(null) }
+  var settings by rememberSaveable { mutableStateOf(false) }
+  var installAfterPermission by remember { mutableStateOf<WatchApp?>(null) }
+  val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+    installAfterPermission?.let { StoreModel.install(it) }; installAfterPermission = null
+  }
+  val app = state.apps.firstOrNull { it.packageName == selected }
+  val canInstall = remember(state.resumeToken) { context.packageManager.canRequestPackageInstalls() }
+  val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
+  val page = if (settings) "settings" else app?.packageName ?: "home"
+  BackHandler(settings || app != null) { settings = false; selected = null }
+
+  fun install(target: WatchApp) {
+    if (!context.packageManager.canRequestPackageInstalls()) { openInstallPermission(context); return }
+    if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+      installAfterPermission = target
+      notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    } else StoreModel.install(target)
+  }
+
+  AppScaffold {
+    key(page) {
+      val listState = rememberTransformingLazyColumnState()
+      val spec = rememberTransformationSpec()
+      ScreenScaffold(scrollState = listState) { padding ->
+        TransformingLazyColumn(
+          state = listState,
+          contentPadding = padding,
+          modifier = Modifier.fillMaxSize(),
+          horizontalAlignment = Alignment.CenterHorizontally,
+          verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+          item {
+            ListHeader(Modifier.transformedHeight(this, spec)) {
+              Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(if (settings) "Store settings" else app?.name ?: "EZ Wear Store", color = Blue, fontSize = 19.sp)
+                if (page == "home") Text("v$version · ${state.apps.size} watch apps", color = Dim, fontSize = 10.sp)
+              }
+            }
+          }
+          state.notice?.let { notice -> item {
+            StoreNote(notice, if (state.noticeIsError) Red else Green, Modifier.transformedHeight(this, spec))
+          } }
+          state.operation?.let { op -> item {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 22.dp).transformedHeight(this, spec),
+              horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+              if (op.phase != StorePhase.NEEDS_CONFIRMATION) CircularProgressIndicator(Modifier.size(24.dp))
+              Text("${op.name}\n${op.phase.label}${op.percent?.let { " $it%" } ?: ""}", color = Blue, fontSize = 12.sp, textAlign = TextAlign.Center)
+            }
+          } }
+          if (state.operation != null) {
+            if (state.operation!!.phase == StorePhase.NEEDS_CONFIRMATION) item {
+              StoreButton("Confirm install", Modifier.transformedHeight(this, spec)) { StoreInstaller.confirm(context) }
+            }
+            item {
+              StoreButton("Cancel", Modifier.transformedHeight(this, spec)) {
+                if (state.operation!!.phase.installerStage) StoreInstaller.cancel(context)
+                else context.startService(Intent(context, StoreDownloadService::class.java).setAction("cancel"))
+              }
+            }
+          }
+          when {
+            settings -> {
+              item { StoreNote("EZ Wear Store v$version\nSigned EZ Apps catalog\nGPL-3.0-or-later", modifier = Modifier.transformedHeight(this, spec)) }
+              item { StoreNote(if (canInstall) "App installation is allowed" else "App installation needs permission", if (canInstall) Green else Red, Modifier.transformedHeight(this, spec)) }
+              item { StoreButton("Install permission", Modifier.transformedHeight(this, spec)) { openInstallPermission(context) } }
+              item { StoreButton("Phone link", Modifier.transformedHeight(this, spec), enabled = state.operation == null, onClick = onPhoneLink) }
+              item { StoreNote("Phone link is optional. Browse and download directly on this watch. First-time installation permission may need setup from your phone or computer.", modifier = Modifier.transformedHeight(this, spec)) }
+              item { StoreNote("Website & source:\nsilvershadow321.github.io/EZApps", modifier = Modifier.transformedHeight(this, spec)) }
+            }
+            app != null -> {
+              val installed = state.installed[app.packageName] ?: 0
+              val incompatible = app.incompatibility(Build.VERSION.SDK_INT, Build.SUPPORTED_ABIS.toList())
+              item { StoreNote("v${app.version} · ${formatApkSize(app.bytes)}", modifier = Modifier.transformedHeight(this, spec)) }
+              item { StoreNote(app.summary, modifier = Modifier.transformedHeight(this, spec)) }
+              incompatible?.let { reason -> item { StoreNote(reason, Red, Modifier.transformedHeight(this, spec)) } }
+              if (installed < app.versionCode) item {
+                StoreButton(if (!canInstall) "Allow installs" else if (installed > 0) "Update" else "Install",
+                  Modifier.transformedHeight(this, spec), state.operation == null && incompatible == null) { install(app) }
+              } else {
+                item { StoreNote(if (installed > app.versionCode) "Newer version installed" else "Installed · up to date", Green, Modifier.transformedHeight(this, spec)) }
+                if (!app.isFace) item {
+                  StoreButton("Open app", Modifier.transformedHeight(this, spec)) {
+                    val intent = context.packageManager.getLaunchIntentForPackage(app.packageName)
+                    if (intent == null) StoreModel.notice("This app has no launcher screen", true)
+                    else runCatching { context.startActivity(intent) }.onFailure { StoreModel.notice("Could not open this app", true) }
+                  }
+                }
+              }
+              if (app.isFace) item {
+                StoreNote("After installing: long-press your current watch face, open the face picker and add this face. Installing does not change your selected face.", modifier = Modifier.transformedHeight(this, spec))
+              }
+              item { StoreNote(remember(app.description) {
+                if (Regex("<[A-Za-z][^>]*>").containsMatchIn(app.description))
+                  HtmlCompat.fromHtml(app.description, HtmlCompat.FROM_HTML_MODE_LEGACY).toString().trim()
+                else app.description
+              }, modifier = Modifier.transformedHeight(this, spec)) }
+            }
+            else -> {
+              item {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.transformedHeight(this, spec)) {
+                  if (state.refreshing) CircularProgressIndicator(Modifier.size(20.dp))
+                  StoreNote(if (state.refreshing) "Refreshing..." else if (state.checkedAt > 0)
+                    "Checked ${DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(state.checkedAt))}"
+                    else "Bundled catalog · connect to refresh")
+                }
+              }
+              state.catalogError?.let { error -> item { StoreNote(error, Red, Modifier.transformedHeight(this, spec)) } }
+              state.apps.forEach { target -> item(key = target.packageName) {
+                val installed = state.installed[target.packageName] ?: 0
+                val status = when {
+                  installed > target.versionCode -> "Newer installed"
+                  installed == target.versionCode -> "Installed"
+                  installed > 0 -> "Update available"
+                  else -> "v${target.version}"
+                }
+                FilledTonalButton(
+                  onClick = { selected = target.packageName },
+                  modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).heightIn(min = 68.dp).transformedHeight(this, spec),
+                ) {
+                  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StoreIcon(target)
+                    Column(Modifier.weight(1f)) {
+                      Text(target.name, fontSize = 13.sp, maxLines = 2)
+                      Text(status, fontSize = 10.sp, color = if (installed >= target.versionCode) Green else Blue)
+                    }
+                  }
+                }
+              } }
+              item { StoreButton("Refresh", Modifier.transformedHeight(this, spec), !state.refreshing && !state.loading) { StoreModel.refresh() } }
+              item { StoreButton("Settings", Modifier.transformedHeight(this, spec)) { settings = true } }
+            }
+          }
+          if (page != "home") item {
+            StoreButton("Back to apps", Modifier.transformedHeight(this, spec)) { settings = false; selected = null }
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun StoreIcon(app: WatchApp) {
+  val context = LocalContext.current
+  val image = remember(app.packageName) {
+    runCatching { context.assets.open("watch-icons/${app.packageName}.png").use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
+  }
+  if (image != null) Image(image, null, Modifier.size(32.dp))
+  else Box(Modifier.size(32.dp).background(MaterialTheme.colorScheme.surfaceContainer, CircleShape), contentAlignment = Alignment.Center) {
+    Text(app.name.take(2), color = Blue, fontSize = 12.sp)
+  }
+}
+
+@Composable
+private fun StoreNote(text: String, color: Color = Dim, modifier: Modifier = Modifier) {
+  Text(text, modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 3.dp), color = color, fontSize = 12.sp, textAlign = TextAlign.Center)
+}
+
+@Composable
+private fun StoreButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+  FilledTonalButton(onClick = onClick, enabled = enabled,
+    modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp).heightIn(min = 48.dp)) {
+    Text(text, fontSize = 13.sp, maxLines = 2, textAlign = TextAlign.Center)
+  }
+}
+
+private fun openInstallPermission(context: Context) {
+  try {
+    context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")))
+  } catch (e: Exception) {
+    StoreModel.notice("This watch hides install permission. Use EZ Apps Store on your phone for one-time watch setup, or the setup instructions on our website.", true)
+  }
+}

@@ -14,6 +14,7 @@ import zipfile
 import yaml
 import qrcode
 from public_privacy import export_source
+from catalog_rules import validate_enrollment, validate_update
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -127,6 +128,10 @@ def main():
     home = Path(args.projects)
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8-sig"))
     apps = [a for a in catalog["apps"] if a.get("enabled", True)]
+    validate_enrollment(apps)
+    prior = json.loads((PUBLIC / "catalog.json").read_text(encoding="utf-8"))["apps"] if (PUBLIC / "catalog.json").exists() else []
+    previous = {app["project"]: app for app in prior}
+    seen_packages = set()
     PUBLIC.mkdir(exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
     import cairosvg
@@ -153,6 +158,12 @@ def main():
         if (app["platform"] == "Watch") != ("android.hardware.type.watch" in badging):
             raise RuntimeError(f"Watch classification mismatch: {pkg}")
         digest = sha(apk)
+        validate_update(previous.get(app["project"]), pkg, int(code), signer, digest)
+        if pkg in seen_packages:
+            raise ValueError("Multiple catalog apps declare the same package")
+        seen_packages.add(pkg)
+        if app["platform"] == "Watch" and apk.stat().st_size > 100 * 1024 * 1024:
+            raise ValueError("Watch APK exceeds EZ Wear Store's 100 MiB download limit")
         # Once an APK is enrolled, publishing cannot silently change its bytes/version identity.
         if app.get("sha256") and app["sha256"] != digest:
             raise RuntimeError(f"APK hash changed: {app['name']}")
