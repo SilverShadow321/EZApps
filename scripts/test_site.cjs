@@ -48,14 +48,16 @@ const path = require('node:path');
   await checkDeviceLabels();
   await page.evaluate(()=>Promise.all([...document.images].map(image=>image.decode().catch(()=>{}))));
   const catalog = await (await page.request.get(new URL('catalog.json', base).href)).json();
-  assert.equal(await page.locator('.app-card').count(), catalog.apps.length);
+  const visibleApps = catalog.apps.filter(app=>app.showInCollection!==false);
+  assert.equal(await page.locator('.app-card').count(), visibleApps.length);
+  assert.equal(await page.locator('#EZAppsStore, #EZWearStore, #installation-notes, .hero-actions').count(),0,'Duplicate store cards, help block and hero buttons must be removed');
   const names = await page.locator('.app-card h3').allTextContents();
   assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})),'Catalog must be alphabetical');
-  assert.equal(await page.locator('.badge.preview').count(), catalog.apps.filter(app=>app.preview).length);
+  assert.equal(await page.locator('.badge.preview').count(), visibleApps.filter(app=>app.preview).length);
   await page.screenshot({path:path.join(__dirname,'../.private/site-desktop.png'),fullPage:true});
   for (const type of ['Phone','Car','Watch']) {
     await page.locator(`[data-filter="${type}"]`).click();
-    assert.equal(await page.locator('.app-card').count(), catalog.apps.filter(app=>app.platform===type).length);
+    assert.equal(await page.locator('.app-card').count(), visibleApps.filter(app=>app.platform===type).length);
   }
   await page.locator('[data-filter="All"]').click();
   await page.locator('#search').fill('Volume');
@@ -92,11 +94,12 @@ const path = require('node:path');
   if (self) {
     for (const field of ['package','versionCode','version','sha256','signer','bytes']) assert.equal(self[field],store[field]);
     await page.locator('#search').fill('EZ Apps Store');
-    assert.ok(await page.locator('#EZAppsStore').isVisible());
+    assert.equal(await page.locator('#EZAppsStore').count(),0);
     await page.locator('#search').fill('');
   }
   assert.deepEqual(await page.locator('main > section').evaluateAll(nodes=>nodes.map(n=>n.id||n.className)),
-    ['hero','installation-notes','install','apps']);
+    ['hero','install','apps']);
+  assert.deepEqual(await page.locator('a[href^="#"]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')).filter(href=>href.length>1&&!document.getElementById(decodeURIComponent(href.slice(1))))),[], 'Internal links must retain their targets');
   for (const file of [{name:store.download,bytes:store.bytes},{name:store.source,bytes:store.sourceBytes},{name:store.wearDownload,bytes:store.wearBytes}]) {
     const response=await page.request.head(new URL(file.name,base).href);
     assert.equal(response.status(),200,file.name);

@@ -167,6 +167,7 @@
     },
     {
       "project": "EZAppsStore",
+      "showInCollection": false,
       "apk": "EZAppsStore-0.24.3-ez5.apk",
       "name": "EZ Apps Store",
       "platform": "Phone",
@@ -185,6 +186,7 @@
     },
     {
       "project": "EZWearStore",
+      "showInCollection": false,
       "apk": "EZWearStore-0.1.2.apk",
       "name": "EZ Wear Store",
       "platform": "Watch",

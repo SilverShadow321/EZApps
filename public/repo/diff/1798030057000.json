@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798036619000
+    "timestamp": 1798043158000
   },
   "packages": {
     "com.silvershadow.ezappsstore": {
@@ -12,6 +12,7 @@
         ],
         "lastUpdated": 1798036617000,
         "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez5-source.zip",
+        "webSite": "https://silvershadow321.github.io/EZApps/#install",
         "summary": {
           "en-US": "EZ Apps Store for phone/car; EZ Wear Store for watches."
         },

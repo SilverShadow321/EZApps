@@ -193,7 +193,7 @@ def main():
             description += "\n\nTesting preview. Device-specific behavior may require further validation."
         meta = {"Categories": ["System" if app["platform"] == "Watch" else "Utilities"],
                 "License": app["license"], "Name": app["name"], "Summary": app["summary"],
-                "Description": description, "WebSite": catalog["baseUrl"] + "/#" + app["project"],
+                "Description": description, "WebSite": catalog["baseUrl"] + "/#" + (app["project"] if app.get("showInCollection", True) else "install"),
                 "IssueTracker": "https://github.com/SilverShadow321/EZApps/issues",
                 "CurrentVersion": version, "CurrentVersionCode": int(code),
                 "AllowedAPKSigningKeys": [signer], "AutoUpdateMode": "None", "UpdateCheckMode": "None"}
@@ -227,7 +227,8 @@ def main():
         else:
             metadata[pkg] = meta
         result = {k: app[k] for k in ["project", "name", "platform", "preview", "summary", "description", "setup", "license", "signer", "package", "versionCode", "version", "sha256"]}
-        result.update({"download": "repo/" + app["apk"], "bytes": apk.stat().st_size,
+        result.update({"showInCollection": app.get("showInCollection", True),
+                       "download": "repo/" + app["apk"], "bytes": apk.stat().st_size,
                        "minSdk": int(re.search(r"sdkVersion:'(\d+)'", badging).group(1)),
                        "icon": "icons/" + icon.name, "source": source_url})
         output.append(result)

@@ -6,7 +6,7 @@ const search = document.querySelector('#search');
 const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
 function render() {
   const term = search.value.trim().toLocaleLowerCase();
-  const apps = catalog.apps.filter(app => (filter === 'All' || app.platform === filter) && `${app.name} ${app.summary} ${app.description}`.toLocaleLowerCase().includes(term))
+  const apps = catalog.apps.filter(app => app.showInCollection !== false && (filter === 'All' || app.platform === filter) && `${app.name} ${app.summary} ${app.description}`.toLocaleLowerCase().includes(term))
     .sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity:'base'}));
   grid.replaceChildren();
   for (const app of apps) {
@@ -38,5 +38,8 @@ fetch('catalog.json', {cache: 'no-cache'}).then(response => { if (!response.ok) 
   document.querySelector('#repo-url').value = data.addUrl; document.querySelector('#fingerprint').textContent = data.fingerprint;
   document.querySelector('#copy-repo').disabled = false;
   const link = document.querySelector('#open-repo'); link.href = data.addUrl.replace(/^https:\/\//, 'fdroidrepos://'); link.hidden = false;
-  const target = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (target?.classList.contains('app-card')) target.scrollIntoView();
+  const fragment = decodeURIComponent(location.hash.slice(1));
+  const target = document.getElementById(fragment);
+  if (target?.classList.contains('app-card')) target.scrollIntoView();
+  else if (data.apps.some(app => app.project === fragment && app.showInCollection === false)) document.querySelector('#install').scrollIntoView();
 }).catch(() => { document.querySelector('#error').hidden = false; document.querySelector('#count').textContent = 'Catalog unavailable'; });
