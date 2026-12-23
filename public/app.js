@@ -85,6 +85,10 @@ function openDetails(app) {
       image.width = shot.width;
       image.height = shot.height;
       image.decoding = "async";
+      // Keep original-resolution images contained even during a mixed-version
+      // CDN rollout where the new gallery stylesheet has not arrived yet.
+      image.style.maxWidth = "100%";
+      image.style.height = "auto";
       link.append(image, el("span", "screenshot-expand", "View full size"));
       figure.append(
         link,

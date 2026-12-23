@@ -10,6 +10,7 @@ Reviewed on 2026-12-24. Scope: the shared public website served on ezapp.store a
 - Removed visible personal branding, personal GitHub issue/profile links and the Contact block. Corresponding-source downloads and repository joining instructions use the branded site. Required upstream license credits remain. Existing canonical signed update URLs, package/certificate identities and published source history remain intact; this is not an anonymity or history-erasure claim.
 - Screenshot paths/captions/version/dimensions belong to the single root `catalog.json`, not a second screenshot catalog. `python scripts/site_screenshots.py --refresh` validates the original PNGs and refreshes only website metadata/unsigned landing HTML. The normal catalog build uses the same validation. Existing screenshots retain their captured version label after later APK updates until replaced.
 - Publishing checks reject nonlocal/duplicate paths, missing or oversized PNGs, dimension mismatches, embedded text/EXIF chunks, unadvertised files and metadata drift. Every thumbnail was decoded and its original-resolution link tested in the browser. Both stores' preview buttons, two-image portrait/landscape layouts at all 12 widths, focus restoration and private-profile-link absence have regression coverage.
+- A live rollout check caught an intermittent landscape-gallery overflow. Added critical image-containment sizing in JavaScript and a regression with gallery rules removed from a simulated cached stylesheet, alongside the existing mixed-version HTML test.
 
 ## Findings and changes
 

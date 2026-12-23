@@ -197,6 +197,35 @@ const path = require("node:path");
     );
     await page.keyboard.press("Escape");
     await page.unroute(rolloutUrl);
+    const currentCss = await (
+      await page.request.get(new URL("style.css?rollout-fixture=2", base).href)
+    ).text();
+    const cachedCss = currentCss.replace(
+      /[^{}]*\.screenshot[^{}]*\{[^}]*\}/g,
+      "",
+    );
+    await page.route("**/style.css*", (route) =>
+      route.fulfill({ contentType: "text/css", body: cachedCss }),
+    );
+    await page.goto(base);
+    await page.waitForSelector(".app-card");
+    await page.locator("#EZVolumeSlider .details-button").click();
+    await page
+      .locator(".screenshot-gallery img")
+      .evaluateAll((images) =>
+        Promise.all(images.map((image) => image.decode())),
+      );
+    assert.equal(
+      await page
+        .locator(".dialog-body")
+        .evaluate((node) => node.scrollWidth <= node.clientWidth),
+      true,
+      "Original screenshots must fit even when the cached stylesheet lacks gallery rules",
+    );
+    await page.keyboard.press("Escape");
+    await page.unroute("**/style.css*");
+    await page.goto(base);
+    await page.waitForSelector(".app-card");
     await page.locator("#existing-store > summary").click();
     await page.evaluate(() =>
       Object.defineProperty(navigator, "clipboard", {

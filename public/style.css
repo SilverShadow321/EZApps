@@ -126,14 +126,6 @@ h2 {
 .brand img {
   flex: none;
 }
-.brand-note {
-  display: block;
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-}
 nav {
   display: flex;
   align-items: center;
@@ -1136,9 +1128,6 @@ footer > a:not(.brand) {
   .brand {
     font-size: 1.125rem;
     gap: 8px;
-  }
-  .brand-note {
-    font-size: 0.6875rem;
   }
   nav {
     gap: 14px;
