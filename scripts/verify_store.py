@@ -88,6 +88,10 @@ def verify_source(path):
             assert "R.drawable.ez_symbol" in renderer and "MyzelGeometry" not in renderer
             manifest = archive.read("upstream/app/src/myzel/AndroidManifest.xml").decode()
             assert 'android:roundIcon="@mipmap/ic_ez_apps"' in manifest
+        if config["versionCode"] >= 1052:
+            assert "store/design-ez.patch" in names
+            theme = archive.read("upstream/myzel/needanapp-design/design/src/main/kotlin/de/needanapp/design/theme/NeedanappTheme.kt").decode()
+            assert "Build.VERSION.SDK_INT >= 31" in theme
         if config.get("wearVersion"):
             for item in names:
                 if item.startswith("store/wear/") and not item.endswith("/"):
@@ -113,7 +117,7 @@ def main():
             assert archive.read(relative).decode("utf-8").replace("\r\n", "\n") == (ROOT / relative).read_text(encoding="utf-8"), "Corresponding source differs from release inputs"
     info = badging(apk)
     assert f"package: name='{PACKAGE}' versionCode='{metadata['versionCode']}' versionName='{metadata['version']}'" in info
-    assert "sdkVersion:'31'" in info and "application-debuggable" not in info
+    assert f"sdkVersion:'{config['minSdk']}'" in info and "application-debuggable" not in info
     assert "application-label:'EZ Apps Store'" in info
     assert signer(apk) == metadata["signer"]
     if config["versionCode"] >= 1050:

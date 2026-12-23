@@ -108,8 +108,10 @@ def main():
                "repositories": ["https://silvershadow321.github.io/EZApps/repo"],
                "catalogPackages": len(packages), "coldRestartVerified": True,
                "freshInstallVerified": not bool(existing.strip()), "testInstalledApk": not args.installed_only,
-               "serial": args.serial}
+               "serial": args.serial,
+               "androidApi": int(adb("shell", "getprop", "ro.build.version.sdk").stdout.decode().strip())}
     (OUTPUT / "emulator-tests.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    (OUTPUT / f"emulator-tests-api{receipt['androidApi']}.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     launch()
     kind = "installed-byte verification" if args.installed_only else "update" if existing.strip() else "fresh install"
     print(f"PASS: release APK {kind}; exactly one pinned EZ Apps repository; all {len(packages)} packages loaded; cold restart retained only that repository; no runtime crash")

@@ -1,5 +1,5 @@
 diff --git a/app/myzel.gradle b/app/myzel.gradle
-index c524124..9f7f1b9 100644
+index c524124..4220de1 100644
 --- a/app/myzel.gradle
 +++ b/app/myzel.gradle
 @@ -20,10 +20,10 @@ def keystoreProperties = new File(signingDir, "keystore.properties")
@@ -7,11 +7,12 @@ index c524124..9f7f1b9 100644
  android {
      defaultConfig {
 -        applicationId "de.needanapp.myzel"
+-        minSdk 31
 +        applicationId "com.silvershadow.ezappsstore"
-         minSdk 31
++        minSdk 29
          versionCode myzelVersionCode
 -        versionName myzelVersionName
-+        versionName "${myzelVersionName}-ez4"
++        versionName "${myzelVersionName}-ez5"
          buildConfigField "String", "FDROID_VERSION_NAME", "\"${fdroidVersionName}\""
      }
  
@@ -54,6 +55,44 @@ index c524124..9f7f1b9 100644
      // das Profil wird nur für Myzel selbst erzeugt
      beforeVariants(selector().withBuildType("profiling")) { variant ->
          variant.enable = variant.flavorName == "basicDefault"
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/diagnose/InstalledAppInfo.kt b/app/src/main/kotlin/de/needanapp/myzel/diagnose/InstalledAppInfo.kt
+index 3142a10..c6bb6a0 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/diagnose/InstalledAppInfo.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/diagnose/InstalledAppInfo.kt
+@@ -84,7 +84,7 @@ fun readInstalledApp(context: Context, packageName: String): InstalledAppInfo? {
+         .filter { it.sha256 !in current }
+   val source =
+     try {
+-      pm.getInstallSourceInfo(packageName)
++      if (Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(packageName) else null
+     } catch (_: PackageManager.NameNotFoundException) {
+       null
+     } catch (_: SecurityException) {
+@@ -98,8 +98,8 @@ fun readInstalledApp(context: Context, packageName: String): InstalledAppInfo? {
+     lastUpdateTime = info.lastUpdateTime,
+     signers = signers,
+     pastSigners = past,
+-    installer = source?.installingPackageName,
+-    initiator = source?.initiatingPackageName,
++    installer = installerOf(context, packageName),
++    initiator = if (Build.VERSION.SDK_INT >= 30) source?.initiatingPackageName else null,
+     packageSource =
+       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) source?.packageSource else null,
+     updateOwner =
+@@ -220,7 +220,12 @@ fun androidName(sdk: Int): String =
+ /** Nur der Installer von [packageName], leichter als [readInstalledApp]; null: unbekannt. */
+ fun installerOf(context: Context, packageName: String): String? =
+   try {
+-    context.packageManager.getInstallSourceInfo(packageName).installingPackageName
++    if (Build.VERSION.SDK_INT >= 30) {
++      context.packageManager.getInstallSourceInfo(packageName).installingPackageName
++    } else {
++      @Suppress("DEPRECATION")
++      context.packageManager.getInstallerPackageName(packageName)
++    }
+   } catch (_: PackageManager.NameNotFoundException) {
+     null
+   } catch (_: SecurityException) {
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/favorites/FavoritesScreen.kt b/app/src/main/kotlin/de/needanapp/myzel/favorites/FavoritesScreen.kt
 index 6ed5472..c2679b1 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/favorites/FavoritesScreen.kt
@@ -470,6 +509,76 @@ index 6bd2c95..f407886 100644
 -private const val HEAD_ALPHA = 0.85f
 -private const val SAMPLES = 200
 -private const val IDLE = -1f
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppBadges.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppBadges.kt
+index 6aafd90..e6d4276 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppBadges.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppBadges.kt
+@@ -3,6 +3,7 @@ package de.needanapp.myzel.ui.apps
+ import android.graphics.ColorMatrix
+ import android.graphics.ColorMatrixColorFilter
+ import android.graphics.RenderEffect
++import android.os.Build
+ import android.text.format.DateFormat
+ import androidx.compose.foundation.layout.Arrangement.spacedBy
+ import androidx.compose.foundation.layout.Row
+@@ -16,6 +17,7 @@ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.asComposeRenderEffect
+ import androidx.compose.ui.graphics.graphicsLayer
++import androidx.compose.ui.platform.LocalConfiguration
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.platform.LocalInspectionMode
+ import androidx.compose.ui.res.pluralStringResource
+@@ -227,7 +229,7 @@ fun dayTitle(millis: Long): String =
+     0 -> stringResource(R.string.myzel_day_today)
+     1 -> stringResource(R.string.myzel_day_yesterday)
+     else -> {
+-      val locale = Locale.getDefault()
++      val locale = LocalConfiguration.current.locales[0]
+       val pattern = DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM")
+       LocalDate.now().minusDays(days.toLong()).format(DateTimeFormatter.ofPattern(pattern, locale))
+     }
+@@ -298,11 +300,12 @@ fun AppBadgeRow(state: AppBadgeState, modifier: Modifier = Modifier) {
+ /** Deckkraft ausgegrauter Inhalte. */
+ private const val FADED_ALPHA = 0.5f
+ 
+-private val Grayscale =
++private val Grayscale = if (Build.VERSION.SDK_INT >= 31) {
+   RenderEffect.createColorFilterEffect(
+       ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
+     )
+     .asComposeRenderEffect()
++} else null
+ 
+ /** Ausgegrauter Text: blasser, wenn [faded]. */
+ fun Modifier.faded(faded: Boolean): Modifier =
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/details/AppDetailsDialogs.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/details/AppDetailsDialogs.kt
+index 63c2668..bed5061 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/details/AppDetailsDialogs.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/details/AppDetailsDialogs.kt
+@@ -1,5 +1,8 @@
+ package de.needanapp.myzel.ui.details
+ 
++import android.os.Build
++import androidx.core.view.WindowCompat
++
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.clickable
+ import androidx.compose.foundation.layout.Arrangement.spacedBy
+@@ -151,7 +154,12 @@ private fun ScreenshotViewer(screenshots: List<Any>, start: Int, onDismiss: () -
+   ) {
+     // das Dialogfenster reicht sonst nicht unter die Statusleiste
+     val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+-    SideEffect { window?.let { it.attributes = it.attributes.apply { fitInsetsTypes = 0 } } }
++    SideEffect {
++      window?.let {
++        WindowCompat.setDecorFitsSystemWindows(it, false)
++        if (Build.VERSION.SDK_INT >= 30) it.attributes = it.attributes.apply { fitInsetsTypes = 0 }
++      }
++    }
+     val pagerState = rememberPagerState(initialPage = start, pageCount = { screenshots.size })
+     Box(Modifier.fillMaxSize().background(Color.Black)) {
+       // ohne Nachfedern: es ließ die Bilder bei jedem Wischen hüpfen (wie bei F-Droid)
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/details/UpdateDiagnosisCard.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/details/UpdateDiagnosisCard.kt
 index ac46649..cfb1450 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/details/UpdateDiagnosisCard.kt
@@ -509,6 +618,53 @@ index 928e090..6510428 100644
      stringResource(R.string.myzel_favorites),
      value = count?.takeIf { it > 0 }?.toString(),
    ) {
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/settings/BackupDialogs.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/settings/BackupDialogs.kt
+index 49bf61c..ba8bc91 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/settings/BackupDialogs.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/settings/BackupDialogs.kt
+@@ -76,6 +76,7 @@ private fun rememberBackupManager(): BackupManager {
+  */
+ @Composable
+ fun ExportBackupFlow(onDismiss: () -> Unit) {
++  val fileNamePattern = stringResource(R.string.myzel_backup_file_name)
+   val context = LocalContext.current
+   val scope = rememberCoroutineScope()
+   val backupManager = rememberBackupManager()
+@@ -106,7 +107,7 @@ fun ExportBackupFlow(onDismiss: () -> Unit) {
+     confirmLabel = stringResource(R.string.myzel_backup_next),
+     onConfirm = {
+       val date = SimpleDateFormat(FILE_DATE_PATTERN, Locale.ROOT).format(Date())
+-      val name = context.getString(R.string.myzel_backup_file_name, date)
++      val name = fileNamePattern.format(Locale.ROOT, date)
+       if (!createFile.launchSafe(name)) {
+         Toast.makeText(context, R.string.no_handler_app_generic, LENGTH_SHORT).show()
+       }
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/settings/InstallMethodSetting.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/settings/InstallMethodSetting.kt
+index f2c1373..998cace 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/settings/InstallMethodSetting.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/settings/InstallMethodSetting.kt
+@@ -68,6 +68,7 @@ internal fun InstallMethodRow(position: RowPosition) {
+     ) {
+       InstallMethod.entries.forEach { method ->
+         val selected = method == current
++        val enabledMessage = stringResource(R.string.myzel_install_enabled, stringResource(method.label))
+         SheetAction(
+           icon =
+             if (selected) Icons.Outlined.RadioButtonChecked
+@@ -91,12 +92,7 @@ internal fun InstallMethodRow(position: RowPosition) {
+               when (val access = installer.requestAccess(method)) {
+                 InstallAccess.Granted -> {
+                   key = method.key
+-                  val message =
+-                    context.getString(
+-                      R.string.myzel_install_enabled,
+-                      context.getString(method.label),
+-                    )
+-                  Toast.makeText(context, message, LENGTH_SHORT).show()
++                  Toast.makeText(context, enabledMessage, LENGTH_SHORT).show()
+                 }
+                 is InstallAccess.Denied -> denied = method to access
+               }
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/watch/WatchBridge.kt b/app/src/main/kotlin/de/needanapp/myzel/watch/WatchBridge.kt
 index 4ce44b6..693e327 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/watch/WatchBridge.kt
@@ -527,6 +683,20 @@ index 4ce44b6..693e327 100644
        } else {
          val installed = hello?.appVersionCode ?: watch.wearVersionCode
          val latest = wearSource.latest(hello?.sdk ?: watch.sdk)
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchScreen.kt b/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchScreen.kt
+index 7d32238..2b399dc 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchScreen.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchScreen.kt
+@@ -90,7 +90,8 @@ import org.fdroid.R
+ /** Die Rechte für Suche und Verbindung: Bluetooth und, ab Android 17, das lokale Netz. */
+ private val permissions: Array<String> =
+   if (SDK_INT >= 37) arrayOf(BLUETOOTH_CONNECT, "android.permission.ACCESS_LOCAL_NETWORK")
+-  else arrayOf(BLUETOOTH_CONNECT)
++  else if (SDK_INT >= 31) arrayOf(BLUETOOTH_CONNECT)
++  else emptyArray()
+ 
+ private fun Context.hasPermissions() = permissions.all {
+   checkSelfPermission(it) == PERMISSION_GRANTED
 diff --git a/app/src/main/kotlin/org/fdroid/App.kt b/app/src/main/kotlin/org/fdroid/App.kt
 index dd078de..b5b9ace 100644
 --- a/app/src/main/kotlin/org/fdroid/App.kt
@@ -628,6 +798,32 @@ index 51d580b..b2060d3 100644
        categories = categories?.groupBy { it.group },
        hasRepoIssues = hasRepoIssuesFlow.collectAsState(false).value,
        newAppsLoaded = newApps != null, // Myzel
+diff --git a/app/src/main/kotlin/org/fdroid/ui/lists/AppListPresenter.kt b/app/src/main/kotlin/org/fdroid/ui/lists/AppListPresenter.kt
+index cb584b4..613c739 100644
+--- a/app/src/main/kotlin/org/fdroid/ui/lists/AppListPresenter.kt
++++ b/app/src/main/kotlin/org/fdroid/ui/lists/AppListPresenter.kt
+@@ -1,10 +1,9 @@
+ package org.fdroid.ui.lists
+ 
+-import android.annotation.SuppressLint
++import androidx.compose.ui.platform.LocalConfiguration
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.remember
+-import java.util.Locale
+ import kotlinx.coroutines.flow.Flow
+ import kotlinx.coroutines.flow.StateFlow
+ import org.fdroid.database.AppListSortOrder
+@@ -85,8 +84,7 @@ fun AppListPresenter(
+     matchesCategories && matchesAntiFeatures && matchesRepos && matchesQuery && matchesCompatibility
+   }
+ 
+-  @SuppressLint("NonObservableLocale") // the alternative isn't available here
+-  val locale = Locale.getDefault()
++  val locale = LocalConfiguration.current.locales[0]
+   return AppListModel(
+     apps =
+       if (sortBy == AppListSortOrder.NAME) {
 diff --git a/app/src/main/kotlin/org/fdroid/ui/lists/AppListViewModel.kt b/app/src/main/kotlin/org/fdroid/ui/lists/AppListViewModel.kt
 index 136e177..c5d856b 100644
 --- a/app/src/main/kotlin/org/fdroid/ui/lists/AppListViewModel.kt
@@ -1192,10 +1388,10 @@ index 5352a69..62bb629 100644
      <string name="myzel_diag_error_downgrade">The version is older than the installed one.</string>
      <string name="myzel_diag_error_abis">The APK has no code for this device\'s processor.</string>
 diff --git a/app/src/myzel/AndroidManifest.xml b/app/src/myzel/AndroidManifest.xml
-index 35363da..64aca9a 100644
+index 35363da..f33a84f 100644
 --- a/app/src/myzel/AndroidManifest.xml
 +++ b/app/src/myzel/AndroidManifest.xml
-@@ -1,6 +1,7 @@
+@@ -1,15 +1,18 @@
  <?xml version="1.0" encoding="utf-8"?>
  <!-- Myzel: Ergänzungen zum Manifest von F-Droid, eingebunden über app/myzel.gradle -->
 -<manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -1204,7 +1400,10 @@ index 35363da..64aca9a 100644
  
      <!-- Uhr (de.needanapp.myzel.watch): Myzel Link über die bestehende Bluetooth-Kopplung -->
      <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-@@ -9,7 +10,7 @@
++    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
++    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+     <!-- Einrichtung der Uhr per ADB über WLAN: Uhr per mDNS finden, mit ihrem adbd verbinden;
+          ab Android 17 braucht das Recht für Geräte im lokalen Netz -->
      <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
      <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
  
@@ -1519,6 +1718,34 @@ index 5e4d1b9..d74abdf 100644
    @Test
    fun testQueryString() = runSuspend {
      val id = getRandomString()
+diff --git a/myzel/design/build.gradle.kts b/myzel/design/build.gradle.kts
+index e433c86..5b2f5a8 100644
+--- a/myzel/design/build.gradle.kts
++++ b/myzel/design/build.gradle.kts
+@@ -13,7 +13,7 @@ android {
+   namespace = "de.needanapp.design"
+   compileSdk = libs.versions.compileSdk.get().toInt()
+   defaultConfig {
+-    minSdk = 31
++    minSdk = 29
+     consumerProguardFiles(design.resolve("consumer-rules.pro"))
+   }
+   compileOptions {
+diff --git a/myzel/link/build.gradle.kts b/myzel/link/build.gradle.kts
+index 7557e75..baf320d 100644
+--- a/myzel/link/build.gradle.kts
++++ b/myzel/link/build.gradle.kts
+@@ -14,8 +14,8 @@ android {
+   compileSdk = libs.versions.compileSdk.get().toInt()
+ 
+   defaultConfig {
+-    // Wear OS 3 (Galaxy Watch 4) ist API 30
+-    minSdk = 30
++    // Phone supports Android 10; the watch application still requires API 30.
++    minSdk = 29
+     consumerProguardFiles("consumer-rules.pro")
+   }
+   compileOptions {
 diff --git a/myzel/link/src/main/kotlin/de/needanapp/myzel/link/android/Rfcomm.kt b/myzel/link/src/main/kotlin/de/needanapp/myzel/link/android/Rfcomm.kt
 index d643686..221e2b3 100644
 --- a/myzel/link/src/main/kotlin/de/needanapp/myzel/link/android/Rfcomm.kt
@@ -1537,7 +1764,7 @@ index d643686..221e2b3 100644
  /** Die Rechte, die Myzel Link zur Laufzeit braucht. */
  val linkPermissions: Array<String> = if (SDK_INT >= 31) arrayOf(BLUETOOTH_CONNECT) else emptyArray()
 diff --git a/myzel/version.properties b/myzel/version.properties
-index 91124cf..b0779b3 100644
+index 91124cf..15bbb2a 100644
 --- a/myzel/version.properties
 +++ b/myzel/version.properties
 @@ -3,4 +3,4 @@
@@ -1545,9 +1772,9 @@ index 91124cf..b0779b3 100644
  # der Paketquelle unter denen von Myzel liegen (bis 0.10.0 hatten beide 1 … 22).
  versionName=0.24.3
 -versionCode=1048
-+versionCode=1051
++versionCode=1052
 diff --git a/myzel/wear/build.gradle.kts b/myzel/wear/build.gradle.kts
-index a688ef0..e41879c 100644
+index a688ef0..bf590f5 100644
 --- a/myzel/wear/build.gradle.kts
 +++ b/myzel/wear/build.gradle.kts
 @@ -13,12 +13,7 @@ plugins {
@@ -1586,9 +1813,9 @@ index a688ef0..e41879c 100644
 -    versionName = myzelVersion.getProperty("versionName")
 +    // Emulator-only predecessor builds are never staged by the release workflow.
 +    val testCode = providers.gradleProperty("ez.wear.testVersionCode").orNull?.toInt()
-+    check(testCode == null || testCode in 1..49)
-+    versionCode = testCode ?: 50
-+    versionName = if (testCode == null) "0.1.1" else "0.1.1-test"
++    check(testCode == null || testCode in 1..50)
++    versionCode = testCode ?: 51
++    versionName = if (testCode == null) "0.1.2" else "0.1.2-test"
    }
  
    signingConfigs {
@@ -1608,10 +1835,10 @@ index a688ef0..e41879c 100644
  
  ktfmt { googleStyle() }
 diff --git a/myzel/wear/src/main/AndroidManifest.xml b/myzel/wear/src/main/AndroidManifest.xml
-index de79e45..aa13d31 100644
+index de79e45..cfacccd 100644
 --- a/myzel/wear/src/main/AndroidManifest.xml
 +++ b/myzel/wear/src/main/AndroidManifest.xml
-@@ -4,6 +4,10 @@
+@@ -4,9 +4,15 @@
  
      <!-- Nur für Uhren; im Index von F-Droid erkennt Myzel die Uhr-Version an diesem Merkmal -->
      <uses-feature android:name="android.hardware.type.watch" />
@@ -1622,7 +1849,12 @@ index de79e45..aa13d31 100644
  
      <!-- Myzel Link: RFCOMM-Kanal über die bestehende Bluetooth-Kopplung -->
      <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-@@ -26,11 +30,17 @@
++    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
++    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+     <!-- APKs vom Handy installieren; die Einrichtung gibt das per ADB frei -->
+     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+     <!-- Apps auf Wunsch des Handys entfernen; Wear OS fragt dabei den Nutzer -->
+@@ -26,11 +32,17 @@
      <application
          android:name=".WearApp"
          android:allowBackup="false"

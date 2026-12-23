@@ -167,25 +167,25 @@
     },
     {
       "project": "EZAppsStore",
-      "apk": "EZAppsStore-0.24.3-ez4.apk",
+      "apk": "EZAppsStore-0.24.3-ez5.apk",
       "name": "EZ Apps Store",
       "platform": "Phone",
       "preview": false,
       "summary": "Browse, install and update EZ apps on phones and car head units.",
       "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.",
-      "setup": "Requires Android 12+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.",
+      "setup": "Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.",
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "version": "0.24.3-ez4",
-      "versionCode": 1051,
-      "sha256": "5af9ed764c170834f7304e1ad0227a18e947ab1f298193dd546d3506f842061f",
-      "sourceArchive": "EZAppsStore-0.24.3-ez4-source.zip",
-      "sourceSha256": "a3b85076a0c1ba504a5f3b85d479b3a246de54352ded3ac3460732473fc494f5"
+      "version": "0.24.3-ez5",
+      "versionCode": 1052,
+      "sha256": "2290ac39acbfe92346f1ca3ee9450ceee22786057488ea4378fc4871611e4cf7",
+      "sourceArchive": "EZAppsStore-0.24.3-ez5-source.zip",
+      "sourceSha256": "0ee5f1202fe0daabf6c35a0430414cd8a93847b6dbb03c49484da205e5b90c76"
     },
     {
       "project": "EZWearStore",
-      "apk": "EZWearStore-0.1.1.apk",
+      "apk": "EZWearStore-0.1.2.apk",
       "name": "EZ Wear Store",
       "platform": "Watch",
       "preview": false,
@@ -195,11 +195,11 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "version": "0.1.1",
-      "versionCode": 50,
-      "sha256": "fb0c6f2752d2882c77943cf65bf55e9819c50be6fa0f5b1183e9463432a503bc",
-      "sourceArchive": "EZAppsStore-0.24.3-ez4-source.zip",
-      "sourceSha256": "a3b85076a0c1ba504a5f3b85d479b3a246de54352ded3ac3460732473fc494f5"
+      "version": "0.1.2",
+      "versionCode": 51,
+      "sha256": "046b63009e480539d6a020a07e4ecfae8c0b8e792650c78613a8644f9f943f30",
+      "sourceArchive": "EZAppsStore-0.24.3-ez5-source.zip",
+      "sourceSha256": "0ee5f1202fe0daabf6c35a0430414cd8a93847b6dbb03c49484da205e5b90c76"
     }
   ]
 }

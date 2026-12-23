@@ -70,6 +70,29 @@ class BrandingTests(unittest.TestCase):
             source = (WORK / "app/src/main/kotlin" / relative).read_text(encoding="utf-8")
             self.assertIn("it.name.lowercase(java.util.Locale.ROOT)", source)
 
+    def test_android10_compatibility_guards(self):
+        self.assertIn("minSdk 29", (WORK / "app/myzel.gradle").read_text())
+        for module in ["design", "link"]:
+            self.assertIn("minSdk = 29", (WORK / f"myzel/{module}/build.gradle.kts").read_text())
+        self.assertIn("minSdk = 30", (WORK / "myzel/wear/build.gradle.kts").read_text())
+        theme = (WORK / "myzel/needanapp-design/design/src/main/kotlin/de/needanapp/design/theme/NeedanappTheme.kt").read_text()
+        self.assertIn("AccentSource.DYNAMIC -> if (Build.VERSION.SDK_INT >= 31)", theme)
+        self.assertIn("if (Build.VERSION.SDK_INT >= 31 && settings.accentSource", theme)
+        badges = (WORK / "app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppBadges.kt").read_text()
+        self.assertIn("private val Grayscale = if (Build.VERSION.SDK_INT >= 31)", badges)
+        installed = (WORK / "app/src/main/kotlin/de/needanapp/myzel/diagnose/InstalledAppInfo.kt").read_text()
+        self.assertIn("if (Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo", installed)
+        self.assertIn("context.packageManager.getInstallerPackageName(packageName)", installed)
+        dialogs = (WORK / "app/src/main/kotlin/de/needanapp/myzel/ui/details/AppDetailsDialogs.kt").read_text()
+        self.assertIn("if (Build.VERSION.SDK_INT >= 30) it.attributes", dialogs)
+        permissions = (WORK / "app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchScreen.kt").read_text()
+        self.assertIn("else if (SDK_INT >= 31) arrayOf(BLUETOOTH_CONNECT)", permissions)
+        self.assertIn("else emptyArray()", permissions)
+        manifest = ET.parse(WORK / "app/src/myzel/AndroidManifest.xml").getroot()
+        legacy = {p.get(ANDROID + "name"):p.get(ANDROID + "maxSdkVersion") for p in manifest.findall("uses-permission")}
+        for permission in ["BLUETOOTH", "BLUETOOTH_ADMIN"]:
+            self.assertEqual("30", legacy["android.permission." + permission])
+
 
 if __name__ == "__main__":
     unittest.main()

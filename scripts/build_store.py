@@ -32,7 +32,7 @@ def sha(path):
 
 
 def source_inputs_digest():
-    files = [ROOT / name for name in ["store/source.json", "store/README.md", "store/myzel-ez.patch",
+    files = [ROOT / name for name in ["store/source.json", "store/README.md", "store/myzel-ez.patch", "store/design-ez.patch",
                                       "scripts/build_store.py", "repo-fingerprint.txt",
                                       "public/repo/entry.jar", "public/repo/index-v2.json", "public/catalog.json"]]
     files += [path for folder in ["store/wear", "store/phone"]
@@ -61,9 +61,16 @@ def prepare():
     if applied.returncode:
         run(["git", "apply", "--check", patch], WORK)
         run(["git", "apply", patch], WORK)
-    actual = output(["git", "diff", "--binary", "--no-ext-diff"], WORK)
+    actual = output(["git", "diff", "--binary", "--no-ext-diff", "--ignore-submodules=dirty"], WORK)
     if actual.replace("\r\n", "\n") != patch.read_text(encoding="utf-8").strip():
         raise RuntimeError("Unexpected tracked source changes in build checkout")
+    design_patch = ROOT / "store/design-ez.patch"
+    applied = subprocess.run(["git", "apply", "--reverse", "--check", str(design_patch)], cwd=design, capture_output=True)
+    if applied.returncode:
+        run(["git", "apply", "--check", design_patch], design)
+        run(["git", "apply", design_patch], design)
+    if output(["git", "diff", "--binary", "--no-ext-diff"], design).replace("\r\n", "\n") != design_patch.read_text(encoding="utf-8").strip():
+        raise RuntimeError("Unexpected tracked design source changes")
     certificate = ET.parse(ROOT / "public/repo/index.xml").getroot().find("repo").attrib["pubkey"]
     fingerprint = (ROOT / "repo-fingerprint.txt").read_text().strip()
     if hashlib.sha256(bytes.fromhex(certificate)).hexdigest().upper() != fingerprint:
@@ -160,7 +167,7 @@ def export_source(destination):
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = (0o100755 if relative == "gradlew" else 0o100644) << 16
             archive.writestr(info, path.read_bytes())
-        for relative in ["store/README.md", "store/source.json", "store/myzel-ez.patch", "scripts/build_store.py", "repo-fingerprint.txt"]:
+        for relative in ["store/README.md", "store/source.json", "store/myzel-ez.patch", "store/design-ez.patch", "scripts/build_store.py", "repo-fingerprint.txt"]:
             archive.write(ROOT / relative, relative)
         for folder in ["store/wear", "store/phone"]:
             for path in (ROOT / folder).rglob("*"):
@@ -190,9 +197,13 @@ def main():
         platform_args.append("-Duser.home=" + buffer.value)
     log = PRIVATE / "store-build.log"
     tasks = [":libs:download:jvmTest", "--tests", "org.fdroid.download.HttpManagerTest",
-             ":myzel-wear:testDebugUnitTest", ":app:assembleBasicDefaultRelease"]
+             ":myzel-wear:testDebugUnitTest", ":myzel-design:lintRelease", ":myzel-link:lintRelease",
+             ":app:lintBasicDefaultRelease", ":app:assembleBasicDefaultRelease"]
     if "--check-wear" in sys.argv:
         tasks = [":myzel-wear:testDebugUnitTest", ":myzel-wear:assembleRelease"]
+    if "--clean-app" in sys.argv:
+        tasks.insert(0, ":app:clean")
+        platform_args += ["-Pkotlin.incremental=false", "-Pkotlin.compiler.execution.strategy=in-process"]
     with log.open("w", encoding="utf-8") as stream:
         run([gradle, *tasks, "--console=plain", "--max-workers=4",
              "-Pneedanapp.signingDir=" + str(directory), *platform_args], WORK, stdout=stream, stderr=subprocess.STDOUT)
@@ -201,8 +212,10 @@ def main():
         return
     if source_inputs_digest() != inputs_before_build:
         raise RuntimeError("Build inputs changed during compilation; rebuild before delivery")
-    if output(["git", "diff", "--binary", "--no-ext-diff"], WORK).replace("\r\n", "\n") != (ROOT / "store/myzel-ez.patch").read_text(encoding="utf-8").strip():
+    if output(["git", "diff", "--binary", "--no-ext-diff", "--ignore-submodules=dirty"], WORK).replace("\r\n", "\n") != (ROOT / "store/myzel-ez.patch").read_text(encoding="utf-8").strip():
         raise RuntimeError("Tracked build source changed during compilation; rebuild before delivery")
+    if output(["git", "diff", "--binary", "--no-ext-diff"], WORK / "myzel/needanapp-design").replace("\r\n", "\n") != (ROOT / "store/design-ez.patch").read_text(encoding="utf-8").strip():
+        raise RuntimeError("Design source changed during compilation; rebuild before delivery")
     for overlay, compiled_root in [("store/wear", "myzel/wear"), ("store/phone", "app/src/ez")]:
         for source in (ROOT / overlay).rglob("*"):
             if source.is_file():

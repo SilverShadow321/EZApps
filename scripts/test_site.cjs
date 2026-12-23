@@ -72,14 +72,22 @@ const path = require('node:path');
   assert.equal(await page.locator('#download-wear-store').getAttribute('href'),store.wearDownload);
   assert.equal(store.wearStandalone,true);
   assert.equal(await page.locator('#install .qr-card, #store-qr').count(),0,'Installer QR panel must be removed');
+  const downloadGeometry = [];
   for (const selector of ['#download-store','#download-wear-store']) {
     const geometry = await page.locator(selector).evaluate(node => ({
       button:node.getBoundingClientRect().width,
       row:node.parentElement.getBoundingClientRect().width,
-      block:node.closest('#install').firstElementChild.getBoundingClientRect().width
+      block:node.closest('#install').firstElementChild.getBoundingClientRect().width,
+      x:node.getBoundingClientRect().left,
+      y:node.getBoundingClientRect().top,
+      bottom:node.getBoundingClientRect().bottom,
+      captionTop:node.nextElementSibling.getBoundingClientRect().top
     }));
-    assert.ok(Math.abs(geometry.button-geometry.row)<2 && Math.abs(geometry.row-geometry.block)<2,'Download row must span installation content width');
+    assert.ok(Math.abs(geometry.button-geometry.row)<2 && geometry.button<=280 && geometry.button<geometry.block/2,'Download buttons must be compact');
+    assert.ok(geometry.captionTop>=geometry.bottom,'Description must sit below its own button');
+    downloadGeometry.push(geometry);
   }
+  assert.ok(Math.abs(downloadGeometry[0].y-downloadGeometry[1].y)<2 && downloadGeometry[1].x>downloadGeometry[0].x,'Desktop download buttons must sit side by side');
   const self = catalog.apps.find(app=>app.project==='EZAppsStore');
   if (self) {
     for (const field of ['package','versionCode','version','sha256','signer','bytes']) assert.equal(self[field],store[field]);

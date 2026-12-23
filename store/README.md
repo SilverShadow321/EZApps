@@ -10,9 +10,9 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez4`. It installs beside
-regular Myzel. Phone/head unit requires Android 12+. The bundled watch app is now
-**EZ Wear Store 0.1.1**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez5`. It installs beside
+regular Myzel. Phone/head unit requires Android 10+. The bundled watch app is now
+**EZ Wear Store 0.1.2**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
 can update without uninstalling or losing their phone pairing.
 
@@ -79,7 +79,7 @@ python scripts/build_store.py
 ```
 
 The script checks out the pinned upstream and design commits, applies
-`store/myzel-ez.patch`, copies the public `store/wear` and `store/phone` source overlays and generates
+`store/myzel-ez.patch` and the reviewed `store/design-ez.patch`, copies the public `store/wear` and `store/phone` source overlays and generates
 the pinned catalog assets. It builds the release phone APK and watch APK after the
 HTTP request tests and watch catalog unit tests. `--check-wear` runs the watch tests
 and release build without staging a delivery.
@@ -101,9 +101,13 @@ Both stores are enrolled as device-specific versions of their existing shared
 package, with the same signing identity. The watch always selects the watch-feature
 APK, never the higher-code phone version. Version 0.1.0 hid its own catalog entry:
 update it once from the phone store or watch download to enable on-watch self-updates.
+Android 10/11 use a generated accent palette instead of Android 12 system colours.
+Legacy Bluetooth permissions are declared only through API 30; modern Bluetooth
+permission prompts are used only on API 31+. The watch minimum stays API 30.
+
 An emulator-only predecessor can be built with -Pez.wear.testVersionCode=49; it is
 not a delivery and is rejected by release identity/version verification.
 The shared corresponding-source archive includes both editions, the complete
 watch overlay, bundled signed catalog and test fixtures. The watch APK is also
-published separately as `EZWearStore-0.1.1.apk`. Existing GPL source archives are
+published separately as `EZWearStore-0.1.2.apk`. Existing GPL source archives are
 retained when delivery APKs are replaced.

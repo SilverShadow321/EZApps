@@ -1,0 +1,53 @@
+diff --git a/design/src/main/kotlin/de/needanapp/design/settings/AppearanceSettings.kt b/design/src/main/kotlin/de/needanapp/design/settings/AppearanceSettings.kt
+index 278e287..9f1e139 100644
+--- a/design/src/main/kotlin/de/needanapp/design/settings/AppearanceSettings.kt
++++ b/design/src/main/kotlin/de/needanapp/design/settings/AppearanceSettings.kt
+@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+ import androidx.compose.ui.input.nestedscroll.nestedScroll
++import androidx.compose.ui.platform.LocalConfiguration
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.unit.dp
+@@ -365,7 +366,7 @@ fun AppearanceSettings(
+                         surfaceTint,
+                         onValueChange = { surfaceTint = it },
+                         valueRange = 0f..NeedanappDefaults.MAX_SURFACE_TINT,
+-                        valueText = "%.1f".format(Locale.getDefault(), surfaceTint),
++                        valueText = "%.1f".format(LocalConfiguration.current.locales[0], surfaceTint),
+                         steps = 19,
+                         summary = stringResource(R.string.nd_surface_tint_summary),
+                         onValueChangeFinished = { update { it.copy(surfaceTint = surfaceTint) } },
+diff --git a/design/src/main/kotlin/de/needanapp/design/theme/NeedanappTheme.kt b/design/src/main/kotlin/de/needanapp/design/theme/NeedanappTheme.kt
+index a6e4157..43130e6 100644
+--- a/design/src/main/kotlin/de/needanapp/design/theme/NeedanappTheme.kt
++++ b/design/src/main/kotlin/de/needanapp/design/theme/NeedanappTheme.kt
+@@ -1,6 +1,7 @@
+ package de.needanapp.design.theme
+ 
+ import android.app.Activity
++import android.os.Build
+ import android.content.ComponentCallbacks
+ import android.content.Context
+ import android.content.res.Configuration
+@@ -167,7 +168,9 @@ fun resolveAccent(
+     isDark: Boolean = isDarkTheme(context, settings),
+ ): Color = when (settings.accentSource) {
+     AccentSource.DEFAULT -> settings.worldAccent(isDark)?.color ?: settings.styleAccent(defaultAccent)
+-    AccentSource.DYNAMIC -> Color(context.getColor(android.R.color.system_accent1_500))
++    AccentSource.DYNAMIC -> if (Build.VERSION.SDK_INT >= 31)
++        Color(context.getColor(android.R.color.system_accent1_500))
++    else settings.worldAccent(isDark)?.color ?: settings.styleAccent(defaultAccent)
+     AccentSource.CUSTOM -> settings.customAccent
+     AccentSource.PRESET -> settings.preset.color
+ }
+@@ -245,7 +248,7 @@ fun buildColorScheme(context: Context, settings: ThemeSettings, defaultAccent: C
+         return lightened.withSurfaceTint(settings.surfaceTint).withCardBrightness(settings.cardBrightness, isDark, keepAccents = true)
+             .withReadableColors()
+     }
+-    val base = if (settings.accentSource == AccentSource.DYNAMIC && settings.paletteStyle == PaletteStyle.TONAL_SPOT) {
++    val base = if (Build.VERSION.SDK_INT >= 31 && settings.accentSource == AccentSource.DYNAMIC && settings.paletteStyle == PaletteStyle.TONAL_SPOT) {
+         // the system scheme as it is, it's the exact Material You of the device
+         val system = if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+         if (isAmoled) system.withPureBlack() else system

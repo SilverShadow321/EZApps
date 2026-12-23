@@ -14,6 +14,19 @@ def main():
     receipt = json.loads((delivery / "emulator-tests.json").read_text(encoding="utf-8"))
     assert receipt["result"] == "passed" and receipt["apkSha256"] == digest(apk)
     assert receipt["sourceSha256"] == digest(source)
+    if config["minSdk"] < 31:
+        for report in ["myzel/design/build/reports/lint-results-release.xml",
+                       "myzel/link/build/reports/lint-results-release.xml",
+                       "app/build/reports/lint-results-basicDefaultRelease.xml"]:
+            lint = ET.parse(ROOT / ".private/myzel-upstream" / report).getroot()
+            assert not any(issue.get("severity") in {"Error", "Fatal"} for issue in lint.findall("issue")), "Compatibility lint errors remain"
+        legacy = json.loads((delivery / "emulator-tests-api29.json").read_text(encoding="utf-8"))
+        assert legacy["result"] == "passed" and legacy["androidApi"] == 29
+        assert legacy["apkSha256"] == digest(apk) and legacy["sourceSha256"] == digest(source)
+        assert legacy["coldRestartVerified"] and legacy["freshInstallVerified"]
+        legacy_install = json.loads((ROOT / ".private/store-android10-tests/tests.json").read_text())
+        assert legacy_install["result"] == "passed" and legacy_install["androidApi"] == 29
+        assert legacy_install["apkSha256"] == digest(apk) and legacy_install["selfInstaller"]
     assert receipt["repositories"] == ["https://silvershadow321.github.io/EZApps/repo"]
     catalog = json.loads((SITE / "catalog.json").read_text(encoding="utf-8"))
     assert receipt["catalogPackages"] == len({app["package"] for app in catalog["apps"]}) and receipt["coldRestartVerified"]
@@ -65,7 +78,7 @@ def main():
         "platform": "Phone", "preview": False,
         "summary": "Browse, install and update EZ apps on phones and car head units.",
         "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.",
-        "setup": "Requires Android 12+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.",
+        "setup": "Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.",
         "license": "GPL-3.0-or-later", "signer": config["signer"], "package": config["package"],
         "version": config["version"], "versionCode": config["versionCode"], "sha256": digest(apk),
         "sourceArchive": source.name, "sourceSha256": digest(source),

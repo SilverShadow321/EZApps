@@ -163,3 +163,56 @@ Final website review also corrected the privacy page's corresponding-source link
 and added browser cache versioning for the changed alphabetical website script.
 Previous installer APKs and the installation QR image were replaced/removed;
 their Git history remains recoverable and all previous GPL source archives remain.
+
+## Phone edition 0.24.3-ez5 / Android 10 compatibility
+
+Reviewed 2026-12-23. Phone minimum is now Android 10 / API 29; the watch
+application still requires API 30. This does not establish the actual Android
+version or physical RAM of the owner's head unit.
+
+Final local public-file verification passes for twelve APK entries, signatures,
+identities, source archives and both installer/catalog byte copies. Browser tests
+pass search/filtering, the compact side-by-side buttons with captions beneath,
+four viewport widths, light/dark contrast and download sizes without browser errors.
+
+| Round | Grade | Outcome |
+| --- | --- | --- |
+| Initial compatibility audit | 6/10 | Previous APK reproducibly fails parsing on API 29 because its minimum was 31. The first private backport also exposed an Android-12-only icon effect during class initialization. Full lint identified additional API-30 installer-information and image-dialog calls. No failing candidate was published. |
+| Repeat code review, clean build and release-APK tests | 9/10 | Older-OS fallbacks cover system palettes, icon effects, installer attribution, screenshot insets and Bluetooth permissions. Full app/design/link lint has zero errors. Exact release bytes pass fresh Android 10 install, cold restart and actual catalog-app installation, plus an Android 12 upgrade and the watch regression suite. |
+
+- API 29 retains normal fading without constructing Android 12 RenderEffect;
+  Android 10/11 use generated colour palettes when system palettes are unavailable.
+- Installer diagnostics use the legacy installer query below API 30, retain the
+  modern data above it, and do not invent unavailable source/initiator details.
+  Full-screen images use WindowCompat and guard API-30-specific inset attributes.
+- Legacy Bluetooth permissions end at API 30; modern permission requests start
+  at API 31. The shared link library supports the older phone, while the watch
+  minimum is unchanged. The rebuilt companion is 0.1.2/code 51 and retains its
+  existing package, signing identity and capabilities.
+- Fixed configuration-sensitive locale/resource reads in appearance, app badges,
+  list sorting, backup naming and install-setting messages. No settings database
+  reset or destructive migration is introduced.
+- Six source/branding/compatibility regressions, eight publication rules, four
+  privacy tests and fifteen watch catalog tests pass. The HTTP suite retains its
+  fourteen passing tests and one pre-existing skipped test.
+- Android 10 release test: fresh install; exactly one pinned repository; all
+  eleven unique packages; cold restart; signed-catalog search/download; actual
+  system-confirmed installation of EZ System Monitor; installed APK hash and
+  store installer attribution; light/dark startup; no observed runtime crash.
+- Android 12 release test: in-place upgrade preserving the pinned repository,
+  catalog and alphabetical preferences after cold restart, without a runtime crash.
+- Watch release test: five entries, signed live refresh, offline cache retention,
+  navigation, permission denial, pending-install recovery after process reclamation,
+  cancellation/retry, actual confirmed installation, attribution, stopped download
+  service and released temporary wake lock. No physical watch was changed.
+- Lint and compilation now share one Gradle invocation. Concurrent invocations
+  had corrupted a private incremental build cache; a clean in-process app build
+  resolved that tooling failure. Publication additionally requires zero-error lint
+  reports and matching fresh-install/download receipts for the API-29 APK.
+- Website downloads are compact, equal-width columns with each description below
+  its own button; they wrap on narrow displays. Android requirement labels match
+  the actual APK minimum. No installation QR panel is restored.
+
+The grade covers the reviewed changes and emulator evidence. Physical-car
+installation remains to be checked; success on an emulator is not certification
+of a vendor-modified installer, Bluetooth stack or firmware.

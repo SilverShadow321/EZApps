@@ -6,7 +6,7 @@
         "size": 4978
       }
     },
-    "timestamp": 1798032174000
+    "timestamp": 1798036619000
   },
   "packages": {
     "app.devswitch.wear": {
@@ -115,15 +115,15 @@
     },
     "com.silvershadow.ezappsstore": {
       "metadata": {
-        "added": 1798032171000,
+        "added": 1798036616000,
         "categories": [
           "System",
           "Utilities"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1798032172000,
+        "lastUpdated": 1798036617000,
         "license": "GPL-3.0-or-later",
-        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez4-source.zip",
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez5-source.zip",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZAppsStore",
         "name": {
           "en-US": "EZ Apps Store"
@@ -132,7 +132,7 @@
           "en-US": "EZ Apps Store for phone/car; EZ Wear Store for watches."
         },
         "description": {
-          "en-US": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 12+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez4-source.zip\n\nWatch edition: A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.\n\nSetup: Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez4-source.zip"
+          "en-US": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez5-source.zip\n\nWatch edition: A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.\n\nSetup: Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez5-source.zip"
         },
         "icon": {
           "en-US": {
@@ -144,12 +144,12 @@
         "preferredSigner": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51"
       },
       "versions": {
-        "5af9ed764c170834f7304e1ad0227a18e947ab1f298193dd546d3506f842061f": {
-          "added": 1798032171000,
+        "2290ac39acbfe92346f1ca3ee9450ceee22786057488ea4378fc4871611e4cf7": {
+          "added": 1798036616000,
           "file": {
-            "name": "/EZAppsStore-0.24.3-ez4.apk",
-            "sha256": "5af9ed764c170834f7304e1ad0227a18e947ab1f298193dd546d3506f842061f",
-            "size": 36381795
+            "name": "/EZAppsStore-0.24.3-ez5.apk",
+            "sha256": "2290ac39acbfe92346f1ca3ee9450ceee22786057488ea4378fc4871611e4cf7",
+            "size": 36698231
           },
           "manifest": {
             "nativecode": [
@@ -158,10 +158,10 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "0.24.3-ez4",
-            "versionCode": 1051,
+            "versionName": "0.24.3-ez5",
+            "versionCode": 1052,
             "usesSdk": {
-              "minSdkVersion": 31,
+              "minSdkVersion": 29,
               "targetSdkVersion": 37
             },
             "signer": {
@@ -172,6 +172,14 @@
             "usesPermission": [
               {
                 "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.BLUETOOTH",
+                "maxSdkVersion": 30
+              },
+              {
+                "name": "android.permission.BLUETOOTH_ADMIN",
+                "maxSdkVersion": 30
               },
               {
                 "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
@@ -239,12 +247,12 @@
             ]
           }
         },
-        "fb0c6f2752d2882c77943cf65bf55e9819c50be6fa0f5b1183e9463432a503bc": {
-          "added": 1798032172000,
+        "046b63009e480539d6a020a07e4ecfae8c0b8e792650c78613a8644f9f943f30": {
+          "added": 1798036617000,
           "file": {
-            "name": "/EZWearStore-0.1.1.apk",
-            "sha256": "fb0c6f2752d2882c77943cf65bf55e9819c50be6fa0f5b1183e9463432a503bc",
-            "size": 3267659
+            "name": "/EZWearStore-0.1.2.apk",
+            "sha256": "046b63009e480539d6a020a07e4ecfae8c0b8e792650c78613a8644f9f943f30",
+            "size": 3273272
           },
           "manifest": {
             "nativecode": [
@@ -253,8 +261,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "0.1.1",
-            "versionCode": 50,
+            "versionName": "0.1.2",
+            "versionCode": 51,
             "features": [
               {
                 "name": "android.hardware.type.watch"
@@ -284,6 +292,14 @@
               },
               {
                 "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.BLUETOOTH",
+                "maxSdkVersion": 30
+              },
+              {
+                "name": "android.permission.BLUETOOTH_ADMIN",
+                "maxSdkVersion": 30
               },
               {
                 "name": "android.permission.REQUEST_INSTALL_PACKAGES"
