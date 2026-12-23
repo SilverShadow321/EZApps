@@ -170,6 +170,33 @@ const path = require("node:path");
     await page.locator("#reset-search").click();
     assert.equal(await page.locator("#empty").isVisible(), false);
     assert.equal(await page.locator("#search").inputValue(), "");
+    const currentHtml = await (
+      await page.request.get(new URL("index.html?rollout-fixture=2", base).href)
+    ).text();
+    const cachedMarkup = currentHtml
+      .replace(/\s*<dialog\b[\s\S]*?<\/dialog>/, "")
+      .replace(
+        /<button\b[^>]*id="(?:reset-search|retry-catalog)"[^>]*>[\s\S]*?<\/button>/g,
+        "",
+      );
+    const rolloutUrl = new URL("rollout-audit.html", base).href;
+    await page.route(rolloutUrl, (route) =>
+      route.fulfill({ contentType: "text/html", body: cachedMarkup }),
+    );
+    await page.goto(rolloutUrl);
+    await page.waitForSelector(".app-card");
+    assert.equal(
+      await page.locator("#app-details").count(),
+      1,
+      "Mixed-version markup creates exactly one dialog",
+    );
+    await page.locator(".details-button").first().click();
+    assert.equal(
+      await page.locator("#app-details").evaluate((node) => node.open),
+      true,
+    );
+    await page.keyboard.press("Escape");
+    await page.unroute(rolloutUrl);
     await page.locator("#existing-store > summary").click();
     await page.evaluate(() =>
       Object.defineProperty(navigator, "clipboard", {

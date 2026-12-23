@@ -4,13 +4,31 @@ let catalog;
 let filter = "All";
 const grid = document.querySelector("#app-grid");
 const search = document.querySelector("#search");
-const dialog = document.querySelector("#app-details");
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
 };
+// Keep initialization atomic when a CDN serves a cached page with newer assets.
+// The interactive panel is created here, not required from a particular HTML revision.
+let dialog = document.querySelector("#app-details");
+if (!dialog) {
+  dialog = el("dialog");
+  dialog.id = "app-details";
+  dialog.setAttribute("aria-labelledby", "detail-title");
+  dialog.setAttribute("aria-describedby", "detail-summary");
+  dialog.innerHTML = `
+    <div class="dialog-header">
+      <div class="dialog-heading"><img id="detail-icon" width="44" height="44" alt="">
+        <div><p id="detail-platform" class="eyebrow"></p><h2 id="detail-title"></h2></div>
+      </div>
+      <button class="close-icon" type="button" data-close-dialog aria-label="Close app details" autofocus><span aria-hidden="true">×</span></button>
+    </div>
+    <div id="detail-body" class="dialog-body"></div>
+    <div class="dialog-footer"><a id="detail-download" class="button primary" download>Download APK</a><button class="button subtle" type="button" data-close-dialog>Close</button></div>`;
+  document.body.append(dialog);
+}
 const size = (app) =>
   `${(app.bytes / 1048576).toFixed(app.bytes < 1048576 ? 2 : 1)} MB`;
 
@@ -182,14 +200,14 @@ document
 search.addEventListener("input", () => {
   if (catalog) render();
 });
-document.querySelector("#reset-search").addEventListener("click", () => {
+document.querySelector("#reset-search")?.addEventListener("click", () => {
   search.value = "";
   setFilter("All");
   search.focus();
 });
 document
   .querySelector("#retry-catalog")
-  .addEventListener("click", () => location.reload());
+  ?.addEventListener("click", () => location.reload());
 
 document.querySelector("#copy-repo").addEventListener("click", async () => {
   if (!catalog) return;

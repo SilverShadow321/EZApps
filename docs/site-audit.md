@@ -14,12 +14,13 @@ Reviewed on 2026-12-23. Scope: the shared public website served on ezapp.store a
 | A malformed encoded URL fragment makes a loaded catalog appear unavailable. | Decode defensively, preserving the working catalog. |
 | Catalog errors have no reliable inline retry; an empty search has no reset action. | Add actual reload-based retry, repository fallback and a show-all action. |
 | Initial dialog implementation allows Tab to leave its control loop. | Add explicit forward/reverse Tab wrapping while retaining Escape, close controls and focus restoration. Repeat the audit after correction. |
+| Live CDN rollout serves an earlier HTML page alongside newer JavaScript, stopping catalog initialization. | Create the interactive panel in JavaScript and tolerate missing optional newer controls. Add a mixed-version-markup regression before repeating local/live checks. |
 
 ## Verification
 
 - Existing browser regression suite extended to 12 widths: 320, 360, 390, 599, 600, 768, 899, 900, 1199, 1200, 1440 and 1920 pixels.
 - Every visible app: correct title, setup, APK link and verification hash in the dialog; no card movement/resizing; closing restores the originating button's focus.
-- Search, alphabetical device filters, no-results reset, setup sections and repository-copy success/fallback.
+- Search, alphabetical device filters, no-results reset, setup sections, repository-copy success/fallback and mixed-version CDN markup.
 - All 12 catalog APK URLs, icon responses, installer sizes and current corresponding-source links.
 - Light/dark themes, phone touch emulation, short viewport, 200% text resizing, reduced motion and JavaScript-disabled installer/source access.
 - Nine axe scans using WCAG A/AA rule tags through WCAG 2.2; zero reported violations in the tested desktop, dialog, mobile, privacy and catalog-failure states. Automated scans do not establish complete WCAG conformance.
