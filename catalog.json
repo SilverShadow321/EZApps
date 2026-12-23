@@ -4,7 +4,7 @@
   "apps": [
     {
       "project": "EZVolumeSlider",
-      "apk": "EZVolumeSlider-0.1.2.apk",
+      "apk": "EZVolumeSlider-0.1.3.apk",
       "name": "EZ Volume Slider",
       "platform": "Car",
       "preview": false,
@@ -13,10 +13,10 @@
       "setup": "Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls.",
       "license": "LicenseRef-Proprietary",
       "signer": "ba559173e6609ee3f08fd59bcfd335105ef2f82cf57ea1cad27e2eb23c619a71",
-      "sha256": "b9ff62384c6c9474cd7cd6b75f3846057f68a7b2bc7d1683f739f4039b04f5a0",
+      "sha256": "a26edc85431514f16a7abc1283e6457951cf17030b36d0c2456c0da4477de714",
       "package": "com.silvershadow.ezvolumeslider",
-      "versionCode": 12,
-      "version": "0.1.2"
+      "versionCode": 13,
+      "version": "0.1.3"
     },
     {
       "project": "EZTranslate",

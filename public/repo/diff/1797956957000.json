@@ -6,7 +6,7 @@
         "size": 4978
       }
     },
-    "timestamp": 1798043158000
+    "timestamp": 1798045110000
   },
   "packages": {
     "app.devswitch.wear": {
@@ -389,19 +389,19 @@
     },
     "com.silvershadow.ezvolumeslider": {
       "metadata": {
-        "added": 1797989196000,
-        "lastUpdated": 1797989196000,
+        "added": 1798045108000,
+        "lastUpdated": 1798045108000,
         "description": {
-          "en-US": "Resizable horizontal or vertical volume controls with quiet QF labels, themes, separate slider/grip transparency and full-screen positioning. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.\n\nSetup: Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls."
+          "en-US": "Resizable horizontal or vertical volume controls with quiet QF labels, themes and separate slider/grip transparency. The top status bar is reserved to keep the drag handle reachable; bottom-edge positioning remains available. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.\n\nSetup: Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls."
         }
       },
       "versions": {
         "b6cd9afd2c4fd2d04bd1651d89f3258f705307c22158f52f0871ac8c48ec244e": null,
-        "b9ff62384c6c9474cd7cd6b75f3846057f68a7b2bc7d1683f739f4039b04f5a0": {
-          "added": 1797989196000,
+        "a26edc85431514f16a7abc1283e6457951cf17030b36d0c2456c0da4477de714": {
+          "added": 1798045108000,
           "file": {
-            "name": "/EZVolumeSlider-0.1.2.apk",
-            "sha256": "b9ff62384c6c9474cd7cd6b75f3846057f68a7b2bc7d1683f739f4039b04f5a0",
+            "name": "/EZVolumeSlider-0.1.3.apk",
+            "sha256": "a26edc85431514f16a7abc1283e6457951cf17030b36d0c2456c0da4477de714",
             "size": 19215225
           },
           "manifest": {
@@ -410,8 +410,8 @@
               "armeabi-v7a",
               "x86_64"
             ],
-            "versionName": "0.1.2",
-            "versionCode": 12,
+            "versionName": "0.1.3",
+            "versionCode": 13,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 36
