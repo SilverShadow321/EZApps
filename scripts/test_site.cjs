@@ -46,6 +46,8 @@ const path = require('node:path');
     }
   }
   await checkDeviceLabels();
+  const headerGap = await page.evaluate(()=>({height:document.querySelector('header').getBoundingClientRect().height,gap:document.querySelector('.device-art').getBoundingClientRect().top-document.querySelector('header').getBoundingClientRect().bottom}));
+  assert.ok(headerGap.height<=76 && headerGap.gap<=10,'Header must not leave a large blank band before the hero');
   await page.evaluate(()=>Promise.all([...document.images].map(image=>image.decode().catch(()=>{}))));
   const catalog = await (await page.request.get(new URL('catalog.json', base).href)).json();
   const visibleApps = catalog.apps.filter(app=>app.showInCollection!==false);
