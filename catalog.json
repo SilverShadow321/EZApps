@@ -9,7 +9,7 @@
       "platform": "Car",
       "preview": false,
       "summary": "A floating volume slider for your Android head unit.",
-      "description": "Resizable horizontal or vertical volume controls with quiet QF labels, themes, separate slider/grip transparency and full-screen positioning. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.",
+      "description": "Resizable horizontal or vertical volume controls with quiet QF labels, themes and separate slider/grip transparency. The top status bar is reserved to keep the drag handle reachable; bottom-edge positioning remains available. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.",
       "setup": "Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls.",
       "license": "LicenseRef-Proprietary",
       "signer": "ba559173e6609ee3f08fd59bcfd335105ef2f82cf57ea1cad27e2eb23c619a71",
