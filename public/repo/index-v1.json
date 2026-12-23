@@ -1,11 +1,11 @@
 {
   "repo": {
-    "timestamp": 1798056275000,
+    "timestamp": 1798066721000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
     "address": "https://silvershadow321.github.io/EZApps/repo",
-    "description": "Android apps for your phone, car head unit and Wear OS watch. Published by Silver Shadow."
+    "description": "Android apps for your phone, car head unit and Wear OS watch."
   },
   "requests": {
     "install": [],
@@ -262,17 +262,17 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "0.5.5",
-      "suggestedVersionCode": "12",
+      "suggestedVersionName": "0.5.6",
+      "suggestedVersionCode": "13",
       "description": "Watch battery history, available temperature/current readings, estimated usage and visible-screen CPU diagnostics. Includes battery complications.\n\nSetup: Grant the permissions requested in the app. Detailed attribution depends on device support and optional diagnostic access. Overnight battery accuracy and overhead remain unverified.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Watch Monitor",
       "summary": "Battery history and device diagnostics for Wear OS.",
       "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchMonitor",
-      "added": 1797960475000,
+      "added": 1798066720000,
       "packageName": "com.silvershadow.ezwatchmonitor",
-      "lastUpdated": 1797960475000,
+      "lastUpdated": 1798066720000,
       "localized": {
         "en-US": {
           "icon": "icon_Ken5S0mRmLxxZVwTiYDkDJbdL9G0hp2DyaPT2-x2WUo=.png"
@@ -912,12 +912,12 @@
     ],
     "com.silvershadow.ezwatchmonitor": [
       {
-        "added": 1797960475000,
-        "apkName": "EZWatchMonitor-0.5.5.apk",
+        "added": 1798066720000,
+        "apkName": "EZWatchMonitor-0.5.6.apk",
         "features": [
           "android.hardware.type.watch"
         ],
-        "hash": "f4c221f4a46c13470684efcf5bbd702edad3f077cf0043c005d55c00d197fafd",
+        "hash": "251cecc63ce2fa6f065c66ba01685fea71a5485c075b71243cc79d30ad2389c5",
         "hashType": "sha256",
         "minSdkVersion": 30,
         "nativecode": [
@@ -929,7 +929,7 @@
         "packageName": "com.silvershadow.ezwatchmonitor",
         "sig": "9ffc159b9188c5ffc55060aaa34d3f58",
         "signer": "b1985c4e4853dfdd7685c6bbf3870f5b4cc5fe6faa4fcff4c461010724ea7d3f",
-        "size": 3259718,
+        "size": 3259714,
         "targetSdkVersion": 36,
         "uses-permission": [
           [
@@ -965,8 +965,8 @@
             null
           ]
         ],
-        "versionCode": 12,
-        "versionName": "0.5.5"
+        "versionCode": 13,
+        "versionName": "0.5.6"
       }
     ]
   }
