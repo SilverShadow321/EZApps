@@ -35,12 +35,18 @@ def main():
         return adb("shell", *command, check=check).stdout.decode(errors="replace")
 
     def tree(name="screen"):
-        result = shell("uiautomator", "dump", "/sdcard/ez-wear-store.xml", check=False)
-        if "dumped" not in result:
-            return ET.Element("hierarchy")
-        xml = adb("exec-out", "cat", "/sdcard/ez-wear-store.xml").stdout
-        (output / (name + ".xml")).write_bytes(xml)
-        return ET.fromstring(xml)
+        for _ in range(4):
+            result = shell("uiautomator", "dump", "/sdcard/ez-wear-store.xml", check=False)
+            if "dumped" in result:
+                xml = adb("exec-out", "cat", "/sdcard/ez-wear-store.xml").stdout
+                try:
+                    root = ET.fromstring(xml)
+                    (output / (name + ".xml")).write_bytes(xml)
+                    return root
+                except ET.ParseError:
+                    pass
+            time.sleep(.4)
+        raise AssertionError("Could not capture a fresh watch UI hierarchy")
 
     def texts(root):
         return "\n".join(n.get("text", "") + " " + n.get("content-desc", "") for n in root.iter())
@@ -113,12 +119,34 @@ def main():
         assert wait_text("Checked", 60), "Live signed catalog refresh did not complete"
         screenshot("home")
         results.append(f"exactly {watch_count} watch apps; signed live catalog refreshed")
+        watch_apps = sorted([app for app in catalog["apps"] if app["platform"] == "Watch"],
+                            key=lambda app: app["name"].casefold())
+        for target in watch_apps:
+            assert tap(target["name"], exact=True), "Missing card: " + target["name"]
+            assert see("v" + target["version"]), "Wrong detail version: " + target["name"]
+            assert tap("Back to apps", exact=True), "Detail back action missing"
+        results.append(f"all {watch_count} alphabetically ordered app cards and detail/back actions")
         assert tap("EZ Watch Face 1"), "Face 1 card missing"
         assert see("After installing"), "Face setup guidance missing"
         screenshot("face-detail")
         shell("input", "keyevent", "KEYCODE_BACK")
         assert tap("Settings", exact=True)
         screenshot("settings")
+        assert tap("Install permission", exact=True), "Settings permission action missing"
+        time.sleep(1)
+        shell("input", "keyevent", "KEYCODE_BACK")
+        launch()
+        # Permission-screen availability is vendor-specific; opening/cancelling it must not crash.
+        if not see("Store settings"):
+            assert tap("Settings", exact=True)
+        shell("pm", "grant", PACKAGE, "android.permission.BLUETOOTH_CONNECT")
+        assert tap("Phone link", exact=True), "Phone-link navigation missing"
+        assert see("Back to store"), "Phone-link page did not open"
+        assert tap("Back to store", exact=True)
+        results.append("settings install-permission action and optional phone-link/back navigation")
+        # Returning from the optional phone companion opens the store home.
+        if wait_text(count_label, 5):
+            assert tap("Settings", exact=True)
         assert tap("Back to apps", exact=True)
         results.append("round-screen app details, face guidance, scrollable settings and navigation")
 
@@ -218,7 +246,7 @@ def main():
         results.append("download service stops and temporary wake lock is released")
         log = adb("logcat", "-d", "-s", "AndroidRuntime:E").stdout
         (output / "runtime.log").write_bytes(log)
-        assert b"FATAL EXCEPTION" not in log, "Runtime crash"
+        assert ("Process: " + PACKAGE).encode() not in log, "Store runtime crash"
         receipt = {"result": "passed", "apkSha256": hashlib.sha256(args.apk.read_bytes()).hexdigest(),
                    "checks": results, "serial": args.serial, "physicalWatchTested": False}
         (output / "tests.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

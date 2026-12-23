@@ -92,6 +92,15 @@ def verify_source(path):
             assert "store/design-ez.patch" in names
             theme = archive.read("upstream/myzel/needanapp-design/design/src/main/kotlin/de/needanapp/design/theme/NeedanappTheme.kt").decode()
             assert "Build.VERSION.SDK_INT >= 31" in theme
+        if config["versionCode"] >= 1053:
+            for item in names:
+                if item.startswith("store/phone-tests/") and not item.endswith("/"):
+                    compiled = "upstream/app/src/test/" + item.removeprefix("store/phone-tests/")
+                    assert archive.read(item) == archive.read(compiled), "Regression tests differ from compiled tests"
+            presenter = archive.read("upstream/app/src/main/kotlin/org/fdroid/ui/lists/AppListPresenter.kt").decode()
+            assert "LocalConfiguration.current" not in presenter and "Locale.getDefault()" in presenter
+            screen = archive.read("upstream/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/store/StoreScreen.kt").decode()
+            assert "operation!!" not in screen and "StoreModel.cancel()" in screen
         if config.get("wearVersion"):
             for item in names:
                 if item.startswith("store/wear/") and not item.endswith("/"):

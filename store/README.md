@@ -10,9 +10,9 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez5`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez6`. It installs beside
 regular Myzel. Phone/head unit requires Android 10+. The bundled watch app is now
-**EZ Wear Store 0.1.2**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
+**EZ Wear Store 0.1.3**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
 can update without uninstalling or losing their phone pairing.
 
@@ -109,5 +109,9 @@ An emulator-only predecessor can be built with -Pez.wear.testVersionCode=49; it 
 not a delivery and is rejected by release identity/version verification.
 The shared corresponding-source archive includes both editions, the complete
 watch overlay, bundled signed catalog and test fixtures. The watch APK is also
-published separately as `EZWearStore-0.1.2.apk`. Existing GPL source archives are
+published separately as `EZWearStore-0.1.3.apk`. Existing GPL source archives are
 retained when delivery APKs are replaced.
+
+## Navigation regression gates
+
+List presenters run in Molecule without an Android UI tree, so they must not read Android UI CompositionLocal values. Regression tests compose all seven list types, loading/empty/filter states and late repository metadata. The phone JVM suite runs in the same serialized build invocation. Short-screen navigation reserves the bottom system bar so the last rail action remains reachable. `scripts/test_store_navigation.py` exercises actual release buttons on emulators and saves private per-APK coverage receipts; destructive confirmations and physical Bluetooth pairing require separate bounded checks.

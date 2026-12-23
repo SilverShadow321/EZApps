@@ -109,6 +109,16 @@ object StoreModel {
     } catch (e: Exception) { finish("Could not start download. Keep the store open and retry.", true) }
   }
 
+  fun cancel() {
+    val active = state.value.operation ?: return
+    if (active.phase.installerStage) StoreInstaller.cancel(context)
+    else runCatching {
+      context.startService(Intent(context, StoreDownloadService::class.java).setAction("cancel"))
+    }.onFailure {
+      notice("Could not cancel yet. Keep the store open and retry.", true)
+    }
+  }
+
   fun operation(value: StoreOperation) {
     installing.set(true)
     mutable.update { it.copy(operation = value) }

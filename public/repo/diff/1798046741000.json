@@ -1,0 +1,205 @@
+{
+  "repo": {
+    "timestamp": 1798056275000
+  },
+  "packages": {
+    "com.silvershadow.ezappsstore": {
+      "metadata": {
+        "added": 1798056273000,
+        "lastUpdated": 1798056273000,
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip",
+        "description": {
+          "en-US": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip\n\nWatch edition: A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.\n\nSetup: Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip"
+        }
+      },
+      "versions": {
+        "2290ac39acbfe92346f1ca3ee9450ceee22786057488ea4378fc4871611e4cf7": null,
+        "046b63009e480539d6a020a07e4ecfae8c0b8e792650c78613a8644f9f943f30": null,
+        "5598fe652b710348fb7c9acafde37d9996ff5b2702251a4599ada6856bd3621d": {
+          "added": 1798056273000,
+          "file": {
+            "name": "/EZAppsStore-0.24.3-ez6.apk",
+            "sha256": "5598fe652b710348fb7c9acafde37d9996ff5b2702251a4599ada6856bd3621d",
+            "size": 36698891
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.24.3-ez6",
+            "versionCode": 1053,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.BLUETOOTH",
+                "maxSdkVersion": 30
+              },
+              {
+                "name": "android.permission.BLUETOOTH_ADMIN",
+                "maxSdkVersion": 30
+              },
+              {
+                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_LOCAL_NETWORK"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "android.permission.ENFORCE_UPDATE_OWNERSHIP"
+              },
+              {
+                "name": "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+              },
+              {
+                "name": "com.silvershadow.ezappsstore.permission.UPDATE_REPOS"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "com.silvershadow.ezappsstore.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.READ_PHONE_STATE"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              }
+            ]
+          }
+        },
+        "20b50218599993d3dfeb0c5d1c80f9c513d5352df267aa51c0086d2151507ad6": {
+          "added": 1798056273000,
+          "file": {
+            "name": "/EZWearStore-0.1.3.apk",
+            "sha256": "20b50218599993d3dfeb0c5d1c80f9c513d5352df267aa51c0086d2151507ad6",
+            "size": 3290123
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.3",
+            "versionCode": 52,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 30,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.BLUETOOTH",
+                "maxSdkVersion": 30
+              },
+              {
+                "name": "android.permission.BLUETOOTH_ADMIN",
+                "maxSdkVersion": 30
+              },
+              {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "com.silvershadow.ezappsstore.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

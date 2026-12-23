@@ -35,7 +35,7 @@ def source_inputs_digest():
     files = [ROOT / name for name in ["store/source.json", "store/README.md", "store/myzel-ez.patch", "store/design-ez.patch",
                                       "scripts/build_store.py", "repo-fingerprint.txt",
                                       "public/repo/entry.jar", "public/repo/index-v2.json", "public/catalog.json"]]
-    files += [path for folder in ["store/wear", "store/phone"]
+    files += [path for folder in ["store/wear", "store/phone", "store/phone-tests"]
               for path in (ROOT / folder).rglob("*") if path.is_file()]
     digest = hashlib.sha256()
     for path in sorted(files):
@@ -86,6 +86,11 @@ def prepare():
     for source in (ROOT / "store/phone").rglob("*"):
         if source.is_file():
             target = WORK / "app/src/ez" / source.relative_to(ROOT / "store/phone")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+    for source in (ROOT / "store/phone-tests").rglob("*"):
+        if source.is_file():
+            target = WORK / "app/src/test" / source.relative_to(ROOT / "store/phone-tests")
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
     # Standalone watch additions are maintained in this public overlay, not a private fork.
@@ -144,6 +149,8 @@ def export_source(destination):
               for path in (ROOT / "store/phone").rglob("*") if path.is_file()]
     files += ["myzel/wear/" + path.relative_to(ROOT / "store/wear").as_posix()
               for path in (ROOT / "store/wear").rglob("*") if path.is_file()]
+    files += ["app/src/test/" + path.relative_to(ROOT / "store/phone-tests").as_posix()
+              for path in (ROOT / "store/phone-tests").rglob("*") if path.is_file()]
     for directory in [WORK / "myzel/wear/src/main/assets", WORK / "myzel/wear/src/test/resources"]:
         files += [path.relative_to(WORK).as_posix() for path in directory.rglob("*") if path.is_file()]
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
@@ -169,7 +176,7 @@ def export_source(destination):
             archive.writestr(info, path.read_bytes())
         for relative in ["store/README.md", "store/source.json", "store/myzel-ez.patch", "store/design-ez.patch", "scripts/build_store.py", "repo-fingerprint.txt"]:
             archive.write(ROOT / relative, relative)
-        for folder in ["store/wear", "store/phone"]:
+        for folder in ["store/wear", "store/phone", "store/phone-tests"]:
             for path in (ROOT / folder).rglob("*"):
                 if path.is_file():
                     archive.write(path, path.relative_to(ROOT).as_posix())
@@ -195,9 +202,15 @@ def main():
         if any(c.isspace() for c in buffer.value):
             raise RuntimeError("KSP needs a space-free home alias on this Windows installation")
         platform_args.append("-Duser.home=" + buffer.value)
+    if os.name == "nt" and not shutil.which("sh"):
+        git = shutil.which("git")
+        shell_dir = Path(git).resolve().parent.parent / "usr/bin" if git else None
+        if shell_dir is None or not (shell_dir / "sh.exe").is_file():
+            raise RuntimeError("Git for Windows POSIX test tools are required for the full phone suite")
+        os.environ["PATH"] = str(shell_dir) + os.pathsep + os.environ.get("PATH", "")
     log = PRIVATE / "store-build.log"
     tasks = [":libs:download:jvmTest", "--tests", "org.fdroid.download.HttpManagerTest",
-             ":myzel-wear:testDebugUnitTest", ":myzel-design:lintRelease", ":myzel-link:lintRelease",
+             ":app:testBasicDefaultDebugUnitTest", ":myzel-wear:testDebugUnitTest", ":myzel-design:lintRelease", ":myzel-link:lintRelease",
              ":app:lintBasicDefaultRelease", ":app:assembleBasicDefaultRelease"]
     if "--check-wear" in sys.argv:
         tasks = [":myzel-wear:testDebugUnitTest", ":myzel-wear:assembleRelease"]
@@ -216,7 +229,8 @@ def main():
         raise RuntimeError("Tracked build source changed during compilation; rebuild before delivery")
     if output(["git", "diff", "--binary", "--no-ext-diff"], WORK / "myzel/needanapp-design").replace("\r\n", "\n") != (ROOT / "store/design-ez.patch").read_text(encoding="utf-8").strip():
         raise RuntimeError("Design source changed during compilation; rebuild before delivery")
-    for overlay, compiled_root in [("store/wear", "myzel/wear"), ("store/phone", "app/src/ez")]:
+    for overlay, compiled_root in [("store/wear", "myzel/wear"), ("store/phone", "app/src/ez"),
+                                   ("store/phone-tests", "app/src/test")]:
         for source in (ROOT / overlay).rglob("*"):
             if source.is_file():
                 compiled = WORK / compiled_root / source.relative_to(ROOT / overlay)

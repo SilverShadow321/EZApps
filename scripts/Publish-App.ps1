@@ -74,6 +74,8 @@ try {
         & git push origin main
         if($LASTEXITCODE -ne 0){throw 'Catalog push failed. Firebase delivery, if completed, is separate.'}
         Write-Host 'Catalog pushed. GitHub Pages deploys after its verification workflow passes.'
+        & (Join-Path $PSScriptRoot 'Sync-CustomSite.ps1')
+        if($LASTEXITCODE -ne 0){throw 'Catalog pushed, but custom-site deployment is incomplete.'}
     } finally {Pop-Location}
 } finally {
     if($locked){$mutex.ReleaseMutex()}

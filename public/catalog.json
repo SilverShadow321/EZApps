@@ -225,15 +225,15 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "versionCode": 1052,
-      "version": "0.24.3-ez5",
-      "sha256": "2290ac39acbfe92346f1ca3ee9450ceee22786057488ea4378fc4871611e4cf7",
+      "versionCode": 1053,
+      "version": "0.24.3-ez6",
+      "sha256": "5598fe652b710348fb7c9acafde37d9996ff5b2702251a4599ada6856bd3621d",
       "showInCollection": false,
-      "download": "repo/EZAppsStore-0.24.3-ez5.apk",
-      "bytes": 36698231,
+      "download": "repo/EZAppsStore-0.24.3-ez6.apk",
+      "bytes": 36698891,
       "minSdk": 29,
       "icon": "icons/EZAppsStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez5-source.zip"
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip"
     },
     {
       "project": "EZWearStore",
@@ -246,15 +246,15 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "versionCode": 51,
-      "version": "0.1.2",
-      "sha256": "046b63009e480539d6a020a07e4ecfae8c0b8e792650c78613a8644f9f943f30",
+      "versionCode": 52,
+      "version": "0.1.3",
+      "sha256": "20b50218599993d3dfeb0c5d1c80f9c513d5352df267aa51c0086d2151507ad6",
       "showInCollection": false,
-      "download": "repo/EZWearStore-0.1.2.apk",
-      "bytes": 3273272,
+      "download": "repo/EZWearStore-0.1.3.apk",
+      "bytes": 3290123,
       "minSdk": 30,
       "icon": "icons/EZWearStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez5-source.zip"
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip"
     }
   ]
 }

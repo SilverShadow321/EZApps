@@ -33,6 +33,32 @@ def main():
     http = ET.parse(ROOT / ".private/myzel-upstream/libs/download/build/test-results/jvmTest/TEST-org.fdroid.download.HttpManagerTest.xml").getroot()
     assert http.get("failures") == "0" and http.get("errors") == "0"
     assert int(http.get("tests")) >= 15
+    presenter = ET.parse(ROOT / ".private/myzel-upstream/app/build/test-results/testBasicDefaultDebugUnitTest/TEST-org.fdroid.ui.lists.AppListPresenterTest.xml").getroot()
+    assert presenter.get("failures") == "0" and presenter.get("errors") == "0"
+    assert presenter.get("skipped") == "0" and int(presenter.get("tests")) >= 11
+    phone_reports = list((ROOT / ".private/myzel-upstream/app/build/test-results/testBasicDefaultDebugUnitTest").glob("TEST-*.xml"))
+    assert phone_reports, "Full phone unit suite is required"
+    phone_count = 0
+    for path in phone_reports:
+        suite = ET.parse(path).getroot()
+        assert suite.get("failures") == "0" and suite.get("errors") == "0", path.name
+        assert suite.get("skipped") == "0", path.name
+        phone_count += int(suite.get("tests"))
+    assert phone_count >= 264, "Full phone regression suite did not run"
+    persistence = ET.parse(ROOT / ".private/myzel-upstream/app/build/test-results/testBasicDefaultDebugUnitTest/TEST-de.needanapp.myzel.watch.WatchStoreAtomicTest.xml").getroot()
+    assert int(persistence.get("tests")) >= 2
+    navigation = {}
+    for path in (ROOT / ".private").glob("store-navigation-emulator-*-release/tests.json"):
+        check = json.loads(path.read_text(encoding="utf-8"))
+        if check.get("result") == "passed" and check.get("apkSha256") == digest(apk):
+            assert int(check["versionCode"]) == config["versionCode"]
+            assert len(check["cases"]) >= 15 and all(case["result"] == "passed" for case in check["cases"])
+            assert len(check["actions"]) >= 100
+            navigation[check["api"]] = check
+    assert {29, 31}.issubset(navigation), "Exact APK needs complete phone/head-unit button audits"
+    compact = json.loads((ROOT / ".private/store-navigation-emulator-5556-compact/tests.json").read_text())
+    assert compact["result"] == "passed" and compact["apkSha256"] == digest(apk)
+    assert len(compact["cases"]) >= 6 and all(case["result"] == "passed" for case in compact["cases"])
     info = badging(apk)
     assert "application-debuggable" not in info and "application-label:'EZ Apps Store'" in info
     assert signer(apk) == config["signer"], "Release signing identity changed"
@@ -50,8 +76,14 @@ def main():
         validate_update(old_wear, config["package"], config["wearVersionCode"], config["signer"], digest(wear))
     wear_receipt = json.loads((ROOT / ".private/wear-store-tests/tests.json").read_text(encoding="utf-8"))
     assert wear_receipt["result"] == "passed" and wear_receipt["apkSha256"] == digest(wear)
+    permission_receipt = json.loads((ROOT / ".private/store-navigation-emulator-5554-wear-permissions/tests.json").read_text())
+    assert permission_receipt["result"] == "passed" and permission_receipt["apkSha256"] == digest(wear)
+    assert len(permission_receipt["checks"]) >= 6
     wear_tests = ET.parse(ROOT / ".private/myzel-upstream/myzel/wear/build/test-results/testDebugUnitTest/TEST-de.needanapp.myzel.wear.store.CatalogTest.xml").getroot()
     assert wear_tests.get("failures") == "0" and wear_tests.get("errors") == "0" and wear_tests.get("skipped") == "0" and int(wear_tests.get("tests")) >= 13
+    wear_model = ET.parse(ROOT / ".private/myzel-upstream/myzel/wear/build/test-results/testDebugUnitTest/TEST-de.needanapp.myzel.wear.store.StoreModelTest.xml").getroot()
+    assert wear_model.get("failures") == "0" and wear_model.get("errors") == "0" and wear_model.get("skipped") == "0"
+    assert int(wear_model.get("tests")) >= 1
     shutil.copy2(wear, installers / wear.name)
     metadata = {
         "name": "EZ Apps Store", "version": config["version"], "package": config["package"],
@@ -75,6 +107,7 @@ def main():
     validate_update(previous, config["package"], config["versionCode"], config["signer"], digest(apk))
     record = {
         "project": "EZAppsStore", "apk": apk.name, "name": "EZ Apps Store",
+        "showInCollection": False,
         "platform": "Phone", "preview": False,
         "summary": "Browse, install and update EZ apps on phones and car head units.",
         "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.",

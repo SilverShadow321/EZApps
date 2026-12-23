@@ -1,43 +1,50 @@
-# EZ Apps Store 0.24.3-ez1
+# EZ Apps Store 0.24.3-ez6 / EZ Wear Store 0.1.3
 
-Reviewed changes: one default repository with the existing EZ Apps certificate;
-empty extra-repository asset; no vendor-ROM repository injection or upstream
-repository migrations; distinct application ID and Bluetooth service; matching
-signed companion embedded in the release; English/German watch setup prompts
-refer to this edition. Upstream licenses and attribution remain intact.
+Released after repeat software/emulator audits, both graded 9/10.
 
-The first clean-start test exposed KTOR-9934: the metadata HEAD response from
-GitHub Pages advertised gzip but had no body, and Ktor attempted decompression.
-HEAD now requests identity encoding; GET downloads retain compression. The HTTP
-test suite passed 14 tests, with one pre-existing ignored test. The new bodyless
-metadata test and separate HEAD/GET negotiation assertions passed.
+## Phone and car
 
-The corrected signed APK was installed fresh on the Android 12 emulator. The live
-catalog loaded all ten packages. Direct inspection of its local database confirmed
-exactly one enabled repository, the expected address and certificate, and exactly
-the ten catalog package IDs. A cold process restart retained this state. No runtime
-fatal exception occurred during those checks.
+- Fixed crashes in Show all, Other Utilities/All and other app-list routes.
+- Fixed atomic watch-profile persistence, failed-save reporting and a concurrent
+  metadata-update race; existing settings and pairing identities are retained.
+- Compact landscape navigation keeps More accessible above the system bar.
+- Password-visibility icons now have accessible action labels.
+- Requires Android 10+, unchanged from edition 5.
 
-An additional user-interface test downloaded EZ Caller ID through the store,
-completed Android's unknown-source approval and installation confirmation, and
-verified Android recorded `com.silvershadow.ezappsstore` as the installer. The watch
-companion installed and opened on the Wear OS emulator with correctly named setup
-instructions. Real OnePlus Bluetooth transfer remains a hardware check.
+## Watch
 
-Website checks passed in light/dark themes at four viewport widths; the installer
-section was visually reviewed on desktop and a 390px mobile viewport. APK/source
-sizes, hashes, release identity, embedded companion signature, repository pin,
-complete source and public-file checks passed. The ten existing catalog APKs and
-signed repository files were not rebuilt or changed.
+- Start requests missing Nearby devices permission instead of crashing.
+- Service-start rejection is reported, and an unconfigured watch does not start
+  an unused phone listener after an update.
+- Cancel tolerates an operation that has already finished.
+
+## Verification
+
+The exact signed delivery APKs passed 264 phone JVM tests, sixteen watch tests,
+fourteen HTTP tests (one existing upstream skip), required lint and twenty public
+publication/privacy/branding tests. Android 10 landscape and Android 12 portrait
+each passed fifteen navigation cases (177 and 199 actual actions); six compact
+landscape cases also passed. Download/install, installer attribution, cold restart,
+upgrade persistence, watch offline cache and permission-denial/recovery checks
+passed on emulators.
+
+No physical device was modified. Real OnePlus/car firmware, camera scanning,
+Bluetooth setup/transfer and vendor installer behavior remain device checks.
+A 9/10 software grade is not independent certification or a no-bugs guarantee.
+
+Package IDs, signing identities, the single default repository and its certificate
+pin are unchanged. The embedded watch APK and standalone download are identical.
+Matching complete GPL source accompanies the phone and watch editions.
 
 Phone APK SHA-256:
-`13093d161630148de5183e208af2baedeea701e36c9af520e58dc9affd325462`
+`5598fe652b710348fb7c9acafde37d9996ff5b2702251a4599ada6856bd3621d`
+
+Watch APK SHA-256:
+`20b50218599993d3dfeb0c5d1c80f9c513d5352df267aa51c0086d2151507ad6`
 
 Complete corresponding source SHA-256:
-`97faff34c623f073180020071e42c87d3928cf259b942254d554ae8b89ca013f`
+`3b1383b80a6b7b6a0f9557a18874d7e63a6be21b6156e4a310765b039755eed4`
 
-Installer and source download identities are recorded in `public/installers/store.json`.
-Signing keys, runtime logs, emulator database captures and test receipts remain
-under ignored `.private/`. The source retains upstream's existing public test
-fixtures and verified third-party copyright notice; no local signing properties,
-credentials, diagnostics or machine paths are exported.
+Installer identities are recorded in `public/installers/store.json`. Signing keys,
+runtime logs, emulator data and private test receipts remain under ignored
+`.private/`. Upstream licenses and copyright notices are retained.

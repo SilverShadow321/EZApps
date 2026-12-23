@@ -216,3 +216,71 @@ four viewport widths, light/dark contrast and download sizes without browser err
 The grade covers the reviewed changes and emulator evidence. Physical-car
 installation remains to be checked; success on an emulator is not certification
 of a vendor-modified installer, Bluetooth stack or firmware.
+
+## Crash audit: phone 0.24.3-ez6 and watch 0.1.3
+
+Reviewed 2026-12-23. Both final release-APK audits passed the publication gates.
+These are software/emulator
+self-review grades, not independent or physical-device certification.
+
+| Edition / round | Grade | Outcome |
+| --- | --- | --- |
+| Phone: initial reproduction | 5/10 | Common list routes crashed; not releasable. |
+| Phone: repeat code review | 8/10 | List crash fixed; persistence and profile-update race required further fixes. |
+| Phone: final release-APK audit | 9/10 | Exact release APK passes complete Android 10 landscape and Android 12 portrait navigation, compact-screen checks, real download/install and persistence checks. |
+| Watch: initial review | 7/10 | Stale Cancel callback and permission-denied phone-link Start path required fixes. |
+| Watch: repeat release-APK audit | 9/10 | Reviewed paths pass, including reproduced permission-denial crash regression. |
+
+### Defects fixed
+
+- Headless Molecule list presenters use an Android-independent locale again;
+  they no longer access the missing UI `LocalConfiguration`. All seven list
+  types, loading/empty/filter states and late repository metadata have regression
+  coverage. Repository filter choices now recompute when repository data changes.
+- Watch settings use verified atomic persistence. Failed writes do not publish
+  unsaved state or delete the old pairing identity. Setup/Forget report failed
+  saves. Metadata updates read the current profile under the same write lock as
+  replacement/Forget; a deterministic concurrent regression checks identity.
+- Short navigation rails reserve the system-bar area and move secondary actions
+  into More when space is limited. Password-visibility controls have action labels
+  for accessibility rather than an unlabeled icon.
+- The watch Cancel action tolerates an already-finished operation. Phone-link
+  Start requests missing Nearby devices permission instead of starting a service
+  without it. Service start rejection is handled, and updates do not start an
+  unused phone listener on an unconfigured watch.
+
+### Completed build and release-APK evidence
+
+- Full phone JVM suite: 264 tests, no failures, errors or skips. This includes
+  eleven headless-presenter and two atomic/concurrent-persistence regressions.
+- Watch: fifteen catalog tests and one stale-Cancel test, all passed. HTTP
+  regression suite: fourteen passed and one existing upstream skip. Twenty
+  publication/privacy/branding tests passed. Required lint has no error/fatal
+  findings; compilation, lint and tests use one serialized build invocation.
+- Phone release: Android 10 landscape, fifteen cases and 177 actual actions;
+  Android 12 portrait, fifteen cases and 199 actions; compact landscape, six
+  cases and nineteen actions. Show all, Other Utilities/All, Device System/All,
+  Watch, Search, My apps, Favorites, repositories, settings, About and app details
+  pass without a store crash or ANR. Compact More remains fully tappable.
+- Android 10 fresh install, cold restart and an actual catalog download/install
+  pass; the installed package hash and store installer attribution match. Android
+  12 in-place upgrade retains the pinned repository, catalog and settings.
+- Watch release: all five catalog app cards and detail/back actions; settings,
+  install-permission and optional phone-link navigation; offline refresh keeps
+  the verified cache; cold restart; permission denial; pending-install recovery
+  after process reclamation; cancel/retry; actual system-confirmed installation
+  with installer attribution; stopped download service and released wake lock.
+- Separate permission regression: deny Nearby devices, tap Start, deny again,
+  read missing-permission guidance, then grant permission and exercise Start,
+  Pause and Back. Pause leaves no phone-link service. The earlier unguarded APK
+  was observed crashing in this exact denial path; the corrected APK passes.
+- Original package/signing identity and repository pin are retained. The phone
+  bundle and standalone watch APK are byte-identical. The complete matching GPL
+  source archive passes the public-file/privacy checks.
+
+Functional navigation automation temporarily disables system transition
+animations on its synthetic phone emulators and restores the previous values.
+The focused settings and repository checks also passed with normal animations.
+No physical device was modified. OnePlus/car firmware, real camera scanning,
+Bluetooth bootstrap/transfer and vendor-specific installer permission screens
+remain physical-device limitations; the software grade does not certify them.

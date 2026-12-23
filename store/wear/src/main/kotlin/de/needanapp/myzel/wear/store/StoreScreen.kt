@@ -116,14 +116,15 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
               Text("${op.name}\n${op.phase.label}${op.percent?.let { " $it%" } ?: ""}", color = Blue, fontSize = 12.sp, textAlign = TextAlign.Center)
             }
           } }
-          if (state.operation != null) {
-            if (state.operation!!.phase == StorePhase.NEEDS_CONFIRMATION) item {
+          state.operation?.let { active ->
+            if (active.phase == StorePhase.NEEDS_CONFIRMATION) item {
               StoreButton("Confirm install", Modifier.transformedHeight(this, spec)) { StoreInstaller.confirm(context) }
             }
             item {
               StoreButton("Cancel", Modifier.transformedHeight(this, spec)) {
-                if (state.operation!!.phase.installerStage) StoreInstaller.cancel(context)
-                else context.startService(Intent(context, StoreDownloadService::class.java).setAction("cancel"))
+                // A completion broadcast can arrive before this click is dispatched.
+                // Never dereference a now-cleared operation from a stale composition.
+                StoreModel.cancel()
               }
             }
           }

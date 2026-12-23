@@ -1,5 +1,5 @@
 diff --git a/app/myzel.gradle b/app/myzel.gradle
-index c524124..4220de1 100644
+index c524124..f3ac8a2 100644
 --- a/app/myzel.gradle
 +++ b/app/myzel.gradle
 @@ -20,10 +20,10 @@ def keystoreProperties = new File(signingDir, "keystore.properties")
@@ -12,7 +12,7 @@ index c524124..4220de1 100644
 +        minSdk 29
          versionCode myzelVersionCode
 -        versionName myzelVersionName
-+        versionName "${myzelVersionName}-ez5"
++        versionName "${myzelVersionName}-ez6"
          buildConfigField "String", "FDROID_VERSION_NAME", "\"${fdroidVersionName}\""
      }
  
@@ -606,10 +606,61 @@ index 8e136ac..9533142 100644
  }
  
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
-index 928e090..6510428 100644
+index 928e090..0bc6a96 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
 +++ b/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
-@@ -247,7 +247,7 @@ private fun toolbarActions(
+@@ -3,6 +3,11 @@ package de.needanapp.myzel.ui.nav
+ import android.text.format.DateFormat
+ import android.text.format.DateUtils
+ import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.WindowInsets
++import androidx.compose.foundation.layout.WindowInsetsSides
++import androidx.compose.foundation.layout.navigationBars
++import androidx.compose.foundation.layout.only
++import androidx.compose.foundation.layout.windowInsetsPadding
+ import androidx.compose.foundation.layout.fillMaxHeight
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+@@ -30,6 +35,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.vector.ImageVector
++import androidx.compose.ui.platform.LocalConfiguration
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.platform.LocalInspectionMode
+ import androidx.compose.ui.res.pluralStringResource
+@@ -199,7 +205,10 @@ fun NavigationRail(
+ ) {
+   var showMore by rememberSaveable { mutableStateOf(false) }
+   val repoIssues = rememberRepoIssues()
+-  Surface(color = NavigationRailDefaults.ContainerColor, modifier = modifier.fillMaxHeight()) {
++  val compact = LocalConfiguration.current.screenHeightDp < 560
++  val shortcuts = toolbarActions(repoIssues, onNav) { showMore = true }
++  Surface(color = NavigationRailDefaults.ContainerColor, modifier = modifier.fillMaxHeight()
++      .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))) {
+     Column {
+       org.fdroid.ui.navigation.NavigationRail(
+         numUpdates = numUpdates,
+@@ -209,7 +218,7 @@ fun NavigationRail(
+         modifier = Modifier.weight(1f),
+       )
+       Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 16.dp)) {
+-        toolbarActions(repoIssues, onNav) { showMore = true }
++        (if (compact) shortcuts.takeLast(1) else shortcuts)
+           .forEach { action ->
+             IconButton(onClick = action.onClick) {
+               val count = action.badgeCount ?: 0
+@@ -221,7 +230,8 @@ fun NavigationRail(
+       }
+     }
+   }
+-  if (showMore) MoreSheet(onDismiss = { showMore = false }, onNav = onNav)
++  if (showMore) MoreSheet(onDismiss = { showMore = false }, onNav = onNav,
++    shortcuts = if (compact) shortcuts.dropLast(1) else emptyList())
+ }
+ 
+ @Composable
+@@ -247,7 +257,7 @@ private fun toolbarActions(
  @Composable
  private fun favoritesAction(onNav: (NavKey) -> Unit, count: Int? = null): PillAction =
    PillAction(
@@ -618,6 +669,33 @@ index 928e090..6510428 100644
      stringResource(R.string.myzel_favorites),
      value = count?.takeIf { it > 0 }?.toString(),
    ) {
+@@ -455,8 +465,12 @@ private val NEEDANAPP_MENU_LOGO_PRESSED = 30.dp
+ 
+ /** Was bei F-Droid im Menü oben rechts stand: Alle Apps und Über (je nach Variante mehr). */
+ @Composable
+-private fun MoreSheet(onDismiss: () -> Unit, onNav: (NavKey) -> Unit) {
++private fun MoreSheet(onDismiss: () -> Unit, onNav: (NavKey) -> Unit, shortcuts: List<PillAction> = emptyList()) {
+   OptionsSheet(onDismiss = onDismiss) {
++    shortcuts.forEach { action ->
++      SheetAction(icon = action.icon, label = action.contentDescription,
++        onClick = { onDismiss(); action.onClick() })
++    }
+     getMoreMenuItems(LocalContext.current).forEach { dest ->
+       SheetAction(
+         icon = dest.icon,
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/repositories/RepoDetailsContent.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/repositories/RepoDetailsContent.kt
+index bb64f50..f556ca1 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/repositories/RepoDetailsContent.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/repositories/RepoDetailsContent.kt
+@@ -424,7 +424,7 @@ internal fun LoginFields(
+         IconButton(onClick = { passwordVisible = !passwordVisible }) {
+           Icon(
+             if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+-            contentDescription = null,
++            contentDescription = stringResource(if (passwordVisible) R.string.ez_hide_password else R.string.ez_show_password),
+           )
+         }
+       },
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/settings/BackupDialogs.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/settings/BackupDialogs.kt
 index 49bf61c..ba8bc91 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/settings/BackupDialogs.kt
@@ -683,8 +761,157 @@ index 4ce44b6..693e327 100644
        } else {
          val installed = hello?.appVersionCode ?: watch.wearVersionCode
          val latest = wearSource.latest(hello?.sdk ?: watch.sdk)
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/watch/WatchStore.kt b/app/src/main/kotlin/de/needanapp/myzel/watch/WatchStore.kt
+index 53cfd3e..4c95224 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/watch/WatchStore.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/watch/WatchStore.kt
+@@ -1,6 +1,7 @@
+ package de.needanapp.myzel.watch
+ 
+ import android.content.Context
++import android.util.AtomicFile
+ import dagger.hilt.android.qualifiers.ApplicationContext
+ import de.needanapp.myzel.link.android.LinkKeyStore
+ import java.io.File
+@@ -9,7 +10,6 @@ import javax.inject.Singleton
+ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.asStateFlow
+-import kotlinx.coroutines.flow.update
+ import kotlinx.serialization.Serializable
+ import kotlinx.serialization.json.Json
+ import mu.KotlinLogging
+@@ -74,6 +74,8 @@ private data class StoredWatch(
+ class WatchStore @Inject constructor(@ApplicationContext context: Context) {
+   private val log = KotlinLogging.logger {}
+   private val file = File(context.noBackupFilesDir, "myzel/watch.json")
++  private val atomicFile = AtomicFile(file)
++  private val writeLock = Any()
+   private val json = Json { ignoreUnknownKeys = true }
+   private val stored = MutableStateFlow(read())
+ 
+@@ -127,30 +129,37 @@ class WatchStore @Inject constructor(@ApplicationContext context: Context) {
+   /** Ordner für den ADB-Schlüssel des Handys (nicht in der Sicherung). */
+   val adbKeyDir = File(context.noBackupFilesDir, "myzel/adb")
+ 
+-  fun save(watch: PairedWatch) {
++  fun save(watch: PairedWatch): Boolean = synchronized(writeLock) {
+     val old = stored.value.watch
+     // ein früherer Schlüssel taugt nicht mehr, die Uhr kennt nur den neuen
+-    if (old != null && old.keyId != watch.keyId) LinkKeyStore.delete(old.keyId)
+     // nach dem Neueinrichten derselben Uhr gilt der Stand ihrer Apps weiter, bei einer anderen
+     // nicht
+     val sameWatch = old?.bluetoothAddress == watch.bluetoothAddress
+-    write {
++    val committed = write {
+       if (sameWatch) it.copy(watch = watch)
+       else it.copy(watch = watch, apps = emptyMap(), appsCheckedAt = 0)
+     }
++    if (committed && old != null && old.keyId != watch.keyId) LinkKeyStore.delete(old.keyId)
++    committed
+   }
+ 
+   /** Merkt sich, was die Uhr bei der Anmeldung über sich sagt. */
+   fun updateWatch(sdk: Int, wearVersionCode: Long) {
+-    val watch = stored.value.watch ?: return
+-    if (watch.sdk == sdk && watch.wearVersionCode == wearVersionCode) return
+-    write { it.copy(watch = watch.copy(sdk = sdk, wearVersionCode = wearVersionCode)) }
++    synchronized(writeLock) {
++      // Read the current profile under the same lock as Save/Forget. A delayed
++      // reply must not restore a profile that was replaced while waiting to write.
++      val watch = stored.value.watch ?: return
++      if (watch.sdk == sdk && watch.wearVersionCode == wearVersionCode) return
++      write { it.copy(watch = watch.copy(sdk = sdk, wearVersionCode = wearVersionCode)) }
++    }
+   }
+ 
+   /** Vergisst die Uhr samt Schlüssel; danach nimmt sie nichts mehr von diesem Handy an. */
+-  fun forget() {
+-    stored.value.watch?.let { LinkKeyStore.delete(it.keyId) }
+-    write { it.copy(watch = null, apps = emptyMap(), appsCheckedAt = 0) }
++  fun forget(): Boolean = synchronized(writeLock) {
++    val old = stored.value.watch
++    val committed = write { it.copy(watch = null, apps = emptyMap(), appsCheckedAt = 0) }
++    if (committed) old?.let { LinkKeyStore.delete(it.keyId) }
++    committed
+   }
+ 
+   /**
+@@ -180,26 +189,39 @@ class WatchStore @Inject constructor(@ApplicationContext context: Context) {
+     if (name in stored.value.adb) write { it.copy(adb = it.adb - name) }
+   }
+ 
+-  private fun write(change: (StoredWatch) -> StoredWatch) {
+-    stored.update(change)
+-    _watch.value = stored.value.watch
+-    _apps.value = stored.value.apps
+-    _appsCheckedAt.value = stored.value.appsCheckedAt
+-    _askAfterInstall.value = stored.value.askAfterInstall
+-    _hiddenDevices.value = stored.value.hidden
++  private fun write(change: (StoredWatch) -> StoredWatch): Boolean = synchronized(writeLock) {
++    val next = change(stored.value)
++    val encoded = json.encodeToString(StoredWatch.serializer(), next).toByteArray(Charsets.UTF_8)
++    var stream: java.io.FileOutputStream? = null
+     try {
+-      file.parentFile?.mkdirs()
+-      val tmp = File(file.path + ".tmp")
+-      tmp.writeText(json.encodeToString(StoredWatch.serializer(), stored.value))
+-      tmp.renameTo(file)
++      stream = atomicFile.startWrite()
++      stream.write(encoded)
++      atomicFile.finishWrite(stream)
++      stream = null
++      check(atomicFile.openRead().use { it.readBytes() }.contentEquals(encoded)) {
++        "Watch settings were not committed"
++      }
+     } catch (e: Exception) {
++      atomicFile.failWrite(stream)
+       log.warn(e) { "Could not write $file" }
++      return@synchronized false
+     }
++    // Do not claim settings were saved when disk persistence failed.
++    stored.value = next
++    _watch.value = next.watch
++    _apps.value = next.apps
++    _appsCheckedAt.value = next.appsCheckedAt
++    _askAfterInstall.value = next.askAfterInstall
++    _hiddenDevices.value = next.hidden
++    true
+   }
+ 
+   private fun read(): StoredWatch =
+     try {
+-      if (file.exists()) json.decodeFromString(StoredWatch.serializer(), file.readText())
++      if (file.exists() || File(file.path + ".bak").exists())
++        atomicFile.openRead().bufferedReader(Charsets.UTF_8).use {
++          json.decodeFromString(StoredWatch.serializer(), it.readText())
++        }
+       else StoredWatch()
+     } catch (e: Exception) {
+       log.warn(e) { "Could not read $file" }
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/watch/setup/WatchSetup.kt b/app/src/main/kotlin/de/needanapp/myzel/watch/setup/WatchSetup.kt
+index 0075f54..2a92a92 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/watch/setup/WatchSetup.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/watch/setup/WatchSetup.kt
+@@ -365,7 +365,7 @@ constructor(
+       }
+       SetupStep.BLUETOOTH -> {
+         val address = findBluetoothAddress(s.adb!!, s.keyId)
+-        store.save(
++        val saved = store.save(
+           PairedWatch(
+             name = s.name,
+             serial = s.device.serial,
+@@ -376,6 +376,7 @@ constructor(
+             wearVersionCode = 0,
+           )
+         )
++        if (!saved) throw SetupFailure(SetupProblem.FAILED, "Could not save watch settings. Free storage and retry.")
+         s
+       }
+       SetupStep.TEST -> {
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchScreen.kt b/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchScreen.kt
-index 7d32238..2b399dc 100644
+index 7d32238..c2a89a9 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchScreen.kt
 +++ b/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchScreen.kt
 @@ -90,7 +90,8 @@ import org.fdroid.R
@@ -697,6 +924,44 @@ index 7d32238..2b399dc 100644
  
  private fun Context.hasPermissions() = permissions.all {
    checkSelfPermission(it) == PERMISSION_GRANTED
+@@ -150,6 +151,7 @@ private fun Page(paddingValues: PaddingValues, content: @Composable ColumnScope.
+ 
+ @Composable
+ private fun Overview(viewModel: WatchViewModel, watch: PairedWatch) {
++  val context = LocalContext.current
+   val check = viewModel.check.collectAsStateWithLifecycle().value
+   val wearUpdate = viewModel.wearUpdate.collectAsStateWithLifecycle().value
+   val askAfterInstall = viewModel.askAfterInstall.collectAsStateWithLifecycle().value
+@@ -250,7 +252,9 @@ private fun Overview(viewModel: WatchViewModel, watch: PairedWatch) {
+       confirmLabel = stringResource(R.string.myzel_watch_forget),
+       onConfirm = {
+         confirmForget = false
+-        viewModel.forget()
++        if (!viewModel.forget()) {
++          android.widget.Toast.makeText(context, R.string.ez_watch_settings_save_failed, android.widget.Toast.LENGTH_LONG).show()
++        }
+       },
+       onDismiss = { confirmForget = false },
+       isDestructive = true,
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchViewModel.kt b/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchViewModel.kt
+index f22947f..5a136ca 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchViewModel.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/watch/ui/WatchViewModel.kt
+@@ -117,11 +117,12 @@ constructor(
+ 
+   fun setAskAfterInstall(ask: Boolean) = store.setAskAfterInstall(ask)
+ 
+-  fun forget() {
+-    store.forget()
++  fun forget(): Boolean {
++    if (!store.forget()) return false
+     _justSetUp.value = false
+     _check.value = CheckState.Idle
+     _assistant.value = true
++    return true
+   }
+ 
+   override fun onCleared() = setup.stop()
 diff --git a/app/src/main/kotlin/org/fdroid/App.kt b/app/src/main/kotlin/org/fdroid/App.kt
 index dd078de..b5b9ace 100644
 --- a/app/src/main/kotlin/org/fdroid/App.kt
@@ -799,31 +1064,27 @@ index 51d580b..b2060d3 100644
        hasRepoIssues = hasRepoIssuesFlow.collectAsState(false).value,
        newAppsLoaded = newApps != null, // Myzel
 diff --git a/app/src/main/kotlin/org/fdroid/ui/lists/AppListPresenter.kt b/app/src/main/kotlin/org/fdroid/ui/lists/AppListPresenter.kt
-index cb584b4..613c739 100644
+index cb584b4..7aa5728 100644
 --- a/app/src/main/kotlin/org/fdroid/ui/lists/AppListPresenter.kt
 +++ b/app/src/main/kotlin/org/fdroid/ui/lists/AppListPresenter.kt
-@@ -1,10 +1,9 @@
- package org.fdroid.ui.lists
- 
--import android.annotation.SuppressLint
-+import androidx.compose.ui.platform.LocalConfiguration
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.collectAsState
- import androidx.compose.runtime.remember
--import java.util.Locale
- import kotlinx.coroutines.flow.Flow
- import kotlinx.coroutines.flow.StateFlow
- import org.fdroid.database.AppListSortOrder
-@@ -85,8 +84,7 @@ fun AppListPresenter(
+@@ -61,7 +61,7 @@ fun AppListPresenter(
+   val availableAntiFeatures =
+     remember(antiFeatures, apps) { antiFeatures?.filter { it.id in availableAntiFeatureIds } }
+   val availableRepositories =
+-    remember(apps) {
++    remember(apps, repositories) {
+       val repoIds = mutableSetOf<Long>()
+       apps?.forEach { repoIds.add(it.repoId) }
+       val repos = repositories.filter { it.repoId in repoIds }
+@@ -85,7 +85,7 @@ fun AppListPresenter(
      matchesCategories && matchesAntiFeatures && matchesRepos && matchesQuery && matchesCompatibility
    }
  
 -  @SuppressLint("NonObservableLocale") // the alternative isn't available here
--  val locale = Locale.getDefault()
-+  val locale = LocalConfiguration.current.locales[0]
++  @SuppressLint("NonObservableLocale") // Molecule has no Android UI composition locals.
+   val locale = Locale.getDefault()
    return AppListModel(
      apps =
-       if (sortBy == AppListSortOrder.NAME) {
 diff --git a/app/src/main/kotlin/org/fdroid/ui/lists/AppListViewModel.kt b/app/src/main/kotlin/org/fdroid/ui/lists/AppListViewModel.kt
 index 136e177..c5d856b 100644
 --- a/app/src/main/kotlin/org/fdroid/ui/lists/AppListViewModel.kt
@@ -1764,7 +2025,7 @@ index d643686..221e2b3 100644
  /** Die Rechte, die Myzel Link zur Laufzeit braucht. */
  val linkPermissions: Array<String> = if (SDK_INT >= 31) arrayOf(BLUETOOTH_CONNECT) else emptyArray()
 diff --git a/myzel/version.properties b/myzel/version.properties
-index 91124cf..15bbb2a 100644
+index 91124cf..e73df69 100644
 --- a/myzel/version.properties
 +++ b/myzel/version.properties
 @@ -3,4 +3,4 @@
@@ -1772,9 +2033,9 @@ index 91124cf..15bbb2a 100644
  # der Paketquelle unter denen von Myzel liegen (bis 0.10.0 hatten beide 1 … 22).
  versionName=0.24.3
 -versionCode=1048
-+versionCode=1052
++versionCode=1053
 diff --git a/myzel/wear/build.gradle.kts b/myzel/wear/build.gradle.kts
-index a688ef0..bf590f5 100644
+index a688ef0..ddb3836 100644
 --- a/myzel/wear/build.gradle.kts
 +++ b/myzel/wear/build.gradle.kts
 @@ -13,12 +13,7 @@ plugins {
@@ -1814,8 +2075,8 @@ index a688ef0..bf590f5 100644
 +    // Emulator-only predecessor builds are never staged by the release workflow.
 +    val testCode = providers.gradleProperty("ez.wear.testVersionCode").orNull?.toInt()
 +    check(testCode == null || testCode in 1..50)
-+    versionCode = testCode ?: 51
-+    versionName = if (testCode == null) "0.1.2" else "0.1.2-test"
++    versionCode = testCode ?: 52
++    versionName = if (testCode == null) "0.1.3" else "0.1.3-test"
    }
  
    signingConfigs {
@@ -1873,8 +2134,71 @@ index de79e45..cfacccd 100644
          <!-- Braucht keine Begleit-App aus dem Play Store -->
          <meta-data
              android:name="com.google.android.wearable.standalone"
+diff --git a/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/LinkService.kt b/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/LinkService.kt
+index f862309..e4a52f7 100644
+--- a/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/LinkService.kt
++++ b/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/LinkService.kt
+@@ -17,6 +17,7 @@ import kotlinx.coroutines.Job
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.isActive
+ import kotlinx.coroutines.launch
++import de.needanapp.myzel.link.android.hasLinkPermissions
+ 
+ private const val CHANNEL = "link"
+ private const val NOTIFICATION_ID = 1
+@@ -33,12 +34,24 @@ class LinkService : Service() {
+   private var idleJob: Job? = null
+ 
+   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+-    ServiceCompat.startForeground(
+-      this,
+-      NOTIFICATION_ID,
+-      notification(),
+-      ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE,
+-    )
++    // Permission can be revoked after the UI queued this service start.
++    if (!hasLinkPermissions()) {
++      WatchLink.start() // publishes the missing-permission state without starting a listener
++      stopSelf()
++      return START_NOT_STICKY
++    }
++    try {
++      ServiceCompat.startForeground(
++        this,
++        NOTIFICATION_ID,
++        notification(),
++        ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE,
++      )
++    } catch (e: SecurityException) {
++      WatchLink.event(R.string.status_link_start_failed)
++      stopSelf()
++      return START_NOT_STICKY
++    }
+     WatchLink.start()
+     if (idleJob?.isActive != true) {
+       idleJob =
+@@ -92,7 +105,18 @@ class LinkService : Service() {
+ 
+   companion object {
+     fun start(context: Context) {
+-      context.startForegroundService(Intent(context, LinkService::class.java))
++      if (!context.hasLinkPermissions()) {
++        WatchLink.start()
++        return
++      }
++      try {
++        context.startForegroundService(Intent(context, LinkService::class.java))
++      } catch (e: SecurityException) {
++        WatchLink.event(R.string.status_link_start_failed)
++      } catch (e: IllegalStateException) {
++        // A background start may be rejected by newer Wear OS versions.
++        WatchLink.event(R.string.status_link_start_failed)
++      }
+     }
+ 
+     fun stop(context: Context) {
 diff --git a/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/MainActivity.kt b/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/MainActivity.kt
-index 4031702..6a0ea6a 100644
+index 4031702..77bfbe0 100644
 --- a/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/MainActivity.kt
 +++ b/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/MainActivity.kt
 @@ -5,6 +5,7 @@ import android.text.format.DateUtils
@@ -1915,7 +2239,7 @@ index 4031702..6a0ea6a 100644
      // Kam eine Installation im Hintergrund an, jetzt bestätigen lassen
      WatchLink.takeConfirm()?.let { Installer.showConfirm(this, it) }
    }
-@@ -81,12 +87,19 @@ class MainActivity : ComponentActivity() {
+@@ -81,17 +87,24 @@ class MainActivity : ComponentActivity() {
  
    override fun onCreate(savedInstanceState: Bundle?) {
      super.onCreate(savedInstanceState)
@@ -1937,7 +2261,24 @@ index 4031702..6a0ea6a 100644
    val context = LocalContext.current
    val state by WatchLink.state.collectAsState()
    val permissions =
-@@ -122,6 +135,11 @@ private fun WatchScreen() {
+     rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+-      if (context.hasLinkPermissions()) LinkService.start(context)
++      if (context.hasLinkPermissions()) LinkService.start(context) else WatchLink.start()
+     }
+   // Das Lauschen startet onResume; ohne das Recht erst danach fragen
+   LaunchedEffect(Unit) { if (!context.hasLinkPermissions()) permissions.launch(linkPermissions) }
+@@ -105,7 +118,9 @@ private fun WatchScreen() {
+         edgeButton = {
+           EdgeButton(
+             onClick = {
+-              if (state.running) LinkService.stop(context) else LinkService.start(context)
++              if (state.running) LinkService.stop(context)
++              else if (context.hasLinkPermissions()) LinkService.start(context)
++              else permissions.launch(linkPermissions)
+             }
+           ) {
+             Text(
+@@ -122,6 +137,11 @@ private fun WatchScreen() {
              }
            }
            item { StatusPill(state, Modifier.edge(this, spec)) }
@@ -1949,6 +2290,18 @@ index 4031702..6a0ea6a 100644
            // ohne Verbindung: wann das Handy zuletzt da war
            val lastPhone = state.lastPhone
            if (state.peer == null && lastPhone != null) {
+diff --git a/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/UpdateReceiver.kt b/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/UpdateReceiver.kt
+index 367d24f..5fde017 100644
+--- a/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/UpdateReceiver.kt
++++ b/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/UpdateReceiver.kt
+@@ -14,6 +14,6 @@ class UpdateReceiver : BroadcastReceiver() {
+   override fun onReceive(context: Context, intent: Intent) {
+     if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
+     WatchLink.event(R.string.event_updated)
+-    if (context.hasLinkPermissions()) LinkService.start(context)
++    if (context.hasLinkPermissions() && WatchLink.state.value.keyId != null) LinkService.start(context)
+   }
+ }
 diff --git a/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/WearApp.kt b/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/WearApp.kt
 index be7c9cb..8f5ede0 100644
 --- a/myzel/wear/src/main/kotlin/de/needanapp/myzel/wear/WearApp.kt
@@ -1970,7 +2323,7 @@ index be7c9cb..8f5ede0 100644
    }
  }
 diff --git a/myzel/wear/src/main/res/values-de/strings.xml b/myzel/wear/src/main/res/values-de/strings.xml
-index cdec7e8..8305502 100644
+index cdec7e8..c0822e8 100644
 --- a/myzel/wear/src/main/res/values-de/strings.xml
 +++ b/myzel/wear/src/main/res/values-de/strings.xml
 @@ -5,10 +5,10 @@
@@ -1995,8 +2348,14 @@ index cdec7e8..8305502 100644
      <string name="event_error">Fehler: %1$s</string>
      <string name="event_bluetooth_off">Bluetooth ist aus</string>
      <string name="event_idle">Pausiert nach %1$d Minuten ohne Handy</string>
+@@ -47,4 +47,5 @@
+     <string name="notification_install_text">%1$s vom Handy</string>
+     <string name="notification_uninstall_title">Entfernen?</string>
+     <string name="notification_uninstall_text">%1$s, auf Wunsch des Handys</string>
++    <string name="status_link_start_failed">Telefonverbindung konnte nicht gestartet werden. Store öffnen und erneut versuchen.</string>
+ </resources>
 diff --git a/myzel/wear/src/main/res/values/strings.xml b/myzel/wear/src/main/res/values/strings.xml
-index 16038f2..8326b31 100644
+index 16038f2..5773539 100644
 --- a/myzel/wear/src/main/res/values/strings.xml
 +++ b/myzel/wear/src/main/res/values/strings.xml
 @@ -1,16 +1,16 @@
@@ -2028,3 +2387,9 @@ index 16038f2..8326b31 100644
      <string name="event_error">Error: %1$s</string>
      <string name="event_bluetooth_off">Bluetooth is off</string>
      <string name="event_idle">Paused after %1$d minutes without phone</string>
+@@ -49,4 +49,5 @@
+     <string name="notification_install_text">%1$s from the phone</string>
+     <string name="notification_uninstall_title">Remove?</string>
+     <string name="notification_uninstall_text">%1$s, as asked by the phone</string>
++    <string name="status_link_start_failed">Could not start phone link. Open the store and try again.</string>
+ </resources>
