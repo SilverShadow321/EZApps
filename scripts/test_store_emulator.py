@@ -18,6 +18,8 @@ def main():
     parser.add_argument("--serial", required=True)
     parser.add_argument("--adb", default="adb")
     parser.add_argument("--reuse", action="store_true")
+    parser.add_argument("--installed-only", action="store_true",
+                        help="Verify a real store-driven update without replacing its install attribution")
     args = parser.parse_args()
     assert args.serial.startswith("emulator-"), "This test must not change a physical device"
     config = json.loads((ROOT / "store/source.json").read_text(encoding="utf-8"))
@@ -30,8 +32,14 @@ def main():
 
     existing = adb("shell", "pm", "path", PACKAGE, check=False).stdout
     assert args.reuse or not existing.strip(), "Fresh test requires a previously unused store package"
-    install = adb("install", "-r", str(apk)).stdout.decode()
-    assert "Success" in install
+    if args.installed_only:
+        assert existing.strip(), "No installed store to verify"
+        installed_path = existing.decode().strip().removeprefix("package:")
+        installed_apk = adb("exec-out", "su", "0", "cat", installed_path).stdout
+        assert hashlib.sha256(installed_apk).digest() == hashlib.sha256(apk.read_bytes()).digest()
+    else:
+        install = adb("install", "-r", str(apk)).stdout.decode()
+        assert "Success" in install
     adb("logcat", "-c")
 
     def launch():
@@ -91,10 +99,12 @@ def main():
                "sourceSha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                "repositories": ["https://silvershadow321.github.io/EZApps/repo"],
                "catalogPackages": len(packages), "coldRestartVerified": True,
-               "freshInstallVerified": not bool(existing.strip()), "serial": args.serial}
+               "freshInstallVerified": not bool(existing.strip()), "testInstalledApk": not args.installed_only,
+               "serial": args.serial}
     (OUTPUT / "emulator-tests.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     launch()
-    print(f"PASS: release APK {'update' if existing.strip() else 'fresh install'}; exactly one pinned EZ Apps repository; all {len(packages)} packages loaded; cold restart retained only that repository; no runtime crash")
+    kind = "installed-byte verification" if args.installed_only else "update" if existing.strip() else "fresh install"
+    print(f"PASS: release APK {kind}; exactly one pinned EZ Apps repository; all {len(packages)} packages loaded; cold restart retained only that repository; no runtime crash")
 
 
 if __name__ == "__main__":

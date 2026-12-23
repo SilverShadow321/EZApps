@@ -91,7 +91,15 @@ adds the phone store itself to the same signed catalog.
 - Public-file verification and browser checks pass with eleven apps, APK/source
   links, filters/search, four viewport widths and light/dark appearance.
 
-Nova-specific cache behaviour and physical-phone UI were not tested. The actual
-store-driven download/confirmation update is a post-deployment smoke test; the
-prepublication run uses Android's in-place APK update. No physical watch change
-is needed for this phone-only release. Upstream Myzel/F-Droid attribution remains.
+Post-deployment smoke test also passed: restored emulator edition 2 (code 1049),
+refreshed its live signed catalog, found EZ Apps Store with an Update action,
+and downloaded/installed edition 3 (code 1050) from inside the store. Android
+reports `installerPackageName=com.silvershadow.ezappsstore`. The installed APK
+bytes match the published release; one pinned repository, all eleven packages
+and a favourite saved before updating survive the update and cold restart.
+Android did not require a confirmation dialog for this self-update, so that
+particular permission/prompt branch was not exercised in this run.
+
+Nova-specific cache behaviour and physical-phone UI were not tested. No physical
+watch change is needed for this phone-only release. Upstream Myzel/F-Droid
+attribution remains.
