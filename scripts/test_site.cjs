@@ -69,6 +69,12 @@ const path = require('node:path');
   await page.locator('#copy-repo').click();
   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),catalog.addUrl);
   const store = await (await page.request.get(new URL('installers/store.json',base).href)).json();
+  async function checkSetupSpacing() {
+    const rows = await page.locator('.store-details > details').evaluateAll(nodes=>nodes.map(n=>({top:n.getBoundingClientRect().top,bottom:n.getBoundingClientRect().bottom})));
+    assert.equal(rows.length,3,'All three setup rows must share the same layout');
+    for (let i=1;i<rows.length;i++) assert.ok(Math.abs(rows[i].top-rows[i-1].bottom-8)<1,'Setup rows must have equal 8px spacing');
+  }
+  await checkSetupSpacing();
   assert.equal(await page.locator('#download-store').getAttribute('href'),store.download);
   assert.equal(await page.locator('#store-source').getAttribute('href'),store.source);
   assert.equal(await page.locator('#download-wear-store').getAttribute('href'),store.wearDownload);
@@ -120,6 +126,7 @@ const path = require('node:path');
     await checkDeviceLabels();
     if(width===390) await page.screenshot({path:path.join(__dirname,'../.private/site-mobile.png'),fullPage:true});
     await page.locator('#wear-setup').evaluate(node=>{node.open=false});
+    await checkSetupSpacing();
   }
   await page.emulateMedia({colorScheme:'dark'});
   await checkTheme();

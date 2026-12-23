@@ -5,7 +5,7 @@
   <meta name="description" content="Discover EZ Apps for your Android phone, car head unit and Wear OS watch. Download APKs or install the preconfigured EZ Apps Store.">
   <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#173b68">
   <title>EZ Apps · Small tools. Everyday freedom.</title>
-  <link rel="icon" href="logo.svg?v=20261222-blue" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261223-clean-collection">
+  <link rel="icon" href="logo.svg?v=20261222-blue" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261223-equal-spacing">
   <script src="app.js?v=20261223-clean-collection" defer></script>
 </head>
 <body>
@@ -20,15 +20,15 @@
       <div class="store-download"><a id="download-store" class="button primary" href="installers/EZAppsStore-0.24.3-ez5.apk" download>Download EZ Apps Store ↓</a><span class="store-platforms">Android 10+ · Phone &amp; car<br>Watch companion included</span></div>
       <div class="store-download"><a id="download-wear-store" class="button subtle" href="installers/EZWearStore-0.1.2.apk" download>Download EZ Wear Store ↓</a><span class="store-platforms">Wear OS 3+ · Watch apps only<br>Browse, install &amp; update on your watch</span></div>
     </div>
-    <details id="wear-setup"><summary>First-time watch setup</summary>
+    <div class="store-details">
+      <details id="wear-setup"><summary>First-time watch setup</summary>
       <p>The watch APK is for Wear OS, not your phone. Install EZ Apps Store on your phone, open its Watch page and complete setup once. It installs EZ Wear Store and enables app installation. Alternatively, sideload the watch APK with ADB and grant its installation access.</p>
       <p>Then open EZ Wear Store on the watch, refresh the catalog and select Install or Update. Downloads work directly from the watch; no PC or ongoing wireless-debugging connection is needed. Android may ask you to confirm installation. Installing a face does not select it automatically.</p>
       <p>Some watches hide the installation-permission screen. For one-time ADB setup: <code>adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow</code>. Individual apps can need additional permissions; see their setup notes. Watch faces require Wear OS 5+. Tested on a Wear OS emulator; OnePlus installation behavior still needs a real-device check.</p>
-    </details>
-    <div class="store-details">
+      </details>
       <details id="store-help"><summary>Installation, compatibility &amp; source</summary>
         <ol><li>Download and install EZ Apps Store on your phone or head unit.</li><li>Open it and let the EZ Apps catalog load.</li><li>Choose an app. Android may ask you to allow installations from EZ Apps Store.</li></ol>
-        <p>It installs alongside regular Myzel. Your existing EZ apps keep their settings when updated over the current copy. For a watch, open the phone store’s Watch page once; EZ Wear Store is included. You can then browse and install directly on the watch. Use First-time watch setup below for installation instructions.</p>
+        <p>It installs alongside regular Myzel. Your existing EZ apps keep their settings when updated over the current copy. For a watch, open the phone store’s Watch page once; EZ Wear Store is included. You can then browse and install directly on the watch. Use First-time watch setup above for installation instructions.</p>
         <p>EZ edition 5 · Based on Myzel 0.24.3 · Made from open-source Myzel by needanapp.de. <a id="store-source" href="sources/EZAppsStore-0.24.3-ez5-source.zip" download>Corresponding source &amp; build instructions</a> · <a href="installers/COPYING.txt">GPL-3.0-or-later</a>. EZ Apps Store and catalog apps can update through the store; direct downloads remain available here.</p>
       </details>
       <details id="existing-store"><summary>Already using Myzel or another F-Droid client?</summary>
