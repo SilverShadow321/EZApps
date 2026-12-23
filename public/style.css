@@ -499,6 +499,20 @@ nav a:hover {
   line-height: 1.55;
   text-align: center;
 }
+.store-preview {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.store-preview:hover {
+  background: var(--soft);
+}
 .store-details {
   grid-column: 1 / -1;
   display: flex;
@@ -875,6 +889,72 @@ dialog::backdrop {
 .dialog-body .detail-summary {
   color: var(--ink);
   font-weight: 550;
+}
+.screenshots {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.dialog-body .screenshots h3 {
+  margin-top: 18px;
+}
+.dialog-body .screenshot-help {
+  margin: 6px 0 14px;
+  font-size: 0.875rem;
+}
+.screenshot-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+  align-items: start;
+}
+.screenshot-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+.screenshot-gallery figure:only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 260px);
+  justify-self: center;
+}
+.screenshot-gallery figure.landscape {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.screenshot-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+.screenshot-link:hover {
+  border-color: var(--accent);
+}
+.screenshot-link img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+}
+.screenshot-expand {
+  padding: 10px 8px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.screenshot-gallery figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .dialog-body h3 {
   margin: 22px 0 6px;

@@ -7,6 +7,7 @@ import subprocess
 import zipfile
 from public_privacy import assert_public_text
 from catalog_rules import validate_package_variants
+from site_screenshots import validated_screenshots
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "public"
@@ -28,6 +29,9 @@ def check_file(entry, parent=REPO):
 
 def main():
     catalog = json.loads((SITE / "catalog.json").read_text(encoding="utf-8"))
+    source_catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    sources = {app["project"]: app for app in source_catalog["apps"]}
+    advertised_screenshots = set()
     index = json.loads((REPO / "index-v2.json").read_text(encoding="utf-8"))
     validate_package_variants(catalog["apps"])
     result = subprocess.run(["jarsigner", "-verify", str(REPO / "entry.jar")], capture_output=True, text=True)
@@ -41,6 +45,9 @@ def main():
     check_file(entry["index"])
     assert set(index["packages"]) == {app["package"] for app in catalog["apps"]}, "Catalog/index mismatch"
     for app in catalog["apps"]:
+        screenshots = validated_screenshots(sources[app["project"]])
+        assert app.get("screenshots", []) == screenshots, "Website screenshots diverged from maintainer catalog"
+        advertised_screenshots.update(shot["src"] for shot in screenshots)
         assert re.fullmatch(r"com\.silvershadow\.[a-z][a-z0-9]*", app["package"]), "Unreviewed app namespace"
         path = SITE / app["download"]
         assert digest(path) == app["sha256"]
@@ -95,6 +102,11 @@ def main():
             assert wear["platform"] == "Watch" and wear["versionCode"] == installer["wearVersionCode"]
             assert wear["sha256"] == installer["wearSha256"] and wear["version"] == installer["wearVersion"]
             assert (SITE / wear["download"]).read_bytes() == (SITE / installer["wearDownload"]).read_bytes()
+    actual_screenshots = {path.relative_to(SITE).as_posix() for path in (SITE / "screenshots").rglob("*") if path.is_file()}
+    assert actual_screenshots == advertised_screenshots, "Unreviewed or missing screenshot files"
+    for page in (SITE / "index.html", SITE / "privacy.html", SITE / "repo/index.html"):
+        text = page.read_text(encoding="utf-8")
+        assert not re.search(r'Silver Shadow|(?:https?://)?(?:github\.com|silvershadow321\.github\.io)/SilverShadow321|silvershadow321\.github\.io', text, re.I), "Personal branding/link in website HTML"
     assert sum(p.stat().st_size for p in SITE.rglob("*") if p.is_file()) < 900 * 1024 * 1024
     print(f"PASS: {len(catalog['apps'])} APKs, pinned repository signature, index hashes, app identities, watch metadata and public-file checks.")
 

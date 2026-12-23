@@ -1,6 +1,7 @@
 "use strict";
 
 let catalog;
+let repositoryLink;
 let filter = "All";
 const grid = document.querySelector("#app-grid");
 const search = document.querySelector("#search");
@@ -53,9 +54,51 @@ function openDetails(app) {
     el("p", "", app.setup),
     metadata,
   );
+  const screenshots = app.screenshots || [];
+  if (screenshots.length) {
+    const section = el("section", "screenshots");
+    section.setAttribute("aria-labelledby", "screenshots-title");
+    const title = el("h3", "", "Screenshots");
+    title.id = "screenshots-title";
+    section.append(
+      title,
+      el(
+        "p",
+        "screenshot-help",
+        "Captured in Android emulators. Tap an image to open the original in a new tab.",
+      ),
+    );
+    const gallery = el("div", "screenshot-gallery");
+    for (const shot of screenshots) {
+      const figure = el("figure", shot.width > shot.height ? "landscape" : "");
+      const link = el("a", "screenshot-link");
+      link.href = shot.src;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.setAttribute(
+        "aria-label",
+        `Open full-size ${app.name} screenshot: ${shot.alt} (new tab)`,
+      );
+      const image = el("img");
+      image.src = shot.src;
+      image.alt = shot.alt;
+      image.width = shot.width;
+      image.height = shot.height;
+      image.decoding = "async";
+      link.append(image, el("span", "screenshot-expand", "View full size"));
+      figure.append(
+        link,
+        el("figcaption", "", `${shot.caption} · v${shot.version}`),
+      );
+      gallery.append(figure);
+    }
+    section.append(gallery);
+    summary.after(section);
+  }
   if (app.source) {
     const source = el("a", "source-link", "Download corresponding source");
-    source.href = app.source;
+    // Keep downloads on this website, rather than linking to a maintainer profile.
+    source.href = "sources/" + app.source.split("/").at(-1);
     source.setAttribute("download", "");
     body.append(source);
   }
@@ -213,7 +256,7 @@ document.querySelector("#copy-repo").addEventListener("click", async () => {
   if (!catalog) return;
   const status = document.querySelector("#copy-status");
   try {
-    await navigator.clipboard.writeText(catalog.addUrl);
+    await navigator.clipboard.writeText(repositoryLink);
     status.textContent =
       "Copied. Paste it into your client’s Add repository screen.";
   } catch {
@@ -233,13 +276,25 @@ fetch("catalog.json", { cache: "no-cache" })
   .then((data) => {
     if (!Array.isArray(data.apps)) throw new Error("Invalid catalog");
     catalog = data;
+    // Public joining instructions use the branded mirror. Existing installed
+    // clients retain their original signed repository address and trust pin.
+    repositoryLink = `https://ezapp.store/repo?fingerprint=${data.fingerprint}`;
     render();
-    document.querySelector("#repo-url").value = data.addUrl;
+    document.querySelector("#repo-url").value = repositoryLink;
     document.querySelector("#fingerprint").textContent = data.fingerprint;
     document.querySelector("#copy-repo").disabled = false;
     const link = document.querySelector("#open-repo");
-    link.href = data.addUrl.replace(/^https:\/\//, "fdroidrepos://");
+    link.href = repositoryLink.replace(/^https:\/\//, "fdroidrepos://");
     link.hidden = false;
+    for (const button of document.querySelectorAll("[data-store-details]")) {
+      const app = data.apps.find(
+        (item) => item.project === button.dataset.storeDetails,
+      );
+      if (!app) continue;
+      button.hidden = false;
+      button.setAttribute("aria-controls", "app-details");
+      button.addEventListener("click", () => openDetails(app));
+    }
     // Invalid URL encoding must not mark an otherwise healthy catalog as unavailable.
     let fragment;
     try {

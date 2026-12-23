@@ -23,7 +23,25 @@
       "bytes": 19215225,
       "minSdk": 26,
       "icon": "icons/EZVolumeSlider.png",
-      "source": null
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZVolumeSlider/layout.png",
+          "width": 1280,
+          "height": 720,
+          "version": "0.1.3",
+          "alt": "EZ Volume Slider horizontal pill and orientation controls in the layout editor",
+          "caption": "Layout editor with a simulated 50% preview. QF car hardware is unavailable in the emulator."
+        },
+        {
+          "src": "screenshots/EZVolumeSlider/sizing.png",
+          "width": 1280,
+          "height": 720,
+          "version": "0.1.3",
+          "alt": "Independent width and height controls beside the full-size slider preview",
+          "caption": "Size controls beside the full-size, pannable preview."
+        }
+      ]
     },
     {
       "project": "EZTranslate",
@@ -44,7 +62,17 @@
       "bytes": 10114464,
       "minSdk": 24,
       "icon": "icons/EZTranslate.png",
-      "source": null
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZTranslate/settings.png",
+          "width": 720,
+          "height": 1280,
+          "version": "1.0.18",
+          "alt": "EZ Translate provider, output language and model settings with no visible API key",
+          "caption": "Provider and output-language settings. No API key is shown; no paid request was made."
+        }
+      ]
     },
     {
       "project": "EZCallerId",
@@ -65,7 +93,25 @@
       "bytes": 22023893,
       "minSdk": 29,
       "icon": "icons/EZCallerId.png",
-      "source": null
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZCallerId/sample.png",
+          "width": 720,
+          "height": 1280,
+          "version": "0.3.4",
+          "alt": "EZ Caller ID built-in sample floating caller card",
+          "caption": "Built-in sample caller card with fictional details. No lookup was sent."
+        },
+        {
+          "src": "screenshots/EZCallerId/home.png",
+          "width": 720,
+          "height": 1280,
+          "version": "0.3.4",
+          "alt": "EZ Caller ID home screen with caller filters and manual lookup controls",
+          "caption": "Home screen and manual lookup. Account and permission setup are still required."
+        }
+      ]
     },
     {
       "project": "EZFloatingStocks",
@@ -86,7 +132,17 @@
       "bytes": 13586372,
       "minSdk": 29,
       "icon": "icons/EZFloatingStocks.png",
-      "source": null
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZFloatingStocks/overlay.png",
+          "width": 720,
+          "height": 1280,
+          "version": "0.1.57",
+          "alt": "EZ Floating Stocks floating quote window above the Android home screen",
+          "caption": "Sample quote display above Android home. Illustrative snapshot, not live market data."
+        }
+      ]
     },
     {
       "project": "EZRoute",
@@ -107,7 +163,17 @@
       "bytes": 31439102,
       "minSdk": 29,
       "icon": "icons/EZRoute.png",
-      "source": null
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZRoute/map.png",
+          "width": 720,
+          "height": 1280,
+          "version": "0.5.8",
+          "alt": "EZ Route map with a three-point example loop and simulation controls",
+          "caption": "Example route drawn in the emulator. Simulation is stopped; not a personal journey."
+        }
+      ]
     },
     {
       "project": "EZSystemMonitor",
@@ -128,7 +194,17 @@
       "bytes": 10352878,
       "minSdk": 29,
       "icon": "icons/EZSystemMonitor.png",
-      "source": null
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZSystemMonitor/settings.png",
+          "width": 720,
+          "height": 1280,
+          "version": "0.1.1",
+          "alt": "EZ System Monitor appearance settings for CPU, battery units and visible rows",
+          "caption": "Display settings. Per-app readings require diagnostic access; emulator results are not battery-accuracy evidence."
+        }
+      ]
     },
     {
       "project": "DevSwitchWear",
@@ -149,7 +225,17 @@
       "bytes": 475748,
       "minSdk": 30,
       "icon": "icons/DevSwitchWear.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.2-source.zip"
+      "source": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.2-source.zip",
+      "screenshots": [
+        {
+          "src": "screenshots/DevSwitchWear/controls.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.2",
+          "alt": "DevSwitch Wear with separate wireless debugging status, Turn on action and connected Wi-Fi status",
+          "caption": "Wireless debugging controls with separate status and action labels."
+        }
+      ]
     },
     {
       "project": "EZWatchMonitor",
@@ -170,7 +256,17 @@
       "bytes": 3259718,
       "minSdk": 30,
       "icon": "icons/EZWatchMonitor.png",
-      "source": null
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZWatchMonitor/battery.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.5.5",
+          "alt": "EZ Watch Monitor battery overview showing charge and data-collection status",
+          "caption": "Battery overview. Drain history is not yet available on this emulator."
+        }
+      ]
     },
     {
       "project": "EZWatchFace1",
@@ -191,7 +287,17 @@
       "bytes": 31731,
       "minSdk": 34,
       "icon": "icons/EZWatchFace1.png",
-      "source": null
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZWatchFace1/face.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.16",
+          "alt": "EZ Watch Face 1 split-digit time with date, battery and simulated steps",
+          "caption": "Interactive face with simulated steps. Heart-rate data is unavailable in the emulator."
+        }
+      ]
     },
     {
       "project": "EZWatchFace2",
@@ -212,7 +318,17 @@
       "bytes": 28935,
       "minSdk": 34,
       "icon": "icons/EZWatchFace2.png",
-      "source": null
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZWatchFace2/face.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.19",
+          "alt": "EZ Watch Face 2 with solid hours, outlined minutes, date and gray steps",
+          "caption": "Interactive face with simulated step data from the emulator test provider."
+        }
+      ]
     },
     {
       "project": "EZAppsStore",
@@ -233,7 +349,17 @@
       "bytes": 36698891,
       "minSdk": 29,
       "icon": "icons/EZAppsStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip"
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip",
+      "screenshots": [
+        {
+          "src": "screenshots/EZAppsStore/discover.png",
+          "width": 720,
+          "height": 1280,
+          "version": "0.24.3-ez6",
+          "alt": "EZ Apps Store Discover screen with the EZ catalog and device categories",
+          "caption": "Discover the EZ catalog on a phone emulator."
+        }
+      ]
     },
     {
       "project": "EZWearStore",
@@ -254,7 +380,25 @@
       "bytes": 3290123,
       "minSdk": 30,
       "icon": "icons/EZWearStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip"
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip",
+      "screenshots": [
+        {
+          "src": "screenshots/EZWearStore/catalog.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.3",
+          "alt": "EZ Wear Store watch-app catalog showing installed apps",
+          "caption": "Browse watch apps directly on the watch."
+        },
+        {
+          "src": "screenshots/EZWearStore/details.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.3",
+          "alt": "EZ Wear Store app details with version and installed status",
+          "caption": "App details and installed-version status."
+        }
+      ]
     }
   ]
 }

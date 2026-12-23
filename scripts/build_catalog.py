@@ -15,6 +15,7 @@ import yaml
 import qrcode
 from public_privacy import export_source
 from catalog_rules import validate_enrollment, validate_update, validate_package_variants
+from site_screenshots import validated_screenshots, sanitize_repository_landing
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -116,7 +117,7 @@ def signing_config(base):
         signing.write_text(yaml.safe_dump({"keystorepass": secret, "keypass": secret}), encoding="utf-8")
         signing.chmod(0o600)
     config = yaml.safe_load(signing.read_text())
-    config.update({"repo_name": "EZ Apps", "repo_description": "Android apps for your phone, car head unit and Wear OS watch. Published by Silver Shadow.",
+    config.update({"repo_name": "EZ Apps", "repo_description": "Android apps for your phone, car head unit and Wear OS watch.",
                    "repo_url": base + "/repo", "repo_icon": "repo-icon.png",
                    "repo_keyalias": "ezapps", "keydname": "CN=EZ Apps, OU=App Distribution, O=Silver Shadow",
                    "keystore": str(key), "sdk_path": "/usr/lib/android-sdk", "archive_older": 0,
@@ -231,7 +232,8 @@ def main():
         result.update({"showInCollection": app.get("showInCollection", True),
                        "download": "repo/" + app["apk"], "bytes": apk.stat().st_size,
                        "minSdk": int(re.search(r"sdkVersion:'(\d+)'", badging).group(1)),
-                       "icon": "icons/" + icon.name, "source": source_url})
+                       "icon": "icons/" + icon.name, "source": source_url,
+                       "screenshots": validated_screenshots(app)})
         output.append(result)
         print(f"Verified {app['name']} {version}: {digest[:12]}", flush=True)
     validate_package_variants(output)
@@ -263,6 +265,7 @@ def main():
     if repo.exists():
         shutil.rmtree(repo)
     shutil.copytree(WORK / "repo", repo, ignore=shutil.ignore_patterns("status"))
+    sanitize_repository_landing()
     jar = repo / "entry.jar"
     info = run(["keytool", "-printcert", "-jarfile", str(jar)])
     fingerprint = re.search(r"SHA256:\s*([A-Fa-f0-9:]+)", info).group(1).replace(":", "").upper()

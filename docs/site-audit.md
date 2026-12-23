@@ -1,6 +1,15 @@
 # EZ Apps website audit
 
-Reviewed on 2026-12-23. Scope: the shared public website served on ezapp.store and GitHub Pages. No APKs, app identities, signing keys, catalog entries or signed repository files were changed.
+Reviewed on 2026-12-24. Scope: the shared public website served on ezapp.store and GitHub Pages. APK bytes, app identities, signing keys and signed repository files are unchanged. Website-only screenshot metadata and the unsigned repository landing page were updated.
+
+## Screenshot and privacy follow-up
+
+- Opened all 12 current release variants in Android emulators: phone/car apps, Wear apps, both Watch Face Format designs and both stores. Captured and visually reviewed 15 original PNGs, about 2 MiB combined. No physical device was contacted.
+- Added one or two thumbnails per app inside its Details dialog, with descriptive alternative text, original-resolution links, captions and the captured app version. Store previews use the same dialog without restoring duplicate collection cards. Galleries load only when their dialog is opened; cards do not grow.
+- Account-dependent apps use setup screens or a built-in no-lookup sample. No paid AI request was made. Example routes, quote snapshots and simulated watch steps are identified; unavailable sensors, car hardware and diagnostic readings are not represented as working physical-device integrations.
+- Removed visible personal branding, personal GitHub issue/profile links and the Contact block. Corresponding-source downloads and repository joining instructions use the branded site. Required upstream license credits remain. Existing canonical signed update URLs, package/certificate identities and published source history remain intact; this is not an anonymity or history-erasure claim.
+- Screenshot paths/captions/version/dimensions belong to the single root `catalog.json`, not a second screenshot catalog. `python scripts/site_screenshots.py --refresh` validates the original PNGs and refreshes only website metadata/unsigned landing HTML. The normal catalog build uses the same validation. Existing screenshots retain their captured version label after later APK updates until replaced.
+- Publishing checks reject nonlocal/duplicate paths, missing or oversized PNGs, dimension mismatches, embedded text/EXIF chunks, unadvertised files and metadata drift. Every thumbnail was decoded and its original-resolution link tested in the browser. Both stores' preview buttons, two-image portrait/landscape layouts at all 12 widths, focus restoration and private-profile-link absence have regression coverage.
 
 ## Findings and changes
 
@@ -33,7 +42,7 @@ node scripts/test_site.cjs
 node scripts/test_site_accessibility.cjs
 ```
 
-Both accept CATALOG_URL for local or published-site checks. The main script uses the existing ignored Playwright installation (or PLAYWRIGHT_MODULE). The accessibility script additionally uses @axe-core/playwright 4.10.2 under .private/a11y/node_modules (or AXE_PLAYWRIGHT_MODULE). Test dependencies and screenshots are not deployed.
+Both accept CATALOG_URL for local or published-site checks. The main script uses the existing ignored Playwright installation (or PLAYWRIGHT_MODULE). The accessibility script additionally uses @axe-core/playwright 4.10.2 under .private/a11y/node_modules (or AXE_PLAYWRIGHT_MODULE). Test dependencies and browser-audit captures are not deployed; the reviewed app screenshots under public/screenshots are deployed.
 
 ## Review assessment
 

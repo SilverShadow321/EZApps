@@ -188,7 +188,7 @@ const path = require("node:path");
     await page.locator("#copy-repo").click();
     assert.equal(
       await page.evaluate(() => navigator.clipboard.readText()),
-      catalog.addUrl,
+      `https://ezapp.store/repo?fingerprint=${catalog.fingerprint}`,
     );
     const store = await (
       await page.request.get(new URL("installers/store.json", base).href)
@@ -310,6 +310,7 @@ const path = require("node:path");
         await page.locator("#detail-download").getAttribute("href"),
         app.download,
       );
+      await checkScreenshots(app);
       await page.locator("#detail-body .technical > summary").click();
       assert.ok(
         (await page.locator("#detail-body").textContent()).includes(app.sha256),
@@ -330,6 +331,84 @@ const path = require("node:path");
         "Closing details must restore focus",
       );
     }
+    async function checkScreenshots(app) {
+      assert.ok(
+        app.screenshots.length >= 1 && app.screenshots.length <= 2,
+        app.name,
+      );
+      const images = page.locator(".screenshot-gallery img");
+      assert.equal(await images.count(), app.screenshots.length, app.name);
+      await images.evaluateAll((nodes) =>
+        Promise.all(nodes.map((node) => node.decode())),
+      );
+      for (const [index, shot] of app.screenshots.entries()) {
+        assert.equal(await images.nth(index).getAttribute("src"), shot.src);
+        assert.equal(await images.nth(index).getAttribute("alt"), shot.alt);
+        assert.deepEqual(
+          await images
+            .nth(index)
+            .evaluate((image) => [image.naturalWidth, image.naturalHeight]),
+          [shot.width, shot.height],
+        );
+        assert.ok(
+          (
+            await page
+              .locator(".screenshot-gallery figcaption")
+              .nth(index)
+              .textContent()
+          ).includes(shot.caption),
+        );
+        const link = page.locator(".screenshot-link").nth(index);
+        assert.equal(await link.getAttribute("href"), shot.src);
+        assert.equal(await link.getAttribute("target"), "_blank");
+        assert.equal(await link.getAttribute("rel"), "noopener");
+      }
+      assert.equal(
+        await page
+          .locator(".dialog-body")
+          .evaluate((node) => node.scrollWidth <= node.clientWidth),
+        true,
+        `Gallery overflow: ${app.name}`,
+      );
+    }
+    for (const project of ["EZAppsStore", "EZWearStore"]) {
+      const trigger = page.locator(`[data-store-details="${project}"]`);
+      await trigger.click();
+      const app = catalog.apps.find((item) => item.project === project);
+      assert.equal(await page.locator("#detail-title").textContent(), app.name);
+      await checkScreenshots(app);
+      await page.keyboard.press("Escape");
+      assert.equal(
+        await trigger.evaluate((node) => node === document.activeElement),
+        true,
+      );
+    }
+    // The thumbnail opens the actual full-resolution PNG, not another app/download.
+    await page.locator("#EZCallerId .details-button").click();
+    const popupPromise = page.waitForEvent("popup");
+    await page.locator(".screenshot-link").first().click();
+    const popup = await popupPromise;
+    await popup.waitForLoadState();
+    assert.ok(popup.url().endsWith("screenshots/EZCallerId/sample.png"));
+    await popup.close();
+    await page.keyboard.press("Escape");
+    async function checkPublicLinks() {
+      assert.equal(
+        await page
+          .locator(
+            'a[href*="github.com/SilverShadow321" i],a[href*="silvershadow321.github.io" i]',
+          )
+          .count(),
+        0,
+      );
+      assert.equal(
+        /Silver Shadow|[A-Z0-9._%+-]+@(?:gmail|hotmail|outlook|yahoo|icloud)\.[A-Z]{2,}/i.test(
+          await page.locator("body").innerText(),
+        ),
+        false,
+      );
+    }
+    await checkPublicLinks();
     const self = catalog.apps.find((app) => app.project === "EZAppsStore");
     if (self) {
       for (const field of [
@@ -427,6 +506,13 @@ const path = require("node:path");
         `Overflow at ${width}: ${overflow.join(", ")}`,
       );
       await checkDeviceLabels();
+      for (const project of ["EZCallerId", "EZVolumeSlider"]) {
+        await page.locator(`#${project} .details-button`).click();
+        await checkScreenshots(
+          catalog.apps.find((app) => app.project === project),
+        );
+        await page.keyboard.press("Escape");
+      }
       if (width === 390) {
         await page.locator("#wear-setup").evaluate((node) => {
           node.open = false;
@@ -465,6 +551,7 @@ const path = require("node:path");
       fullPage: true,
     });
     await page.goto(new URL("privacy.html", base).href);
+    await checkPublicLinks();
     assert.equal(await page.locator("h1").innerText(), "Privacy & licenses");
     assert.equal(
       await page.locator('[data-store-field="source"]').getAttribute("href"),
@@ -480,7 +567,7 @@ const path = require("node:path");
       "Malformed URL fragment must not break a loaded catalog",
     );
     console.log(
-      `PASS: ${catalog.apps.length} apps; compact four-column grid, every app dialog/content/focus/no resize, filters/search/empty state, copy link, APK sizes/icons, 12 viewport widths, mobile sheet, dark mode, current privacy source, malformed hash; no browser errors.`,
+      `PASS: ${catalog.apps.length} apps; all screenshot galleries decoded, original-image popup, both store previews, branded links/no personal branding, compact grid, every dialog/content/focus/no resize, filters/search/empty state, copy link, APK sizes/icons, 12 viewport widths, mobile sheet, dark mode, current privacy source, malformed hash; no browser errors.`,
     );
   } finally {
     await browser.close();
