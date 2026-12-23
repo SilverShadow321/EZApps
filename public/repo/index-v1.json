@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797960477000,
+    "timestamp": 1797989198000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -164,17 +164,17 @@
       "categories": [
         "Utilities"
       ],
-      "suggestedVersionName": "0.1.1",
-      "suggestedVersionCode": "11",
-      "description": "Resizable horizontal or vertical volume controls, themes, transparency and a movable grip. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.\n\nSetup: Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls.",
+      "suggestedVersionName": "0.1.2",
+      "suggestedVersionCode": "12",
+      "description": "Resizable horizontal or vertical volume controls with quiet QF labels, themes, separate slider/grip transparency and full-screen positioning. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.\n\nSetup: Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Volume Slider",
       "summary": "A floating volume slider for your Android head unit.",
       "webSite": "https://silvershadow321.github.io/EZApps/#EZVolumeSlider",
-      "added": 1797960474000,
+      "added": 1797989196000,
       "packageName": "com.silvershadow.ezvolumeslider",
-      "lastUpdated": 1797960474000,
+      "lastUpdated": 1797989196000,
       "localized": {
         "en-US": {
           "icon": "icon_3zPAQNqzR9ttDTVj2h-xTRmyUQhyDHWQyOMHDxRQ7lo=.png"
@@ -588,9 +588,9 @@
     ],
     "com.silvershadow.ezvolumeslider": [
       {
-        "added": 1797960474000,
-        "apkName": "EZVolumeSlider-0.1.1.apk",
-        "hash": "4e862fae29ac66ddcd9e71820d66587dfa8625c3f75127e9183fc11da20dab01",
+        "added": 1797989196000,
+        "apkName": "EZVolumeSlider-0.1.2.apk",
+        "hash": "b9ff62384c6c9474cd7cd6b75f3846057f68a7b2bc7d1683f739f4039b04f5a0",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -601,7 +601,7 @@
         "packageName": "com.silvershadow.ezvolumeslider",
         "sig": "6c578777f03a7df21a4dcc144afda459",
         "signer": "ba559173e6609ee3f08fd59bcfd335105ef2f82cf57ea1cad27e2eb23c619a71",
-        "size": 19211129,
+        "size": 19215225,
         "targetSdkVersion": 36,
         "uses-permission": [
           [
@@ -637,8 +637,8 @@
             null
           ]
         ],
-        "versionCode": 11,
-        "versionName": "0.1.1"
+        "versionCode": 12,
+        "versionName": "0.1.2"
       }
     ],
     "com.silvershadow.ezwatchface1": [

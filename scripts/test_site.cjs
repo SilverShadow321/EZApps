@@ -27,6 +27,25 @@ const path = require('node:path');
     }
   }
   await checkTheme();
+  async function checkDeviceLabels() {
+    const tags = await page.locator('.art-tag').evaluateAll(nodes => nodes.map(node => {
+      const s = getComputedStyle(node), r = node.getBoundingClientRect(), art = node.parentElement.getBoundingClientRect();
+      return {text:node.textContent, size:parseFloat(s.fontSize), weight:Number(s.fontWeight), color:s.color, bg:s.backgroundColor,
+        x:r.left,y:r.top,right:r.right,bottom:r.bottom,within:r.left>=art.left-1&&r.right<=art.right+1&&r.top>=art.top-1&&r.bottom<=art.bottom+1};
+    }));
+    assert.deepEqual(tags.map(t=>t.text),['Phone','Car','Watch']);
+    const lum = color => color.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+    for (const tag of tags) {
+      assert.ok(tag.size>=14 && tag.weight>=700 && tag.within, `Device label too small or clipped: ${tag.text}`);
+      const a=lum(tag.color), b=lum(tag.bg);
+      assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5, `Device label contrast: ${tag.text}`);
+    }
+    for(let i=0;i<tags.length;i++) for(let j=i+1;j<tags.length;j++) {
+      const a=tags[i], b=tags[j];
+      assert.ok(a.right<=b.x||b.right<=a.x||a.bottom<=b.y||b.bottom<=a.y, 'Device labels overlap');
+    }
+  }
+  await checkDeviceLabels();
   await page.evaluate(()=>Promise.all([...document.images].map(image=>image.decode().catch(()=>{}))));
   const catalog = await (await page.request.get(new URL('catalog.json', base).href)).json();
   assert.equal(await page.locator('.app-card').count(), catalog.apps.length);
@@ -55,10 +74,12 @@ const path = require('node:path');
     await page.setViewportSize({width,height:900});
     const overflow = await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>`${e.tagName}.${e.className}: ${e.getBoundingClientRect().right}`));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Overflow at ${width}: ${overflow.join(', ')}`);
+    await checkDeviceLabels();
     if(width===390) await page.screenshot({path:path.join(__dirname,'../.private/site-mobile.png'),fullPage:true});
   }
   await page.emulateMedia({colorScheme:'dark'});
   await checkTheme();
+  await checkDeviceLabels();
   await page.screenshot({path:path.join(__dirname,'../.private/site-dark.png'),fullPage:true});
   await page.goto(new URL('privacy.html',base).href);
   assert.equal(await page.locator('h1').innerText(),'Privacy & licenses');
