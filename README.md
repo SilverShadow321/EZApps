@@ -2,7 +2,8 @@
 
 Public Android app catalog for phone, standalone car head unit and Wear OS watch.
 
-- Website: https://silvershadow321.github.io/EZApps/
+- Website: https://ezapp.store/ (original address remains available: https://silvershadow321.github.io/EZApps/)
+- Domain setup and keeping both deployments current: [CUSTOM-DOMAIN.md](CUSTOM-DOMAIN.md)
 - Myzel/F-Droid repository: https://silvershadow321.github.io/EZApps/repo
 - The website's **Copy repository link** button includes the signing fingerprint.
 
@@ -40,7 +41,7 @@ wsl -d Ubuntu -- python3 '/mnt/c/Users/Silver Shadow/EZApps/scripts/build_catalo
 wsl -d Ubuntu -- python3 '/mnt/c/Users/Silver Shadow/EZApps/scripts/verify_public.py'
 ```
 
-For an updated app, first complete its existing build, tests and Firebase distribution. Then run `scripts/Publish-App.ps1 -Project PROJECT -Apk FULL_APK_PATH` from PowerShell. It rejects package/signature changes and version regressions, rebuilds the signed catalog, checks all public files, commits the update and pushes it to this repository. A failed catalog publication must be reported separately from a successful Firebase release.
+For an updated app, first complete its existing build, tests and Firebase distribution. Then run `scripts/Publish-App.ps1 -Project PROJECT -Apk FULL_APK_PATH` from PowerShell. It rejects package/signature changes and version regressions, rebuilds the signed catalog, checks all public files, commits the update, pushes it to this repository and queues the identical ezapp.store deployment. Check both Pages runs and live hashes. A failed catalog publication must be reported separately from a successful Firebase release.
 
 The repository signing key and its password configuration are generated once under `.private/`. Keep a secure private backup of that entire directory. Do not upload it, add it to Git, or regenerate it for routine updates. No repository/app signing credentials are sent to GitHub Actions.
 
