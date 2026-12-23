@@ -140,3 +140,26 @@ shared phone/watch package publication and the full-width installation block.
 
 The 9/10 grade is for code review and emulator evidence, not a physical-device
 production certification. No physical watch was changed for this release.
+
+Post-publication verification passed against GitHub Pages: twelve website APK
+records, all download/source links and sizes, alphabetical filtering/search,
+four viewport widths, full-width buttons, no installation QR panel, light/dark
+contrast and no browser errors. The phone refreshed the new signed catalog and
+its Watch category showed all five entries alphabetically, with EZ Wear Store
+named correctly. Installed-byte/cold-restart verification still passes.
+
+A separate emulator self-update test used a private code-49 predecessor built
+with the new self-discovery code (not the old public 0.1.0). It downloaded the
+published code-50 watch APK, completed Android's Update confirmation, reopened
+with five catalog entries and displayed "Installed · up to date". Installed APK
+bytes equal the public watch SHA-256 and Package Manager attributes installation
+to the store itself. No leaked download service or runtime crash was observed in
+the clean repeat. Test tooling required waking the emulator; an earlier parallel
+UI-automation collision and snapshot/ADB interruption were isolated to the test
+environment. They were not app crashes. This test validates the future on-watch
+update path; it does not remove the documented one-time 0.1.0 bootstrap requirement.
+
+Final website review also corrected the privacy page's corresponding-source link
+and added browser cache versioning for the changed alphabetical website script.
+Previous installer APKs and the installation QR image were replaced/removed;
+their Git history remains recoverable and all previous GPL source archives remain.
