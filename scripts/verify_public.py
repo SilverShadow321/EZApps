@@ -79,6 +79,13 @@ def main():
     if (SITE / "installers/store.json").exists():
         from verify_store import main as verify_store
         verify_store()
+        store = next((app for app in catalog["apps"] if app["project"] == "EZAppsStore"), None)
+        if store is not None:
+            installer = json.loads((SITE / "installers/store.json").read_text(encoding="utf-8"))
+            for field in ["package", "versionCode", "version", "sha256", "signer", "bytes"]:
+                assert store[field] == installer[field], "Store/catalog self-update metadata mismatch"
+            assert (SITE / store["download"]).read_bytes() == (SITE / installer["download"]).read_bytes()
+            assert store["source"].endswith("/" + installer["source"]), "Store/catalog source mismatch"
     assert sum(p.stat().st_size for p in SITE.rglob("*") if p.is_file()) < 900 * 1024 * 1024
     print(f"PASS: {len(catalog['apps'])} APKs, pinned repository signature, index hashes, app identities, watch metadata and public-file checks.")
 

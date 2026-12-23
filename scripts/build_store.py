@@ -35,7 +35,8 @@ def source_inputs_digest():
     files = [ROOT / name for name in ["store/source.json", "store/README.md", "store/myzel-ez.patch",
                                       "scripts/build_store.py", "repo-fingerprint.txt",
                                       "public/repo/entry.jar", "public/repo/index-v2.json", "public/catalog.json"]]
-    files += [path for path in (ROOT / "store/wear").rglob("*") if path.is_file()]
+    files += [path for folder in ["store/wear", "store/phone"]
+              for path in (ROOT / folder).rglob("*") if path.is_file()]
     digest = hashlib.sha256()
     for path in sorted(files):
         digest.update(path.relative_to(ROOT).as_posix().encode())
@@ -75,6 +76,11 @@ def prepare():
         "certificate": certificate, "enabled": True,
     }], indent=2) + "\n", encoding="utf-8")
     (asset / "needanapp_repos.json").write_text("[]\n", encoding="utf-8")
+    for source in (ROOT / "store/phone").rglob("*"):
+        if source.is_file():
+            target = WORK / "app/src/ez" / source.relative_to(ROOT / "store/phone")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
     # Standalone watch additions are maintained in this public overlay, not a private fork.
     for source in (ROOT / "store/wear").rglob("*"):
         if source.is_file():
@@ -127,6 +133,8 @@ def export_source(destination):
     files = [f for f in files if f != "myzel/needanapp-design"]
     files += ["myzel/needanapp-design/" + f for f in output(["git", "ls-files"], design).splitlines()]
     files += ["app/src/ez/assets/default_repos.json", "app/src/ez/assets/needanapp_repos.json"]
+    files += ["app/src/ez/" + path.relative_to(ROOT / "store/phone").as_posix()
+              for path in (ROOT / "store/phone").rglob("*") if path.is_file()]
     files += ["myzel/wear/" + path.relative_to(ROOT / "store/wear").as_posix()
               for path in (ROOT / "store/wear").rglob("*") if path.is_file()]
     for directory in [WORK / "myzel/wear/src/main/assets", WORK / "myzel/wear/src/test/resources"]:
@@ -154,9 +162,10 @@ def export_source(destination):
             archive.writestr(info, path.read_bytes())
         for relative in ["store/README.md", "store/source.json", "store/myzel-ez.patch", "scripts/build_store.py", "repo-fingerprint.txt"]:
             archive.write(ROOT / relative, relative)
-        for path in (ROOT / "store/wear").rglob("*"):
-            if path.is_file():
-                archive.write(path, path.relative_to(ROOT).as_posix())
+        for folder in ["store/wear", "store/phone"]:
+            for path in (ROOT / folder).rglob("*"):
+                if path.is_file():
+                    archive.write(path, path.relative_to(ROOT).as_posix())
 
 
 def main():
@@ -194,11 +203,12 @@ def main():
         raise RuntimeError("Build inputs changed during compilation; rebuild before delivery")
     if output(["git", "diff", "--binary", "--no-ext-diff"], WORK).replace("\r\n", "\n") != (ROOT / "store/myzel-ez.patch").read_text(encoding="utf-8").strip():
         raise RuntimeError("Tracked build source changed during compilation; rebuild before delivery")
-    for source in (ROOT / "store/wear").rglob("*"):
-        if source.is_file():
-            compiled = WORK / "myzel/wear" / source.relative_to(ROOT / "store/wear")
-            if source.read_bytes() != compiled.read_bytes():
-                raise RuntimeError("Watch source changed during the build; rebuild before staging a delivery")
+    for overlay, compiled_root in [("store/wear", "myzel/wear"), ("store/phone", "app/src/ez")]:
+        for source in (ROOT / overlay).rglob("*"):
+            if source.is_file():
+                compiled = WORK / compiled_root / source.relative_to(ROOT / overlay)
+                if source.read_bytes() != compiled.read_bytes():
+                    raise RuntimeError("Overlay changed during the build; rebuild before staging a delivery")
     destination = PRIVATE / "store-delivery"
     destination.mkdir(exist_ok=True)
     phone = WORK / "app/build/outputs/apk/basicDefault/release/app-basic-default-release.apk"

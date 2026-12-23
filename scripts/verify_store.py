@@ -75,6 +75,19 @@ def verify_source(path):
         check_repositories(json.loads(archive.read("upstream/app/src/ez/assets/default_repos.json")),
                            json.loads(archive.read("upstream/app/src/ez/assets/needanapp_repos.json")))
         config = json.loads(archive.read("store/source.json"))
+        if config["versionCode"] >= 1050:
+            for item in names:
+                if item.startswith("store/phone/") and not item.endswith("/"):
+                    compiled = "upstream/app/src/ez/" + item.removeprefix("store/phone/")
+                    assert archive.read(item) == archive.read(compiled), "Phone overlay differs from compiled source"
+            strings = archive.read("upstream/app/src/main/res/values/myzel_strings.xml").decode()
+            assert '>EZ Apps Store</string>' in strings and '>myzel</string>' not in strings
+            logo = archive.read("upstream/app/src/main/res/drawable/myzel_logo.xml").decode()
+            assert '#173B68' in logo and 'M28,37h30' in logo
+            renderer = archive.read("upstream/app/src/main/kotlin/de/needanapp/myzel/ui/MyzelLogo.kt").decode()
+            assert "R.drawable.ez_symbol" in renderer and "MyzelGeometry" not in renderer
+            manifest = archive.read("upstream/app/src/myzel/AndroidManifest.xml").decode()
+            assert 'android:roundIcon="@mipmap/ic_ez_apps"' in manifest
         if config.get("wearVersion"):
             for item in names:
                 if item.startswith("store/wear/") and not item.endswith("/"):
@@ -103,6 +116,16 @@ def main():
     assert "sdkVersion:'31'" in info and "application-debuggable" not in info
     assert "application-label:'EZ Apps Store'" in info
     assert signer(apk) == metadata["signer"]
+    if config["versionCode"] >= 1050:
+        resources = subprocess.run([android_tool("aapt"), "dump", "resources", str(apk)],
+                                   capture_output=True, text=True, check=True).stdout
+        icon = re.search(r"spec resource (0x[0-9a-f]+) [^\n]*:mipmap/ic_ez_apps:", resources)
+        assert icon, "Rebranded launcher resource missing from final APK"
+        manifest = subprocess.run([android_tool("aapt"), "dump", "xmltree", str(apk), "AndroidManifest.xml"],
+                                  capture_output=True, text=True, check=True).stdout
+        for attr in ["icon", "roundIcon"]:
+            assert re.search(r"android:" + attr + r"\([^)]*\)=@" + icon.group(1), manifest), "Final launcher icon differs from reviewed artwork"
+        assert ":drawable/ez_symbol:" in resources and ":drawable/myzel_logo:" in resources
     with zipfile.ZipFile(apk) as archive:
         check_repositories(json.loads(archive.read("assets/default_repos.json")),
                            json.loads(archive.read("assets/needanapp_repos.json")))

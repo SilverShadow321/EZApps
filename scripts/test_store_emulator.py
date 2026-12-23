@@ -6,6 +6,7 @@ from pathlib import Path
 import sqlite3
 import subprocess
 import time
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "com.silvershadow.ezappsstore"
@@ -73,6 +74,10 @@ def main():
             break
         time.sleep(2)
     assert loaded, "Catalog did not load on a fresh install; inspect private screenshot/XML and logcat"
+    texts = [node.get("text", "") for node in ET.fromstring(xml).iter("node")]
+    assert "EZ Apps Store" in texts and "myzel" not in texts, "Old product wordmark"
+    installed = adb("shell", "dumpsys", "package", PACKAGE).stdout.decode()
+    assert "versionCode=" + str(config["versionCode"]) + " " in installed
     (OUTPUT / "fresh.png").write_bytes(adb("exec-out", "screencap", "-p").stdout)
     packages = snapshot("fresh-db")
     launch()

@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797989198000,
+    "timestamp": 1798030057000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -34,6 +34,31 @@
       "localized": {
         "en-US": {
           "icon": "icon_TTlnZSQCRNJK32msDuJ7vFPuHTrhEk72ClB13SApHPg=.png"
+        }
+      }
+    },
+    {
+      "allowedAPKSigningKeys": [
+        "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51"
+      ],
+      "categories": [
+        "Utilities"
+      ],
+      "suggestedVersionName": "0.24.3-ez3",
+      "suggestedVersionCode": "1050",
+      "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 12+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez3-source.zip",
+      "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+      "license": "GPL-3.0-or-later",
+      "name": "EZ Apps Store",
+      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez3-source.zip",
+      "summary": "Browse, install and update EZ apps on phones and car head units.",
+      "webSite": "https://silvershadow321.github.io/EZApps/#EZAppsStore",
+      "added": 1798030055000,
+      "packageName": "com.silvershadow.ezappsstore",
+      "lastUpdated": 1798030055000,
+      "localized": {
+        "en-US": {
+          "icon": "icon_w6bfUxIGXhxW4eSNp_KscVxsephd6ApH8w_WHGC-M-4=.png"
         }
       }
     },
@@ -344,6 +369,118 @@
         ],
         "versionCode": 18,
         "versionName": "1.0.17"
+      }
+    ],
+    "com.silvershadow.ezappsstore": [
+      {
+        "added": 1798030055000,
+        "apkName": "EZAppsStore-0.24.3-ez3.apk",
+        "hash": "caf0b08f259d90579b86ae89ee798502391ebf9b459c43628fa67226c488fee0",
+        "hashType": "sha256",
+        "minSdkVersion": 31,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ],
+        "packageName": "com.silvershadow.ezappsstore",
+        "sig": "cbfd437bff4ab4dbc1c6dec393858f9e",
+        "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
+        "size": 36360607,
+        "targetSdkVersion": 37,
+        "uses-permission": [
+          [
+            "android.permission.BLUETOOTH_CONNECT",
+            null
+          ],
+          [
+            "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+            null
+          ],
+          [
+            "android.permission.ACCESS_LOCAL_NETWORK",
+            null
+          ],
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.REQUEST_INSTALL_PACKAGES",
+            null
+          ],
+          [
+            "android.permission.REQUEST_DELETE_PACKAGES",
+            null
+          ],
+          [
+            "android.permission.ENFORCE_UPDATE_OWNERSHIP",
+            null
+          ],
+          [
+            "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+            null
+          ],
+          [
+            "com.silvershadow.ezappsstore.permission.UPDATE_REPOS",
+            null
+          ],
+          [
+            "android.permission.QUERY_ALL_PACKAGES",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "com.silvershadow.ezappsstore.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ],
+          [
+            "moe.shizuku.manager.permission.API_V23",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.READ_PHONE_STATE",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.CAMERA",
+            null
+          ]
+        ],
+        "versionCode": 1050,
+        "versionName": "0.24.3-ez3"
       }
     ],
     "com.silvershadow.ezcallerid": [

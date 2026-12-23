@@ -62,3 +62,36 @@ The 9/10 grade covers reviewed implementation and emulator evidence. A full
 physical-device production sign-off remains pending; it is not implied by this
 grade. New store editions are downloaded from the website/phone bundle, while
 catalog-app updates are available from the stores.
+
+## Phone edition 0.24.3-ez3 — branding and self-update review
+
+Reviewed 2026-12-23. The previous paragraph describes edition 2; edition 3
+adds the phone store itself to the same signed catalog.
+
+| Round | Grade | Outcome |
+| --- | --- | --- |
+| Initial branding/catalog review | 7/10 | Launcher/themed and several in-app icons and labels still belonged to Myzel; the store was not enrolled for self-updates. A first replacement also exposed opaque-badge tinting in small navigation/favourite icons. |
+| Repeat code review and final-APK checks | 9/10 | Separate full-colour badges and tintable letter-only symbols; adaptive, round, monochrome, notification and fallback icon paths checked. No known critical/high defect in the changed paths. |
+
+- Four branding regressions, six publication rules and four privacy tests pass.
+  The HTTP suite and 13 watch catalog tests pass (one existing HTTP test skipped).
+- Final signed APK updates edition 2 in place on the emulator, retains exactly
+  the intended pinned repository after cold restart and loads all ten pre-release
+  catalog packages without a runtime crash. Header, About, navigation and Android
+  app-info artwork were inspected; phone and head-unit-sized layouts were checked.
+- The generated signed catalog now has eleven apps, including EZ Apps Store.
+  Installer/catalog APK bytes, source hash, version, package and signer agree.
+  All ten existing catalog APKs remain unchanged. The repository pin is unchanged.
+- The watch companion remains byte-identical to released 0.1.0. Watch selection
+  checks the watch feature, preventing the phone self-update entry being offered
+  to the watch. Phone and watch release version codes are independent.
+- Publication rejects rollback and different APK bytes under an existing phone
+  or watch version code. Both public overlays are exported with corresponding
+  compiled source, checked for accidental private files and included in build guards.
+- Public-file verification and browser checks pass with eleven apps, APK/source
+  links, filters/search, four viewport widths and light/dark appearance.
+
+Nova-specific cache behaviour and physical-phone UI were not tested. The actual
+store-driven download/confirmation update is a post-deployment smoke test; the
+prepublication run uses Android's in-place APK update. No physical watch change
+is needed for this phone-only release. Upstream Myzel/F-Droid attribution remains.

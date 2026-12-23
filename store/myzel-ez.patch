@@ -1,5 +1,5 @@
 diff --git a/app/myzel.gradle b/app/myzel.gradle
-index c524124..657c56f 100644
+index c524124..2b067bd 100644
 --- a/app/myzel.gradle
 +++ b/app/myzel.gradle
 @@ -20,10 +20,10 @@ def keystoreProperties = new File(signingDir, "keystore.properties")
@@ -11,19 +11,30 @@ index c524124..657c56f 100644
          minSdk 31
          versionCode myzelVersionCode
 -        versionName myzelVersionName
-+        versionName "${myzelVersionName}-ez2"
++        versionName "${myzelVersionName}-ez3"
          buildConfigField "String", "FDROID_VERSION_NAME", "\"${fdroidVersionName}\""
      }
  
-@@ -90,6 +90,7 @@ android {
+@@ -86,14 +86,18 @@ android {
+     sourceSets {
+         basicDefaultDebug {
+             res.srcDirs += "src/myzel/res"
++            res.srcDirs += "src/ez/res"
+             manifest.srcFile "src/myzel/AndroidManifest.xml"
          }
          basicDefaultRelease {
              res.srcDirs += "src/myzel/res"
++            res.srcDirs += "src/ez/res"
 +            assets.srcDirs += "src/ez/assets"
              manifest.srcFile "src/myzel/AndroidManifest.xml"
          }
          basicDefaultProfiling {
-@@ -134,7 +135,19 @@ def copyMyzelWearDebug = tasks.register("copyMyzelWearDebug", CopyMyzelWear) {
+             res.srcDirs += "src/myzel/res"
++            res.srcDirs += "src/ez/res"
+             manifest.srcFile "src/myzel/AndroidManifest.xml"
+         }
+         // Baseline Profile: welche Teile von Myzel ART schon bei der Installation vorab übersetzt
+@@ -134,7 +138,19 @@ def copyMyzelWearDebug = tasks.register("copyMyzelWearDebug", CopyMyzelWear) {
      outputDir.set(layout.buildDirectory.dir("generated/myzel-wear/debug"))
  }
  
@@ -43,6 +54,448 @@ index c524124..657c56f 100644
      // das Profil wird nur für Myzel selbst erzeugt
      beforeVariants(selector().withBuildType("profiling")) { variant ->
          variant.enable = variant.flavorName == "basicDefault"
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/favorites/FavoritesScreen.kt b/app/src/main/kotlin/de/needanapp/myzel/favorites/FavoritesScreen.kt
+index 6ed5472..c2679b1 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/favorites/FavoritesScreen.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/favorites/FavoritesScreen.kt
+@@ -130,7 +130,7 @@ private fun EmptyFavorites(unavailable: Int, paddingValues: PaddingValues) {
+     modifier = Modifier.fillMaxSize().padding(paddingValues).padding(32.dp),
+   ) {
+     Icon(
+-      painter = painterResource(R.drawable.myzel_logo),
++      painter = painterResource(R.drawable.ez_symbol),
+       contentDescription = null,
+       tint = MaterialTheme.colorScheme.onSurface.copy(alpha = FAVORITE_OFF_ALPHA),
+       modifier = Modifier.size(64.dp),
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/About.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/About.kt
+index 2bbb738..39af392 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/About.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/About.kt
+@@ -46,8 +46,8 @@ import org.fdroid.R
+ import org.fdroid.ui.FDroidContent
+ import org.fdroid.ui.utils.openUriSafe
+ 
+-private const val WEBSITE_URL = "https://needanapp.de"
+-private const val SOURCE_URL = "https://github.com/needanapp-de/myzel"
++private const val WEBSITE_URL = "https://silvershadow321.github.io/EZApps/"
++private const val SOURCE_URL = "https://silvershadow321.github.io/EZApps/#install"
+ private const val FDROID_URL = "https://f-droid.org"
+ private const val FDROID_FORUM_URL = "https://forum.f-droid.org"
+ private const val FDROID_DONATE_URL = "https://f-droid.org/donate/"
+@@ -189,11 +189,11 @@ private fun Header(version: String, logo: AboutLogoState) {
+           horizontalAlignment = Alignment.CenterHorizontally,
+         ) {
+           AboutLogo(logo, HEADER_ICON_SIZE.dp) {
+-            // das Myzel füllt etwa die Hälfte der 108-dp-Fläche des Symbols
++            // Use the same EZ badge as the rest of the app.
+             Image(
+-              painterResource(R.drawable.ic_launcher_foreground),
++              painterResource(R.drawable.myzel_logo),
+               contentDescription = null,
+-              modifier = Modifier.requiredSize((HEADER_ICON_SIZE * 2).dp),
++              modifier = Modifier.requiredSize(HEADER_ICON_SIZE.dp),
+             )
+           }
+           Text(
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/AboutLogo.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/AboutLogo.kt
+index bfda1b9..9982100 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/AboutLogo.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/AboutLogo.kt
+@@ -253,7 +253,7 @@ private fun Plaque() {
+         animationSpec = infiniteRepeatable(tween(TURN_MS, easing = LinearEasing)),
+         label = "turn",
+       )
+-  val picture = painterResource(R.drawable.s4)
++  val picture = painterResource(R.drawable.myzel_logo)
+   Box(
+     Modifier.fillMaxSize().graphicsLayer {
+       rotationY = turn.value
+@@ -364,7 +364,7 @@ private fun sprite(text: String, rem: Float): ImageBitmap {
+  */
+ @Composable
+ private fun BoxScope.Banner(state: AboutLogoState) {
+-  val picture = painterResource(R.drawable.s2)
++  val picture = painterResource(R.drawable.myzel_logo)
+   val ratio = picture.intrinsicSize.width / picture.intrinsicSize.height
+   BoxWithConstraints(Modifier.matchParentSize().windowInsetsPadding(WindowInsets.statusBars)) {
+     val width = minOf(BannerHeight * ratio, maxWidth * BANNER_WIDTH)
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/MyzelLogo.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/MyzelLogo.kt
+index 6bd2c95..f407886 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/MyzelLogo.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/MyzelLogo.kt
+@@ -1,46 +1,26 @@
+ package de.needanapp.myzel.ui
+ 
+ import androidx.compose.animation.core.Animatable
+-import androidx.compose.animation.core.LinearEasing
+ import androidx.compose.animation.core.tween
+-import androidx.compose.foundation.Canvas
++import androidx.compose.foundation.Image
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.remember
+ import androidx.compose.ui.Modifier
+-import androidx.compose.ui.geometry.Offset
+-import androidx.compose.ui.graphics.BlendMode
+ import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.graphics.Path
+-import androidx.compose.ui.graphics.PathMeasure
+-import androidx.compose.ui.graphics.StrokeCap
+-import androidx.compose.ui.graphics.StrokeJoin
+-import androidx.compose.ui.graphics.drawscope.DrawScope
+-import androidx.compose.ui.graphics.drawscope.Stroke
+-import androidx.compose.ui.graphics.drawscope.withTransform
+-import androidx.compose.ui.graphics.vector.PathParser
++import androidx.compose.ui.graphics.ColorFilter
++import androidx.compose.ui.graphics.graphicsLayer
++import androidx.compose.ui.res.painterResource
+ import de.needanapp.design.theme.LocalDesignEffects
+-import kotlin.math.hypot
++import org.fdroid.R
+ 
+-/** Farbe des Myzel-Logos wie im Symbol (myzel/icon/myzel-icon-geflecht.svg). */
+-val MyzelLogoColor = Color(0xFFC8772E)
++// Internal API names remain compatible with upstream callers; artwork is the EZ logo.
++val MyzelLogoColor = Color(0xFF477EB5)
++enum class MyzelSignalStyle { GRAPHITE, FAVORITE }
++val MyzelSignalArrivalMillis: Long = 180L
+ 
+-/** Wie das Signal im Logo aussieht. */
+-enum class MyzelSignalStyle {
+-  /** Auf der Graphit-Taste: hell aufleuchtende Impulse über dem Logo in seiner Farbe. */
+-  GRAPHITE,
+-
+-  /** Beim Favoriten auf hellem oder dunklem Grund: die Impulse in der Farbe des Logos. */
+-  FAVORITE,
+-}
+-
+-/**
+- * Das Myzel-Logo, gezeichnet aus denselben Pfaden wie R.drawable.myzel_logo, in [color]. Ändert
+- * sich [signal], läuft einmal ein dezentes Signal wie auf myzel.dev hindurch: zwei Impulse vom Kern
+- * zu den Spitzen, die Wege glimmen kurz nach, an den Enden blitzt ein kleiner Ring auf. Ist die
+- * Bewegung ausgeschaltet, leuchten die Wege nur kurz auf.
+- */
+ @Composable
++@Suppress("UNUSED_PARAMETER")
+ fun MyzelLogo(
+   modifier: Modifier = Modifier,
+   color: Color = MyzelLogoColor,
+@@ -48,274 +28,22 @@ fun MyzelLogo(
+   style: MyzelSignalStyle = MyzelSignalStyle.GRAPHITE,
+ ) {
+   val richMotion = LocalDesignEffects.current.richMotion
+-  val time = remember { Animatable(IDLE) }
+-  // ein Signal nur nach dem Tippen, nicht schon beim ersten Zeichnen
+-  val firstSignal = remember { signal }
+-  LaunchedEffect(signal) {
+-    if (signal == firstSignal) return@LaunchedEffect
+-    val from = if (richMotion) 0f else MyzelGeometry.arrival
+-    val to = if (richMotion) MyzelGeometry.duration else MyzelGeometry.arrival + FLASH
+-    time.snapTo(from)
+-    time.animateTo(to, tween(((to - from) * 1000).toInt(), easing = LinearEasing))
+-    time.snapTo(IDLE)
+-  }
+-  Canvas(modifier) {
+-    val t = time.value
+-    val unit = size.minDimension / VIEW
+-    withTransform({
+-      translate((size.width - VIEW * unit) / 2, (size.height - VIEW * unit) / 2)
+-      scale(unit, unit, Offset.Zero)
+-      if (t != IDLE && style == MyzelSignalStyle.GRAPHITE) {
+-        val press = pressScale(t)
+-        scale(press, press, Offset(VIEW / 2, VIEW / 2))
+-      }
+-      translate(-ORIGIN_X, -ORIGIN_Y)
+-    }) {
+-      drawBase(color)
+-      if (t != IDLE) drawSignal(t, style)
+-    }
+-  }
+-}
+-
+-/** Wann der letzte Impuls an seiner Spitze ankommt, in Millisekunden nach dem Tippen. */
+-val MyzelSignalArrivalMillis: Long
+-  get() = (MyzelGeometry.arrival * 1000).toLong()
+-
+-private fun DrawScope.drawBase(color: Color) {
+-  MyzelGeometry.strokes.forEach { (width, path) ->
+-    drawPath(path, color, style = Stroke(width, cap = StrokeCap.Round, join = StrokeJoin.Round))
+-  }
+-  MyzelGeometry.dots.forEach { drawCircle(color, it.radius, it.center) }
+-}
+-
+-private fun DrawScope.drawSignal(t: Float, style: MyzelSignalStyle) {
+-  val graphite = style == MyzelSignalStyle.GRAPHITE
+-  val trail = MyzelLogoColor
+-  val trailMax = if (graphite) TRAIL_ALPHA else TRAIL_ALPHA_FAVORITE
+-  val head = if (graphite) Color(0xFFFFE6CC) else Color(0xFFF4A259)
+-  val blend = if (graphite) BlendMode.Screen else BlendMode.SrcOver
+-  val segment = Path()
+-  MyzelGeometry.signal.forEach { strand ->
+-    val a = strand.start
+-    val b = strand.end
+-    if (t < a) return@forEach
+-    // die Spur wächst mit dem Impuls und glimmt danach aus
+-    val reached = ((t - a) / (b - a)).coerceIn(0f, 1f) * strand.length
+-    val trailAlpha =
+-      when {
+-        t < a + 0.01f -> trailMax * (t - a) / 0.01f
+-        t <= b -> trailMax
+-        else -> trailMax * (1 - (t - b) / AFTERGLOW).coerceIn(0f, 1f)
+-      }
+-    if (trailAlpha > 0f && reached > 0f) {
+-      segment.reset()
+-      strand.measure.getSegment(0f, reached, segment, true)
+-      glowStroke(segment, trail, trailAlpha, strand.width, blend)
+-    }
+-    // der Kopf: ein kurzes helles Stück an der Spitze des Impulses
+-    if (t <= b + 0.02f) {
+-      val headAlpha = if (t <= b) HEAD_ALPHA else HEAD_ALPHA * (1 - (t - b) / 0.02f)
+-      val from = (reached - HEAD_LENGTH).coerceAtLeast(0f)
+-      if (reached > from) {
+-        segment.reset()
+-        strand.measure.getSegment(from, reached, segment, true)
+-        glowStroke(segment, head, headAlpha, strand.width * 1.25f, blend)
+-      }
+-    }
+-    // an der Spitze ein Ring, der aufblitzt und vergeht
+-    strand.tip?.let { tip ->
+-      val x = (t - b) / RING
+-      if (x in 0f..1f) {
+-        val alpha = if (x < 0.04f) 0.5f * x / 0.04f else 0.5f * (1 - easeOut((x - 0.04f) / 0.96f))
+-        val radius = tip.radius * (1.2f + 1.1f * easeOut(x))
+-        drawCircle(head, radius, tip.center, alpha = alpha, blendMode = blend)
+-      }
++  val scale = remember { Animatable(1f) }
++  val initialSignal = remember { signal }
++  LaunchedEffect(signal, richMotion) {
++    scale.snapTo(1f)
++    if (signal != initialSignal && richMotion) {
++      scale.animateTo(0.92f, tween(90))
++      scale.animateTo(1f, tween(180))
+     }
+   }
+-  // der Kern pulst einmal zu Beginn
+-  if (t < CORE) {
+-    val alpha =
+-      if (t < 0.07f) 0.45f * t / 0.07f else 0.45f * (1 - easeOut((t - 0.07f) / (CORE - 0.07f)))
+-    val radius =
+-      if (t < 0.07f) 6.2f + 0.8f * t / 0.07f else 7f + 4f * easeOut((t - 0.07f) / (CORE - 0.07f))
+-    drawCircle(head, radius, CORE_CENTER, alpha = alpha, blendMode = blend)
+-  }
+-}
+-
+-/** Ein Strich mit weichem Schein darum, wie der Weichzeichner auf myzel.dev. */
+-private fun DrawScope.glowStroke(
+-  path: Path,
+-  color: Color,
+-  alpha: Float,
+-  width: Float,
+-  blend: BlendMode,
+-) {
+-  drawPath(
+-    path,
+-    color,
+-    alpha * 0.3f,
+-    Stroke(width + 2.6f, cap = StrokeCap.Round),
+-    blendMode = blend,
+-  )
+-  drawPath(path, color, alpha, Stroke(width, cap = StrokeCap.Round), blendMode = blend)
+-}
+-
+-/** Das Logo gibt beim Tippen kurz nach wie eine gedrückte Taste. */
+-private fun pressScale(t: Float): Float =
+-  when {
+-    t < 0.09f -> 1 - 0.08f * t / 0.09f
+-    t < 0.29f -> 0.92f + 0.08f * (t - 0.09f) / 0.2f
+-    else -> 1f
+-  }
+-
+-private fun easeOut(x: Float): Float = 1 - (1 - x) * (1 - x)
+-
+-private class Dot(val center: Offset, val radius: Float)
+-
+-private class Strand(
+-  val width: Float,
+-  val measure: PathMeasure,
+-  val length: Float,
+-  val start: Float,
+-  val end: Float,
+-  val tip: Dot?,
+-)
+-
+-/** Die Pfade des Logos (Ansicht 108 × 108) und der Zeitplan des Signals, einmal berechnet. */
+-private object MyzelGeometry {
+-  private fun path(d: String): Path = PathParser().parsePathString(d).toPath()
+-
+-  val strokes: List<Pair<Float, Path>> =
+-    listOf(
+-      4f to
+-        path(
+-          "M54 54 C49.1 47.9 40.6 43 32 36.9 M54 54 C61.3 47.9 68.6 40.6 73.5 29.6 " +
+-            "M54 54 C63.8 56.4 74.7 58.9 83.3 63.8 M54 54 C52.8 62.5 46.7 72.3 39.4 78.4"
+-        ),
+-      2.8f to
+-        path(
+-          "M42.4 43.6 C40.6 36.9 41.2 30.8 44.2 24.7 M66.2 44.2 C72.3 44.9 77.2 43 83.3 41.8 " +
+-            "M71.1 60.3 C74.1 66.2 73.5 72.3 69.9 78.4 M47.9 68.6 C41.8 65 34.5 65 27.2 66.2 " +
+-            "M33.9 38.1 C28.4 39.4 24.1 44.2 22.3 49.1 M74.7 58.9 C78.4 52.8 85.7 51.6 86.9 55.2"
+-        ),
+-      2f to
+-        path("M61.9 47.3 C60.1 41.8 58.9 38.1 59.5 34.5 M44.2 71.1 C46.7 76 50.3 80.8 55.2 83.3"),
+-      1.8f to
+-        path(
+-          "M44.2 24.7 C50 26.5 55.5 29.5 59.5 34.5 M27.2 66.2 C30 72 34 76 39.4 78.4 " +
+-            "M83.3 41.8 C86 46 87.5 50.5 86.9 55.2 M69.9 78.4 C65 81.5 60 83.5 55.2 83.3"
+-        ),
+-    )
+-
+-  val dots: List<Dot> =
+-    listOf(
+-        Triple(54f, 54f, 6.2f),
+-        Triple(32f, 36.9f, 3.4f),
+-        Triple(73.5f, 29.6f, 3.4f),
+-        Triple(83.3f, 63.8f, 3.4f),
+-        Triple(39.4f, 78.4f, 3.4f),
+-        Triple(44.2f, 24.7f, 2.7f),
+-        Triple(83.3f, 41.8f, 2.7f),
+-        Triple(69.9f, 78.4f, 2.7f),
+-        Triple(27.2f, 66.2f, 2.7f),
+-        Triple(22.3f, 49.1f, 2.7f),
+-        Triple(86.9f, 55.2f, 2.7f),
+-        Triple(59.5f, 34.5f, 2.1f),
+-        Triple(55.2f, 83.3f, 2.1f),
+-      )
+-      .map { (x, y, r) -> Dot(Offset(x, y), r) }
+-
+-  /**
+-   * Die beiden Wege des Signals: Kern → oben links mit Abzweig nach oben, Kern → rechts mit
+-   * Abzweig. Ein Abzweig startet, wenn der Impuls seines Fadens an ihm vorbeikommt.
+-   */
+-  val signal: List<Strand> = buildList {
+-    val starts = mutableMapOf<String, Pair<PathMeasure, Float>>()
+-    listOf(
+-        StrandDef(
+-          "m1",
+-          4f,
+-          "M54 54 C49.1 47.9 40.6 43 32 36.9",
+-          null,
+-          Dot(Offset(32f, 36.9f), 3.4f),
+-        ),
+-        StrandDef(
+-          "s1",
+-          2.8f,
+-          "M42.4 43.6 C40.6 36.9 41.2 30.8 44.2 24.7",
+-          "m1",
+-          Dot(Offset(44.2f, 24.7f), 2.7f),
+-        ),
+-        StrandDef("a1", 1.8f, "M44.2 24.7 C50 26.5 55.5 29.5 59.5 34.5", "s1", null),
+-        StrandDef(
+-          "m3",
+-          4f,
+-          "M54 54 C63.8 56.4 74.7 58.9 83.3 63.8",
+-          null,
+-          Dot(Offset(83.3f, 63.8f), 3.4f),
+-        ),
+-        StrandDef(
+-          "s6",
+-          2.8f,
+-          "M74.7 58.9 C78.4 52.8 85.7 51.6 86.9 55.2",
+-          "m3",
+-          Dot(Offset(86.9f, 55.2f), 2.7f),
+-        ),
+-      )
+-      .forEach { def ->
+-        val measure = PathMeasure().apply { setPath(path(def.d), false) }
+-        val start =
+-          def.parent?.let { parent ->
+-            val (parentMeasure, parentStart) = starts.getValue(parent)
+-            parentStart + nearestDistance(parentMeasure, measure.getPosition(0f)) / SPEED
+-          } ?: FIRST_START
+-        starts[def.name] = measure to start
+-        add(
+-          Strand(def.width, measure, measure.length, start, start + measure.length / SPEED, def.tip)
+-        )
+-      }
+-  }
+-
+-  /** Wann der letzte Impuls ankommt und wann alles verglommen ist, in Sekunden. */
+-  val arrival: Float = signal.maxOf { it.end }
+-  val duration: Float = maxOf(arrival + AFTERGLOW, signal.maxOf { it.end + RING })
+-
+-  private class StrandDef(
+-    val name: String,
+-    val width: Float,
+-    val d: String,
+-    val parent: String?,
+-    val tip: Dot?,
++  Image(
++    painter = painterResource(R.drawable.ez_symbol),
++    contentDescription = null,
++    colorFilter = ColorFilter.tint(color),
++    modifier = modifier.graphicsLayer {
++      scaleX = scale.value
++      scaleY = scale.value
++    },
+   )
+-
+-  /** Wie weit entlang [measure] der Punkt liegt, der [point] am nächsten ist. */
+-  private fun nearestDistance(measure: PathMeasure, point: Offset): Float {
+-    val length = measure.length
+-    return (0..SAMPLES)
+-      .map { it * length / SAMPLES }
+-      .minBy { d ->
+-        val p = measure.getPosition(d)
+-        hypot(p.x - point.x, p.y - point.y)
+-      }
+-  }
+ }
+-
+-/** Der sichtbare Ausschnitt des Logos wie in R.drawable.myzel_logo. */
+-private const val VIEW = 70f
+-private const val ORIGIN_X = 19.6f
+-private const val ORIGIN_Y = 19f
+-private val CORE_CENTER = Offset(54f, 54f)
+-
+-/** Tempo der Impulse in Einheiten des Logos pro Sekunde, Zeiten in Sekunden. */
+-private const val SPEED = 70f
+-private const val FIRST_START = 0.06f
+-private const val AFTERGLOW = 0.9f
+-private const val RING = 0.7f
+-private const val CORE = 0.6f
+-private const val FLASH = 0.5f
+-private const val HEAD_LENGTH = 4.5f
+-private const val TRAIL_ALPHA = 0.5f
+-private const val TRAIL_ALPHA_FAVORITE = 0.6f
+-private const val HEAD_ALPHA = 0.85f
+-private const val SAMPLES = 200
+-private const val IDLE = -1f
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/details/UpdateDiagnosisCard.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/details/UpdateDiagnosisCard.kt
+index ac46649..cfb1450 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/details/UpdateDiagnosisCard.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/details/UpdateDiagnosisCard.kt
+@@ -570,7 +570,7 @@ private fun report(
+     }
+   }
+   appendLine()
+-  append("Myzel ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
++  append("EZ Apps Store ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+ }
+ 
+ // PackageInstaller.PACKAGE_SOURCE_* (API 33), hier ohne Versionsprüfung nutzbar
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
+index 928e090..6510428 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
+@@ -247,7 +247,7 @@ private fun toolbarActions(
+ @Composable
+ private fun favoritesAction(onNav: (NavKey) -> Unit, count: Int? = null): PillAction =
+   PillAction(
+-    ImageVector.vectorResource(R.drawable.myzel_logo),
++    ImageVector.vectorResource(R.drawable.ez_symbol),
+     stringResource(R.string.myzel_favorites),
+     value = count?.takeIf { it > 0 }?.toString(),
+   ) {
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/watch/WatchBridge.kt b/app/src/main/kotlin/de/needanapp/myzel/watch/WatchBridge.kt
 index 4ce44b6..693e327 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/watch/WatchBridge.kt
@@ -102,10 +555,142 @@ index 7d895da..ba97fb0 100644
      addRepositories(db.getRepositoryDao(), loadExtraRepos(context)) // Myzel
      // "system" can be removed when minSdk is 28
      for (root in listOf("/system", "/system_ext", "/product", "/vendor")) {
+diff --git a/app/src/main/kotlin/org/fdroid/ui/settings/AppIcon.kt b/app/src/main/kotlin/org/fdroid/ui/settings/AppIcon.kt
+index 262c398..e164bbf 100644
+--- a/app/src/main/kotlin/org/fdroid/ui/settings/AppIcon.kt
++++ b/app/src/main/kotlin/org/fdroid/ui/settings/AppIcon.kt
+@@ -20,7 +20,7 @@ sealed class AppIcon(
+   data object Default :
+     AppIcon(
+       componentName = ".IconActivity",
+-      iconRes = R.mipmap.ic_launcher,
++      iconRes = R.mipmap.ic_ez_apps,
+       labelRes = R.string.app_name,
+     )
+ 
+diff --git a/app/src/main/res/drawable/myzel_logo.xml b/app/src/main/res/drawable/myzel_logo.xml
+index aca5f8c..3685553 100644
+--- a/app/src/main/res/drawable/myzel_logo.xml
++++ b/app/src/main/res/drawable/myzel_logo.xml
+@@ -1,43 +1,5 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Myzel: Logo für die Kopfzeile, nur der Bereich des Motivs, Quelle myzel/icon/myzel-icon-geflecht.svg (Pfade und Farbe 1:1 übernommen) -->
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:width="24dp"
+-    android:height="24dp"
+-    android:viewportWidth="70"
+-    android:viewportHeight="70">
+-    <group
+-        android:translateX="-19.6"
+-        android:translateY="-19">
+-        <path
+-            android:fillColor="#00000000"
+-            android:strokeColor="#FFC8772E"
+-            android:strokeWidth="4"
+-            android:strokeLineCap="round"
+-            android:strokeLineJoin="round"
+-            android:pathData="M54 54 C49.1 47.9 40.6 43 32 36.9 M54 54 C61.3 47.9 68.6 40.6 73.5 29.6 M54 54 C63.8 56.4 74.7 58.9 83.3 63.8 M54 54 C52.8 62.5 46.7 72.3 39.4 78.4" />
+-        <path
+-            android:fillColor="#00000000"
+-            android:strokeColor="#FFC8772E"
+-            android:strokeWidth="2.8"
+-            android:strokeLineCap="round"
+-            android:strokeLineJoin="round"
+-            android:pathData="M42.4 43.6 C40.6 36.9 41.2 30.8 44.2 24.7 M66.2 44.2 C72.3 44.9 77.2 43 83.3 41.8 M71.1 60.3 C74.1 66.2 73.5 72.3 69.9 78.4 M47.9 68.6 C41.8 65 34.5 65 27.2 66.2 M33.9 38.1 C28.4 39.4 24.1 44.2 22.3 49.1 M74.7 58.9 C78.4 52.8 85.7 51.6 86.9 55.2" />
+-        <path
+-            android:fillColor="#00000000"
+-            android:strokeColor="#FFC8772E"
+-            android:strokeWidth="2"
+-            android:strokeLineCap="round"
+-            android:strokeLineJoin="round"
+-            android:pathData="M61.9 47.3 C60.1 41.8 58.9 38.1 59.5 34.5 M44.2 71.1 C46.7 76 50.3 80.8 55.2 83.3" />
+-        <path
+-            android:fillColor="#00000000"
+-            android:strokeColor="#FFC8772E"
+-            android:strokeWidth="1.8"
+-            android:strokeLineCap="round"
+-            android:strokeLineJoin="round"
+-            android:pathData="M44.2 24.7 C50 26.5 55.5 29.5 59.5 34.5 M27.2 66.2 C30 72 34 76 39.4 78.4 M83.3 41.8 C86 46 87.5 50.5 86.9 55.2 M69.9 78.4 C65 81.5 60 83.5 55.2 83.3" />
+-        <path
+-            android:fillColor="#FFC8772E"
+-            android:pathData="M47.8,54 a6.2,6.2 0 1,0 12.4,0 a6.2,6.2 0 1,0 -12.4,0 Z M28.6,36.9 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M70.1,29.6 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M79.9,63.8 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M36,78.4 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M41.5,24.7 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M80.6,41.8 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M67.2,78.4 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M24.5,66.2 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M19.6,49.1 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M84.2,55.2 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M57.4,34.5 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z M53.1,83.3 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z" />
+-    </group>
++    android:width="48dp" android:height="48dp" android:viewportWidth="128" android:viewportHeight="128">
++    <path android:fillColor="#173B68" android:pathData="M32,0H96Q128,0 128,32V96Q128,128 96,128H32Q0,128 0,96V32Q0,0 32,0Z" />
++    <path android:fillColor="#B9DCFF" android:pathData="M28,37h30v10H39v12h17v10H39v12h19v10H28zM67,37h34v10L79,81h22v10H65V81l23,-34H67z" />
+ </vector>
 diff --git a/app/src/main/res/values-de/myzel_strings.xml b/app/src/main/res/values-de/myzel_strings.xml
-index 8960630..8f878a6 100644
+index 8960630..59cb3e7 100644
 --- a/app/src/main/res/values-de/myzel_strings.xml
 +++ b/app/src/main/res/values-de/myzel_strings.xml
+@@ -2,10 +2,10 @@
+ <!-- Myzel: eigene Texte (neue Datei, damit Updates von F-Droid an strings.xml nicht kollidieren) -->
+ <resources>
+     <string name="myzel_appearance_summary">Hell und dunkel, Signalfarbe, Bewegung und Sprache</string>
+-    <string name="myzel_by">von needanapp.de</string>
++    <string name="myzel_by">EZ-Ausgabe von Silver Shadow · Myzel von needanapp.de</string>
+     <string name="myzel_based_on">Basiert auf F-Droid %s</string>
+     <string name="myzel_foundation">Grundlage</string>
+-    <string name="myzel_fdroid_summary">Der App-Store für freie und quelloffene Software, auf dem Myzel aufbaut</string>
++    <string name="myzel_fdroid_summary">Der App-Store für freie und quelloffene Software, auf dem EZ Apps Store aufbaut</string>
+     <string name="myzel_fdroid_donate_summary">Das F-Droid-Projekt unterstützen</string>
+     <string name="myzel_show_license_text">Lizenztext anzeigen</string>
+     <string name="myzel_repos_more">Weitere Paketquellen</string>
+@@ -15,7 +15,7 @@
+     <string name="myzel_favorite">Favorit</string>
+     <string name="myzel_favorite_added">Zu den Favoriten hinzugefügt</string>
+     <string name="myzel_favorite_removed">Aus den Favoriten entfernt</string>
+-    <string name="myzel_favorites_empty">Noch keine Favoriten. Tippe auf der Seite einer App auf das Myzel-Symbol neben der Paketquelle.</string>
++    <string name="myzel_favorites_empty">Noch keine Favoriten. Tippe auf der Seite einer App auf das EZ Apps Store-Symbol neben der Paketquelle.</string>
+     <plurals name="myzel_favorites_unavailable">
+         <item quantity="one">%d Favorit ist in keiner eingeschalteten Paketquelle</item>
+         <item quantity="other">%d Favoriten sind in keiner eingeschalteten Paketquelle</item>
+@@ -33,16 +33,16 @@
+     <string name="myzel_backup_section_appearance_summary">Farben, Schrift, Größe, Sprache</string>
+     <string name="myzel_backup_export_hint">Die Datei ist nicht verschlüsselt. Sie enthält keine Passwörter: Zugangsdaten von Paketquellen werden nicht gesichert.</string>
+     <string name="myzel_backup_next">Weiter</string>
+-    <string name="myzel_backup_file_name">myzel-sicherung-%s.json</string>
++    <string name="myzel_backup_file_name">ez-apps-store-backup-%s.json</string>
+     <string name="myzel_backup_exporting">Sicherung wird erstellt…</string>
+     <string name="myzel_backup_exported">Sicherung gespeichert</string>
+-    <string name="myzel_backup_created">Erstellt am %1$s mit Myzel %2$s</string>
++    <string name="myzel_backup_created">Erstellt am %1$s mit EZ Apps Store %2$s</string>
+     <string name="myzel_backup_restore_hint">Paketquellen und Favoriten kommen zu den vorhandenen dazu, Einstellungen und Darstellung werden ersetzt.</string>
+     <string name="myzel_backup_restore">Einspielen</string>
+     <string name="myzel_backup_restoring">Wird eingespielt…</string>
+     <string name="myzel_backup_restored">Sicherung eingespielt.</string>
+-    <string name="myzel_backup_error_not_a_backup">Diese Datei ist keine Sicherung von Myzel.</string>
+-    <string name="myzel_backup_error_newer_version">Diese Sicherung stammt von einer neueren Version von Myzel.</string>
++    <string name="myzel_backup_error_not_a_backup">Diese Datei ist keine Sicherung von EZ Apps Store.</string>
++    <string name="myzel_backup_error_newer_version">Diese Sicherung stammt von einer neueren Version von EZ Apps Store.</string>
+     <string name="myzel_backup_error_damaged">Die Sicherung ist beschädigt.</string>
+     <string name="myzel_backup_error_read">Die Datei ließ sich nicht lesen.</string>
+     <string name="myzel_backup_error_write">Die Sicherung ließ sich nicht speichern.</string>
+@@ -64,19 +64,19 @@
+     <string name="myzel_install_session">Android-Paketinstaller</string>
+     <string name="myzel_install_session_summary">Standard: Android fragt bei neuen Apps und manchen Updates nach</string>
+     <string name="myzel_install_root">Root</string>
+-    <string name="myzel_install_root_summary">Installiert und aktualisiert ohne Nachfrage, braucht Root-Zugriff: Myzel vorher in der Root-App erlauben (Magisk: Superuser)</string>
++    <string name="myzel_install_root_summary">Installiert und aktualisiert ohne Nachfrage, braucht Root-Zugriff: EZ Apps Store vorher in der Root-App erlauben (Magisk: Superuser)</string>
+     <string name="myzel_install_shizuku">Shizuku</string>
+     <string name="myzel_install_shizuku_summary">Installiert und aktualisiert ohne Nachfrage, die App Shizuku muss laufen</string>
+     <string name="myzel_install_checking">Zugriff wird geprüft…</string>
+-    <string name="myzel_install_enabled">Myzel installiert jetzt über %s.</string>
+-    <string name="myzel_install_root_denied">Deine Root-App hat Myzel keinen Zugriff gegeben. Magisk ab Version 31.1 und KernelSU fragen nicht mehr nach: Erlaube Myzel dort vorab, bei Magisk im Reiter Superuser, und wähle dann Root erneut. Bis dahin bleibt Myzel beim Paketinstaller.</string>
++    <string name="myzel_install_enabled">EZ Apps Store installiert jetzt über %s.</string>
++    <string name="myzel_install_root_denied">Deine Root-App hat EZ Apps Store keinen Zugriff gegeben. Magisk ab Version 31.1 und KernelSU fragen nicht mehr nach: Erlaube EZ Apps Store dort vorab, bei Magisk im Reiter Superuser, und wähle dann Root erneut. Bis dahin bleibt EZ Apps Store beim Paketinstaller.</string>
+     <string name="myzel_install_updates">Installieren und Aktualisieren</string>
+     <string name="myzel_install_no_access">Kein Zugriff über %s</string>
+     <string name="myzel_install_open_app">%s öffnen</string>
+-    <string name="myzel_install_root_missing">Auf diesem Gerät gibt es kein Root (kein su gefunden). Myzel bleibt beim Paketinstaller.</string>
++    <string name="myzel_install_root_missing">Auf diesem Gerät gibt es kein Root (kein su gefunden). EZ Apps Store bleibt beim Paketinstaller.</string>
+     <string name="myzel_install_shizuku_not_running">Shizuku läuft nicht. Starte Shizuku und versuche es erneut.</string>
+     <string name="myzel_install_shizuku_too_old">Diese Version von Shizuku ist zu alt. Bitte aktualisiere Shizuku.</string>
+-    <string name="myzel_install_shizuku_denied">Shizuku hat Myzel keinen Zugriff gegeben. Du kannst ihn in der App Shizuku erlauben.</string>
++    <string name="myzel_install_shizuku_denied">Shizuku hat EZ Apps Store keinen Zugriff gegeben. Du kannst ihn in der App Shizuku erlauben.</string>
+     <!-- Pillen neben Namen und Versionen (ui/apps/AppBadges.kt) statt des Häkchens -->
+     <string name="myzel_tag_new">Neu</string>
+     <string name="myzel_tag_update">Update</string>
 @@ -149,41 +149,41 @@
      <string name="myzel_details_watch_install">Auf der Uhr installieren</string>
      <string name="myzel_details_watch_set_up_first">Um sie auf die Uhr zu bringen, richte die Uhr im Menü unter „Uhr“ ein.</string>
@@ -259,10 +844,102 @@ index 8960630..8f878a6 100644
      <plurals name="myzel_repos_with_issues">
          <item quantity="one">%1$s · %2$d mit Fehler</item>
          <item quantity="other">%1$s · %2$d mit Fehlern</item>
+@@ -394,7 +394,7 @@
+     <string name="myzel_diag_show_details">Details anzeigen</string>
+     <string name="myzel_diag_hide_details">Details ausblenden</string>
+     <string name="myzel_diag_copy_report">Bericht kopieren</string>
+-    <string name="myzel_diag_report_title">Myzel-Update-Diagnose für %1$s (%2$s)</string>
++    <string name="myzel_diag_report_title">EZ Apps Store-Update-Diagnose für %1$s (%2$s)</string>
+     <string name="myzel_diag_prefer_repo">%1$s bevorzugen</string>
+     <string name="myzel_diag_allow_beta">Beta-Versionen erlauben</string>
+     <string name="myzel_diag_unignore_all">Updates wieder anzeigen</string>
+@@ -431,7 +431,7 @@
+     <string name="myzel_diag_error_title">Letztes Update gescheitert</string>
+     <string name="myzel_diag_error_text">Die Installation von %1$s ist am %2$s gescheitert.</string>
+     <string name="myzel_diag_error_solution">Versuche es erneut. Hilft das nicht, steht die genaue Meldung von Android in den Details.</string>
+-    <string name="myzel_diag_error_solution_permission">Myzel darf keine Apps installieren. Erlaube es in den Einstellungen und versuche es dann erneut.</string>
++    <string name="myzel_diag_error_solution_permission">EZ Apps Store darf keine Apps installieren. Erlaube es in den Einstellungen und versuche es dann erneut.</string>
+     <string name="myzel_diag_error_update_incompatible">Die Signatur passt nicht zur installierten App.</string>
+     <string name="myzel_diag_error_downgrade">Die Version ist älter als die installierte.</string>
+     <string name="myzel_diag_error_abis">Die APK hat keinen Code für den Prozessor dieses Geräts.</string>
 diff --git a/app/src/main/res/values/myzel_strings.xml b/app/src/main/res/values/myzel_strings.xml
-index 5352a69..46609ce 100644
+index 5352a69..62bb629 100644
 --- a/app/src/main/res/values/myzel_strings.xml
 +++ b/app/src/main/res/values/myzel_strings.xml
+@@ -2,22 +2,22 @@
+ <!-- Myzel: eigene Texte (neue Datei, damit Updates von F-Droid an strings.xml nicht kollidieren) -->
+ <resources>
+     <string name="myzel_appearance_summary">Light and dark, signal color, motion and language</string>
+-    <string name="myzel_by">by needanapp.de</string>
++    <string name="myzel_by">EZ edition by Silver Shadow · Myzel by needanapp.de</string>
+     <string name="myzel_based_on">Based on F-Droid %s</string>
+     <string name="myzel_foundation">Foundation</string>
+-    <string name="myzel_fdroid_summary">The app store for free and open source software that Myzel builds on</string>
++    <string name="myzel_fdroid_summary">The app store for free and open source software that EZ Apps Store builds on</string>
+     <string name="myzel_fdroid_donate_summary">Support the F-Droid project</string>
+     <string name="myzel_show_license_text">Show license text</string>
+     <string name="myzel_repos_more">More repositories</string>
+     <string name="myzel_repos_more_summary">%d switched off</string>
+     <string name="myzel_show_all">Show all</string>
+     <!-- Schriftzug in der Kopfzeile von Entdecken, klein geschrieben -->
+-    <string name="myzel_wordmark" translatable="false">myzel</string>
++    <string name="myzel_wordmark" translatable="false">EZ Apps Store</string>
+     <string name="myzel_favorites">Favorites</string>
+     <string name="myzel_favorite">Favorite</string>
+     <string name="myzel_favorite_added">Added to favorites</string>
+     <string name="myzel_favorite_removed">Removed from favorites</string>
+-    <string name="myzel_favorites_empty">No favorites yet. On the page of an app, tap the Myzel symbol next to the repository.</string>
++    <string name="myzel_favorites_empty">No favorites yet. On the page of an app, tap the EZ Apps Store symbol next to the repository.</string>
+     <plurals name="myzel_favorites_unavailable">
+         <item quantity="one">%d favorite is not in any enabled repository</item>
+         <item quantity="other">%d favorites are not in any enabled repository</item>
+@@ -36,16 +36,16 @@
+     <string name="myzel_backup_export_hint">The file is not encrypted. It contains no passwords: logins of repositories are not saved.</string>
+     <string name="myzel_backup_next">Next</string>
+     <!-- Dateiname der Sicherung, %s ist das Datum -->
+-    <string name="myzel_backup_file_name">myzel-backup-%s.json</string>
++    <string name="myzel_backup_file_name">ez-apps-store-backup-%s.json</string>
+     <string name="myzel_backup_exporting">Creating backup…</string>
+     <string name="myzel_backup_exported">Backup saved</string>
+-    <string name="myzel_backup_created">Created on %1$s with Myzel %2$s</string>
++    <string name="myzel_backup_created">Created on %1$s with EZ Apps Store %2$s</string>
+     <string name="myzel_backup_restore_hint">Repositories and favorites are added to the existing ones, settings and appearance are replaced.</string>
+     <string name="myzel_backup_restore">Restore</string>
+     <string name="myzel_backup_restoring">Restoring…</string>
+     <string name="myzel_backup_restored">Backup restored.</string>
+-    <string name="myzel_backup_error_not_a_backup">This file is not a backup of Myzel.</string>
+-    <string name="myzel_backup_error_newer_version">This backup comes from a newer version of Myzel.</string>
++    <string name="myzel_backup_error_not_a_backup">This file is not a backup of EZ Apps Store.</string>
++    <string name="myzel_backup_error_newer_version">This backup comes from a newer version of EZ Apps Store.</string>
+     <string name="myzel_backup_error_damaged">The backup is damaged.</string>
+     <string name="myzel_backup_error_read">The file could not be read.</string>
+     <string name="myzel_backup_error_write">The backup could not be saved.</string>
+@@ -67,20 +67,20 @@
+     <string name="myzel_install_session">Android package installer</string>
+     <string name="myzel_install_session_summary">Standard: Android asks before installing new apps and some updates</string>
+     <string name="myzel_install_root">Root</string>
+-    <string name="myzel_install_root_summary">Installs and updates without asking, needs root access: allow Myzel in your root app first (Magisk: Superuser)</string>
++    <string name="myzel_install_root_summary">Installs and updates without asking, needs root access: allow EZ Apps Store in your root app first (Magisk: Superuser)</string>
+     <string name="myzel_install_shizuku">Shizuku</string>
+     <string name="myzel_install_shizuku_summary">Installs and updates without asking, needs the Shizuku app to be running</string>
+     <string name="myzel_install_checking">Checking access…</string>
+     <!-- %s ist Root oder Shizuku -->
+-    <string name="myzel_install_enabled">Myzel now installs with %s.</string>
+-    <string name="myzel_install_root_denied">Your root app did not give Myzel access. Magisk 31.1 and later and KernelSU no longer ask: allow Myzel there first, in Magisk on the Superuser tab, then choose Root again. Until then Myzel keeps using the package installer.</string>
++    <string name="myzel_install_enabled">EZ Apps Store now installs with %s.</string>
++    <string name="myzel_install_root_denied">Your root app did not give EZ Apps Store access. Magisk 31.1 and later and KernelSU no longer ask: allow EZ Apps Store there first, in Magisk on the Superuser tab, then choose Root again. Until then EZ Apps Store keeps using the package installer.</string>
+     <string name="myzel_install_updates">Install and update</string>
+     <string name="myzel_install_no_access">No access via %s</string>
+     <string name="myzel_install_open_app">Open %s</string>
+-    <string name="myzel_install_root_missing">This device has no root (no su found). Myzel keeps using the package installer.</string>
++    <string name="myzel_install_root_missing">This device has no root (no su found). EZ Apps Store keeps using the package installer.</string>
+     <string name="myzel_install_shizuku_not_running">Shizuku is not running. Start Shizuku and try again.</string>
+     <string name="myzel_install_shizuku_too_old">This version of Shizuku is too old. Please update Shizuku.</string>
+-    <string name="myzel_install_shizuku_denied">Shizuku did not give Myzel access. You can allow it in the Shizuku app.</string>
++    <string name="myzel_install_shizuku_denied">Shizuku did not give EZ Apps Store access. You can allow it in the Shizuku app.</string>
+     <!-- Pillen neben Namen und Versionen (ui/apps/AppBadges.kt) statt des Häkchens -->
+     <string name="myzel_tag_new">New</string>
+     <string name="myzel_tag_update">Update</string>
 @@ -159,35 +159,35 @@
      <string name="myzel_details_watch_connecting">Connecting to the watch …</string>
      <string name="myzel_details_watch_sending">Sending to the watch … %1$d %%</string>
@@ -409,27 +1086,251 @@ index 5352a69..46609ce 100644
      <plurals name="myzel_repos_with_issues">
          <item quantity="one">%1$s · %2$d failing</item>
          <item quantity="other">%1$s · %2$d failing</item>
+@@ -399,7 +399,7 @@
+     <string name="myzel_diag_show_details">Show details</string>
+     <string name="myzel_diag_hide_details">Hide details</string>
+     <string name="myzel_diag_copy_report">Copy report</string>
+-    <string name="myzel_diag_report_title">Myzel update diagnosis for %1$s (%2$s)</string>
++    <string name="myzel_diag_report_title">EZ Apps Store update diagnosis for %1$s (%2$s)</string>
+     <string name="myzel_diag_prefer_repo">Prefer %1$s</string>
+     <string name="myzel_diag_allow_beta">Allow beta versions</string>
+     <string name="myzel_diag_unignore_all">Show updates again</string>
+@@ -436,7 +436,7 @@
+     <string name="myzel_diag_error_title">Last update failed</string>
+     <string name="myzel_diag_error_text">Installing %1$s failed on %2$s.</string>
+     <string name="myzel_diag_error_solution">Try again. If that doesn\'t help, the exact message from Android is in the details.</string>
+-    <string name="myzel_diag_error_solution_permission">Myzel isn\'t allowed to install apps. Allow it in the settings, then try again.</string>
++    <string name="myzel_diag_error_solution_permission">EZ Apps Store isn\'t allowed to install apps. Allow it in the settings, then try again.</string>
+     <string name="myzel_diag_error_update_incompatible">The signature doesn\'t match the installed app.</string>
+     <string name="myzel_diag_error_downgrade">The version is older than the installed one.</string>
+     <string name="myzel_diag_error_abis">The APK has no code for this device\'s processor.</string>
+diff --git a/app/src/myzel/AndroidManifest.xml b/app/src/myzel/AndroidManifest.xml
+index 35363da..64aca9a 100644
+--- a/app/src/myzel/AndroidManifest.xml
++++ b/app/src/myzel/AndroidManifest.xml
+@@ -1,6 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <!-- Myzel: Ergänzungen zum Manifest von F-Droid, eingebunden über app/myzel.gradle -->
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:tools="http://schemas.android.com/tools">
+ 
+     <!-- Uhr (de.needanapp.myzel.watch): Myzel Link über die bestehende Bluetooth-Kopplung -->
+     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+@@ -9,7 +10,7 @@
+     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+ 
+-    <application>
++    <application android:icon="@mipmap/ic_ez_apps" android:roundIcon="@mipmap/ic_ez_apps" tools:replace="android:icon">
+         <!-- Die Sprachwahl der Darstellung (Design-Paket) setzt die Sprache über AppCompat;
+              unter Android 12 merkt sich AppCompat sie nur mit diesem Dienst. -->
+         <service
+diff --git a/app/src/myzel/res/drawable/ic_launcher_foreground.xml b/app/src/myzel/res/drawable/ic_launcher_foreground.xml
+index 5326fce..3351bef 100644
+--- a/app/src/myzel/res/drawable/ic_launcher_foreground.xml
++++ b/app/src/myzel/res/drawable/ic_launcher_foreground.xml
+@@ -1,39 +1,6 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Myzel: App-Symbol (Pilzgeflecht), transparent, Quelle myzel/icon/myzel-icon-geflecht.svg (Pfade 1:1 übernommen) -->
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:width="108dp"
+-    android:height="108dp"
+-    android:viewportWidth="108"
+-    android:viewportHeight="108">
+-    <path
+-        android:fillColor="#00000000"
+-        android:strokeColor="#FFC8772E"
+-        android:strokeWidth="4"
+-        android:strokeLineCap="round"
+-        android:strokeLineJoin="round"
+-        android:pathData="M54 54 C49.1 47.9 40.6 43 32 36.9 M54 54 C61.3 47.9 68.6 40.6 73.5 29.6 M54 54 C63.8 56.4 74.7 58.9 83.3 63.8 M54 54 C52.8 62.5 46.7 72.3 39.4 78.4" />
+-    <path
+-        android:fillColor="#00000000"
+-        android:strokeColor="#FFC8772E"
+-        android:strokeWidth="2.8"
+-        android:strokeLineCap="round"
+-        android:strokeLineJoin="round"
+-        android:pathData="M42.4 43.6 C40.6 36.9 41.2 30.8 44.2 24.7 M66.2 44.2 C72.3 44.9 77.2 43 83.3 41.8 M71.1 60.3 C74.1 66.2 73.5 72.3 69.9 78.4 M47.9 68.6 C41.8 65 34.5 65 27.2 66.2 M33.9 38.1 C28.4 39.4 24.1 44.2 22.3 49.1 M74.7 58.9 C78.4 52.8 85.7 51.6 86.9 55.2" />
+-    <path
+-        android:fillColor="#00000000"
+-        android:strokeColor="#FFC8772E"
+-        android:strokeWidth="2"
+-        android:strokeLineCap="round"
+-        android:strokeLineJoin="round"
+-        android:pathData="M61.9 47.3 C60.1 41.8 58.9 38.1 59.5 34.5 M44.2 71.1 C46.7 76 50.3 80.8 55.2 83.3" />
+-    <path
+-        android:fillColor="#00000000"
+-        android:strokeColor="#FFC8772E"
+-        android:strokeWidth="1.8"
+-        android:strokeLineCap="round"
+-        android:strokeLineJoin="round"
+-        android:pathData="M44.2 24.7 C50 26.5 55.5 29.5 59.5 34.5 M27.2 66.2 C30 72 34 76 39.4 78.4 M83.3 41.8 C86 46 87.5 50.5 86.9 55.2 M69.9 78.4 C65 81.5 60 83.5 55.2 83.3" />
+-    <path
+-        android:fillColor="#FFC8772E"
+-        android:pathData="M47.8,54 a6.2,6.2 0 1,0 12.4,0 a6.2,6.2 0 1,0 -12.4,0 Z M28.6,36.9 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M70.1,29.6 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M79.9,63.8 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M36,78.4 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M41.5,24.7 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M80.6,41.8 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M67.2,78.4 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M24.5,66.2 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M19.6,49.1 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M84.2,55.2 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M57.4,34.5 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z M53.1,83.3 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z" />
++    android:width="108dp" android:height="108dp" android:viewportWidth="128" android:viewportHeight="128">
++    <group android:scaleX="0.72" android:scaleY="0.72" android:translateX="17.92" android:translateY="17.92">
++        <path android:fillColor="#B9DCFF" android:pathData="M28,37h30v10H39v12h17v10H39v12h19v10H28zM67,37h34v10L79,81h22v10H65V81l23,-34H67z"/>
++    </group>
+ </vector>
+diff --git a/app/src/myzel/res/drawable/ic_launcher_monochrome.xml b/app/src/myzel/res/drawable/ic_launcher_monochrome.xml
+index c7a4dc7..bd74fa5 100644
+--- a/app/src/myzel/res/drawable/ic_launcher_monochrome.xml
++++ b/app/src/myzel/res/drawable/ic_launcher_monochrome.xml
+@@ -1,39 +1,6 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Myzel: Symbol für Themen-Symbole (einfarbig), Quelle myzel/icon/myzel-icon-geflecht.svg (Pfade 1:1 übernommen) -->
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:width="108dp"
+-    android:height="108dp"
+-    android:viewportWidth="108"
+-    android:viewportHeight="108">
+-    <path
+-        android:fillColor="#00000000"
+-        android:strokeColor="#FFFFFFFF"
+-        android:strokeWidth="4"
+-        android:strokeLineCap="round"
+-        android:strokeLineJoin="round"
+-        android:pathData="M54 54 C49.1 47.9 40.6 43 32 36.9 M54 54 C61.3 47.9 68.6 40.6 73.5 29.6 M54 54 C63.8 56.4 74.7 58.9 83.3 63.8 M54 54 C52.8 62.5 46.7 72.3 39.4 78.4" />
+-    <path
+-        android:fillColor="#00000000"
+-        android:strokeColor="#FFFFFFFF"
+-        android:strokeWidth="2.8"
+-        android:strokeLineCap="round"
+-        android:strokeLineJoin="round"
+-        android:pathData="M42.4 43.6 C40.6 36.9 41.2 30.8 44.2 24.7 M66.2 44.2 C72.3 44.9 77.2 43 83.3 41.8 M71.1 60.3 C74.1 66.2 73.5 72.3 69.9 78.4 M47.9 68.6 C41.8 65 34.5 65 27.2 66.2 M33.9 38.1 C28.4 39.4 24.1 44.2 22.3 49.1 M74.7 58.9 C78.4 52.8 85.7 51.6 86.9 55.2" />
+-    <path
+-        android:fillColor="#00000000"
+-        android:strokeColor="#FFFFFFFF"
+-        android:strokeWidth="2"
+-        android:strokeLineCap="round"
+-        android:strokeLineJoin="round"
+-        android:pathData="M61.9 47.3 C60.1 41.8 58.9 38.1 59.5 34.5 M44.2 71.1 C46.7 76 50.3 80.8 55.2 83.3" />
+-    <path
+-        android:fillColor="#00000000"
+-        android:strokeColor="#FFFFFFFF"
+-        android:strokeWidth="1.8"
+-        android:strokeLineCap="round"
+-        android:strokeLineJoin="round"
+-        android:pathData="M44.2 24.7 C50 26.5 55.5 29.5 59.5 34.5 M27.2 66.2 C30 72 34 76 39.4 78.4 M83.3 41.8 C86 46 87.5 50.5 86.9 55.2 M69.9 78.4 C65 81.5 60 83.5 55.2 83.3" />
+-    <path
+-        android:fillColor="#FFFFFFFF"
+-        android:pathData="M47.8,54 a6.2,6.2 0 1,0 12.4,0 a6.2,6.2 0 1,0 -12.4,0 Z M28.6,36.9 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M70.1,29.6 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M79.9,63.8 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M36,78.4 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M41.5,24.7 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M80.6,41.8 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M67.2,78.4 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M24.5,66.2 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M19.6,49.1 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M84.2,55.2 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M57.4,34.5 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z M53.1,83.3 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z" />
++    android:width="108dp" android:height="108dp" android:viewportWidth="128" android:viewportHeight="128">
++    <group android:scaleX="0.72" android:scaleY="0.72" android:translateX="17.92" android:translateY="17.92">
++        <path android:fillColor="#FFFFFF" android:pathData="M28,37h30v10H39v12h17v10H39v12h19v10H28zM67,37h34v10L79,81h22v10H65V81l23,-34H67z"/>
++    </group>
+ </vector>
+diff --git a/app/src/myzel/res/drawable/ic_notification.xml b/app/src/myzel/res/drawable/ic_notification.xml
+index bb254c5..bd74fa5 100644
+--- a/app/src/myzel/res/drawable/ic_notification.xml
++++ b/app/src/myzel/res/drawable/ic_notification.xml
+@@ -1,43 +1,6 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Myzel: Benachrichtigungssymbol (einfarbig), Quelle myzel/icon/myzel-icon-geflecht.svg (Pfade 1:1 übernommen) -->
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:width="24dp"
+-    android:height="24dp"
+-    android:viewportWidth="70"
+-    android:viewportHeight="70">
+-    <group
+-        android:translateX="-19.6"
+-        android:translateY="-19">
+-        <path
+-            android:fillColor="#00000000"
+-            android:strokeColor="#FFFFFFFF"
+-            android:strokeWidth="4"
+-            android:strokeLineCap="round"
+-            android:strokeLineJoin="round"
+-            android:pathData="M54 54 C49.1 47.9 40.6 43 32 36.9 M54 54 C61.3 47.9 68.6 40.6 73.5 29.6 M54 54 C63.8 56.4 74.7 58.9 83.3 63.8 M54 54 C52.8 62.5 46.7 72.3 39.4 78.4" />
+-        <path
+-            android:fillColor="#00000000"
+-            android:strokeColor="#FFFFFFFF"
+-            android:strokeWidth="2.8"
+-            android:strokeLineCap="round"
+-            android:strokeLineJoin="round"
+-            android:pathData="M42.4 43.6 C40.6 36.9 41.2 30.8 44.2 24.7 M66.2 44.2 C72.3 44.9 77.2 43 83.3 41.8 M71.1 60.3 C74.1 66.2 73.5 72.3 69.9 78.4 M47.9 68.6 C41.8 65 34.5 65 27.2 66.2 M33.9 38.1 C28.4 39.4 24.1 44.2 22.3 49.1 M74.7 58.9 C78.4 52.8 85.7 51.6 86.9 55.2" />
+-        <path
+-            android:fillColor="#00000000"
+-            android:strokeColor="#FFFFFFFF"
+-            android:strokeWidth="2"
+-            android:strokeLineCap="round"
+-            android:strokeLineJoin="round"
+-            android:pathData="M61.9 47.3 C60.1 41.8 58.9 38.1 59.5 34.5 M44.2 71.1 C46.7 76 50.3 80.8 55.2 83.3" />
+-        <path
+-            android:fillColor="#00000000"
+-            android:strokeColor="#FFFFFFFF"
+-            android:strokeWidth="1.8"
+-            android:strokeLineCap="round"
+-            android:strokeLineJoin="round"
+-            android:pathData="M44.2 24.7 C50 26.5 55.5 29.5 59.5 34.5 M27.2 66.2 C30 72 34 76 39.4 78.4 M83.3 41.8 C86 46 87.5 50.5 86.9 55.2 M69.9 78.4 C65 81.5 60 83.5 55.2 83.3" />
+-        <path
+-            android:fillColor="#FFFFFFFF"
+-            android:pathData="M47.8,54 a6.2,6.2 0 1,0 12.4,0 a6.2,6.2 0 1,0 -12.4,0 Z M28.6,36.9 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M70.1,29.6 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M79.9,63.8 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M36,78.4 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z M41.5,24.7 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M80.6,41.8 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M67.2,78.4 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M24.5,66.2 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M19.6,49.1 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M84.2,55.2 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z M57.4,34.5 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z M53.1,83.3 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 Z" />
++    android:width="108dp" android:height="108dp" android:viewportWidth="128" android:viewportHeight="128">
++    <group android:scaleX="0.72" android:scaleY="0.72" android:translateX="17.92" android:translateY="17.92">
++        <path android:fillColor="#FFFFFF" android:pathData="M28,37h30v10H39v12h17v10H39v12h19v10H28zM67,37h34v10L79,81h22v10H65V81l23,-34H67z"/>
+     </group>
+ </vector>
 diff --git a/app/src/myzel/res/values-de/strings.xml b/app/src/myzel/res/values-de/strings.xml
-index e6c4539..5e83921 100644
+index e6c4539..4ac40a2 100644
 --- a/app/src/myzel/res/values-de/strings.xml
 +++ b/app/src/myzel/res/values-de/strings.xml
-@@ -1,8 +1,8 @@
+@@ -1,9 +1,9 @@
  <?xml version="1.0" encoding="utf-8"?>
  <resources>
 -    <string name="about_title_full">Über Myzel</string>
 -    <string name="about_title_basic">Über Myzel</string>
 -    <string name="about_text">Myzel ist ein App-Store für freie und quelloffene Software aus F-Droid-Paketquellen. Er stammt von needanapp.de und basiert auf dem F-Droid-Client.\n\nWie F-Droid selbst ist Myzel freie Software unter der GNU General Public License, Version 3 oder neuer.</string>
+-    <string name="app_details_anti_features_text">Manche Apps weisen Funktionen auf, um die du nicht gebeten hast – und die du vielleicht gar nicht willst. Dazu gehören beispielsweise Werbung, Tracking oder die Abhängigkeit von proprietären Diensten. Diese werden als „unerwünschte Merkmale“ bezeichnet.\n\nApps in Myzel sind deutlich gekennzeichnet, wenn sie unerwünschte Merkmale enthalten, damit du eine fundierte Entscheidung treffen kannst.</string>
 +    <string name="about_title_full">Über EZ Apps Store</string>
 +    <string name="about_title_basic">Über EZ Apps Store</string>
 +    <string name="about_text">EZ Apps Store ist eine angepasste Ausgabe von Myzel mit dem vorkonfigurierten EZ-Apps-Katalog. Der Katalog enthält proprietäre EZ-Apps und DevSwitch Wear unter der GPL.\n\nMyzel stammt von needanapp.de und basiert auf dem F-Droid-Client. Silver Shadow veröffentlicht diese geänderte Ausgabe unter der GNU General Public License, Version 3 oder neuer. Quellcode und Bauanleitung: https://silvershadow321.github.io/EZApps/#install</string>
-     <string name="app_details_anti_features_text">Manche Apps weisen Funktionen auf, um die du nicht gebeten hast – und die du vielleicht gar nicht willst. Dazu gehören beispielsweise Werbung, Tracking oder die Abhängigkeit von proprietären Diensten. Diese werden als „unerwünschte Merkmale“ bezeichnet.\n\nApps in Myzel sind deutlich gekennzeichnet, wenn sie unerwünschte Merkmale enthalten, damit du eine fundierte Entscheidung treffen kannst.</string>
++    <string name="app_details_anti_features_text">Manche Apps weisen Funktionen auf, um die du nicht gebeten hast – und die du vielleicht gar nicht willst. Dazu gehören beispielsweise Werbung, Tracking oder die Abhängigkeit von proprietären Diensten. Diese werden als „unerwünschte Merkmale“ bezeichnet.\n\nApps in EZ Apps Store sind deutlich gekennzeichnet, wenn sie unerwünschte Merkmale enthalten, damit du eine fundierte Entscheidung treffen kannst.</string>
      <!-- Texte von F-Droid in der Wortwahl von Myzel: „Paketquelle“ statt „Repository“ -->
      <string name="app_issue_not_available_text">Die App wurde vielleicht entfernt oder stammte aus einer Paketquelle, die du entfernt oder ausgeschaltet hast.</string>
+     <string name="app_issue_update_other_repo">In einer anderen Paketquelle gibt es ein Update. Mach sie zur bevorzugten Paketquelle, um zu aktualisieren.</string>
+@@ -25,7 +25,7 @@
+     <string name="repo_basic_auth_title">Anmeldung</string>
+     <string name="repo_basicauth_edit">Zugangsdaten speichern</string>
+     <string name="repo_details_info_text">Eine Paketquelle ist eine Quelle für Apps.\n\nSpiegelserver verteilen die Downloads auf mehrere Server. Spiegelserver in deiner Nähe können schneller sein.\n\nDie offiziellen Spiegelserver legt der Betreiber der Paketquelle fest. Sie lassen sich nicht löschen, nur ausschalten. Eigene Spiegelserver fügst du wie eine normale Paketquelle hinzu.</string>
+-    <string name="repo_disable_dialog_text">Die Apps dieser Paketquelle verschwinden aus Myzel. Installierte Apps bleiben, wie sie sind.</string>
++    <string name="repo_disable_dialog_text">Die Apps dieser Paketquelle verschwinden aus EZ Apps Store. Installierte Apps bleiben, wie sie sind.</string>
+     <string name="repo_disable_dialog_title">Paketquelle ausschalten?</string>
+     <string name="repo_disable_dialog_warning">Wenn du diese Paketquelle für Apps bevorzugt hast, geht diese Wahl verloren.</string>
+     <string name="repo_disable_warning_button">Ausschalten</string>
+diff --git a/app/src/myzel/res/values-night/ic_launcher_background.xml b/app/src/myzel/res/values-night/ic_launcher_background.xml
+index bd6bd1c..2d6579e 100644
+--- a/app/src/myzel/res/values-night/ic_launcher_background.xml
++++ b/app/src/myzel/res/values-night/ic_launcher_background.xml
+@@ -1,7 +1,3 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Myzel: Symbole bleiben transparent, ohne Hintergrundfläche (Wunsch des Nutzers, 2026-10-09).
+-     Launcher, die einen Hintergrund einsetzen, dürfen das; Launcher mit Transparenz zeigen nur das
+-     Geflecht. -->
+ <resources>
+-    <color name="ic_launcher_background">#00000000</color>
++    <color name="ic_launcher_background">#173B68</color>
+ </resources>
+diff --git a/app/src/myzel/res/values/ic_launcher_background.xml b/app/src/myzel/res/values/ic_launcher_background.xml
+index bd6bd1c..2d6579e 100644
+--- a/app/src/myzel/res/values/ic_launcher_background.xml
++++ b/app/src/myzel/res/values/ic_launcher_background.xml
+@@ -1,7 +1,3 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<!-- Myzel: Symbole bleiben transparent, ohne Hintergrundfläche (Wunsch des Nutzers, 2026-10-09).
+-     Launcher, die einen Hintergrund einsetzen, dürfen das; Launcher mit Transparenz zeigen nur das
+-     Geflecht. -->
+ <resources>
+-    <color name="ic_launcher_background">#00000000</color>
++    <color name="ic_launcher_background">#173B68</color>
+ </resources>
 diff --git a/app/src/myzel/res/values/strings.xml b/app/src/myzel/res/values/strings.xml
-index 614e731..4de5c91 100644
+index 614e731..e41761f 100644
 --- a/app/src/myzel/res/values/strings.xml
 +++ b/app/src/myzel/res/values/strings.xml
-@@ -2,10 +2,10 @@
+@@ -2,11 +2,11 @@
  <!-- Myzel: Texte von F-Droid, in denen die App von sich selbst spricht. Überschreibt die gleichnamigen
       Einträge aus src/main/res, ohne Dateien von F-Droid zu ändern. -->
  <resources>
@@ -437,13 +1338,24 @@ index 614e731..4de5c91 100644
 -    <string name="about_title_full">About Myzel</string>
 -    <string name="about_title_basic">About Myzel</string>
 -    <string name="about_text">Myzel is an app store for free and open source software from F-Droid repositories. It is made by needanapp.de and based on the F-Droid client.\n\nLike F-Droid itself, Myzel is free software under the GNU General Public License, version 3 or later.</string>
+-    <string name="app_details_anti_features_text">Some apps come with behaviors you didn’t ask for — and might not want. Things like ads, tracking, or dependence on proprietary services. These are called Anti-Features. \n\nApps in Myzel are clearly labeled when they contain Anti-Features, so you can make an informed choice.</string>
 +    <string name="app_name" translatable="false">EZ Apps Store</string>
 +    <string name="about_title_full">About EZ Apps Store</string>
 +    <string name="about_title_basic">About EZ Apps Store</string>
 +    <string name="about_text">EZ Apps Store is a customized edition of Myzel, preconfigured with the EZ Apps catalog. The catalog includes proprietary EZ apps and GPL-licensed DevSwitch Wear.\n\nMyzel is made by needanapp.de and based on the F-Droid client. This modified store is published by Silver Shadow under the GNU General Public License, version 3 or later. Corresponding source and build instructions: https://silvershadow321.github.io/EZApps/#install</string>
-     <string name="app_details_anti_features_text">Some apps come with behaviors you didn’t ask for — and might not want. Things like ads, tracking, or dependence on proprietary services. These are called Anti-Features. \n\nApps in Myzel are clearly labeled when they contain Anti-Features, so you can make an informed choice.</string>
++    <string name="app_details_anti_features_text">Some apps come with behaviors you didn’t ask for — and might not want. Things like ads, tracking, or dependence on proprietary services. These are called Anti-Features. \n\nApps in EZ Apps Store are clearly labeled when they contain Anti-Features, so you can make an informed choice.</string>
      <!-- Texte von F-Droid in der Wortwahl von Myzel: „repository“ statt „repo“, Myzel statt F-Droid -->
      <string name="app_issue_not_available_text">The app may have been removed or came from a repository you removed or turned off.</string>
+     <string name="app_issue_update_other_repo">An update is available in another repository. Make it the preferred repository to update.</string>
+@@ -20,7 +20,7 @@
+     <string name="repo_basic_auth_title">Login</string>
+     <string name="repo_basicauth_edit">Save login</string>
+     <string name="repo_details_info_text">A repository is a source of apps.\n\nMirrors spread the downloads across several servers. Mirrors closer to you may be faster.\n\nThe official mirrors are set by the owner of the repository. They can’t be deleted, only turned off. You can add your own mirrors just like a normal repository.</string>
+-    <string name="repo_disable_dialog_text">Apps from this repository will disappear from Myzel. Installed apps stay as they are.</string>
++    <string name="repo_disable_dialog_text">Apps from this repository will disappear from EZ Apps Store. Installed apps stay as they are.</string>
+     <string name="repo_disable_dialog_title">Turn off repository?</string>
+     <string name="repo_disable_warning_button">Turn off</string>
+     <string name="repo_error_adding_archive">Archive repositories can’t be added directly. Tap the repository in the list and turn on the archive there.</string>
 diff --git a/gradle/verification-metadata.xml b/gradle/verification-metadata.xml
 index c812b03..a2a8701 100644
 --- a/gradle/verification-metadata.xml
@@ -538,7 +1450,7 @@ index d643686..221e2b3 100644
  /** Die Rechte, die Myzel Link zur Laufzeit braucht. */
  val linkPermissions: Array<String> = if (SDK_INT >= 31) arrayOf(BLUETOOTH_CONNECT) else emptyArray()
 diff --git a/myzel/version.properties b/myzel/version.properties
-index 91124cf..a486c4d 100644
+index 91124cf..9746307 100644
 --- a/myzel/version.properties
 +++ b/myzel/version.properties
 @@ -3,4 +3,4 @@
@@ -546,12 +1458,26 @@ index 91124cf..a486c4d 100644
  # der Paketquelle unter denen von Myzel liegen (bis 0.10.0 hatten beide 1 … 22).
  versionName=0.24.3
 -versionCode=1048
-+versionCode=1049
++versionCode=1050
 diff --git a/myzel/wear/build.gradle.kts b/myzel/wear/build.gradle.kts
-index a688ef0..6a35a1c 100644
+index a688ef0..eb4570c 100644
 --- a/myzel/wear/build.gradle.kts
 +++ b/myzel/wear/build.gradle.kts
-@@ -34,7 +34,7 @@ android {
+@@ -13,12 +13,7 @@ plugins {
+   alias(libs.plugins.ktfmt)
+ }
+ 
+-val myzelVersion = Properties()
+-
+-/** Abstand der versionCodes von Myzel zu denen von Myzel Wear (myzel/version.properties). */
+-val wearVersionOffset = 1_000
+-
+-rootProject.file("myzel/version.properties").inputStream().use { myzelVersion.load(it) }
++// Phone and watch releases are independent; keep the tested companion unchanged.
+ 
+ // derselbe Release-Schlüssel wie bei Myzel (app/myzel.gradle); fehlt er, bleibt der Release wie
+ // dort unsigniert (so baut ihn F-Droid und signiert selbst)
+@@ -34,21 +29,12 @@ android {
    compileSdk = libs.versions.compileSdk.get().toInt()
  
    defaultConfig {
@@ -560,16 +1486,23 @@ index a688ef0..6a35a1c 100644
      // Wear OS 3 (Galaxy Watch 4) und neuer
      minSdk = 30
      targetSdk = 37
-@@ -48,7 +48,7 @@ android {
-         }
-         it - wearVersionOffset
-       }
+-    // eigene Codes, denn Handy- und Uhr-APK liegen nebeneinander in der Paketquelle; die der Uhr
+-    // liegen darunter (wie bei Catima), damit kein Client sie dem Handy als Update anbietet: Myzel
+-    // 1023 gehört zu Myzel Wear 23
+-    versionCode =
+-      myzelVersion.getProperty("versionCode").toInt().let {
+-        check(it > wearVersionOffset) {
+-          "versionCode von Myzel muss über $wearVersionOffset liegen"
+-        }
+-        it - wearVersionOffset
+-      }
 -    versionName = myzelVersion.getProperty("versionName")
++    versionCode = 49
 +    versionName = "0.1.0"
    }
  
    signingConfigs {
-@@ -91,11 +91,14 @@ kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }
+@@ -91,11 +77,14 @@ kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }
  
  dependencies {
    implementation(project(":myzel-link"))

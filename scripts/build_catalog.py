@@ -74,6 +74,11 @@ def vector_svg(path):
 
 def icon_for(app, home, target):
     project = home / app["project"]
+    if app["project"] == "EZAppsStore":
+        import cairosvg
+        cairosvg.svg2png(url=str(ROOT / "public/logo.svg"), write_to=str(target),
+                        output_width=256, output_height=256)
+        return
     if app["project"] == "EZTranslate":
         import cairosvg
         foreground = project / "EZTranslate/Resources/drawable/eztranslate_foreground.xml"
@@ -146,7 +151,15 @@ def main():
     (PUBLIC / "icons").mkdir(exist_ok=True)
     output = []
     for app in apps:
-        apk = home / app["project"] / "artifacts" / app["apk"]
+        store = app["project"] == "EZAppsStore"
+        if store:
+            # A store release must pass its delivery gates before catalog enrollment.
+            from verify_store import main as verify_store
+            verify_store()
+            release = json.loads((PUBLIC / "installers/store.json").read_text(encoding="utf-8"))
+            assert release["download"] == "installers/" + app["apk"]
+            assert release["sha256"] == app["sha256"]
+        apk = (PUBLIC / "installers" if store else home / app["project"] / "artifacts") / app["apk"]
         cert = run(["apksigner", "verify", "--print-certs", str(apk)])
         signer = re.search(r"Signer #1 certificate SHA-256 digest: ([a-f0-9]+)", cert).group(1)
         if signer != app["signer"]:
@@ -187,12 +200,18 @@ def main():
                 "AllowedAPKSigningKeys": [signer], "AutoUpdateMode": "None", "UpdateCheckMode": "None"}
         source_url = None
         if app.get("sourceArchive"):
-            source = home / app["project"] / "artifacts" / app["sourceArchive"]
+            source = (PUBLIC / "sources" if store else home / app["project"] / "artifacts") / app["sourceArchive"]
             if sha(source) != app["sourceSha256"]:
                 raise RuntimeError("Corresponding source hash mismatch")
             (PUBLIC / "sources").mkdir(exist_ok=True)
             # Keep the exact private receipt input; export a documented privacy-only derivative.
-            export_source(source, PUBLIC / "sources" / source.name)
+            if store:
+                # The store archive is already public-reviewed complete source, not
+                # DevSwitch's privacy derivative. Preserve it byte for byte.
+                assert release["source"] == "sources/" + source.name
+                assert release["sourceSha256"] == app["sourceSha256"]
+            else:
+                export_source(source, PUBLIC / "sources" / source.name)
             source_url = catalog["baseUrl"] + "/sources/" + source.name
             meta["SourceCode"] = source_url
             description += "\n\nCorresponding source: " + source_url

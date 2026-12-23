@@ -69,6 +69,13 @@ const path = require('node:path');
   assert.equal(await page.locator('#store-source').getAttribute('href'),store.source);
   assert.equal(await page.locator('#download-wear-store').getAttribute('href'),store.wearDownload);
   assert.equal(store.wearStandalone,true);
+  const self = catalog.apps.find(app=>app.project==='EZAppsStore');
+  if (self) {
+    for (const field of ['package','versionCode','version','sha256','signer','bytes']) assert.equal(self[field],store[field]);
+    await page.locator('#search').fill('EZ Apps Store');
+    assert.ok(await page.locator('#EZAppsStore').isVisible());
+    await page.locator('#search').fill('');
+  }
   assert.deepEqual(await page.locator('main > section').evaluateAll(nodes=>nodes.map(n=>n.id||n.className)),
     ['hero','installation-notes','install','apps']);
   for (const file of [{name:store.download,bytes:store.bytes},{name:store.source,bytes:store.sourceBytes},{name:store.wearDownload,bytes:store.wearBytes}]) {

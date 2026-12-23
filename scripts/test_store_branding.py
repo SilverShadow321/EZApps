@@ -1,0 +1,63 @@
+"""Regression checks for all phone-store brand entry points (prepared source)."""
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+WORK = ROOT / ".private/myzel-upstream"
+ANDROID = "{http://schemas.android.com/apk/res/android}"
+
+
+class BrandingTests(unittest.TestCase):
+    def test_all_user_facing_product_strings(self):
+        for folder in ["values", "values-de"]:
+            for base, name in [("app/src/main/res", "myzel_strings.xml"),
+                               ("app/src/myzel/res", "strings.xml")]:
+                tree = ET.parse(WORK / base / folder / name)
+                for node in tree.getroot().findall("string"):
+                    if node.get("name") in {"about_text", "myzel_by"}:
+                        continue  # Keep explicit upstream attribution.
+                    self.assertNotIn("Myzel", node.text or "", node.get("name"))
+                    self.assertNotEqual("myzel", node.text, node.get("name"))
+        text = (WORK / "app/src/main/res/values/myzel_strings.xml").read_text(encoding="utf-8")
+        self.assertIn('name="myzel_wordmark" translatable="false">EZ Apps Store<', text)
+
+    def test_internal_logo_renderers_use_ez(self):
+        logo = ET.parse(WORK / "app/src/main/res/drawable/myzel_logo.xml").getroot()
+        self.assertIn("M28,37h30", "".join(n.get(ANDROID + "pathData", "") for n in logo))
+        kotlin = (WORK / "app/src/main/kotlin/de/needanapp/myzel/ui/MyzelLogo.kt").read_text(encoding="utf-8")
+        self.assertIn("R.drawable.ez_symbol", kotlin)
+        symbol = ET.parse(WORK / "app/src/ez/res/drawable/ez_symbol.xml").getroot()
+        self.assertEqual(1, len(symbol.findall("group/path")), "Tinted symbol must have letters only")
+        for relative in ["ui/nav/BottomBar.kt", "favorites/FavoritesScreen.kt"]:
+            caller = (WORK / "app/src/main/kotlin/de/needanapp/myzel" / relative).read_text(encoding="utf-8")
+            self.assertIn("R.drawable.ez_symbol", caller)
+            self.assertNotIn("R.drawable.myzel_logo", caller, "Tinted badge would hide letters")
+        self.assertNotIn("MyzelGeometry", kotlin)
+        about = (WORK / "app/src/main/kotlin/de/needanapp/myzel/ui/About.kt").read_text(encoding="utf-8")
+        self.assertIn("painterResource(R.drawable.myzel_logo)", about)
+
+    def test_normal_round_adaptive_themed_and_fallback_icons(self):
+        manifest = ET.parse(WORK / "app/src/myzel/AndroidManifest.xml").getroot().find("application")
+        for key in ["icon", "roundIcon"]:
+            self.assertEqual("@mipmap/ic_ez_apps", manifest.get(ANDROID + key))
+        adaptive = ET.parse(WORK / "app/src/ez/res/mipmap-anydpi-v26/ic_ez_apps.xml").getroot()
+        self.assertEqual("@drawable/ic_launcher_monochrome", adaptive.find("monochrome").get(ANDROID + "drawable"))
+        for name in ["ic_launcher_foreground", "ic_launcher_monochrome", "ic_notification"]:
+            icon = ET.parse(WORK / ("app/src/myzel/res/drawable/" + name + ".xml")).getroot()
+            path = icon.find("group/path")
+            self.assertIn("M28,37h30", path.get(ANDROID + "pathData"))
+        fallback = ET.parse(WORK / "app/src/ez/res/mipmap-anydpi/ic_ez_apps.xml").getroot()
+        self.assertEqual("vector", fallback.tag)
+        for folder in ["values", "values-night"]:
+            color = ET.parse(WORK / ("app/src/myzel/res/" + folder + "/ic_launcher_background.xml")).getroot()
+            self.assertEqual("#173B68", color.find("color").text)
+
+    def test_upstream_credits_remain(self):
+        about = (WORK / "app/src/myzel/res/values/strings.xml").read_text(encoding="utf-8")
+        self.assertIn("Myzel is made by needanapp.de", about)
+        self.assertTrue((WORK / "LICENSE").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

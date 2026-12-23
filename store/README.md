@@ -10,7 +10,7 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez2`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez3`. It installs beside
 regular Myzel. Phone/head unit requires Android 12+. The bundled watch app is now
 **EZ Wear Store 0.1.0**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
@@ -64,8 +64,10 @@ as the phone edition. This edition uses its own Bluetooth service identifier to
 avoid selecting the regular Myzel companion when both are installed.
 Metadata HEAD requests negotiate uncompressed responses to avoid Ktor 3.5's
 bodyless-gzip bug (KTOR-9934) on GitHub Pages. Normal GET downloads keep compression.
-This edition does not receive the upstream Myzel app's own updates; download new
-EZ editions from the EZ Apps website. Apps in the catalog update through the store.
+EZ Apps Store is listed in its own signed catalog, so new EZ editions can update
+from inside the store, with Android confirmation when required. Its package and
+signing identity remain separate from upstream Myzel. Settings are preserved by
+installing updates over the existing app, without uninstalling.
 
 ## Build
 
@@ -77,7 +79,7 @@ python scripts/build_store.py
 ```
 
 The script checks out the pinned upstream and design commits, applies
-`store/myzel-ez.patch`, copies the public `store/wear` source overlay and generates
+`store/myzel-ez.patch`, copies the public `store/wear` and `store/phone` source overlays and generates
 the pinned catalog assets. It builds the release phone APK and watch APK after the
 HTTP request tests and watch catalog unit tests. `--check-wear` runs the watch tests
 and release build without staging a delivery.

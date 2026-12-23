@@ -4,6 +4,7 @@ import shutil
 import xml.etree.ElementTree as ET
 import qrcode
 from verify_store import ROOT, SITE, badging, digest, main as verify, signer
+from catalog_rules import validate_update
 
 
 def main():
@@ -23,12 +24,18 @@ def main():
     info = badging(apk)
     assert "application-debuggable" not in info and "application-label:'EZ Apps Store'" in info
     assert signer(apk) == config["signer"], "Release signing identity changed"
+    previous_release = json.loads((SITE / "installers/store.json").read_text(encoding="utf-8")) if (SITE / "installers/store.json").exists() else None
+    validate_update(previous_release, config["package"], config["versionCode"], config["signer"], digest(apk))
     installers = SITE / "installers"
     installers.mkdir(exist_ok=True)
     shutil.copy2(apk, installers / apk.name)
     shutil.copy2(source, SITE / "sources" / source.name)
     shutil.copy2(ROOT / ".private/myzel-upstream/LICENSE", installers / "COPYING.txt")
     wear = delivery / ("EZWearStore-" + config["wearVersion"] + ".apk")
+    if previous_release is not None:
+        old_wear = {"package": previous_release["package"], "signer": previous_release["signer"],
+                    "versionCode": previous_release["wearVersionCode"], "sha256": previous_release["wearSha256"]}
+        validate_update(old_wear, config["package"], config["wearVersionCode"], config["signer"], digest(wear))
     wear_receipt = json.loads((ROOT / ".private/wear-store-tests/tests.json").read_text(encoding="utf-8"))
     assert wear_receipt["result"] == "passed" and wear_receipt["apkSha256"] == digest(wear)
     wear_tests = ET.parse(ROOT / ".private/myzel-upstream/myzel/wear/build/test-results/testDebugUnitTest/TEST-de.needanapp.myzel.wear.store.CatalogTest.xml").getroot()
@@ -53,7 +60,27 @@ def main():
     qr.make(fit=True)
     qr.make_image(fill_color="#173b68", back_color="#ffffff").save(installers / "store-qr.png")
     verify()
+    # One maintainer catalog also carries the phone store's own compatible updates.
+    path = ROOT / "catalog.json"
+    catalog = json.loads(path.read_text(encoding="utf-8"))
+    previous = next((app for app in catalog["apps"] if app["project"] == "EZAppsStore"), None)
+    validate_update(previous, config["package"], config["versionCode"], config["signer"], digest(apk))
+    record = {
+        "project": "EZAppsStore", "apk": apk.name, "name": "EZ Apps Store",
+        "platform": "Phone", "preview": False,
+        "summary": "Browse, install and update EZ apps on phones and car head units.",
+        "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.",
+        "setup": "Requires Android 12+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.",
+        "license": "GPL-3.0-or-later", "signer": config["signer"], "package": config["package"],
+        "version": config["version"], "versionCode": config["versionCode"], "sha256": digest(apk),
+        "sourceArchive": source.name, "sourceSha256": digest(source),
+    }
+    catalog["apps"] = [record if app["project"] == "EZAppsStore" else app for app in catalog["apps"]]
+    if previous is None:
+        catalog["apps"].append(record)
+    path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Prepared tested store download, QR code and corresponding source for Pages")
+    print("Store self-update enrolled; rebuild and verify the signed catalog before publishing")
 
 
 if __name__ == "__main__":
