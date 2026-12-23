@@ -1,6 +1,6 @@
 """Publication guards shared by website, phone/car store and watch store."""
 import unittest
-from catalog_rules import validate_enrollment, validate_update, validate_package_variants
+from catalog_rules import validate_enrollment, validate_update, validate_package_variants, PACKAGE_REPLACEMENTS
 
 
 class CatalogWorkflowTest(unittest.TestCase):
@@ -21,6 +21,13 @@ class CatalogWorkflowTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_enrollment([self.app(**change)])
 
+    def test_published_namespace_is_required(self):
+        validate_enrollment([self.app(package="com.silvershadow.ezexample")])
+        for package in ["app.devswitch.wear", "com.companyname.FloatingTranslator",
+                        "com.silvershadow", "com.silvershadow.EZExample", "com.silvershadow.ez/app"]:
+            with self.assertRaises(ValueError):
+                validate_enrollment([self.app(package=package)])
+
     def previous(self):
         return {"package": "example.app", "signer": "certificate", "versionCode": 7, "sha256": "original"}
 
@@ -38,6 +45,32 @@ class CatalogWorkflowTest(unittest.TestCase):
         for code in [6, 7]:
             with self.assertRaises(ValueError):
                 validate_update(self.previous(), "example.app", code, "certificate", "changed")
+
+    def test_only_exact_owner_reviewed_replacements_are_allowed(self):
+        for project, (old, new, code, old_hash) in PACKAGE_REPLACEMENTS.items():
+            prior = {"package": old, "versionCode": code, "sha256": old_hash, "signer": "same"}
+            approval = {"from": old, "approvedOn": "2026-12-23"}
+            validate_update(prior, new, code + 1, "same", "new", project=project, replacement=approval)
+            for changes in [{"project": "Other"}, {"replacement": None},
+                            {"replacement": {"from": old, "approvedOn": "2026-12-22"}}]:
+                arguments = {"project": project, "replacement": approval, **changes}
+                with self.assertRaises(ValueError):
+                    validate_update(prior, new, code + 1, "same", "new", **arguments)
+            for package, version, signer in [(new, code, "same"), (new, code + 1, "other"),
+                                              ("other.package", code + 1, "same")]:
+                with self.assertRaises(ValueError):
+                    validate_update(prior, package, version, signer, "new",
+                                    project=project, replacement=approval)
+            for field, value in [("sha256", "unreviewed"), ("versionCode", code - 1),
+                                 ("package", "other.old")]:
+                with self.assertRaises(ValueError):
+                    validate_update({**prior, field: value}, new, code + 1, "same", "new",
+                                    project=project, replacement=approval)
+            # The retained approval never permits a rollback after the replacement.
+            current = {"package": new, "versionCode": code + 1, "sha256": "new", "signer": "same"}
+            validate_update(current, new, code + 2, "same", "next", project=project, replacement=approval)
+            with self.assertRaises(ValueError):
+                validate_update(current, old, code + 2, "same", "next", project=project, replacement=approval)
 
     def variants(self):
         common = {"package": "com.silvershadow.ezappsstore", "signer": "same"}

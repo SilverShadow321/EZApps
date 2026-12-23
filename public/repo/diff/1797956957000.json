@@ -6,30 +6,51 @@
         "size": 4978
       }
     },
-    "timestamp": 1798045110000
+    "timestamp": 1798046741000
   },
   "packages": {
-    "app.devswitch.wear": {
+    "app.devswitch.wear": null,
+    "com.companyname.FloatingTranslator": null,
+    "com.silvershadow.devswitchwear": {
       "metadata": {
-        "added": 1797960471000,
-        "lastUpdated": 1797960471000,
-        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.1-source.zip",
+        "added": 1798046641000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1798046641000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.2-source.zip",
+        "webSite": "https://silvershadow321.github.io/EZApps/#DevSwitchWear",
+        "name": {
+          "en-US": "DevSwitch Wear"
+        },
+        "summary": {
+          "en-US": "Wireless debugging controls and keep-awake tools on your wrist."
+        },
         "description": {
-          "en-US": "A Wear OS app and Tile with debugging controls, refresh, separate status messages and an optional timed keep-awake mode. A GPL adaptation of retransmit/DevSwitch. Firmware may restrict power holds.\n\nSetup: Requires a one-time user-granted ADB WRITE_SECURE_SETTINGS permission. Enable notification and battery access for optional keep-awake features. Installation alone does not grant these permissions.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.1-source.zip"
-        }
+          "en-US": "A Wear OS app and Tile with debugging controls, refresh, separate status messages and an optional timed keep-awake mode. A GPL adaptation of retransmit/DevSwitch. Firmware may restrict power holds.\n\nSetup: Fresh-install replacement package com.silvershadow.devswitchwear (0.1.2). Stop Keep awake in the old app before removing it. Repeat the one-time ADB WRITE_SECURE_SETTINGS grant for the new package, configure optional notification/battery access, and add the new Tile. Existing settings, grants and Tile configuration do not transfer automatically. Installation alone grants no permissions.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.2-source.zip"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.devswitchwear/en-US/icon_TTlnZSQCRNJK32msDuJ7vFPuHTrhEk72ClB13SApHPg=.png",
+            "sha256": "4d396765240244d24adf69ac0ee27bbc53ee1d3ae1124ef60a5075dd20291cf8",
+            "size": 14771
+          }
+        },
+        "preferredSigner": "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387"
       },
       "versions": {
-        "8ba19661058fd86d973feaeb7d8ba85e6a99bc436877821da8d3c198f853ab81": null,
-        "01787264b07112909e1b8a2cf1c3e0c1fd9fd3a1c4f9a5a7e17ae334b8b54894": {
-          "added": 1797960471000,
+        "d3624b2ac0573bb580d3de198f500243a6b0ad6ca5bb82f5591a3552343e22de": {
+          "added": 1798046641000,
           "file": {
-            "name": "/DevSwitchWear-0.1.1.apk",
-            "sha256": "01787264b07112909e1b8a2cf1c3e0c1fd9fd3a1c4f9a5a7e17ae334b8b54894",
-            "size": 475628
+            "name": "/DevSwitchWear-0.1.2.apk",
+            "sha256": "d3624b2ac0573bb580d3de198f500243a6b0ad6ca5bb82f5591a3552343e22de",
+            "size": 475748
           },
           "manifest": {
-            "versionName": "0.1.1",
-            "versionCode": 35,
+            "versionName": "0.1.2",
+            "versionCode": 36,
             "features": [
               {
                 "name": "android.hardware.type.watch"
@@ -79,17 +100,6 @@
                 "name": "android.permission.RECEIVE_BOOT_COMPLETED"
               }
             ]
-          }
-        }
-      }
-    },
-    "com.companyname.FloatingTranslator": {
-      "metadata": {
-        "icon": {
-          "en-US": {
-            "name": "/com.companyname.FloatingTranslator/en-US/icon_W3wPrkfPglrNhYX7a3k_RqIwIT7tWD7dNglr-dJhUlE=.png",
-            "sha256": "5b7c0fae47cf825acd8585fb6b793f46a230213eed583edd36096bf9d2615251",
-            "size": 7171
           }
         }
       }
@@ -381,6 +391,67 @@
               },
               {
                 "name": "moe.shizuku.manager.permission.API_V23"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "com.silvershadow.eztranslate": {
+      "metadata": {
+        "added": 1798046642000,
+        "categories": [
+          "Utilities"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1798046642000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZTranslate",
+        "name": {
+          "en-US": "EZ Translate"
+        },
+        "summary": {
+          "en-US": "Translate and improve selected text without switching apps."
+        },
+        "description": {
+          "en-US": "Select text in another app, open EZ Translate, review alternative translations or rewrites, then replace or copy your preferred result.\n\nSetup: Configure your own supported AI provider and credentials in the app. Provider access and usage charges are separate. Selected text is sent to the provider you choose. Version 1.0.18 replaces the legacy package: install as a new app and reconfigure providers/preferences. Settings and encrypted keys do not transfer automatically. Verify the new setup before removing the old copy."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.eztranslate/en-US/icon_W3wPrkfPglrNhYX7a3k_RqIwIT7tWD7dNglr-dJhUlE=.png",
+            "sha256": "5b7c0fae47cf825acd8585fb6b793f46a230213eed583edd36096bf9d2615251",
+            "size": 7171
+          }
+        },
+        "preferredSigner": "ba7f9caeb84a04def0969869e99a9d76e76d00ae249b8785e8dc7980f6e44f68"
+      },
+      "versions": {
+        "f1537e25d1bcd6992c45eb3daf06c1113b3cab0355107b837b41a6b5ec7a4b7e": {
+          "added": 1798046642000,
+          "file": {
+            "name": "/EZTranslate-1.0.18.apk",
+            "sha256": "f1537e25d1bcd6992c45eb3daf06c1113b3cab0355107b837b41a6b5ec7a4b7e",
+            "size": 10114464
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "versionName": "1.0.18",
+            "versionCode": 19,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "ba7f9caeb84a04def0969869e99a9d76e76d00ae249b8785e8dc7980f6e44f68"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
               }
             ]
           }

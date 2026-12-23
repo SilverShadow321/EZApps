@@ -173,7 +173,8 @@ def main():
         if (app["platform"] == "Watch") != ("android.hardware.type.watch" in badging):
             raise RuntimeError(f"Watch classification mismatch: {pkg}")
         digest = sha(apk)
-        validate_update(previous.get(app["project"]), pkg, int(code), signer, digest)
+        validate_update(previous.get(app["project"]), pkg, int(code), signer, digest,
+                        project=app["project"], replacement=app.get("packageReplacement"))
         if app["platform"] == "Watch" and apk.stat().st_size > 100 * 1024 * 1024:
             raise ValueError("Watch APK exceeds EZ Wear Store's 100 MiB download limit")
         # Once an APK is enrolled, publishing cannot silently change its bytes/version identity.

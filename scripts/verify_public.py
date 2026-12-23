@@ -41,6 +41,7 @@ def main():
     check_file(entry["index"])
     assert set(index["packages"]) == {app["package"] for app in catalog["apps"]}, "Catalog/index mismatch"
     for app in catalog["apps"]:
+        assert re.fullmatch(r"com\.silvershadow\.[a-z][a-z0-9]*", app["package"]), "Unreviewed app namespace"
         path = SITE / app["download"]
         assert digest(path) == app["sha256"]
         assert (SITE / app["icon"]).is_file()
