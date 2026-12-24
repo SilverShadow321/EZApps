@@ -745,6 +745,10 @@ code {
   font-size: 0.8125rem;
   line-height: 1.5;
 }
+.store-release {
+  margin: 0;
+  text-align: center;
+}
 .download {
   display: flex;
   align-items: center;

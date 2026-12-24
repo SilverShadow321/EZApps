@@ -227,6 +227,19 @@ const path = require("node:path");
       store.wearDownload,
     );
     assert.equal(store.wearStandalone, true);
+    for (const [variant, version, bytes] of [
+      ["phone", store.version, store.bytes],
+      ["wear", store.wearVersion, store.wearBytes],
+    ]) {
+      const line = page.locator(`[data-store-release="${variant}"]`);
+      await line.waitFor({ state: "visible" });
+      assert.equal(await line.innerText(),
+        `v${version} · ${(bytes / 1048576).toFixed(bytes < 1048576 ? 2 : 1)} MB`);
+      const app = catalog.apps.find(item => item.project ===
+        (variant === "wear" ? "EZWearStore" : "EZAppsStore"));
+      assert.equal(version, app.version, "Store label must match catalog version");
+      assert.equal(bytes, app.bytes, "Store label must match catalog APK size");
+    }
     assert.equal(
       await page.locator("#install .qr-card, #store-qr").count(),
       0,
