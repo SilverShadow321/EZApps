@@ -245,82 +245,10 @@ nav a:hover {
   position: absolute;
   box-shadow: 0 20px 30px #163c7024;
 }
-.car {
-  top: 26%;
-  right: 0;
-  width: 89%;
-  height: 50%;
-  border: 8px solid #243b55;
-  border-radius: 21px;
-  background: #dce7f4;
-  transform: rotate(-7deg);
-  overflow: hidden;
-}
-.car-map {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-      120deg,
-      transparent 42%,
-      #b5cbe5 43%,
-      #b5cbe5 49%,
-      transparent 50%
-    ),
-    linear-gradient(
-      35deg,
-      transparent 40%,
-      #f1f6fd 41%,
-      #f1f6fd 47%,
-      transparent 48%
-    );
-}
-.car-map i {
-  position: absolute;
-  top: 8%;
-  left: 45%;
-  height: 65%;
-  width: 22%;
-  border: 5px solid #7097c6;
-  border-radius: 40px;
-  transform: rotate(-24deg);
-}
-.volume {
-  position: absolute;
-  left: 15px;
-  top: 15px;
-  bottom: 15px;
-  width: 32px;
-  border-radius: 30px;
-  background: #f9fcffbc;
-  overflow: hidden;
-}
-.volume b {
-  position: absolute;
-  bottom: 0;
-  height: 64%;
-  width: 100%;
-  background: #4b86c9;
-}
-.volume span {
-  position: absolute;
-  bottom: 31%;
-  left: 9px;
-  font-size: 10px;
-  font-weight: 700;
-  color: white;
-}
-.car-caption {
-  position: absolute;
-  bottom: 14px;
-  right: 20px;
-  font-size: 10px;
-  color: #3d6088;
-  font-weight: 600;
-}
 .phone {
-  left: 1%;
-  top: 6%;
-  width: 31%;
+  left: 10%;
+  top: 8%;
+  width: 39%;
   height: 81%;
   border: 6px solid #203a59;
   background: #f3f7fd;
@@ -374,9 +302,9 @@ nav a:hover {
 .watch-strap {
   position: absolute;
   right: 17%;
-  top: 55%;
-  height: 43%;
-  width: 19%;
+  top: 39%;
+  height: 55%;
+  width: 21%;
   border-radius: 20px;
   background: #91aac8;
   transform: rotate(12deg);
@@ -386,10 +314,10 @@ nav a:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  right: 10%;
-  top: 44%;
-  width: 30%;
-  max-width: 180px;
+  right: 8%;
+  top: 40%;
+  width: 34%;
+  max-width: 190px;
   aspect-ratio: 1;
   border: 8px solid #3b506d;
   border-radius: 50%;
@@ -429,12 +357,8 @@ nav a:hover {
   letter-spacing: 0.025em;
 }
 .tag-phone {
-  left: 0;
-  bottom: 10%;
-}
-.tag-car {
-  right: 8%;
-  top: 18%;
+  left: 5%;
+  bottom: 4%;
 }
 .tag-watch {
   right: 0;

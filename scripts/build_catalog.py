@@ -117,7 +117,7 @@ def signing_config(base):
         signing.write_text(yaml.safe_dump({"keystorepass": secret, "keypass": secret}), encoding="utf-8")
         signing.chmod(0o600)
     config = yaml.safe_load(signing.read_text())
-    config.update({"repo_name": "EZ Apps", "repo_description": "Android apps for your phone, car head unit and Wear OS watch.",
+    config.update({"repo_name": "EZ Apps", "repo_description": "Android apps for your phone and Wear OS watch.",
                    "repo_url": base + "/repo", "repo_icon": "repo-icon.png",
                    "repo_keyalias": "ezapps", "keydname": "CN=EZ Apps, OU=App Distribution, O=Silver Shadow",
                    "keystore": str(key), "sdk_path": "/usr/lib/android-sdk", "archive_older": 0,
@@ -232,7 +232,7 @@ def main():
             other = metadata[pkg]
             primary, secondary = (meta, other) if meta["CurrentVersionCode"] > other["CurrentVersionCode"] else (other, meta)
             primary["Categories"] = sorted(set(primary["Categories"] + secondary["Categories"]))
-            primary["Summary"] = "EZ Apps Store for phone/car; EZ Wear Store for watches."
+            primary["Summary"] = "EZ Apps Store for phones; EZ Wear Store for watches."
             primary["Description"] += "\n\nWatch edition: " + secondary["Description"]
             metadata[pkg] = primary
         else:

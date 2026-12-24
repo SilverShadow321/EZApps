@@ -1,6 +1,9 @@
 {
   "repo": {
-    "timestamp": 1798098518000
+    "description": {
+      "en-US": "Android apps for your phone and Wear OS watch."
+    },
+    "timestamp": 1798100901000
   },
   "packages": {
     "com.silvershadow.devswitchwear": {
@@ -15,8 +18,11 @@
         "added": 1798098516000,
         "lastUpdated": 1798098516000,
         "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip",
+        "summary": {
+          "en-US": "EZ Apps Store for phones; EZ Wear Store for watches."
+        },
         "description": {
-          "en-US": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nADB: Not required. No ADB permission command for phone/car use. The Watch page can guide one-time wireless-debugging setup for a watch.\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip\n\nWatch edition: A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Shows installed app versions and available updates, with a compact update page. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.\n\nSetup: Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.\n\nADB: Optional. One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.\nadb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip"
+          "en-US": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nADB: Not required. No ADB permission command for phone use. The Watch page can guide one-time wireless-debugging setup for a watch.\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip\n\nWatch edition: A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Shows installed app versions and available updates, with a compact update page. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.\n\nSetup: Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.\n\nADB: Optional. One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.\nadb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip"
         }
       },
       "versions": {
@@ -245,6 +251,9 @@
     },
     "com.silvershadow.ezvolumeslider": {
       "metadata": {
+        "summary": {
+          "en-US": "A floating volume slider for Android with compatible QF audio support."
+        },
         "description": {
           "en-US": "Resizable horizontal or vertical volume controls with quiet QF labels, themes and separate slider/grip transparency. The top status bar is reserved to keep the drag handle reachable; bottom-edge positioning remains available. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.\n\nSetup: Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls.\n\nADB: Not required.\n\nShizuku: Not required."
         }

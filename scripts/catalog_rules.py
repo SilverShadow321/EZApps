@@ -51,7 +51,7 @@ def validate_enrollment(apps):
             raise ValueError("Invalid project directory")
         if not re.fullmatch(r"[A-Za-z0-9_.+\-]+\.apk", app["apk"]):
             raise ValueError("Use a release APK filename, not a path")
-        if app["platform"] not in {"Phone", "Car", "Watch"}:
+        if app["platform"] not in {"Phone", "Watch"}:
             raise ValueError("Unknown app platform")
 
 

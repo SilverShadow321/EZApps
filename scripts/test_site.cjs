@@ -88,7 +88,7 @@ const path = require("node:path");
       );
       assert.deepEqual(
         tags.map((t) => t.text),
-        ["Phone", "Car", "Watch"],
+        ["Phone", "Watch"],
       );
       const lum = (color) =>
         color
@@ -189,7 +189,10 @@ const path = require("node:path");
       path: path.join(__dirname, "../.private/site-desktop.png"),
       fullPage: true,
     });
-    for (const type of ["Phone", "Car", "Watch"]) {
+    assert.equal(await page.locator('[data-filter="Car"], .device.car, .tag-car').count(), 0,
+      "Car filter and illustration must be removed");
+    assert.ok(catalog.apps.every(app => ["Phone", "Watch"].includes(app.platform)));
+    for (const type of ["Phone", "Watch"]) {
       await page.locator(`[data-filter="${type}"]`).click();
       assert.equal(
         await page.locator(".app-card").count(),

@@ -7,9 +7,9 @@
     {
       "project": "EZVolumeSlider",
       "name": "EZ Volume Slider",
-      "platform": "Car",
+      "platform": "Phone",
       "preview": false,
-      "summary": "A floating volume slider for your Android head unit.",
+      "summary": "A floating volume slider for Android with compatible QF audio support.",
       "description": "Resizable horizontal or vertical volume controls with quiet QF labels, themes and separate slider/grip transparency. The top status bar is reserved to keep the drag handle reachable; bottom-edge positioning remains available. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.",
       "setup": "Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls.",
       "license": "LicenseRef-Proprietary",
@@ -434,7 +434,7 @@
       "name": "EZ Apps Store",
       "platform": "Phone",
       "preview": false,
-      "summary": "Browse, install and update EZ apps on phones and car head units.",
+      "summary": "Browse, install and update EZ apps on your phone.",
       "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.",
       "setup": "Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.",
       "license": "GPL-3.0-or-later",
@@ -447,7 +447,7 @@
       "access": {
         "adb": {
           "status": "none",
-          "note": "No ADB permission command for phone/car use. The Watch page can guide one-time wireless-debugging setup for a watch."
+          "note": "No ADB permission command for phone use. The Watch page can guide one-time wireless-debugging setup for a watch."
         },
         "shizuku": {
           "status": "none"

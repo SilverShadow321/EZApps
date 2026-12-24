@@ -116,7 +116,7 @@ def main():
         "project": "EZAppsStore", "apk": apk.name, "name": "EZ Apps Store",
         "showInCollection": False,
         "platform": "Phone", "preview": False,
-        "summary": "Browse, install and update EZ apps on phones and car head units.",
+        "summary": "Browse, install and update EZ apps on your phone.",
         "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.",
         "setup": "Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.",
         "license": "GPL-3.0-or-later", "signer": config["signer"], "package": config["package"],

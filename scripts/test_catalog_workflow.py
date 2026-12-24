@@ -1,4 +1,4 @@
-"""Publication guards shared by website, phone/car store and watch store."""
+"""Publication guards shared by website, phone store and watch store."""
 import unittest
 from catalog_rules import validate_enrollment, validate_update, validate_package_variants, PACKAGE_REPLACEMENTS
 
@@ -17,7 +17,7 @@ class CatalogWorkflowTest(unittest.TestCase):
 
     def test_paths_and_unknown_platform_rejected(self):
         for change in [{"apk": "../private.apk"}, {"apk": "folder/app.apk"},
-                       {"project": "../Other"}, {"platform": "Unknown"}]:
+                       {"project": "../Other"}, {"platform": "Unknown"}, {"platform": "Car"}]:
             with self.assertRaises(ValueError):
                 validate_enrollment([self.app(**change)])
 

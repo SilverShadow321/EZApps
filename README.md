@@ -1,6 +1,6 @@
 # EZ Apps
 
-Public Android app catalog for phone, standalone car head unit and Wear OS watch.
+Public Android app catalog for phone and Wear OS watch.
 
 - Website: https://ezapp.store/ (original address remains available: https://silvershadow321.github.io/EZApps/)
 - Domain setup and keeping both deployments current: [CUSTOM-DOMAIN.md](CUSTOM-DOMAIN.md)
