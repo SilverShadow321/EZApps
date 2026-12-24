@@ -749,6 +749,9 @@ code {
   margin: 0;
   color: inherit;
 }
+.access-notes strong {
+  font-weight: 700;
+}
 .access-details {
   font-size: 0.875rem;
   margin: 18px 0;

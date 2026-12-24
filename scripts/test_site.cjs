@@ -158,10 +158,18 @@ const path = require("node:path");
     const names = await page.locator(".app-card h3").allTextContents();
     for (const app of visibleApps) {
       const notes = page.locator(`#${app.project} .access-notes`);
+      const relevant = Object.values(app.access).some(entry => entry.status !== "none");
+      assert.equal(await notes.isVisible(), relevant, app.name);
       for (const [kind, label] of [["adb", "ADB"], ["shizuku", "Shizuku"]]) {
-        const status = { none: "Not required", optional: "Optional", required: "Required" }[app.access[kind].status];
-        assert.ok((await notes.innerText()).includes(`${label}: ${status}`), app.name);
+        const status = { optional: "Optional", required: "Required" }[app.access[kind].status];
+        if (app.access[kind].status === "none") {
+          assert.ok(!(await notes.textContent()).includes(label + ":"), app.name);
+        } else {
+          assert.ok((await notes.innerText()).includes(`${label}: ${status}`), app.name);
+        }
       }
+      for (const line of await notes.locator("strong").all())
+        assert.ok(Number(await line.evaluate(n => getComputedStyle(n).fontWeight)) >= 700);
       assert.equal(await notes.evaluate(n => getComputedStyle(n).color),
         await page.locator(".art-tag").first().evaluate(n => getComputedStyle(n).color),
         "Access requirements must use the blue theme accent");
@@ -331,6 +339,9 @@ const path = require("node:path");
       );
       assert.deepEqual(await page.locator(".access-details code").allTextContents(),
         [...(app.access.adb.commands || []), ...(app.access.shizuku.commands || [])], app.name);
+      assert.ok(!(await page.locator(".access-details").textContent()).includes("Not required"));
+      assert.equal(await page.locator(".access-details").isVisible(),
+        Object.values(app.access).some(entry => entry.status !== "none"), app.name);
       for (const block of await page.locator(".command-block").all()) {
         assert.equal(await block.evaluate(n => getComputedStyle(n).backgroundColor), "rgb(16, 16, 16)");
         assert.equal(await block.locator("code").evaluate(n => getComputedStyle(n).color), "rgb(255, 255, 255)");

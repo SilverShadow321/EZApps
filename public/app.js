@@ -35,11 +35,18 @@ const size = (app) =>
 
 function accessNotes(app, detailed = false) {
   const section = el("div", detailed ? "access-notes access-details" : "access-notes");
-  if (detailed) section.append(el("h3", "", "ADB & Shizuku setup"));
-  for (const [kind, label] of [["adb", "ADB"], ["shizuku", "Shizuku"]]) {
+  const relevant = [["adb", "ADB"], ["shizuku", "Shizuku"]].filter(
+    ([kind]) => app.access?.[kind] && app.access[kind].status !== "none",
+  );
+  section.hidden = relevant.length === 0;
+  if (detailed && relevant.length)
+    section.append(el("h3", "", `${relevant.map(([, label]) => label).join(" & ")} setup`));
+  for (const [kind, label] of relevant) {
     const entry = app.access?.[kind];
-    const status = { none: "Not required", optional: "Optional", required: "Required" }[entry?.status] || "Check setup";
-    section.append(el("p", "", `${label}: ${status}${!detailed && kind === "adb" && entry?.commands?.length ? " · Commands in Details" : ""}`));
+    const status = { optional: "Optional", required: "Required" }[entry.status] || "Check setup";
+    const line = el("p");
+    line.append(el("strong", "", `${label}: ${status}${!detailed && kind === "adb" && entry.commands?.length ? " · Commands in Details" : ""}`));
+    section.append(line);
     if (detailed && entry?.note) section.append(el("p", "access-help", entry.note));
     if (detailed) {
       for (const command of entry?.commands || []) {
