@@ -3,7 +3,7 @@
     "description": {
       "en-US": "Android apps for your phone, car head unit and Wear OS watch."
     },
-    "timestamp": 1798066721000
+    "timestamp": 1798092699000
   },
   "packages": {
     "app.devswitch.wear": null,
@@ -427,17 +427,17 @@
     },
     "com.silvershadow.ezwatchmonitor": {
       "metadata": {
-        "added": 1798066720000,
-        "lastUpdated": 1798066720000
+        "added": 1798092698000,
+        "lastUpdated": 1798092698000
       },
       "versions": {
         "f4c221f4a46c13470684efcf5bbd702edad3f077cf0043c005d55c00d197fafd": null,
-        "251cecc63ce2fa6f065c66ba01685fea71a5485c075b71243cc79d30ad2389c5": {
-          "added": 1798066720000,
+        "1e473f133f7ccc81d64aa33bc47805e6150822b1e55c1d269e3bbc0d7d9405e3": {
+          "added": 1798092698000,
           "file": {
-            "name": "/EZWatchMonitor-0.5.6.apk",
-            "sha256": "251cecc63ce2fa6f065c66ba01685fea71a5485c075b71243cc79d30ad2389c5",
-            "size": 3259714
+            "name": "/EZWatchMonitor-0.5.7.apk",
+            "sha256": "1e473f133f7ccc81d64aa33bc47805e6150822b1e55c1d269e3bbc0d7d9405e3",
+            "size": 3259750
           },
           "manifest": {
             "nativecode": [
@@ -446,8 +446,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "0.5.6",
-            "versionCode": 13,
+            "versionName": "0.5.7",
+            "versionCode": 14,
             "features": [
               {
                 "name": "android.hardware.type.watch"

@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798066721000,
+    "timestamp": 1798092699000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -262,17 +262,17 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "0.5.6",
-      "suggestedVersionCode": "13",
+      "suggestedVersionName": "0.5.7",
+      "suggestedVersionCode": "14",
       "description": "Watch battery history, available temperature/current readings, estimated usage and visible-screen CPU diagnostics. Includes battery complications.\n\nSetup: Grant the permissions requested in the app. Detailed attribution depends on device support and optional diagnostic access. Overnight battery accuracy and overhead remain unverified.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Watch Monitor",
       "summary": "Battery history and device diagnostics for Wear OS.",
       "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchMonitor",
-      "added": 1798066720000,
+      "added": 1798092698000,
       "packageName": "com.silvershadow.ezwatchmonitor",
-      "lastUpdated": 1798066720000,
+      "lastUpdated": 1798092698000,
       "localized": {
         "en-US": {
           "icon": "icon_Ken5S0mRmLxxZVwTiYDkDJbdL9G0hp2DyaPT2-x2WUo=.png"
@@ -912,12 +912,12 @@
     ],
     "com.silvershadow.ezwatchmonitor": [
       {
-        "added": 1798066720000,
-        "apkName": "EZWatchMonitor-0.5.6.apk",
+        "added": 1798092698000,
+        "apkName": "EZWatchMonitor-0.5.7.apk",
         "features": [
           "android.hardware.type.watch"
         ],
-        "hash": "251cecc63ce2fa6f065c66ba01685fea71a5485c075b71243cc79d30ad2389c5",
+        "hash": "1e473f133f7ccc81d64aa33bc47805e6150822b1e55c1d269e3bbc0d7d9405e3",
         "hashType": "sha256",
         "minSdkVersion": 30,
         "nativecode": [
@@ -929,7 +929,7 @@
         "packageName": "com.silvershadow.ezwatchmonitor",
         "sig": "9ffc159b9188c5ffc55060aaa34d3f58",
         "signer": "b1985c4e4853dfdd7685c6bbf3870f5b4cc5fe6faa4fcff4c461010724ea7d3f",
-        "size": 3259714,
+        "size": 3259750,
         "targetSdkVersion": 36,
         "uses-permission": [
           [
@@ -965,8 +965,8 @@
             null
           ]
         ],
-        "versionCode": 13,
-        "versionName": "0.5.6"
+        "versionCode": 14,
+        "versionName": "0.5.7"
       }
     ]
   }
