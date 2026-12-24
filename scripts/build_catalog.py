@@ -14,7 +14,7 @@ import zipfile
 import yaml
 import qrcode
 from public_privacy import export_source
-from catalog_rules import validate_enrollment, validate_update, validate_package_variants
+from catalog_rules import validate_enrollment, validate_update, validate_package_variants, validated_access
 from site_screenshots import validated_screenshots, sanitize_repository_landing
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -191,6 +191,15 @@ def main():
         localized.mkdir(parents=True, exist_ok=True)
         shutil.copy2(icon, localized / "icon.png")
         description = app["description"] + "\n\nSetup: " + app["setup"]
+        access = validated_access(app)
+        for kind, label in [("adb", "ADB"), ("shizuku", "Shizuku")]:
+            entry = access[kind]
+            status = {"none": "Not required", "optional": "Optional", "required": "Required"}[entry["status"]]
+            description += f"\n\n{label}: {status}."
+            if entry.get("note"):
+                description += " " + entry["note"]
+            for command in entry.get("commands", []):
+                description += "\n" + command
         if app["preview"]:
             description += "\n\nTesting preview. Device-specific behavior may require further validation."
         meta = {"Categories": ["System" if app["platform"] == "Watch" else "Utilities"],
@@ -230,6 +239,7 @@ def main():
             metadata[pkg] = meta
         result = {k: app[k] for k in ["project", "name", "platform", "preview", "summary", "description", "setup", "license", "signer", "package", "versionCode", "version", "sha256"]}
         result.update({"showInCollection": app.get("showInCollection", True),
+                       "access": access,
                        "download": "repo/" + app["apk"], "bytes": apk.stat().st_size,
                        "minSdk": int(re.search(r"sdkVersion:'(\d+)'", badging).group(1)),
                        "icon": "icons/" + icon.name, "source": source_url,

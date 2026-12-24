@@ -6,7 +6,7 @@ import re
 import subprocess
 import zipfile
 from public_privacy import assert_public_text
-from catalog_rules import validate_package_variants
+from catalog_rules import validate_package_variants, validated_access
 from site_screenshots import validated_screenshots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +45,7 @@ def main():
     check_file(entry["index"])
     assert set(index["packages"]) == {app["package"] for app in catalog["apps"]}, "Catalog/index mismatch"
     for app in catalog["apps"]:
+        assert app.get("access") == validated_access(sources[app["project"]]), "Website access setup diverged from maintainer catalog"
         screenshots = validated_screenshots(sources[app["project"]])
         assert app.get("screenshots", []) == screenshots, "Website screenshots diverged from maintainer catalog"
         advertised_screenshots.update(shot["src"] for shot in screenshots)

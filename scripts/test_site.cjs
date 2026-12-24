@@ -156,6 +156,16 @@ const path = require("node:path");
       "Duplicate store cards, help block and hero buttons must be removed",
     );
     const names = await page.locator(".app-card h3").allTextContents();
+    for (const app of visibleApps) {
+      const notes = page.locator(`#${app.project} .access-notes`);
+      for (const [kind, label] of [["adb", "ADB"], ["shizuku", "Shizuku"]]) {
+        const status = { none: "Not required", optional: "Optional", required: "Required" }[app.access[kind].status];
+        assert.ok((await notes.innerText()).includes(`${label}: ${status}`), app.name);
+      }
+      assert.equal(await notes.evaluate(n => getComputedStyle(n).color),
+        await page.locator(".art-tag").first().evaluate(n => getComputedStyle(n).color),
+        "Access requirements must use the blue theme accent");
+    }
     assert.deepEqual(
       names,
       [...names].sort((a, b) =>
@@ -307,7 +317,7 @@ const path = require("node:path");
       await trigger.scrollIntoViewIfNeeded();
       const before = await cardRects();
       assert.ok(
-        before.every((card) => card.height <= 320),
+        before.every((card) => card.height <= 365),
         "Compact desktop cards must not contain large blank blocks",
       );
       await trigger.click();
@@ -319,6 +329,16 @@ const path = require("node:path");
       assert.ok(
         (await page.locator("#detail-body").textContent()).includes(app.setup),
       );
+      assert.deepEqual(await page.locator(".access-details code").allTextContents(),
+        [...(app.access.adb.commands || []), ...(app.access.shizuku.commands || [])], app.name);
+      for (const block of await page.locator(".command-block").all()) {
+        assert.equal(await block.evaluate(n => getComputedStyle(n).backgroundColor), "rgb(16, 16, 16)");
+        assert.equal(await block.locator("code").evaluate(n => getComputedStyle(n).color), "rgb(255, 255, 255)");
+      }
+      for (const note of await page.locator(".access-details p").all())
+        assert.equal(await note.evaluate(n => getComputedStyle(n).color),
+          await page.locator(`#${app.project} .access-notes`).evaluate(n => getComputedStyle(n).color),
+          "Detailed setup notes must remain blue");
       assert.equal(
         await page.locator("#detail-download").getAttribute("href"),
         app.download,

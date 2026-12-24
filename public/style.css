@@ -739,6 +739,41 @@ code {
 .card-actions {
   margin-top: auto;
 }
+.access-notes {
+  color: var(--accent);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+.access-notes p {
+  margin: 0;
+  color: inherit;
+}
+.access-details {
+  font-size: 0.875rem;
+  margin: 18px 0;
+}
+.dialog-body .access-details p,
+.dialog-body .access-details h3 {
+  color: var(--accent);
+}
+.access-details p + p,
+.access-details pre + p {
+  margin-top: 8px;
+}
+.command-block {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #101010;
+  color: #ffffff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+}
+.command-block code {
+  color: inherit;
+}
 .release-line {
   margin: 0 0 10px;
   color: var(--muted);

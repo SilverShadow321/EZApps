@@ -2,6 +2,24 @@
 import re
 
 
+def validated_access(app):
+    """Require an explicit reviewed answer, never infer that access is unnecessary."""
+    access = app.get("access")
+    if not isinstance(access, dict) or set(access) != {"adb", "shizuku"}:
+        raise ValueError(f"Missing reviewed ADB/Shizuku setup: {app['project']}")
+    for kind, entry in access.items():
+        if not isinstance(entry, dict) or entry.get("status") not in {"none", "optional", "required"}:
+            raise ValueError(f"Invalid {kind} access status: {app['project']}")
+        commands = entry.get("commands", [])
+        if not isinstance(commands, list) or any(not isinstance(c, str) or not c.startswith("adb shell ") or "\n" in c for c in commands):
+            raise ValueError(f"Invalid setup commands: {app['project']}")
+        if kind == "adb" and entry["status"] == "required" and not commands:
+            raise ValueError(f"Required ADB setup needs commands: {app['project']}")
+        if entry["status"] == "none" and commands:
+            raise ValueError(f"Unnecessary access cannot require commands: {app['project']}")
+    return access
+
+
 def validate_package_variants(apps):
     """Only the reviewed phone/watch store pair may share a package identity."""
     packages = {}

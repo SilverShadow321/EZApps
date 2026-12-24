@@ -164,11 +164,19 @@ class Audit:
         self.tap("Got it", optional=True)
         self.expect("Filter", "Filters")
         self.tap("Filter", optional=True) or self.tap("Filters")
+        if self.height <= 480:
+            # Material's filter sheet initially opens half-height. Expand its
+            # actual drag handle before testing controls below the first row.
+            handles = self.find("Drag handle")
+            if handles:
+                bounds = self.bounds(handles[0])
+                x = (bounds[0] + bounds[2]) // 2
+                self.shell("input", "swipe", x, (bounds[1] + bounds[3]) // 2, x, 40, 400)
         self.expect("Sort by", "Sort", "Name")
         self.tap("Updated")
         self.tap("Name")
-        self.tap("Apps compatible with this device")
-        self.tap("Apps compatible with this device")
+        self.tap("Apps compatible with this device", scroll=True)
+        self.tap("Apps compatible with this device", scroll=True)
         if self.tap("Categories", optional=True):
             for category in ["Utilities", "System"]:
                 if self.tap(category, optional=True):
@@ -348,7 +356,7 @@ class Audit:
                       ("About", lambda: (self.destination("About"), self.expect("Version " + json.loads((ROOT / "store/source.json").read_text())["version"]))),
                       ("App details", self.detail)]
         if compact_only:
-            assert self.width > self.height, "Compact audit needs a landscape emulator"
+            assert self.width > self.height and self.height <= 480, "Compact audit needs a short landscape viewport (for example 1280x400)"
             cases = [("Compact " + label, lambda label=label: self.compact_destination(label))
                      for label in ["Favorites", "Watch", "Repositories", "Settings", "All apps", "About"]]
         for name, function in cases:
@@ -367,6 +375,7 @@ class Audit:
         apk = self.adb("exec-out", "su", "0", "cat", installed, check=False)
         result = {"result": "passed" if all(c["result"] == "passed" for c in self.cases) else "failed",
                   "serial": self.serial, "api": int(self.shell("getprop", "ro.build.version.sdk")),
+                  "viewport": [self.width, self.height],
                   "cases": self.cases, "actions": self.actions, "inventory": sorted(self.inventory),
                   "apkSha256": hashlib.sha256(apk.stdout).hexdigest() if apk.returncode == 0 else None,
                   "versionCode": re.search(r"versionCode=(\d+)", info).group(1)}

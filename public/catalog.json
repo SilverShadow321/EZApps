@@ -19,6 +19,14 @@
       "version": "0.1.3",
       "sha256": "a26edc85431514f16a7abc1283e6457951cf17030b36d0c2456c0da4477de714",
       "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "none"
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
       "download": "repo/EZVolumeSlider-0.1.3.apk",
       "bytes": 19215225,
       "minSdk": 26,
@@ -58,6 +66,14 @@
       "version": "1.0.18",
       "sha256": "f1537e25d1bcd6992c45eb3daf06c1113b3cab0355107b837b41a6b5ec7a4b7e",
       "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "none"
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
       "download": "repo/EZTranslate-1.0.18.apk",
       "bytes": 10114464,
       "minSdk": 24,
@@ -89,6 +105,14 @@
       "version": "0.3.4",
       "sha256": "524dc2c6c82e79c5e175ef06c07c1d25a06b80c49dd3a11e22871009031da417",
       "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "none"
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
       "download": "repo/EZCallerId-0.3.4.apk",
       "bytes": 22023893,
       "minSdk": 29,
@@ -128,6 +152,14 @@
       "version": "0.1.57",
       "sha256": "b3c812c1cef177f61f00e563cbf0507defd49b84388ff0c3ede0ef487ebe6838",
       "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "none"
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
       "download": "repo/EZFloatingStocks-0.1.57.apk",
       "bytes": 13586372,
       "minSdk": 29,
@@ -159,6 +191,15 @@
       "version": "0.5.8",
       "sha256": "410d8c4df388e5c1c0ce44227d2b867ab06422b71ddb9c67c1427359156b43e8",
       "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "none",
+          "note": "Choose EZ Route as the mock-location app in Developer options; no ADB command is needed."
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
       "download": "repo/EZRoute-0.5.8.apk",
       "bytes": 31439102,
       "minSdk": 29,
@@ -190,6 +231,21 @@
       "version": "0.1.1",
       "sha256": "1d6f54948edcaf11c2defb36f304b247c00ccc15ff4351c054ad2c750023ff1d",
       "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "optional",
+          "note": "For detailed CPU and battery diagnostics, not the basic battery display. Run only for the device you intend to authorize. Availability still depends on firmware.",
+          "commands": [
+            "adb shell pm grant com.silvershadow.ezsystemmonitor android.permission.DUMP",
+            "adb shell pm grant com.silvershadow.ezsystemmonitor android.permission.BATTERY_STATS",
+            "adb shell appops set com.silvershadow.ezsystemmonitor GET_USAGE_STATS allow"
+          ]
+        },
+        "shizuku": {
+          "status": "optional",
+          "note": "Alternative diagnostic access. Some devices require Shizuku for CPU readings even after ADB grants. Start Shizuku and authorize EZ System Monitor in the app; Shizuku normally needs restarting after a device reboot."
+        }
+      },
       "download": "repo/EZSystemMonitor-0.1.1.apk",
       "bytes": 10352878,
       "minSdk": 29,
@@ -221,6 +277,18 @@
       "version": "0.1.2",
       "sha256": "d3624b2ac0573bb580d3de198f500243a6b0ad6ca5bb82f5591a3552343e22de",
       "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "required",
+          "note": "One-time setup after installation. Grants broad system-settings access so the app can control wireless debugging. Grant only if you trust the app; repeat after reinstalling. Connect ADB to the watch first.",
+          "commands": [
+            "adb shell pm grant com.silvershadow.devswitchwear android.permission.WRITE_SECURE_SETTINGS"
+          ]
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
       "download": "repo/DevSwitchWear-0.1.2.apk",
       "bytes": 475748,
       "minSdk": 30,
@@ -252,6 +320,21 @@
       "version": "0.5.7",
       "sha256": "1e473f133f7ccc81d64aa33bc47805e6150822b1e55c1d269e3bbc0d7d9405e3",
       "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "optional",
+          "note": "Required for detailed process CPU readings and per-app battery diagnostics, not basic battery history. These commands grant diagnostic and app-usage access; they do not reset battery statistics. Connect ADB to the watch first. Firmware may restrict these grants.",
+          "commands": [
+            "adb shell pm grant com.silvershadow.ezwatchmonitor android.permission.DUMP",
+            "adb shell pm grant com.silvershadow.ezwatchmonitor android.permission.BATTERY_STATS",
+            "adb shell appops set com.silvershadow.ezwatchmonitor GET_USAGE_STATS allow"
+          ]
+        },
+        "shizuku": {
+          "status": "none",
+          "note": "The watch app uses ADB-granted diagnostics, not Shizuku."
+        }
+      },
       "download": "repo/EZWatchMonitor-0.5.7.apk",
       "bytes": 3259750,
       "minSdk": 30,
@@ -283,6 +366,14 @@
       "version": "0.1.16",
       "sha256": "7f0a1b0046532b1b093f92205509031b5744b8aa28767b22a9bf5df666302ecc",
       "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "none"
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
       "download": "repo/EZWatchFace1-0.1.16.apk",
       "bytes": 31731,
       "minSdk": 34,
@@ -314,6 +405,14 @@
       "version": "0.1.19",
       "sha256": "76018fd7a8fa6351d45c5b998562d76e0b41b1a9f7579a3bb241d5bf588e97ec",
       "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "none"
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
       "download": "repo/EZWatchFace2-0.1.19.apk",
       "bytes": 28935,
       "minSdk": 34,
@@ -341,15 +440,24 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "versionCode": 1053,
-      "version": "0.24.3-ez6",
-      "sha256": "5598fe652b710348fb7c9acafde37d9996ff5b2702251a4599ada6856bd3621d",
+      "versionCode": 1054,
+      "version": "0.24.3-ez7",
+      "sha256": "b93834b391e250aedd45f7ba8a0fc05bd9e96d7c883576a135a8b865d4b43f7a",
       "showInCollection": false,
-      "download": "repo/EZAppsStore-0.24.3-ez6.apk",
-      "bytes": 36698891,
+      "access": {
+        "adb": {
+          "status": "none",
+          "note": "No ADB permission command for phone/car use. The Watch page can guide one-time wireless-debugging setup for a watch."
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
+      "download": "repo/EZAppsStore-0.24.3-ez7.apk",
+      "bytes": 36701119,
       "minSdk": 29,
       "icon": "icons/EZAppsStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip",
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip",
       "screenshots": [
         {
           "src": "screenshots/EZAppsStore/discover.png",
@@ -367,36 +475,48 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Browse, install and update EZ watch apps directly on your wrist.",
-      "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
+      "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Shows installed app versions and available updates, with a compact update page. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
       "setup": "Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.",
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "versionCode": 52,
-      "version": "0.1.3",
-      "sha256": "20b50218599993d3dfeb0c5d1c80f9c513d5352df267aa51c0086d2151507ad6",
+      "versionCode": 53,
+      "version": "0.1.4",
+      "sha256": "74693058b6e19cc7c73be0959a60d8396f207c6df196ede82c65937e91aed9bc",
       "showInCollection": false,
-      "download": "repo/EZWearStore-0.1.3.apk",
-      "bytes": 3290123,
+      "access": {
+        "adb": {
+          "status": "optional",
+          "note": "One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.",
+          "commands": [
+            "adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow"
+          ]
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
+      "download": "repo/EZWearStore-0.1.4.apk",
+      "bytes": 3290103,
       "minSdk": 30,
       "icon": "icons/EZWearStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip",
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip",
       "screenshots": [
         {
           "src": "screenshots/EZWearStore/catalog.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.3",
-          "alt": "EZ Wear Store watch-app catalog showing installed apps",
-          "caption": "Browse watch apps directly on the watch."
+          "version": "0.1.4",
+          "alt": "EZ Wear Store catalog showing installed app versions",
+          "caption": "Browse watch apps and see their installed versions."
         },
         {
           "src": "screenshots/EZWearStore/details.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.3",
-          "alt": "EZ Wear Store app details with version and installed status",
-          "caption": "App details and installed-version status."
+          "version": "0.1.4",
+          "alt": "Compact watch update page showing installed and available versions above the Update button",
+          "caption": "Compare installed and available versions before updating."
         }
       ]
     }

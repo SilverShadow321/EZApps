@@ -59,6 +59,8 @@ def main():
     compact = json.loads((ROOT / ".private/store-navigation-emulator-5556-compact/tests.json").read_text())
     assert compact["result"] == "passed" and compact["apkSha256"] == digest(apk)
     assert len(compact["cases"]) >= 6 and all(case["result"] == "passed" for case in compact["cases"])
+    if config["versionCode"] >= 1054:
+        assert compact["viewport"][0] > compact["viewport"][1] and compact["viewport"][1] <= 480
     info = badging(apk)
     assert "application-debuggable" not in info and "application-label:'EZ Apps Store'" in info
     assert signer(apk) == config["signer"], "Release signing identity changed"
@@ -76,6 +78,11 @@ def main():
         validate_update(old_wear, config["package"], config["wearVersionCode"], config["signer"], digest(wear))
     wear_receipt = json.loads((ROOT / ".private/wear-store-tests/tests.json").read_text(encoding="utf-8"))
     assert wear_receipt["result"] == "passed" and wear_receipt["apkSha256"] == digest(wear)
+    if config["wearVersionCode"] >= 53:
+        assert wear_receipt.get("versionLabelsTested") and wear_receipt.get("compactUpdateTested")
+        versions = ET.parse(ROOT / ".private/myzel-upstream/myzel/wear/build/test-results/testDebugUnitTest/TEST-de.needanapp.myzel.wear.store.AppVersionsTest.xml").getroot()
+        assert versions.get("failures") == "0" and versions.get("errors") == "0" and versions.get("skipped") == "0"
+        assert int(versions.get("tests")) >= 6
     permission_receipt = json.loads((ROOT / ".private/store-navigation-emulator-5554-wear-permissions/tests.json").read_text())
     assert permission_receipt["result"] == "passed" and permission_receipt["apkSha256"] == digest(wear)
     assert len(permission_receipt["checks"]) >= 6
@@ -116,6 +123,10 @@ def main():
         "version": config["version"], "versionCode": config["versionCode"], "sha256": digest(apk),
         "sourceArchive": source.name, "sourceSha256": digest(source),
     }
+    if previous and "screenshots" in previous:
+        record["screenshots"] = previous["screenshots"]
+    if previous and "access" in previous:
+        record["access"] = previous["access"]
     catalog["apps"] = [record if app["project"] == "EZAppsStore" else app for app in catalog["apps"]]
     if previous is None:
         catalog["apps"].append(record)
@@ -124,10 +135,18 @@ def main():
         "platform": "Watch", "version": config["wearVersion"], "versionCode": config["wearVersionCode"],
         "sha256": digest(wear),
         "summary": "Browse, install and update EZ watch apps directly on your wrist.",
-        "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
+        "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Shows installed app versions and available updates, with a compact update page. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
         "setup": "Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.",
     }
+    # Store screenshots describe each device variant; do not inherit the phone
+    # gallery or silently drop existing screenshot metadata on a routine update.
+    wear_record.pop("screenshots", None)
+    wear_record.pop("access", None)
     previous_wear = next((app for app in catalog["apps"] if app["project"] == "EZWearStore"), None)
+    if previous_wear and "screenshots" in previous_wear:
+        wear_record["screenshots"] = previous_wear["screenshots"]
+    if previous_wear and "access" in previous_wear:
+        wear_record["access"] = previous_wear["access"]
     validate_update(previous_wear, config["package"], config["wearVersionCode"], config["signer"], digest(wear))
     catalog["apps"] = [wear_record if app["project"] == "EZWearStore" else app for app in catalog["apps"]]
     if previous_wear is None:

@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798092699000,
+    "timestamp": 1798098518000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -21,7 +21,7 @@
       ],
       "suggestedVersionName": "0.1.2",
       "suggestedVersionCode": "36",
-      "description": "A Wear OS app and Tile with debugging controls, refresh, separate status messages and an optional timed keep-awake mode. A GPL adaptation of retransmit/DevSwitch. Firmware may restrict power holds.\n\nSetup: Fresh-install replacement package com.silvershadow.devswitchwear (0.1.2). Stop Keep awake in the old app before removing it. Repeat the one-time ADB WRITE_SECURE_SETTINGS grant for the new package, configure optional notification/battery access, and add the new Tile. Existing settings, grants and Tile configuration do not transfer automatically. Installation alone grants no permissions.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.2-source.zip",
+      "description": "A Wear OS app and Tile with debugging controls, refresh, separate status messages and an optional timed keep-awake mode. A GPL adaptation of retransmit/DevSwitch. Firmware may restrict power holds.\n\nSetup: Fresh-install replacement package com.silvershadow.devswitchwear (0.1.2). Stop Keep awake in the old app before removing it. Repeat the one-time ADB WRITE_SECURE_SETTINGS grant for the new package, configure optional notification/battery access, and add the new Tile. Existing settings, grants and Tile configuration do not transfer automatically. Installation alone grants no permissions.\n\nADB: Required. One-time setup after installation. Grants broad system-settings access so the app can control wireless debugging. Grant only if you trust the app; repeat after reinstalling. Connect ADB to the watch first.\nadb shell pm grant com.silvershadow.devswitchwear android.permission.WRITE_SECURE_SETTINGS\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.2-source.zip",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "GPL-3.0-or-later",
       "name": "DevSwitch Wear",
@@ -45,18 +45,18 @@
         "System",
         "Utilities"
       ],
-      "suggestedVersionName": "0.24.3-ez6",
-      "suggestedVersionCode": "1053",
-      "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip\n\nWatch edition: A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.\n\nSetup: Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip",
+      "suggestedVersionName": "0.24.3-ez7",
+      "suggestedVersionCode": "1054",
+      "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nADB: Not required. No ADB permission command for phone/car use. The Watch page can guide one-time wireless-debugging setup for a watch.\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip\n\nWatch edition: A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Shows installed app versions and available updates, with a compact update page. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.\n\nSetup: Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.\n\nADB: Optional. One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.\nadb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "GPL-3.0-or-later",
       "name": "EZ Apps Store",
-      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez6-source.zip",
+      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip",
       "summary": "EZ Apps Store for phone/car; EZ Wear Store for watches.",
       "webSite": "https://silvershadow321.github.io/EZApps/#install",
-      "added": 1798056273000,
+      "added": 1798098516000,
       "packageName": "com.silvershadow.ezappsstore",
-      "lastUpdated": 1798056273000,
+      "lastUpdated": 1798098516000,
       "localized": {
         "en-US": {
           "icon": "icon_w6bfUxIGXhxW4eSNp_KscVxsephd6ApH8w_WHGC-M-4=.png"
@@ -72,7 +72,7 @@
       ],
       "suggestedVersionName": "0.3.4",
       "suggestedVersionCode": "24",
-      "description": "Shows available WhatsApp profile information for eligible incoming calls, with manual lookup and configurable caller cards. Works on the phone after setup. Profile availability varies; results are not verified identity or scam detection.\n\nSetup: Requires caller-ID/overlay permissions and your own linked WhatsApp account. The integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested.",
+      "description": "Shows available WhatsApp profile information for eligible incoming calls, with manual lookup and configurable caller cards. Works on the phone after setup. Profile availability varies; results are not verified identity or scam detection.\n\nSetup: Requires caller-ID/overlay permissions and your own linked WhatsApp account. The integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested.\n\nADB: Not required.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Caller ID",
@@ -96,7 +96,7 @@
       ],
       "suggestedVersionName": "0.1.57",
       "suggestedVersionCode": "58",
-      "description": "A draggable floating window with configurable tickers, charts, colors and text sizes. Displays quotes from external providers with data-age and availability indicators. Prices may be delayed or unavailable.\n\nSetup: Allow display over other apps. Internet access is required for market data; provider availability and delays vary.",
+      "description": "A draggable floating window with configurable tickers, charts, colors and text sizes. Displays quotes from external providers with data-age and availability indicators. Prices may be delayed or unavailable.\n\nSetup: Allow display over other apps. Internet access is required for market data; provider availability and delays vary.\n\nADB: Not required.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Floating Stocks",
@@ -120,7 +120,7 @@
       ],
       "suggestedVersionName": "0.5.8",
       "suggestedVersionCode": "36",
-      "description": "Build routes and simulate movement at a chosen speed using Android mock location. Includes saved routes and simulation controls.\n\nSetup: Requires Google Play services and selection as the mock-location app in Android Developer options. Intended for location testing.",
+      "description": "Build routes and simulate movement at a chosen speed using Android mock location. Includes saved routes and simulation controls.\n\nSetup: Requires Google Play services and selection as the mock-location app in Android Developer options. Intended for location testing.\n\nADB: Not required. Choose EZ Route as the mock-location app in Developer options; no ADB command is needed.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Route",
@@ -144,7 +144,7 @@
       ],
       "suggestedVersionName": "0.1.1",
       "suggestedVersionCode": "20",
-      "description": "View system activity, battery history and estimates in a customizable floating window. Diagnostic detail depends on Android permissions and the device.\n\nSetup: Allow overlay access. Some diagnostics need user-granted ADB or Shizuku access. Battery attribution is an estimate; physical overnight validation remains outstanding.",
+      "description": "View system activity, battery history and estimates in a customizable floating window. Diagnostic detail depends on Android permissions and the device.\n\nSetup: Allow overlay access. Some diagnostics need user-granted ADB or Shizuku access. Battery attribution is an estimate; physical overnight validation remains outstanding.\n\nADB: Optional. For detailed CPU and battery diagnostics, not the basic battery display. Run only for the device you intend to authorize. Availability still depends on firmware.\nadb shell pm grant com.silvershadow.ezsystemmonitor android.permission.DUMP\nadb shell pm grant com.silvershadow.ezsystemmonitor android.permission.BATTERY_STATS\nadb shell appops set com.silvershadow.ezsystemmonitor GET_USAGE_STATS allow\n\nShizuku: Optional. Alternative diagnostic access. Some devices require Shizuku for CPU readings even after ADB grants. Start Shizuku and authorize EZ System Monitor in the app; Shizuku normally needs restarting after a device reboot.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ System Monitor",
@@ -168,7 +168,7 @@
       ],
       "suggestedVersionName": "1.0.18",
       "suggestedVersionCode": "19",
-      "description": "Select text in another app, open EZ Translate, review alternative translations or rewrites, then replace or copy your preferred result.\n\nSetup: Configure your own supported AI provider and credentials in the app. Provider access and usage charges are separate. Selected text is sent to the provider you choose. Version 1.0.18 replaces the legacy package: install as a new app and reconfigure providers/preferences. Settings and encrypted keys do not transfer automatically. Verify the new setup before removing the old copy.",
+      "description": "Select text in another app, open EZ Translate, review alternative translations or rewrites, then replace or copy your preferred result.\n\nSetup: Configure your own supported AI provider and credentials in the app. Provider access and usage charges are separate. Selected text is sent to the provider you choose. Version 1.0.18 replaces the legacy package: install as a new app and reconfigure providers/preferences. Settings and encrypted keys do not transfer automatically. Verify the new setup before removing the old copy.\n\nADB: Not required.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Translate",
@@ -192,7 +192,7 @@
       ],
       "suggestedVersionName": "0.1.3",
       "suggestedVersionCode": "13",
-      "description": "Resizable horizontal or vertical volume controls with quiet QF labels, themes and separate slider/grip transparency. The top status bar is reserved to keep the drag handle reachable; bottom-edge positioning remains available. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.\n\nSetup: Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls.",
+      "description": "Resizable horizontal or vertical volume controls with quiet QF labels, themes and separate slider/grip transparency. The top status bar is reserved to keep the drag handle reachable; bottom-edge positioning remains available. Tap or drag to adjust volume. Supports compatible QF head units; proprietary car audio support depends on firmware. This is a standalone Android app, not an Android Auto projection app.\n\nSetup: Allow display over other apps. On car firmware, enable background-app protection. Audio control requires a compatible QF interface; an ordinary phone may show unavailable controls.\n\nADB: Not required.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Volume Slider",
@@ -216,7 +216,7 @@
       ],
       "suggestedVersionName": "0.1.16",
       "suggestedVersionCode": "17",
-      "description": "A resource-only Watch Face Format design with a black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.",
+      "description": "A resource-only Watch Face Format design with a black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nADB: Not required.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Watch Face 1",
@@ -240,7 +240,7 @@
       ],
       "suggestedVersionName": "0.1.19",
       "suggestedVersionCode": "20",
-      "description": "A clean resource-only Watch Face Format design with solid hours, outlined minutes, gray steps and a time-only always-on display. Unavailable or redacted steps show a dash.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.",
+      "description": "A clean resource-only Watch Face Format design with solid hours, outlined minutes, gray steps and a time-only always-on display. Unavailable or redacted steps show a dash.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nADB: Not required.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Watch Face 2",
@@ -264,7 +264,7 @@
       ],
       "suggestedVersionName": "0.5.7",
       "suggestedVersionCode": "14",
-      "description": "Watch battery history, available temperature/current readings, estimated usage and visible-screen CPU diagnostics. Includes battery complications.\n\nSetup: Grant the permissions requested in the app. Detailed attribution depends on device support and optional diagnostic access. Overnight battery accuracy and overhead remain unverified.",
+      "description": "Watch battery history, available temperature/current readings, estimated usage and visible-screen CPU diagnostics. Includes battery complications.\n\nSetup: Grant the permissions requested in the app. Detailed attribution depends on device support and optional diagnostic access. Overnight battery accuracy and overhead remain unverified.\n\nADB: Optional. Required for detailed process CPU readings and per-app battery diagnostics, not basic battery history. These commands grant diagnostic and app-usage access; they do not reset battery statistics. Connect ADB to the watch first. Firmware may restrict these grants.\nadb shell pm grant com.silvershadow.ezwatchmonitor android.permission.DUMP\nadb shell pm grant com.silvershadow.ezwatchmonitor android.permission.BATTERY_STATS\nadb shell appops set com.silvershadow.ezwatchmonitor GET_USAGE_STATS allow\n\nShizuku: Not required. The watch app uses ADB-granted diagnostics, not Shizuku.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Watch Monitor",
@@ -348,9 +348,9 @@
     ],
     "com.silvershadow.ezappsstore": [
       {
-        "added": 1798056273000,
-        "apkName": "EZAppsStore-0.24.3-ez6.apk",
-        "hash": "5598fe652b710348fb7c9acafde37d9996ff5b2702251a4599ada6856bd3621d",
+        "added": 1798098516000,
+        "apkName": "EZAppsStore-0.24.3-ez7.apk",
+        "hash": "b93834b391e250aedd45f7ba8a0fc05bd9e96d7c883576a135a8b865d4b43f7a",
         "hashType": "sha256",
         "minSdkVersion": 29,
         "nativecode": [
@@ -362,7 +362,7 @@
         "packageName": "com.silvershadow.ezappsstore",
         "sig": "cbfd437bff4ab4dbc1c6dec393858f9e",
         "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
-        "size": 36698891,
+        "size": 36701119,
         "targetSdkVersion": 37,
         "uses-permission": [
           [
@@ -462,16 +462,16 @@
             null
           ]
         ],
-        "versionCode": 1053,
-        "versionName": "0.24.3-ez6"
+        "versionCode": 1054,
+        "versionName": "0.24.3-ez7"
       },
       {
-        "added": 1798056273000,
-        "apkName": "EZWearStore-0.1.3.apk",
+        "added": 1798098516000,
+        "apkName": "EZWearStore-0.1.4.apk",
         "features": [
           "android.hardware.type.watch"
         ],
-        "hash": "20b50218599993d3dfeb0c5d1c80f9c513d5352df267aa51c0086d2151507ad6",
+        "hash": "74693058b6e19cc7c73be0959a60d8396f207c6df196ede82c65937e91aed9bc",
         "hashType": "sha256",
         "minSdkVersion": 30,
         "nativecode": [
@@ -483,7 +483,7 @@
         "packageName": "com.silvershadow.ezappsstore",
         "sig": "cbfd437bff4ab4dbc1c6dec393858f9e",
         "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
-        "size": 3290123,
+        "size": 3290103,
         "targetSdkVersion": 37,
         "uses-permission": [
           [
@@ -547,8 +547,8 @@
             null
           ]
         ],
-        "versionCode": 52,
-        "versionName": "0.1.3"
+        "versionCode": 53,
+        "versionName": "0.1.4"
       }
     ],
     "com.silvershadow.ezcallerid": [

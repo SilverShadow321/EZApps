@@ -90,7 +90,7 @@
               <a
                 id="download-store"
                 class="button primary"
-                href="installers/EZAppsStore-0.24.3-ez6.apk"
+                href="installers/EZAppsStore-0.24.3-ez7.apk"
                 data-store-field="download"
                 download
                 >Download EZ Apps Store</a
@@ -113,7 +113,7 @@
               <a
                 id="download-wear-store"
                 class="button subtle"
-                href="installers/EZWearStore-0.1.3.apk"
+                href="installers/EZWearStore-0.1.4.apk"
                 data-store-field="wearDownload"
                 download
                 >Download EZ Wear Store</a
@@ -153,10 +153,10 @@
               <p>
                 Some watches hide the installation-permission screen. For
                 one-time ADB setup:
-                <code
-                  >adb shell appops set com.silvershadow.ezappsstore
-                  REQUEST_INSTALL_PACKAGES allow</code
-                >. Individual apps can need additional permissions; see their
+              </p>
+              <pre class="command-block"><code>adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow</code></pre>
+              <p>
+                Individual apps can need additional permissions; see their
                 setup notes. Watch faces require Wear OS 5+. Tested on a Wear OS
                 emulator; OnePlus installation behavior still needs a
                 real-device check.
@@ -186,7 +186,7 @@
                 Based on open-source Myzel by needanapp.de.
                 <a
                   id="store-source"
-                  href="sources/EZAppsStore-0.24.3-ez6-source.zip"
+                  href="sources/EZAppsStore-0.24.3-ez7-source.zip"
                   data-store-field="source"
                   download
                   >Corresponding source &amp; build instructions</a

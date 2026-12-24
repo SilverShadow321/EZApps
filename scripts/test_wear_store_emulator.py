@@ -19,6 +19,8 @@ def main():
     parser.add_argument("--serial", required=True)
     parser.add_argument("--apk", required=True, type=Path)
     parser.add_argument("--adb", default="adb")
+    parser.add_argument("--older-monitor", type=Path,
+                        help="Verified older monitor APK for real installed/available version and update layout tests")
     args = parser.parse_args()
     catalog = json.loads((ROOT / "public/catalog.json").read_text(encoding="utf-8"))
     watch_count = len([app for app in catalog["apps"] if app["platform"] == "Watch"])
@@ -35,7 +37,7 @@ def main():
         return adb("shell", *command, check=check).stdout.decode(errors="replace")
 
     def tree(name="screen"):
-        for _ in range(4):
+        for _ in range(8):
             result = shell("uiautomator", "dump", "/sdcard/ez-wear-store.xml", check=False)
             if "dumped" in result:
                 xml = adb("exec-out", "cat", "/sdcard/ez-wear-store.xml").stdout
@@ -105,10 +107,16 @@ def main():
 
     original_timeout = shell("settings", "get", "system", "screen_off_timeout").strip()
     original_airplane = shell("settings", "get", "global", "airplane_mode_on").strip()
+    animation_scales = {key: shell("settings", "get", "global", key).strip()
+                        for key in ["window_animation_scale", "transition_animation_scale", "animator_duration_scale"]}
     backup = None
     monitor_removed = False
     results = []
     try:
+        # UIAutomator waits for idle; continuous progress/system-install animations
+        # can prevent capture despite a healthy app. This fixture is emulator-only.
+        for key in animation_scales:
+            shell("settings", "put", "global", key, "0")
         shell("settings", "put", "system", "screen_off_timeout", "600000")
         shell("input", "keyevent", "KEYCODE_WAKEUP")
         shell("wm", "dismiss-keyguard")
@@ -124,12 +132,13 @@ def main():
         for target in watch_apps:
             assert tap(target["name"], exact=True), "Missing card: " + target["name"]
             assert see("v" + target["version"]), "Wrong detail version: " + target["name"]
-            assert tap("Back to apps", exact=True), "Detail back action missing"
-        results.append(f"all {watch_count} alphabetically ordered app cards and detail/back actions")
+            shell("input", "keyevent", "KEYCODE_BACK")
+            assert wait_text(count_label, 5), "System Back did not return to apps"
+        results.append(f"all {watch_count} alphabetically ordered app cards, version details and system Back actions")
         assert tap("EZ Watch Face 1"), "Face 1 card missing"
         assert see("After installing"), "Face setup guidance missing"
         screenshot("face-detail")
-        shell("input", "keyevent", "KEYCODE_BACK")
+        assert tap("Back to apps", exact=True), "Scrollable detail Back to apps action missing"
         assert tap("Settings", exact=True)
         screenshot("settings")
         assert tap("Install permission", exact=True), "Settings permission action missing"
@@ -244,14 +253,68 @@ def main():
         active_locks = re.search(r"Wake Locks:.*?(?=Suspend Blockers:)", power, re.S)
         assert active_locks and "EZWearStore:download" not in active_locks.group(), "Download wake lock leaked"
         results.append("download service stops and temporary wake lock is released")
+        versions_tested = False
+        if args.older_monitor:
+            # Deliberately reset only this synthetic emulator app, never the watch.
+            target = next(app for app in catalog["apps"] if app["project"] == "EZWatchMonitor")
+            assert "Success" in adb("uninstall", MONITOR).stdout.decode()
+            monitor_removed = True
+            assert "Success" in adb("install", args.older_monitor).stdout.decode()
+            info = shell("dumpsys", "package", MONITOR)
+            old_name = re.search(r"versionName=([^\r\n]+)", info).group(1).strip()
+            old_code = int(re.search(r"versionCode=(\d+)", info).group(1))
+            assert old_code < target["versionCode"]
+            shell("am", "force-stop", PACKAGE)
+            launch()
+            assert tap("EZ Watch Monitor", exact=True)
+            initial = texts(tree("compact-update"))
+            assert "Installed v" + old_name in initial, "Actual installed version missing above fold"
+            assert "Update v" + target["version"] in initial, "Available update version missing above fold"
+            buttons = [node for node in tree().iter() if node.get("text") == "Update"]
+            assert any((bounds := list(map(int, re.findall(r"\d+", node.get("bounds", ""))))) and
+                       len(bounds) == 4 and bounds[3] > bounds[1] and
+                       height * .12 < (bounds[1] + bounds[3]) / 2 < height * .88
+                       for node in buttons), "Update action is too far below versions"
+            screenshot("compact-update")
+            assert tap("Update", exact=True, seek=False)
+            deadline = time.monotonic() + 100
+            while time.monotonic() < deadline:
+                info = shell("dumpsys", "package", MONITOR)
+                if f"versionCode={target['versionCode']} " in info:
+                    break
+                root = tree("compact-update-progress")
+                if any("packageinstaller" in node.get("package", "") for node in root.iter()):
+                    if not tap("Update", exact=True, seek=False) and not tap("Install", exact=True, seek=False):
+                        scroll()
+                elif "Confirm install" in texts(root):
+                    tap("Confirm install", exact=True, seek=False)
+                time.sleep(.5)
+            else:
+                raise AssertionError("Version-labelled update did not install")
+            launch()
+            assert see("Installed v" + target["version"]), "Installed version did not refresh after update"
+            # Reopening after system installation may restore home instead of
+            # details. Both surfaces must agree; Up to date belongs to details.
+            if not any(node.get("text") == "Up to date" for node in tree().iter()):
+                assert tap("EZ Watch Monitor", exact=True)
+            assert see("Up to date"), "Updated app status incorrect"
+            screenshot("versions-current")
+            versions_tested = True
+            results.append("actual older/new versions, above-fold compact Update action and installed-version refresh after real update")
         log = adb("logcat", "-d", "-s", "AndroidRuntime:E").stdout
         (output / "runtime.log").write_bytes(log)
         assert ("Process: " + PACKAGE).encode() not in log, "Store runtime crash"
         receipt = {"result": "passed", "apkSha256": hashlib.sha256(args.apk.read_bytes()).hexdigest(),
-                   "checks": results, "serial": args.serial, "physicalWatchTested": False}
+                   "checks": results, "serial": args.serial, "physicalWatchTested": False,
+                   "versionLabelsTested": versions_tested, "compactUpdateTested": versions_tested}
         (output / "tests.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
         print("PASS: " + "; ".join(results))
     finally:
+        for key, value in animation_scales.items():
+            if value == "null":
+                shell("settings", "delete", "global", key, check=False)
+            else:
+                shell("settings", "put", "global", key, value, check=False)
         if original_airplane != "1":
             shell("cmd", "connectivity", "airplane-mode", "disable", check=False)
         shell("settings", "put", "system", "screen_off_timeout", original_timeout, check=False)

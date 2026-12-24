@@ -33,6 +33,27 @@ if (!dialog) {
 const size = (app) =>
   `${(app.bytes / 1048576).toFixed(app.bytes < 1048576 ? 2 : 1)} MB`;
 
+function accessNotes(app, detailed = false) {
+  const section = el("div", detailed ? "access-notes access-details" : "access-notes");
+  if (detailed) section.append(el("h3", "", "ADB & Shizuku setup"));
+  for (const [kind, label] of [["adb", "ADB"], ["shizuku", "Shizuku"]]) {
+    const entry = app.access?.[kind];
+    const status = { none: "Not required", optional: "Optional", required: "Required" }[entry?.status] || "Check setup";
+    section.append(el("p", "", `${label}: ${status}${!detailed && kind === "adb" && entry?.commands?.length ? " · Commands in Details" : ""}`));
+    if (detailed && entry?.note) section.append(el("p", "access-help", entry.note));
+    if (detailed) {
+      for (const command of entry?.commands || []) {
+        const block = el("pre", "command-block");
+        block.append(el("code", "", command));
+        section.append(block);
+      }
+    }
+  }
+  if (detailed && app.access?.adb?.commands?.length)
+    section.append(el("p", "access-help", "Run these commands from a computer with ADB connected to the intended device. If several devices are connected, use adb -s DEVICE_SERIAL shell ... instead of adb shell ... . No continuous ADB connection is needed afterward."));
+  return section;
+}
+
 function openDetails(app) {
   document.querySelector("#detail-title").textContent = app.name;
   document.querySelector("#detail-platform").textContent = app.platform;
@@ -52,6 +73,7 @@ function openDetails(app) {
     el("p", "", app.description),
     el("h3", "", "Before you install"),
     el("p", "", app.setup),
+    accessNotes(app, true),
     metadata,
   );
   const screenshots = app.screenshots || [];
@@ -204,6 +226,7 @@ function render() {
     heading.append(badges);
     top.append(icon, heading);
     card.append(top, el("p", "summary", app.summary));
+    card.append(accessNotes(app));
     const actions = el("div", "card-actions");
     actions.append(el("p", "release-line", `v${app.version} · ${size(app)}`));
     const download = el("a", "download", "Download APK");

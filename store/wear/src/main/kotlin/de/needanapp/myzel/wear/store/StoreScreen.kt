@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -90,16 +91,22 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
     key(page) {
       val listState = rememberTransformingLazyColumnState()
       val spec = rememberTransformationSpec()
+      LaunchedEffect(state.operation?.packageName) {
+        if (app != null && state.operation?.packageName == app.packageName) listState.scrollToItem(0)
+      }
       ScreenScaffold(scrollState = listState) { padding ->
         TransformingLazyColumn(
           state = listState,
           contentPadding = padding,
           modifier = Modifier.fillMaxSize(),
           horizontalAlignment = Alignment.CenterHorizontally,
-          verticalArrangement = Arrangement.spacedBy(6.dp),
+          verticalArrangement = Arrangement.spacedBy(if (app != null) 2.dp else 6.dp),
         ) {
           item {
-            ListHeader(Modifier.transformedHeight(this, spec)) {
+            if (app != null) {
+              Text(app.name, Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 2.dp)
+                .transformedHeight(this, spec), color = Blue, fontSize = 17.sp, textAlign = TextAlign.Center)
+            } else ListHeader(Modifier.transformedHeight(this, spec)) {
               Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(if (settings) "Store settings" else app?.name ?: "EZ Wear Store", color = Blue, fontSize = 19.sp)
                 if (page == "home") Text("v$version · ${state.apps.size} watch apps", color = Dim, fontSize = 10.sp)
@@ -110,10 +117,11 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
             StoreNote(notice, if (state.noticeIsError) Red else Green, Modifier.transformedHeight(this, spec))
           } }
           state.operation?.let { op -> item {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 22.dp).transformedHeight(this, spec),
-              horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-              if (op.phase != StorePhase.NEEDS_CONFIRMATION) CircularProgressIndicator(Modifier.size(24.dp))
-              Text("${op.name}\n${op.phase.label}${op.percent?.let { " $it%" } ?: ""}", color = Blue, fontSize = 12.sp, textAlign = TextAlign.Center)
+            Row(Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 4.dp).transformedHeight(this, spec),
+              verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+              if (op.phase != StorePhase.NEEDS_CONFIRMATION) CircularProgressIndicator(Modifier.size(20.dp))
+              Text("${if (app?.packageName == op.packageName) "" else op.name + "\n"}${op.phase.label}${op.percent?.let { " $it%" } ?: ""}",
+                Modifier.weight(1f), color = Blue, fontSize = 12.sp, textAlign = TextAlign.Center)
             }
           } }
           state.operation?.let { active ->
@@ -138,16 +146,23 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
               item { StoreNote("Website & source:\nsilvershadow321.github.io/EZApps", modifier = Modifier.transformedHeight(this, spec)) }
             }
             app != null -> {
-              val installed = state.installed[app.packageName] ?: 0
+              val versions = AppVersions(state.installed[app.packageName], app.version, app.versionCode)
               val incompatible = app.incompatibility(Build.VERSION.SDK_INT, Build.SUPPORTED_ABIS.toList())
-              item { StoreNote("v${app.version} · ${formatApkSize(app.bytes)}", modifier = Modifier.transformedHeight(this, spec)) }
-              item { StoreNote(app.summary, modifier = Modifier.transformedHeight(this, spec)) }
+              item {
+                Column(Modifier.fillMaxWidth().transformedHeight(this, spec), horizontalAlignment = Alignment.CenterHorizontally) {
+                  versions.installedLine?.let { StoreNote(it, Green) }
+                  if (versions.relation != VersionRelation.CURRENT) StoreNote("${versions.availableLine} · ${formatApkSize(app.bytes)}")
+                  if (versions.relation == VersionRelation.CURRENT || versions.relation == VersionRelation.NEWER)
+                    StoreNote(versions.statusLine, Green)
+                }
+              }
               incompatible?.let { reason -> item { StoreNote(reason, Red, Modifier.transformedHeight(this, spec)) } }
-              if (installed < app.versionCode) item {
-                StoreButton(if (!canInstall) "Allow installs" else if (installed > 0) "Update" else "Install",
-                  Modifier.transformedHeight(this, spec), state.operation == null && incompatible == null) { install(app) }
+              if (versions.relation == VersionRelation.NOT_INSTALLED || versions.relation == VersionRelation.UPDATE) {
+                if (state.operation?.packageName != app.packageName) item {
+                  StoreButton(if (!canInstall) "Allow installs" else if (versions.installed != null) "Update" else "Install",
+                    Modifier.transformedHeight(this, spec), state.operation == null && incompatible == null) { install(app) }
+                }
               } else {
-                item { StoreNote(if (installed > app.versionCode) "Newer version installed" else "Installed · up to date", Green, Modifier.transformedHeight(this, spec)) }
                 if (!app.isFace) item {
                   StoreButton("Open app", Modifier.transformedHeight(this, spec)) {
                     val intent = context.packageManager.getLaunchIntentForPackage(app.packageName)
@@ -156,6 +171,7 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
                   }
                 }
               }
+              item { StoreNote(app.summary, modifier = Modifier.transformedHeight(this, spec)) }
               if (app.isFace) item {
                 StoreNote("After installing: long-press your current watch face, open the face picker and add this face. Installing does not change your selected face.", modifier = Modifier.transformedHeight(this, spec))
               }
@@ -176,13 +192,7 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
               }
               state.catalogError?.let { error -> item { StoreNote(error, Red, Modifier.transformedHeight(this, spec)) } }
               state.apps.forEach { target -> item(key = target.packageName) {
-                val installed = state.installed[target.packageName] ?: 0
-                val status = when {
-                  installed > target.versionCode -> "Newer installed"
-                  installed == target.versionCode -> "Installed"
-                  installed > 0 -> "Update available"
-                  else -> "v${target.version}"
-                }
+                val versions = AppVersions(state.installed[target.packageName], target.version, target.versionCode)
                 FilledTonalButton(
                   onClick = { selected = target.packageName },
                   modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).heightIn(min = 68.dp).transformedHeight(this, spec),
@@ -191,7 +201,10 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
                     StoreIcon(target)
                     Column(Modifier.weight(1f)) {
                       Text(target.name, fontSize = 13.sp, maxLines = 2)
-                      Text(status, fontSize = 10.sp, color = if (installed >= target.versionCode) Green else Blue)
+                      Text(versions.installedLine ?: versions.availableLine, fontSize = 10.sp,
+                        color = if (versions.installed != null) Green else Blue)
+                      if (versions.relation == VersionRelation.UPDATE || versions.relation == VersionRelation.NEWER)
+                        Text(versions.availableLine, fontSize = 10.sp, color = Blue)
                     }
                   }
                 }

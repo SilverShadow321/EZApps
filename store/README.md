@@ -10,15 +10,18 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez6`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez7`. It installs beside
 regular Myzel. Phone/head unit requires Android 10+. The bundled watch app is now
-**EZ Wear Store 0.1.3**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
+**EZ Wear Store 0.1.4**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
 can update without uninstalling or losing their phone pairing.
 
 EZ Wear Store browses the pinned signed EZ Apps catalog directly from the watch,
 filters it to watch apps and offers downloads, system-confirmed installs, installed
-version checks and updates. It shows EZ Watch Face 1, EZ Watch Face 2,
+version checks and updates. App cards show the actual installed version and, when
+an update exists, its target version. Compact details group versions directly above
+the install/update action; download progress does not repeat the selected app name.
+It shows EZ Watch Face 1, EZ Watch Face 2,
 DevSwitch Wear, EZ Watch Monitor and EZ Wear Store itself. Future published watch apps appear after
 refresh without hard-coding a new list into the APK. Installing a face never
 changes the selected watch face. Individual app permissions still need their
@@ -109,7 +112,7 @@ An emulator-only predecessor can be built with -Pez.wear.testVersionCode=49; it 
 not a delivery and is rejected by release identity/version verification.
 The shared corresponding-source archive includes both editions, the complete
 watch overlay, bundled signed catalog and test fixtures. The watch APK is also
-published separately as `EZWearStore-0.1.3.apk`. Existing GPL source archives are
+published separately as `EZWearStore-0.1.4.apk`. Existing GPL source archives are
 retained when delivery APKs are replaced.
 
 ## Navigation regression gates

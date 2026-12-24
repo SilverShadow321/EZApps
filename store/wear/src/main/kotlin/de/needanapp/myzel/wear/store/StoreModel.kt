@@ -29,7 +29,7 @@ data class StoreState(
   val refreshing: Boolean = false,
   val checkedAt: Long = 0,
   val catalogError: String? = null,
-  val installed: Map<String, Long> = emptyMap(),
+  val installed: Map<String, InstalledAppVersion> = emptyMap(),
   val operation: StoreOperation? = null,
   val notice: String? = null,
   val noticeIsError: Boolean = false,
@@ -137,7 +137,8 @@ object StoreModel {
   private fun updateInstalled() {
     val versions = state.value.apps.mapNotNull { app ->
       runCatching {
-        app.packageName to PackageInfoCompat.getLongVersionCode(context.packageManager.getPackageInfo(app.packageName, 0))
+        val info = context.packageManager.getPackageInfo(app.packageName, 0)
+        app.packageName to InstalledAppVersion(PackageInfoCompat.getLongVersionCode(info), info.versionName)
       }.getOrNull()
     }.toMap()
     mutable.update { it.copy(installed = versions) }
