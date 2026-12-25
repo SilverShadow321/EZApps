@@ -1,5 +1,5 @@
 diff --git a/app/myzel.gradle b/app/myzel.gradle
-index c524124..d78f0a0 100644
+index c524124..878847d 100644
 --- a/app/myzel.gradle
 +++ b/app/myzel.gradle
 @@ -20,10 +20,10 @@ def keystoreProperties = new File(signingDir, "keystore.properties")
@@ -12,7 +12,7 @@ index c524124..d78f0a0 100644
 +        minSdk 29
          versionCode myzelVersionCode
 -        versionName myzelVersionName
-+        versionName "${myzelVersionName}-ez8"
++        versionName "${myzelVersionName}-ez9"
          buildConfigField "String", "FDROID_VERSION_NAME", "\"${fdroidVersionName}\""
      }
  
@@ -2038,7 +2038,7 @@ index d643686..221e2b3 100644
  /** Die Rechte, die Myzel Link zur Laufzeit braucht. */
  val linkPermissions: Array<String> = if (SDK_INT >= 31) arrayOf(BLUETOOTH_CONNECT) else emptyArray()
 diff --git a/myzel/version.properties b/myzel/version.properties
-index 91124cf..6e07601 100644
+index 91124cf..6f30227 100644
 --- a/myzel/version.properties
 +++ b/myzel/version.properties
 @@ -3,4 +3,4 @@
@@ -2046,9 +2046,9 @@ index 91124cf..6e07601 100644
  # der Paketquelle unter denen von Myzel liegen (bis 0.10.0 hatten beide 1 … 22).
  versionName=0.24.3
 -versionCode=1048
-+versionCode=1055
++versionCode=1056
 diff --git a/myzel/wear/build.gradle.kts b/myzel/wear/build.gradle.kts
-index a688ef0..9248a58 100644
+index a688ef0..3a47a44 100644
 --- a/myzel/wear/build.gradle.kts
 +++ b/myzel/wear/build.gradle.kts
 @@ -13,12 +13,7 @@ plugins {
@@ -2088,8 +2088,8 @@ index a688ef0..9248a58 100644
 +    // Emulator-only predecessor builds are never staged by the release workflow.
 +    val testCode = providers.gradleProperty("ez.wear.testVersionCode").orNull?.toInt()
 +    check(testCode == null || testCode in 1..50)
-+    versionCode = testCode ?: 54
-+    versionName = if (testCode == null) "0.1.5" else "0.1.5-test"
++    versionCode = testCode ?: 55
++    versionName = if (testCode == null) "0.1.6" else "0.1.6-test"
    }
  
    signingConfigs {

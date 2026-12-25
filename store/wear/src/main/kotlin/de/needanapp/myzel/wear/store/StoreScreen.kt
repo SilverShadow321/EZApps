@@ -5,6 +5,7 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.text.format.DateUtils
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
@@ -41,6 +42,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,7 +54,6 @@ import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.CircularProgressIndicator
 import androidx.wear.compose.material3.FilledTonalButton
-import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
@@ -96,6 +98,7 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
     key(page) {
       val listState = rememberTransformingLazyColumnState()
       val spec = rememberTransformationSpec()
+      var expanded by rememberSaveable { mutableStateOf(false) }
       LaunchedEffect(state.operation?.packageName) {
         if (app != null && state.operation?.packageName == app.packageName) listState.scrollToItem(0)
       }
@@ -105,16 +108,31 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
           contentPadding = padding,
           modifier = Modifier.fillMaxSize(),
           horizontalAlignment = Alignment.CenterHorizontally,
-          verticalArrangement = Arrangement.spacedBy(if (app != null) 2.dp else 6.dp),
+          verticalArrangement = Arrangement.spacedBy(if (app != null) 2.dp else 4.dp),
         ) {
           item {
             if (app != null) {
               Text(app.name, Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 2.dp)
-                .transformedHeight(this, spec), color = Blue, fontSize = 17.sp, textAlign = TextAlign.Center)
-            } else ListHeader(Modifier.transformedHeight(this, spec)) {
-              Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(if (settings) "Store settings" else app?.name ?: "EZ Wear Store", color = Blue, fontSize = 19.sp)
-                if (page == "home") Text("v$version · ${state.apps.size} watch apps", color = Dim, fontSize = 10.sp)
+                .semantics { heading() }.transformedHeight(this, spec), color = Blue, fontSize = 17.sp,
+                lineHeight = 21.sp, textAlign = TextAlign.Center)
+            } else {
+              // The scaffold already supplies round-screen/time-text insets. A ListHeader
+              // adds another 28dp of vertical padding around this two-line heading.
+              Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 2.dp)
+                .transformedHeight(this, spec), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(if (settings) "Store settings" else "EZ Wear Store", Modifier.semantics { heading() },
+                  color = Blue, fontSize = 19.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
+                if (page == "home") {
+                  Text("v$version · ${state.apps.size} watch apps", color = Dim, fontSize = 10.sp, lineHeight = 13.sp)
+                  if (state.refreshing) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                      CircularProgressIndicator(Modifier.size(12.dp))
+                      Text("Refreshing...", color = Dim, fontSize = 12.sp, lineHeight = 15.sp)
+                    }
+                  } else Text(if (state.checkedAt > 0) "Checked ${catalogCheckTime(context, state.checkedAt)}"
+                    else "Bundled catalog · connect to refresh", color = Dim, fontSize = 12.sp,
+                    lineHeight = 15.sp, textAlign = TextAlign.Center)
+                }
               }
             }
           }
@@ -126,7 +144,7 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
               verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
               if (op.phase != StorePhase.NEEDS_CONFIRMATION) CircularProgressIndicator(Modifier.size(20.dp))
               Text("${if (app?.packageName == op.packageName) "" else op.name + "\n"}${op.phase.label}${op.percent?.let { " $it%" } ?: ""}",
-                Modifier.weight(1f), color = Blue, fontSize = 12.sp, textAlign = TextAlign.Center)
+                Modifier.weight(1f), color = Blue, fontSize = 12.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
             }
           } }
           state.operation?.let { active ->
@@ -143,12 +161,16 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
           }
           when {
             settings -> {
-              item { StoreNote("EZ Wear Store v$version\nSigned EZ Apps catalog\nGPL-3.0-or-later", modifier = Modifier.transformedHeight(this, spec)) }
               item { StoreNote(if (canInstall) "App installation is allowed" else "App installation needs permission", if (canInstall) Green else Red, Modifier.transformedHeight(this, spec)) }
               item { StoreButton("Install permission", Modifier.transformedHeight(this, spec)) { openInstallPermission(context) } }
               item { StoreButton("Phone link", Modifier.transformedHeight(this, spec), enabled = state.operation == null, onClick = onPhoneLink) }
-              item { StoreNote("Phone link is optional. Browse and download directly on this watch. First-time installation permission may need setup from your phone or computer.", modifier = Modifier.transformedHeight(this, spec)) }
-              item { StoreNote("Website & source:\nsilvershadow321.github.io/EZApps", modifier = Modifier.transformedHeight(this, spec)) }
+              item { StoreNote("Phone link is optional; this watch can download apps directly.", modifier = Modifier.transformedHeight(this, spec)) }
+              item { StoreButton(if (expanded) "Hide help" else "About & help", Modifier.transformedHeight(this, spec)) { expanded = !expanded } }
+              if (expanded) {
+                item { StoreNote("EZ Wear Store v$version\nSigned EZ Apps catalog\nGPL-3.0-or-later", modifier = Modifier.transformedHeight(this, spec)) }
+                item { StoreNote("First-time installation permission may need setup from your phone or computer.", modifier = Modifier.transformedHeight(this, spec)) }
+                item { StoreNote("Website & source:\nsilvershadow321.github.io/EZApps", modifier = Modifier.transformedHeight(this, spec)) }
+              }
             }
             app != null -> {
               val versions = AppVersions(state.installed[app.packageName], app.version, app.versionCode)
@@ -178,38 +200,33 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
               }
               item { StoreNote(app.summary, modifier = Modifier.transformedHeight(this, spec)) }
               if (app.isFace) item {
-                StoreNote("After installing: long-press your current watch face, open the face picker and add this face. Installing does not change your selected face.", modifier = Modifier.transformedHeight(this, spec))
+                StoreNote("After installing: long-press your watch face and add this face in the picker. It is not selected automatically.", modifier = Modifier.transformedHeight(this, spec))
               }
-              item { StoreNote(remember(app.description) {
-                if (Regex("<[A-Za-z][^>]*>").containsMatchIn(app.description))
-                  HtmlCompat.fromHtml(app.description, HtmlCompat.FROM_HTML_MODE_LEGACY).toString().trim()
-                else app.description
-              }, modifier = Modifier.transformedHeight(this, spec)) }
+              item { StoreButton(if (expanded) "Hide details" else "Details", Modifier.transformedHeight(this, spec)) { expanded = !expanded } }
+              if (expanded) item {
+                StoreNote(remember(app.description) {
+                  if (Regex("<[A-Za-z][^>]*>").containsMatchIn(app.description))
+                    HtmlCompat.fromHtml(app.description, HtmlCompat.FROM_HTML_MODE_LEGACY).toString().trim()
+                  else app.description
+                }, modifier = Modifier.transformedHeight(this, spec))
+              }
             }
             else -> {
-              item {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.transformedHeight(this, spec)) {
-                  if (state.refreshing) CircularProgressIndicator(Modifier.size(20.dp))
-                  StoreNote(if (state.refreshing) "Refreshing..." else if (state.checkedAt > 0)
-                    "Checked ${DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(state.checkedAt))}"
-                    else "Bundled catalog · connect to refresh")
-                }
-              }
               state.catalogError?.let { error -> item { StoreNote(error, Red, Modifier.transformedHeight(this, spec)) } }
               state.apps.forEach { target -> item(key = target.packageName) {
                 val versions = AppVersions(state.installed[target.packageName], target.version, target.versionCode)
                 FilledTonalButton(
                   onClick = { selected = target.packageName },
-                  modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).heightIn(min = 68.dp).transformedHeight(this, spec),
+                  modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).heightIn(min = 56.dp).transformedHeight(this, spec),
                 ) {
                   Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     StoreIcon(target)
                     Column(Modifier.weight(1f)) {
-                      Text(target.name, fontSize = 13.sp, maxLines = 2)
+                      Text(target.name, fontSize = 13.sp, lineHeight = 17.sp, maxLines = 2)
                       Text(versions.installedLine ?: versions.availableLine, fontSize = 10.sp,
-                        color = if (versions.installed != null) Green else Blue)
+                        lineHeight = 13.sp, color = if (versions.installed != null) Green else Blue)
                       if (versions.relation == VersionRelation.UPDATE || versions.relation == VersionRelation.NEWER)
-                        Text(versions.availableLine, fontSize = 10.sp, color = Blue)
+                        Text(versions.availableLine, fontSize = 10.sp, lineHeight = 13.sp, color = Blue)
                     }
                   }
                 }
@@ -270,16 +287,21 @@ private fun StoreIcon(app: WatchApp) {
 
 @Composable
 private fun StoreNote(text: String, color: Color = Dim, modifier: Modifier = Modifier) {
-  Text(text, modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 3.dp), color = color, fontSize = 12.sp, textAlign = TextAlign.Center)
+  Text(text, modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 2.dp), color = color,
+    fontSize = 12.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
 }
 
 @Composable
 private fun StoreButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
   FilledTonalButton(onClick = onClick, enabled = enabled,
     modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp).heightIn(min = 48.dp)) {
-    Text(text, fontSize = 13.sp, maxLines = 2, textAlign = TextAlign.Center)
+    Text(text, fontSize = 13.sp, lineHeight = 17.sp, maxLines = 2, textAlign = TextAlign.Center)
   }
 }
+
+private fun catalogCheckTime(context: Context, checkedAt: Long): String =
+  if (DateUtils.isToday(checkedAt)) android.text.format.DateFormat.getTimeFormat(context).format(Date(checkedAt))
+  else DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(checkedAt))
 
 private fun openInstallPermission(context: Context) {
   try {

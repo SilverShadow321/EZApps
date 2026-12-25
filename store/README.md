@@ -10,9 +10,9 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, candidate version `0.24.3-ez8`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez9`. It installs beside
 regular Myzel. Phone/head unit requires Android 10+. The bundled watch app is now
-**EZ Wear Store 0.1.5**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
+**EZ Wear Store 0.1.6**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
 can update without uninstalling or losing their phone pairing.
 
@@ -114,9 +114,32 @@ An emulator-only predecessor can be built with -Pez.wear.testVersionCode=49; it 
 not a delivery and is rejected by release identity/version verification.
 The shared corresponding-source archive includes both editions, the complete
 watch overlay, bundled signed catalog and test fixtures. The watch APK is also
-published separately as `EZWearStore-0.1.5.apk`. Existing GPL source archives are
+published separately as `EZWearStore-0.1.6.apk`. Existing GPL source archives are
 retained when delivery APKs are replaced.
 
 ## Navigation regression gates
 
 List presenters run in Molecule without an Android UI tree, so they must not read Android UI CompositionLocal values. Regression tests compose all seven list types, loading/empty/filter states and late repository metadata. The phone JVM suite runs in the same serialized build invocation. Short-screen navigation reserves the bottom system bar so the last rail action remains reachable. `scripts/test_store_navigation.py` exercises actual release buttons on emulators and saves private per-APK coverage receipts; destructive confirmations and physical Bluetooth pairing require separate bounded checks.
+
+### Watch layout audit
+
+The compact layout retains scaffold round-screen insets and the existing
+font sizes. Headings no longer add a second layer of list-header padding; app
+cards have a 56dp minimum and action buttons retain a 48dp minimum. Content grows
+when text wraps or the system font scale increases. Explicit proportional line
+heights avoid oversized inherited typography around small text.
+
+Installed/available versions and installation actions remain above app summaries.
+Face-picker instructions remain visible. Full descriptions are expandable under
+Details; Settings keeps permission controls and Phone link up front, with legal,
+source and one-time setup notes under About & help. No catalog, installation,
+permission or icon-verification behavior changes.
+
+`scripts/audit_wear_spacing.py` measures native UI geometry and swipe counts on an
+existing emulator, captures the home/detail/settings/help screens and exercises
+expand/collapse and Back navigation. It never installs an APK or touches a physical
+watch. Use `--compact` for the new disclosure controls. `--large-text` temporarily
+tests font scale 1.3; `--small-watch` temporarily tests a 192dp round viewport.
+Both settings and the screen timeout are restored in `finally`. Evidence stays
+under ignored `.private/wear-spacing/`. A `build_store.py --check-wear` build is
+for local review only: it stages no delivery and does not publish a new release.

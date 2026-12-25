@@ -36,9 +36,13 @@ def main():
     def shell(*command, check=True):
         return adb("shell", *command, check=check).stdout.decode(errors="replace")
 
-    def tree(name="screen"):
-        for _ in range(8):
-            result = shell("uiautomator", "dump", "/sdcard/ez-wear-store.xml", check=False)
+    def tree(name="screen", allow_busy=False):
+        # A download/installer transition can keep accessibility busy. During
+        # deadline-bound polling, an unavailable fresh tree means "not ready",
+        # not failure or success. UI actions/text assertions still need a tree.
+        for _ in range(1 if allow_busy else 8):
+            capture = adb("shell", "uiautomator", "dump", "/sdcard/ez-wear-store.xml", check=False)
+            result = (capture.stdout + capture.stderr).decode(errors="replace")
             if "dumped" in result:
                 xml = adb("exec-out", "cat", "/sdcard/ez-wear-store.xml").stdout
                 try:
@@ -47,7 +51,11 @@ def main():
                     return root
                 except ET.ParseError:
                     pass
+            with (output / "ui-capture.log").open("a", encoding="utf-8") as log:
+                log.write(result + "\n")
             time.sleep(.4)
+        if allow_busy:
+            return ET.Element("hierarchy")
         raise AssertionError("Could not capture a fresh watch UI hierarchy")
 
     def texts(root):
@@ -210,9 +218,13 @@ def main():
         deadline = time.monotonic() + 100
         pending = False
         while time.monotonic() < deadline:
-            root = tree("pending-confirmation")
-            if "packageinstaller" in ET.tostring(root, encoding="unicode"):
+            # Detect the actual focused system activity rather than waiting for
+            # accessibility idle while the download transitions to confirmation.
+            windows = shell("dumpsys", "window")
+            if re.search(r"mCurrentFocus=[^\n]*(?:com\.google\.android\.packageinstaller|com\.android\.packageinstaller)/", windows):
                 pending = True
+                (output / "pending-confirmation-focus.txt").write_text(windows, encoding="utf-8")
+                screenshot("pending-confirmation")
                 break
             time.sleep(0.5)
         assert pending, "First download did not reach system confirmation"
@@ -238,7 +250,7 @@ def main():
             if shell("pm", "path", MONITOR, check=False).strip().startswith("package:"):
                 installed = True
                 break
-            root = tree("install-progress")
+            root = tree("install-progress", allow_busy=True)
             if "com.google.android.packageinstaller" in ET.tostring(root, encoding="unicode") or "com.android.packageinstaller" in ET.tostring(root, encoding="unicode"):
                 if not tap("Install", exact=True, seek=False):
                     scroll()
@@ -287,7 +299,7 @@ def main():
                 info = shell("dumpsys", "package", MONITOR)
                 if f"versionCode={target['versionCode']} " in info:
                     break
-                root = tree("compact-update-progress")
+                root = tree("compact-update-progress", allow_busy=True)
                 if any("packageinstaller" in node.get("package", "") for node in root.iter()):
                     if not tap("Update", exact=True, seek=False) and not tap("Install", exact=True, seek=False):
                         scroll()

@@ -479,9 +479,9 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "versionCode": 1055,
-      "version": "0.24.3-ez8",
-      "sha256": "190971964c456a51fb721eb44e89298def129b324c1c5bcb8ab09821faf481e9",
+      "versionCode": 1056,
+      "version": "0.24.3-ez9",
+      "sha256": "075103ef1d0132c1cb485fbae12cae2bec40aef1b96e910fe84d740e5c8bbac7",
       "showInCollection": false,
       "access": {
         "adb": {
@@ -492,11 +492,11 @@
           "status": "none"
         }
       },
-      "download": "repo/EZAppsStore-0.24.3-ez8.apk",
-      "bytes": 36731495,
+      "download": "repo/EZAppsStore-0.24.3-ez9.apk",
+      "bytes": 36730763,
       "minSdk": 29,
       "icon": "icons/EZAppsStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez8-source.zip",
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez9-source.zip",
       "screenshots": [
         {
           "src": "screenshots/EZAppsStore/discover.png",
@@ -514,14 +514,14 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Browse, install and update EZ watch apps directly on your wrist.",
-      "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Shows installed app versions and available updates, with a compact update page. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
+      "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Compact app cards and expandable descriptions/help reduce scrolling while keeping versions and installation controls up front. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
       "setup": "Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.",
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "versionCode": 54,
-      "version": "0.1.5",
-      "sha256": "9d9f80ca2aa3286adb4fc871b303dac910fab53bd54dbc796efd2c472e9c15be",
+      "versionCode": 55,
+      "version": "0.1.6",
+      "sha256": "3e6da0346217c447b57b20b1fb53280a6aaf5bfb184525425837dfde16b47193",
       "showInCollection": false,
       "access": {
         "adb": {
@@ -535,25 +535,25 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWearStore-0.1.5.apk",
-      "bytes": 3318085,
+      "download": "repo/EZWearStore-0.1.6.apk",
+      "bytes": 3317125,
       "minSdk": 30,
       "icon": "icons/EZWearStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez8-source.zip",
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez9-source.zip",
       "screenshots": [
         {
           "src": "screenshots/EZWearStore/catalog.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.4",
-          "alt": "EZ Wear Store catalog showing installed app versions",
-          "caption": "Browse watch apps and see their installed versions."
+          "version": "0.1.6",
+          "alt": "Compact EZ Wear Store catalog showing two complete app cards and installed versions",
+          "caption": "More watch apps visible, with the same readable text sizes."
         },
         {
           "src": "screenshots/EZWearStore/details.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.4",
+          "version": "0.1.6",
           "alt": "Compact watch update page showing installed and available versions above the Update button",
           "caption": "Compare installed and available versions before updating."
         }

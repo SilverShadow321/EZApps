@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798194364000,
+    "timestamp": 1798200118000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -45,18 +45,18 @@
         "System",
         "Utilities"
       ],
-      "suggestedVersionName": "0.24.3-ez8",
-      "suggestedVersionCode": "1055",
-      "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nADB: Not required. No ADB permission command for phone use. The Watch page can guide one-time wireless-debugging setup for a watch.\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez8-source.zip\n\nWatch edition: A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Shows installed app versions and available updates, with a compact update page. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.\n\nSetup: Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.\n\nADB: Optional. One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.\nadb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez8-source.zip",
+      "suggestedVersionName": "0.24.3-ez9",
+      "suggestedVersionCode": "1056",
+      "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.\n\nSetup: Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.\n\nADB: Not required. No ADB permission command for phone use. The Watch page can guide one-time wireless-debugging setup for a watch.\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez9-source.zip\n\nWatch edition: A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Compact app cards and expandable descriptions/help reduce scrolling while keeping versions and installation controls up front. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.\n\nSetup: Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.\n\nADB: Optional. One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.\nadb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez9-source.zip",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "GPL-3.0-or-later",
       "name": "EZ Apps Store",
-      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez8-source.zip",
+      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez9-source.zip",
       "summary": "EZ Apps Store for phones; EZ Wear Store for watches.",
       "webSite": "https://silvershadow321.github.io/EZApps/#install",
-      "added": 1798189836000,
+      "added": 1798200113000,
       "packageName": "com.silvershadow.ezappsstore",
-      "lastUpdated": 1798189837000,
+      "lastUpdated": 1798200114000,
       "localized": {
         "en-US": {
           "icon": "icon_w6bfUxIGXhxW4eSNp_KscVxsephd6ApH8w_WHGC-M-4=.png"
@@ -372,9 +372,9 @@
     ],
     "com.silvershadow.ezappsstore": [
       {
-        "added": 1798189836000,
-        "apkName": "EZAppsStore-0.24.3-ez8.apk",
-        "hash": "190971964c456a51fb721eb44e89298def129b324c1c5bcb8ab09821faf481e9",
+        "added": 1798200113000,
+        "apkName": "EZAppsStore-0.24.3-ez9.apk",
+        "hash": "075103ef1d0132c1cb485fbae12cae2bec40aef1b96e910fe84d740e5c8bbac7",
         "hashType": "sha256",
         "minSdkVersion": 29,
         "nativecode": [
@@ -386,7 +386,7 @@
         "packageName": "com.silvershadow.ezappsstore",
         "sig": "cbfd437bff4ab4dbc1c6dec393858f9e",
         "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
-        "size": 36731495,
+        "size": 36730763,
         "targetSdkVersion": 37,
         "uses-permission": [
           [
@@ -486,16 +486,16 @@
             null
           ]
         ],
-        "versionCode": 1055,
-        "versionName": "0.24.3-ez8"
+        "versionCode": 1056,
+        "versionName": "0.24.3-ez9"
       },
       {
-        "added": 1798189837000,
-        "apkName": "EZWearStore-0.1.5.apk",
+        "added": 1798200114000,
+        "apkName": "EZWearStore-0.1.6.apk",
         "features": [
           "android.hardware.type.watch"
         ],
-        "hash": "9d9f80ca2aa3286adb4fc871b303dac910fab53bd54dbc796efd2c472e9c15be",
+        "hash": "3e6da0346217c447b57b20b1fb53280a6aaf5bfb184525425837dfde16b47193",
         "hashType": "sha256",
         "minSdkVersion": 30,
         "nativecode": [
@@ -507,7 +507,7 @@
         "packageName": "com.silvershadow.ezappsstore",
         "sig": "cbfd437bff4ab4dbc1c6dec393858f9e",
         "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
-        "size": 3318085,
+        "size": 3317125,
         "targetSdkVersion": 37,
         "uses-permission": [
           [
@@ -571,8 +571,8 @@
             null
           ]
         ],
-        "versionCode": 54,
-        "versionName": "0.1.5"
+        "versionCode": 55,
+        "versionName": "0.1.6"
       }
     ],
     "com.silvershadow.ezcallerid": [

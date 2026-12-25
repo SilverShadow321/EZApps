@@ -135,7 +135,7 @@ def main():
         "platform": "Watch", "version": config["wearVersion"], "versionCode": config["wearVersionCode"],
         "sha256": digest(wear),
         "summary": "Browse, install and update EZ watch apps directly on your wrist.",
-        "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Shows installed app versions and available updates, with a compact update page. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
+        "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Compact app cards and expandable descriptions/help reduce scrolling while keeping versions and installation controls up front. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
         "setup": "Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.",
     }
     # Store screenshots describe each device variant; do not inherit the phone
