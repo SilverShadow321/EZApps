@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798189840000,
+    "timestamp": 1798194364000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -262,20 +262,20 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "0.1.3",
-      "suggestedVersionCode": "4",
-      "description": "A resource-only Watch Face Format face with calibrated digit strokes and fixed aligned clock columns. Bat and Steps labels sit on the left; the live day/month date and compact weekday calendar sit on the right. Today has black letters in a white-filled circle; all other labels and circle outlines remain white, including Friday and Saturday. The two weekend circles are vertically centred beside the five-day column. Heart-rate and calorie complications are removed; missing step data shows a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; step availability depends on that provider and its permissions. The face does not disable the watch's separate health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required.",
+      "suggestedVersionName": "0.1.4",
+      "suggestedVersionCode": "5",
+      "description": "A resource-only Watch Face Format face with calibrated digit strokes and fixed aligned clock columns. Bat and Steps labels sit on the left; the live day/month date and weekday calendar sit on the right. Larger weekday circles have wider spacing while retaining the original font. Today has black letters in a white-filled circle; all other labels and circle outlines remain white, including Friday and Saturday. The two weekend circles are vertically centred beside the five-day column. Heart-rate and calorie complications are removed; missing step data shows a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; step availability depends on that provider and its permissions. The face does not disable the watch's separate health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Watch Face 3",
       "summary": "Stacked time, battery, steps and a compact weekday calendar.",
       "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace3",
-      "added": 1798189836000,
+      "added": 1798194362000,
       "packageName": "com.silvershadow.ezwatchface3",
-      "lastUpdated": 1798189836000,
+      "lastUpdated": 1798194362000,
       "localized": {
         "en-US": {
-          "icon": "icon_OS_2w9Lc8WBIeNmBa_upLhI0xVN3XQ0w1Fd1G2_G2F4=.png"
+          "icon": "icon_KTylRvocu040NO_cyr293drQzY9AXLVMGffKPICszPc=.png"
         }
       }
     },
@@ -936,21 +936,21 @@
     ],
     "com.silvershadow.ezwatchface3": [
       {
-        "added": 1798189836000,
-        "apkName": "EZWatchFace3-0.1.3.apk",
+        "added": 1798194362000,
+        "apkName": "EZWatchFace3-0.1.4.apk",
         "features": [
           "android.hardware.type.watch"
         ],
-        "hash": "32454c38edb8d0751a77f8c67b8710faab71c198bfc1e55594bcd07c0f6bab48",
+        "hash": "bd22f39d374c943f913d9fe17b4120b4cd8e44ecd48158c3a6adbbb91e21640a",
         "hashType": "sha256",
         "minSdkVersion": 34,
         "packageName": "com.silvershadow.ezwatchface3",
         "sig": "f78b9401c9509c48f63483131bbc0579",
         "signer": "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a",
-        "size": 28127,
+        "size": 28391,
         "targetSdkVersion": 36,
-        "versionCode": 4,
-        "versionName": "0.1.3"
+        "versionCode": 5,
+        "versionName": "0.1.4"
       }
     ],
     "com.silvershadow.ezwatchmonitor": [
