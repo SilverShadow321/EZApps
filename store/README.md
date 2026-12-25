@@ -10,9 +10,9 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez9`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez10`. It installs beside
 regular Myzel. Phone/head unit requires Android 10+. The bundled watch app is now
-**EZ Wear Store 0.1.6**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
+**EZ Wear Store 0.1.7**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
 can update without uninstalling or losing their phone pairing.
 
@@ -87,7 +87,7 @@ The script checks out the pinned upstream and design commits, applies
 `store/myzel-ez.patch` and the reviewed `store/design-ez.patch`, copies the public `store/wear` and `store/phone` source overlays and generates
 the pinned catalog assets. It builds the release phone APK and watch APK after the
 HTTP request tests and watch catalog unit tests. `--check-wear` runs the watch tests
-and release build without staging a delivery.
+and lint plus the release build without staging a delivery.
 The initial build creates a separate
 local release key in `.private/store-signing/`; retain this folder privately for
 future compatible updates. No key or password is part of the source archive.
@@ -114,7 +114,7 @@ An emulator-only predecessor can be built with -Pez.wear.testVersionCode=49; it 
 not a delivery and is rejected by release identity/version verification.
 The shared corresponding-source archive includes both editions, the complete
 watch overlay, bundled signed catalog and test fixtures. The watch APK is also
-published separately as `EZWearStore-0.1.6.apk`. Existing GPL source archives are
+published separately as `EZWearStore-0.1.7.apk`. Existing GPL source archives are
 retained when delivery APKs are replaced.
 
 ## Navigation regression gates
@@ -143,3 +143,19 @@ tests font scale 1.3; `--small-watch` temporarily tests a 192dp round viewport.
 Both settings and the screen timeout are restored in `finally`. Evidence stays
 under ignored `.private/wear-spacing/`. A `build_store.py --check-wear` build is
 for local review only: it stages no delivery and does not publish a new release.
+
+### Update approval flow (Wear 0.1.7)
+
+A tap on Update requests Android's supported no-additional-approval path for
+existing apps on API 31+. Android still checks installer/update ownership,
+permission and the updated app's target API. First installs always request Android
+approval, and an ineligible update falls back to the system installer directly.
+The store does not show a second Confirm button before or after that screen.
+Installation state is persisted separately from approval recovery; only a failed
+handoff, background approval or process-recovery case offers Open Android installer.
+No periodic update installation, permission bypass or app-data removal is added.
+
+The emulator regression script covers both Android's approval fallback and a
+store-attributed update fixture that must complete without another prompt. The
+fixture's installer attribution is set by the emulator shell, while the separate
+fresh-install test verifies attribution from an actual store-owned session.

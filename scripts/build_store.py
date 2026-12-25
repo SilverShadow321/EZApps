@@ -221,10 +221,10 @@ def main():
         os.environ["PATH"] = str(shell_dir) + os.pathsep + os.environ.get("PATH", "")
     log = PRIVATE / "store-build.log"
     tasks = [":libs:download:jvmTest", "--tests", "org.fdroid.download.HttpManagerTest",
-             ":app:testBasicDefaultDebugUnitTest", ":myzel-wear:testDebugUnitTest", ":myzel-design:lintRelease", ":myzel-link:lintRelease",
+             ":app:testBasicDefaultDebugUnitTest", ":myzel-wear:testDebugUnitTest", ":myzel-wear:lintRelease", ":myzel-design:lintRelease", ":myzel-link:lintRelease",
              ":app:lintBasicDefaultRelease", ":app:assembleBasicDefaultRelease"]
     if "--check-wear" in sys.argv:
-        tasks = [":myzel-wear:testDebugUnitTest", ":myzel-wear:assembleRelease"]
+        tasks = [":myzel-wear:testDebugUnitTest", ":myzel-wear:lintRelease", ":myzel-wear:assembleRelease"]
     if "--clean-app" in sys.argv:
         tasks.insert(0, ":app:clean")
         platform_args += ["-Pkotlin.incremental=false", "-Pkotlin.compiler.execution.strategy=in-process"]
@@ -232,7 +232,9 @@ def main():
         run([gradle, *tasks, "--console=plain", "--max-workers=4",
              "-Pneedanapp.signingDir=" + str(directory), *platform_args], WORK, stdout=stream, stderr=subprocess.STDOUT)
     if "--check-wear" in sys.argv:
-        print("Watch unit tests and release build passed; no delivery was staged")
+        if source_inputs_digest() != inputs_before_build:
+            raise RuntimeError("Build inputs changed during compilation; rebuild before emulator review")
+        print("Watch unit tests, lint and release build passed; no delivery was staged")
         return
     if source_inputs_digest() != inputs_before_build:
         raise RuntimeError("Build inputs changed during compilation; rebuild before delivery")

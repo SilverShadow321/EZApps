@@ -235,7 +235,7 @@ def main():
         time.sleep(1)
         assert not shell("pidof", PACKAGE, check=False).strip(), "Store was not eligible for background process reclamation"
         launch()
-        assert wait_text("Confirm installation"), "Pending session did not survive process recreation"
+        assert wait_text("Android approval needed"), "Pending session did not survive process recreation"
         screenshot("recovered-installation")
         assert tap("Cancel", exact=True), "Recovered session cannot be cancelled"
         assert wait_text("Installation cancelled"), "Cancel did not clear pending installation"
@@ -254,8 +254,8 @@ def main():
             if "com.google.android.packageinstaller" in ET.tostring(root, encoding="unicode") or "com.android.packageinstaller" in ET.tostring(root, encoding="unicode"):
                 if not tap("Install", exact=True, seek=False):
                     scroll()
-            elif "Confirm install" in texts(root):
-                tap("Confirm install", exact=True, seek=False)
+            elif "Open Android installer" in texts(root):
+                tap("Open Android installer", exact=True, seek=False)
             time.sleep(0.5)
         assert installed, "Direct download/system installation did not finish; inspect private artifacts"
         owner = shell("pm", "list", "packages", "-i", MONITOR)
@@ -295,19 +295,23 @@ def main():
             screenshot("compact-update")
             assert tap("Update", exact=True, seek=False)
             deadline = time.monotonic() + 100
+            android_approval_seen = False
             while time.monotonic() < deadline:
                 info = shell("dumpsys", "package", MONITOR)
                 if f"versionCode={target['versionCode']} " in info:
                     break
                 root = tree("compact-update-progress", allow_busy=True)
+                assert "Confirm install" not in texts(root), "Redundant store confirmation returned"
                 if any("packageinstaller" in node.get("package", "") for node in root.iter()):
+                    android_approval_seen = True
                     if not tap("Update", exact=True, seek=False) and not tap("Install", exact=True, seek=False):
                         scroll()
-                elif "Confirm install" in texts(root):
-                    tap("Confirm install", exact=True, seek=False)
+                elif "Open Android installer" in texts(root):
+                    tap("Open Android installer", exact=True, seek=False)
                 time.sleep(.5)
             else:
                 raise AssertionError("Version-labelled update did not install")
+            assert android_approval_seen, "Externally installed fixture did not exercise Android approval fallback"
             launch()
             assert see("Installed v" + target["version"]), "Installed version did not refresh after update"
             # Reopening after system installation may restore home instead of
@@ -318,6 +322,34 @@ def main():
             screenshot("versions-current")
             versions_tested = True
             results.append("actual older/new versions, above-fold compact Update action and installed-version refresh after real update")
+
+            # Controlled eligibility fixture: Android's shell sets installer-of-record
+            # on an older, originally signed APK. The fresh-install test above already
+            # verifies that real store sessions establish this same attribution.
+            # This is emulator setup, not a product installation mechanism.
+            assert "Success" in adb("uninstall", MONITOR).stdout.decode()
+            assert "Success" in adb("install", "-i", PACKAGE, args.older_monitor).stdout.decode()
+            assert "installer=" + PACKAGE in shell("pm", "list", "packages", "-i", MONITOR)
+            shell("am", "force-stop", PACKAGE)
+            launch()
+            assert tap("EZ Watch Monitor", exact=True)
+            assert tap("Update", exact=True, seek=False)
+            deadline = time.monotonic() + 100
+            while time.monotonic() < deadline:
+                windows = shell("dumpsys", "window")
+                assert not re.search(r"mCurrentFocus=[^\n]*packageinstaller/", windows), \
+                    "Eligible store-owned update unexpectedly opened Android confirmation"
+                info = shell("dumpsys", "package", MONITOR)
+                if f"versionCode={target['versionCode']} " in info:
+                    break
+                time.sleep(.25)
+            else:
+                raise AssertionError("Store-owned update did not finish without another approval")
+            assert wait_text("installed", 15) or wait_text("Installed", 15)
+            current = texts(tree("unattended-update-complete"))
+            assert "Confirm install" not in current and "Open Android installer" not in current
+            screenshot("unattended-update-complete")
+            results.append("eligible store-attributed update completes without Android dialog or redundant store confirmation (emulator fixture)")
         log = adb("logcat", "-d", "-s", "AndroidRuntime:E").stdout
         (output / "runtime.log").write_bytes(log)
         assert ("Process: " + PACKAGE).encode() not in log, "Store runtime crash"

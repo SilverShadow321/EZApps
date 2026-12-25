@@ -149,7 +149,8 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
           } }
           state.operation?.let { active ->
             if (active.phase == StorePhase.NEEDS_CONFIRMATION) item {
-              StoreButton("Confirm install", Modifier.transformedHeight(this, spec)) { StoreInstaller.confirm(context) }
+              // Recovery only: normal foreground installs open Android directly.
+              StoreButton("Open Android installer", Modifier.transformedHeight(this, spec)) { StoreInstaller.confirm(context) }
             }
             item {
               StoreButton("Cancel", Modifier.transformedHeight(this, spec)) {
@@ -247,10 +248,10 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
 @Composable
 private fun StoreIcon(app: WatchApp) {
   val context = LocalContext.current
-    if (app.packageName == context.packageName) {
-      Image(painterResource(de.needanapp.myzel.wear.R.drawable.ic_ez_wear), null, Modifier.size(32.dp))
-      return
-    }
+  if (app.packageName == context.packageName) {
+    Image(painterResource(de.needanapp.myzel.wear.R.drawable.ic_ez_wear), null, Modifier.size(32.dp))
+    return
+  }
   val image by produceState<ImageBitmap?>(null, app.packageName, app.icon?.sha256) {
     // Bundled icons remain an immediate offline fallback; loading/decoding never blocks UI.
     value = withContext(Dispatchers.IO) {

@@ -20,7 +20,8 @@ import kotlinx.coroutines.launch
 
 enum class StorePhase(val label: String, val installerStage: Boolean = false) {
   STARTING("Starting download"), DOWNLOADING("Downloading"), VERIFYING("Verifying app"),
-  PREPARING_INSTALL("Preparing installation", true), NEEDS_CONFIRMATION("Confirm installation", true)
+  PREPARING_INSTALL("Preparing installation", true), OPENING_INSTALLER("Opening Android installer", true),
+  INSTALLING("Installing", true), NEEDS_CONFIRMATION("Android approval needed", true)
 }
 data class StoreOperation(val packageName: String, val name: String, val phase: StorePhase, val percent: Int? = null)
 data class StoreState(
