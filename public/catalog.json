@@ -434,15 +434,15 @@
       "name": "EZ Watch Face 3",
       "platform": "Watch",
       "preview": false,
-      "summary": "Stacked solid hours and outlined minutes with live date.",
-      "description": "A resource-only Watch Face Format face with calibrated digit strokes, fixed aligned columns and a live day/month date. Battery, steps, heart rate and calories sit beside the time. Missing readings show a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.",
-      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose compatible steps, heart-rate and calorie complication providers; health data availability depends on those providers and permissions. Physical-watch compatibility and battery/offload performance remain unverified.",
+      "summary": "Stacked time, battery, steps and a compact weekday calendar.",
+      "description": "A resource-only Watch Face Format face with calibrated digit strokes and fixed aligned clock columns. Bat and Steps labels sit on the left; the live day/month date and compact weekday calendar sit on the right. An arrow marks today, with Friday and Saturday in gray. Heart-rate and calorie complications are removed; missing step data shows a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.",
+      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; step availability depends on that provider and its permissions. The face does not disable the watch's separate health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.",
       "license": "LicenseRef-Proprietary",
       "signer": "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a",
       "package": "com.silvershadow.ezwatchface3",
-      "versionCode": 1,
-      "version": "0.1.0",
-      "sha256": "58defd5ff9865722c45cdb0c3013b2efe2b4f2171c7552088a1459ac65df5c9d",
+      "versionCode": 2,
+      "version": "0.1.1",
+      "sha256": "d0f766ad34ef08a5e75c9ae4954ffbc46dd0a7395acf78b2ff24af7b9b31f882",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -452,8 +452,8 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWatchFace3-0.1.0.apk",
-      "bytes": 41747,
+      "download": "repo/EZWatchFace3-0.1.1.apk",
+      "bytes": 41903,
       "minSdk": 34,
       "icon": "icons/EZWatchFace3.png",
       "source": null,
@@ -462,9 +462,9 @@
           "src": "screenshots/EZWatchFace3/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.0",
-          "alt": "EZ Watch Face 3 with solid hours over outlined minutes, live date and side complications",
-          "caption": "Native round-watch emulator capture. Battery, steps and heart rate are emulator samples; calories is unavailable."
+          "version": "0.1.1",
+          "alt": "EZ Watch Face 3 with Bat and Steps on the left, live date and a compact weekday calendar on the right",
+          "caption": "Native round-watch emulator capture of version 0.1.1. Battery and steps are emulator samples; the arrow marks Friday and Friday/Saturday remain gray."
         }
       ]
     },
