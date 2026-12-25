@@ -554,10 +554,10 @@
       "license": "LicenseRef-Proprietary",
       "signer": "0ccb2e6c17288b53ea0e076eaf36ffdfdb0a91a99ad8401aa7fd8a6ce9f2dde6",
       "package": "com.silvershadow.ezwatchface5",
-      "versionCode": 2,
-      "version": "0.1.1",
-      "sha256": "e914cf6aa57a7776e17c3fffe4d03cfc114070bd5cca611c288307b9226b5834",
-      "apk": "EZWatchFace5-0.1.1.apk",
+      "versionCode": 3,
+      "version": "0.1.2",
+      "sha256": "43a3042d676758d0a584a6ac2ed50c684a056d70fc42d8fcfb4aa29ac6a2fa8a",
+      "apk": "EZWatchFace5-0.1.2.apk",
       "access": {
         "adb": {
           "status": "none"
@@ -571,9 +571,9 @@
           "src": "screenshots/EZWatchFace5/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.1",
-          "alt": "EZ Watch Face 5 with orange Friday badge, orange battery ring and neutral step ring when goal data is unavailable",
-          "caption": "Native round-watch emulator capture. Time and battery are comparison fixtures. The step ring stays neutral with a dash when its provider supplies no goal data. No physical battery measurement."
+          "version": "0.1.2",
+          "alt": "EZ Watch Face 5 with orange Friday badge and lowered battery and step rings, separated from the clock digits",
+          "caption": "Native round-watch emulator capture with increased clock-to-ring spacing. Time and battery are comparison fixtures. The step ring stays neutral with a dash when its provider supplies no goal data. No physical battery measurement."
         }
       ]
     }

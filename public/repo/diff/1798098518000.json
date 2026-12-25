@@ -3,7 +3,7 @@
     "description": {
       "en-US": "Android apps for your phone and Wear OS watch."
     },
-    "timestamp": 1798210596000
+    "timestamp": 1798212108000
   },
   "packages": {
     "com.silvershadow.ezappsstore": {
@@ -371,12 +371,12 @@
     },
     "com.silvershadow.ezwatchface5": {
       "metadata": {
-        "added": 1798210486000,
+        "added": 1798212105000,
         "categories": [
           "System"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1798210486000,
+        "lastUpdated": 1798212105000,
         "license": "LicenseRef-Proprietary",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace5",
         "name": {
@@ -390,24 +390,24 @@
         },
         "icon": {
           "en-US": {
-            "name": "/com.silvershadow.ezwatchface5/en-US/icon_AP4rxpdGXTPz9Wmz5yvgMPhce3Wva44ceQ8CgymA61g=.png",
-            "sha256": "00fe2bc697465d33f3f569b3e72be030f85c7b75af6b8e1c790f02832980eb58",
-            "size": 32894
+            "name": "/com.silvershadow.ezwatchface5/en-US/icon_YrlUjkvdrz-0ORbmMpW98wQRjP6EmDRbleG28Mh1tKY=.png",
+            "sha256": "62b9548e4bddaf3fb43916e63295bdf304118cfe8498345b95e1b6f0c875b4a6",
+            "size": 32901
           }
         },
         "preferredSigner": "0ccb2e6c17288b53ea0e076eaf36ffdfdb0a91a99ad8401aa7fd8a6ce9f2dde6"
       },
       "versions": {
-        "e914cf6aa57a7776e17c3fffe4d03cfc114070bd5cca611c288307b9226b5834": {
-          "added": 1798210486000,
+        "43a3042d676758d0a584a6ac2ed50c684a056d70fc42d8fcfb4aa29ac6a2fa8a": {
+          "added": 1798212105000,
           "file": {
-            "name": "/EZWatchFace5-0.1.1.apk",
-            "sha256": "e914cf6aa57a7776e17c3fffe4d03cfc114070bd5cca611c288307b9226b5834",
-            "size": 82451
+            "name": "/EZWatchFace5-0.1.2.apk",
+            "sha256": "43a3042d676758d0a584a6ac2ed50c684a056d70fc42d8fcfb4aa29ac6a2fa8a",
+            "size": 82459
           },
           "manifest": {
-            "versionName": "0.1.1",
-            "versionCode": 2,
+            "versionName": "0.1.2",
+            "versionCode": 3,
             "features": [
               {
                 "name": "android.hardware.type.watch"

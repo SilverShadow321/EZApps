@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798210596000,
+    "timestamp": 1798212108000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -310,20 +310,20 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "0.1.1",
-      "suggestedVersionCode": "2",
+      "suggestedVersionName": "0.1.2",
+      "suggestedVersionCode": "3",
       "description": "A resource-only Watch Face Format face with solid hours, outlined minutes, a live uppercase date and an orange current-weekday badge. The orange battery ring follows the live battery percentage. The step ring fills from a compatible provider's goal-progress value and target, clamped at a full circle. Missing count data shows a dash; missing goal data leaves the ring neutral instead of inventing progress. Fixed-position calibrated digit strokes, time-only dim outlined always-on mode and a clear lower centre for native Wear OS indicators. Bundled fonts include their SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker. Choose a compatible GOAL_PROGRESS steps provider for the orange step-goal fill; text-only providers can show a count but cannot supply a goal, so the ring stays neutral. Provider availability and permissions vary. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Watch Face 5",
       "summary": "Horizontal time with orange battery and step-goal rings.",
       "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace5",
-      "added": 1798210486000,
+      "added": 1798212105000,
       "packageName": "com.silvershadow.ezwatchface5",
-      "lastUpdated": 1798210486000,
+      "lastUpdated": 1798212105000,
       "localized": {
         "en-US": {
-          "icon": "icon_AP4rxpdGXTPz9Wmz5yvgMPhce3Wva44ceQ8CgymA61g=.png"
+          "icon": "icon_YrlUjkvdrz-0ORbmMpW98wQRjP6EmDRbleG28Mh1tKY=.png"
         }
       }
     },
@@ -1022,21 +1022,21 @@
     ],
     "com.silvershadow.ezwatchface5": [
       {
-        "added": 1798210486000,
-        "apkName": "EZWatchFace5-0.1.1.apk",
+        "added": 1798212105000,
+        "apkName": "EZWatchFace5-0.1.2.apk",
         "features": [
           "android.hardware.type.watch"
         ],
-        "hash": "e914cf6aa57a7776e17c3fffe4d03cfc114070bd5cca611c288307b9226b5834",
+        "hash": "43a3042d676758d0a584a6ac2ed50c684a056d70fc42d8fcfb4aa29ac6a2fa8a",
         "hashType": "sha256",
         "minSdkVersion": 34,
         "packageName": "com.silvershadow.ezwatchface5",
         "sig": "3a6b1223af4323b950db5f89b4fd79b4",
         "signer": "0ccb2e6c17288b53ea0e076eaf36ffdfdb0a91a99ad8401aa7fd8a6ce9f2dde6",
-        "size": 82451,
+        "size": 82459,
         "targetSdkVersion": 36,
-        "versionCode": 2,
-        "versionName": "0.1.1"
+        "versionCode": 3,
+        "versionName": "0.1.2"
       }
     ],
     "com.silvershadow.ezwatchmonitor": [
