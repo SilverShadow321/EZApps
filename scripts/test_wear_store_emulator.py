@@ -73,11 +73,15 @@ def main():
                     target = parents[target]
                 if target.get("clickable") != "true" or target.get("enabled") != "true":
                     continue
-                coords = list(map(int, re.findall(r"\d+", target.get("bounds", ""))))
-                if len(coords) == 4:
+                # TransformingLazyColumn may expose a clipped/look-ahead card's
+                # parent bounds. Touch the actually visible label, not a parent
+                # centre that can overlap a neighbouring transformed card.
+                coords = list(map(int, re.findall(r"\d+", node.get("bounds", ""))))
+                if len(coords) == 4 and coords[2] > coords[0] and coords[3] > coords[1]:
                     x, y = (coords[0] + coords[2]) // 2, (coords[1] + coords[3]) // 2
                     if 0.12 * height < y < 0.88 * height:
                         shell("input", "tap", x, y)
+                        time.sleep(.35)
                         return True
             if seek:
                 scroll(attempt < 7)
@@ -134,6 +138,7 @@ def main():
             assert see("v" + target["version"]), "Wrong detail version: " + target["name"]
             shell("input", "keyevent", "KEYCODE_BACK")
             assert wait_text(count_label, 5), "System Back did not return to apps"
+            print("PASS card/version/Back: " + target["name"], flush=True)
         results.append(f"all {watch_count} alphabetically ordered app cards, version details and system Back actions")
         assert tap("EZ Watch Face 1"), "Face 1 card missing"
         assert see("After installing"), "Face setup guidance missing"

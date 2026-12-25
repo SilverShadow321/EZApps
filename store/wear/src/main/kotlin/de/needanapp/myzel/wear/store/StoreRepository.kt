@@ -49,6 +49,9 @@ class StoreRepository(private val context: Context) {
 
   fun checkedAt(): Long = if (bundled) 0 else prefs.getLong("checkedAt", 0)
 
+  suspend fun iconBytes(icon: CatalogIcon): ByteArray =
+    loadCatalogIcon(icon, File(context.cacheDir, "catalog-icons")) { url, limit -> fetch(url, limit) }
+
   private suspend fun fetch(url: String, limit: Int): ByteArray {
     currentCoroutineContext().ensureActive()
     val connection = openRepositoryConnection(url)

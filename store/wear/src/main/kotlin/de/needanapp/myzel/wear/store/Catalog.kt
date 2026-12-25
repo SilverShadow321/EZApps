@@ -33,6 +33,7 @@ data class WatchApp(
   val sha256: String,
   val bytes: Long,
   val signers: List<String>,
+  val icon: CatalogIcon? = null,
 ) {
   val isFace: Boolean get() = packageName.startsWith("com.silvershadow.ezwatchface")
   fun incompatibility(sdk: Int, supportedAbis: List<String>): String? = when {
@@ -125,13 +126,18 @@ fun decodeCatalog(files: CatalogBytes, work: File, ownPackage: String): Catalog 
     require(signers.isNotEmpty() && signers.all { it.matches(Regex("[a-fA-F0-9]{64}")) })
     repositoryUrl(version.file.name)
     val self = pkg == ownPackage
+    val iconFiles = item.metadata.icon
+    val iconFile = iconFiles?.get("en-US") ?: iconFiles?.get("en") ?: iconFiles?.values?.firstOrNull()
+    val icon = iconFile?.let { file -> runCatching {
+      CatalogIcon(file.name, file.sha256?.lowercase() ?: error("Missing icon hash"), file.size ?: error("Missing icon size"))
+    }.getOrNull() }
     WatchApp(pkg, if (self) "EZ Wear Store" else text(item.metadata.name, pkg),
       if (self) "Browse, install and update apps on this watch." else text(item.metadata.summary),
       if (self) "The watch edition of EZ Apps Store. Updates preserve settings. Android may ask for confirmation. The store may close while it updates; reopen it afterward."
       else text(item.metadata.description), version.versionName, version.versionCode,
       version.manifest.minSdkVersion ?: 30, version.manifest.maxSdkVersion,
       version.manifest.nativecode, version.file.name, version.file.sha256.lowercase(), size,
-      signers.map { it.lowercase() })
+      signers.map { it.lowercase() }, icon)
   }.sortedWith(compareBy<WatchApp> { it.name.lowercase(java.util.Locale.ROOT) }.thenBy { it.packageName })
   return Catalog(entry.timestamp, apps)
 }

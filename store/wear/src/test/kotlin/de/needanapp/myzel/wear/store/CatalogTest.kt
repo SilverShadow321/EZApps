@@ -24,6 +24,12 @@ class CatalogTest {
     val original = files()
     assertThrows(Exception::class.java) { decode(CatalogBytes(original.entry, original.index + 0)) }
   }
+  @Test fun signedCatalogCarriesIconsForNewWatchFaces() {
+    val face = decode().apps.first { it.packageName == "com.silvershadow.ezwatchface3" }
+    assertNotNull(face.icon)
+    assertTrue(face.icon!!.path.contains(face.packageName))
+    assertEquals(64, face.icon!!.sha256.length)
+  }
   @Test fun selfUpdateSelectsWatchVariantNotHigherPhoneVersion() {
     val version = org.fdroid.index.IndexParser.parseV2(fixture("index-v2.json").toString(Charsets.UTF_8))
       .packages.getValue("com.silvershadow.ezappsstore").versions.values.first()

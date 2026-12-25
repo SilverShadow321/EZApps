@@ -30,12 +30,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -57,6 +59,9 @@ import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import java.text.DateFormat
 import java.util.Date
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private val Blue = Color(0xFFA9CEFF)
 private val Dim = Color(0xFFB3BCCB)
@@ -229,10 +234,35 @@ private fun StoreIcon(app: WatchApp) {
       Image(painterResource(de.needanapp.myzel.wear.R.drawable.ic_ez_wear), null, Modifier.size(32.dp))
       return
     }
-  val image = remember(app.packageName) {
-    runCatching { context.assets.open("watch-icons/${app.packageName}.png").use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
+  val image by produceState<ImageBitmap?>(null, app.packageName, app.icon?.sha256) {
+    // Bundled icons remain an immediate offline fallback; loading/decoding never blocks UI.
+    value = withContext(Dispatchers.IO) {
+      runCatching { context.assets.open("watch-icons/${app.packageName}.png").use {
+        BitmapFactory.decodeStream(it)?.asImageBitmap()
+      } }.getOrNull()
+    }
+    val icon = app.icon ?: return@produceState
+    val downloaded = try {
+      withContext(Dispatchers.IO) {
+        val bytes = StoreRepository(context).iconBytes(icon)
+        val options = BitmapFactory.Options().apply {
+          inJustDecodeBounds = true
+          BitmapFactory.decodeByteArray(bytes, 0, bytes.size, this)
+          require(outWidth in 1..MAX_ICON_DIMENSION && outHeight in 1..MAX_ICON_DIMENSION)
+          inJustDecodeBounds = false
+          inSampleSize = 1
+          while (outWidth / inSampleSize.coerceAtLeast(1) > 128 || outHeight / inSampleSize.coerceAtLeast(1) > 128) {
+            inSampleSize = inSampleSize.coerceAtLeast(1) * 2
+          }
+        }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)?.asImageBitmap()
+      }
+    } catch (cancelled: CancellationException) { throw cancelled }
+    catch (_: Exception) { null }
+    if (downloaded != null) value = downloaded
   }
-  if (image != null) Image(image, null, Modifier.size(32.dp))
+  val displayedImage = image
+  if (displayedImage != null) Image(displayedImage, null, Modifier.size(32.dp))
   else Box(Modifier.size(32.dp).background(MaterialTheme.colorScheme.surfaceContainer, CircleShape), contentAlignment = Alignment.Center) {
     Text(app.name.take(2), color = Blue, fontSize = 12.sp)
   }

@@ -64,6 +64,17 @@ def prepare():
     actual = output(["git", "diff", "--binary", "--no-ext-diff", "--ignore-submodules=dirty"], WORK)
     if actual.replace("\r\n", "\n") != patch.read_text(encoding="utf-8").strip():
         raise RuntimeError("Unexpected tracked source changes in build checkout")
+    # Delivery filenames must never disguise an old compiled version. Versions
+    # live in the reviewed upstream patch as well as the release configuration.
+    phone_gradle = (WORK / "app/myzel.gradle").read_text(encoding="utf-8")
+    phone_properties = (WORK / "myzel/version.properties").read_text(encoding="utf-8")
+    wear_gradle = (WORK / "myzel/wear/build.gradle.kts").read_text(encoding="utf-8")
+    suffix = CONFIG["version"].rsplit("-", 1)[-1]
+    if (f'versionName "${{myzelVersionName}}-{suffix}"' not in phone_gradle or
+            f'versionCode={CONFIG["versionCode"]}' not in phone_properties.splitlines() or
+            f'versionCode = testCode ?: {CONFIG["wearVersionCode"]}' not in wear_gradle or
+            f'versionName = if (testCode == null) "{CONFIG["wearVersion"]}"' not in wear_gradle):
+        raise RuntimeError("Canonical patch versions differ from release configuration")
     design_patch = ROOT / "store/design-ez.patch"
     applied = subprocess.run(["git", "apply", "--reverse", "--check", str(design_patch)], cwd=design, capture_output=True)
     if applied.returncode:

@@ -435,14 +435,14 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Stacked time, battery, steps and a compact weekday calendar.",
-      "description": "A resource-only Watch Face Format face with calibrated digit strokes and fixed aligned clock columns. Bat and Steps labels sit on the left; the live day/month date and compact weekday calendar sit on the right. An arrow marks today, with Friday and Saturday in gray. Heart-rate and calorie complications are removed; missing step data shows a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.",
+      "description": "A resource-only Watch Face Format face with calibrated digit strokes and fixed aligned clock columns. Bat and Steps labels sit on the left; the live day/month date and compact weekday calendar sit on the right. Today has black letters in a white-filled circle; all other labels and circle outlines remain white, including Friday and Saturday. The two weekend circles are vertically centred beside the five-day column. Heart-rate and calorie complications are removed; missing step data shows a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.",
       "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; step availability depends on that provider and its permissions. The face does not disable the watch's separate health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.",
       "license": "LicenseRef-Proprietary",
       "signer": "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a",
       "package": "com.silvershadow.ezwatchface3",
-      "versionCode": 2,
-      "version": "0.1.1",
-      "sha256": "d0f766ad34ef08a5e75c9ae4954ffbc46dd0a7395acf78b2ff24af7b9b31f882",
+      "versionCode": 4,
+      "version": "0.1.3",
+      "sha256": "32454c38edb8d0751a77f8c67b8710faab71c198bfc1e55594bcd07c0f6bab48",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -452,8 +452,8 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWatchFace3-0.1.1.apk",
-      "bytes": 41903,
+      "download": "repo/EZWatchFace3-0.1.3.apk",
+      "bytes": 28127,
       "minSdk": 34,
       "icon": "icons/EZWatchFace3.png",
       "source": null,
@@ -462,9 +462,9 @@
           "src": "screenshots/EZWatchFace3/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.1",
+          "version": "0.1.3",
           "alt": "EZ Watch Face 3 with Bat and Steps on the left, live date and a compact weekday calendar on the right",
-          "caption": "Native round-watch emulator capture of version 0.1.1. Battery and steps are emulator samples; the arrow marks Friday and Friday/Saturday remain gray."
+          "caption": "Native round-watch emulator capture of version 0.1.3. Battery and steps are emulator samples. Today has black letters in a white circle; other days remain white. Friday/Saturday are vertically centred beside the five-day column."
         }
       ]
     },
@@ -479,9 +479,9 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "versionCode": 1054,
-      "version": "0.24.3-ez7",
-      "sha256": "b93834b391e250aedd45f7ba8a0fc05bd9e96d7c883576a135a8b865d4b43f7a",
+      "versionCode": 1055,
+      "version": "0.24.3-ez8",
+      "sha256": "190971964c456a51fb721eb44e89298def129b324c1c5bcb8ab09821faf481e9",
       "showInCollection": false,
       "access": {
         "adb": {
@@ -492,11 +492,11 @@
           "status": "none"
         }
       },
-      "download": "repo/EZAppsStore-0.24.3-ez7.apk",
-      "bytes": 36701119,
+      "download": "repo/EZAppsStore-0.24.3-ez8.apk",
+      "bytes": 36731495,
       "minSdk": 29,
       "icon": "icons/EZAppsStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip",
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez8-source.zip",
       "screenshots": [
         {
           "src": "screenshots/EZAppsStore/discover.png",
@@ -519,9 +519,9 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "versionCode": 53,
-      "version": "0.1.4",
-      "sha256": "74693058b6e19cc7c73be0959a60d8396f207c6df196ede82c65937e91aed9bc",
+      "versionCode": 54,
+      "version": "0.1.5",
+      "sha256": "9d9f80ca2aa3286adb4fc871b303dac910fab53bd54dbc796efd2c472e9c15be",
       "showInCollection": false,
       "access": {
         "adb": {
@@ -535,11 +535,11 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWearStore-0.1.4.apk",
-      "bytes": 3290103,
+      "download": "repo/EZWearStore-0.1.5.apk",
+      "bytes": 3318085,
       "minSdk": 30,
       "icon": "icons/EZWearStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez7-source.zip",
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez8-source.zip",
       "screenshots": [
         {
           "src": "screenshots/EZWearStore/catalog.png",

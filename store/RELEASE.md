@@ -1,4 +1,34 @@
-# EZ Apps Store 0.24.3-ez6 / EZ Wear Store 0.1.3
+# EZ Apps Store 0.24.3-ez8 / EZ Wear Store 0.1.5
+
+Fixes the generic EZ icon shown for newly enrolled apps such as Watch Face 3. Icons now follow authenticated live catalog metadata, with bounded downloads, content-hash caching, dimension limits, off-main-thread decoding and offline bundled fallback. The phone edition includes the updated signed watch companion.
+
+## Current release verification
+
+The exact signed APKs passed 264 phone JVM tests, 30 watch tests (including seven
+icon integrity/cache regressions), 14 HTTP tests with one existing upstream skip,
+and required lint. Android 10 and Android 12 each passed all 15 navigation cases
+(179 and 200 actual actions). Six 1280 x 400 compact-screen cases passed with
+21 actions. Fresh-install/cold-restart repository checks, real download/install
+and installer attribution, watch offline recovery, process-death cancellation,
+version-labelled update, denied permission and Start/Pause cleanup all passed.
+The public tooling suite contains 29 passing tests. Native watch UI inspection
+confirmed Face 3 uses its watch image rather than the generic EZ fallback.
+
+Only emulators were changed; physical phone/watch installation and vendor-specific
+Bluetooth/installer behavior remain separate device checks. Package IDs, release
+signers and the repository trust pin are unchanged. Complete matching GPL source
+is supplied; the standalone watch APK is identical to the signed phone companion.
+
+Phone APK SHA-256:
+`190971964c456a51fb721eb44e89298def129b324c1c5bcb8ab09821faf481e9`
+
+Watch APK SHA-256:
+`9d9f80ca2aa3286adb4fc871b303dac910fab53bd54dbc796efd2c472e9c15be`
+
+Complete corresponding source SHA-256:
+`75cc6457467b9ac8cc887724381b209ca20a6ee1c6363f0db05967e9d70c1ebf`
+
+## Historical 0.24.3-ez6 / 0.1.3 audit
 
 Released after repeat software/emulator audits, both graded 9/10.
 

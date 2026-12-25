@@ -10,9 +10,9 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez7`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, candidate version `0.24.3-ez8`. It installs beside
 regular Myzel. Phone/head unit requires Android 10+. The bundled watch app is now
-**EZ Wear Store 0.1.4**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
+**EZ Wear Store 0.1.5**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
 can update without uninstalling or losing their phone pairing.
 
@@ -52,6 +52,8 @@ under Settings -> Phone link. OnePlus-specific permission and installation behav
 still needs physical-device testing; emulator results are not a OnePlus guarantee.
 
 ## Integrity and recovery
+
+App icons are discovered from the verified signed catalog, not a compiled watch-app list. Visible cards load bounded PNGs from the pinned repository, verify the signed size and SHA-256, and cache them by content hash. Decoding and downloads run off the UI thread, with dimension limits and downsampling. New apps and changed icons therefore do not require a new store APK. Bundled icons remain available offline as a fallback; no background icon polling is added.
 
 The store uses F-Droid's existing `EntryVerifier`, pinned to the established EZ
 repository certificate, then checks index and APK sizes/hashes and APK identity.
@@ -112,7 +114,7 @@ An emulator-only predecessor can be built with -Pez.wear.testVersionCode=49; it 
 not a delivery and is rejected by release identity/version verification.
 The shared corresponding-source archive includes both editions, the complete
 watch overlay, bundled signed catalog and test fixtures. The watch APK is also
-published separately as `EZWearStore-0.1.4.apk`. Existing GPL source archives are
+published separately as `EZWearStore-0.1.5.apk`. Existing GPL source archives are
 retained when delivery APKs are replaced.
 
 ## Navigation regression gates
