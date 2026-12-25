@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798200118000
+    "timestamp": 1798210596000
   },
   "packages": {
     "com.silvershadow.ezappsstore": {
@@ -240,6 +240,120 @@
             "signer": {
               "sha256": [
                 "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezwatchface4": {
+      "metadata": {
+        "added": 1798210486000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1798210486000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace4",
+        "name": {
+          "en-US": "EZ Watch Face 4"
+        },
+        "summary": {
+          "en-US": "Horizontal solid/outline time with a white outlined current weekday."
+        },
+        "description": {
+          "en-US": "An entirely black-and-white resource-only Watch Face Format face. Solid hours and outlined minutes use calibrated constant digit strokes and fixed positions. A live uppercase date and horizontal weekday row sit above the clock; a thin white rectangle marks today. Battery and footsteps sit below. Missing step data shows a dash. Always-on mode keeps only thin dim clock outlines, and the lower centre is reserved for native Wear OS indicators. Bundled Big Shoulders-derived fonts retain their SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; availability depends on the provider and its permissions. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface4/en-US/icon__4oomTTWF1r5_N-k-jgUvOSD6vBjeMYc8rMavlbjQ1U=.png",
+            "sha256": "ff8a289934d6175af9fcdfa4fa3814bce483eaf06378c61cf2b31abe56e34355",
+            "size": 25833
+          }
+        },
+        "preferredSigner": "c3ae74355115b67e1c09624ce860bea878a5b47d3ba1463d4a9bed2b1b0ce303"
+      },
+      "versions": {
+        "e0019a4889e4f0c32b4b29c24d3dc82cfad0576557917088d84bc130af95e7a6": {
+          "added": 1798210486000,
+          "file": {
+            "name": "/EZWatchFace4-0.1.0.apk",
+            "sha256": "e0019a4889e4f0c32b4b29c24d3dc82cfad0576557917088d84bc130af95e7a6",
+            "size": 71451
+          },
+          "manifest": {
+            "versionName": "0.1.0",
+            "versionCode": 1,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "c3ae74355115b67e1c09624ce860bea878a5b47d3ba1463d4a9bed2b1b0ce303"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezwatchface5": {
+      "metadata": {
+        "added": 1798210486000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1798210486000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace5",
+        "name": {
+          "en-US": "EZ Watch Face 5"
+        },
+        "summary": {
+          "en-US": "Horizontal time with orange battery and step-goal rings."
+        },
+        "description": {
+          "en-US": "A resource-only Watch Face Format face with solid hours, outlined minutes, a live uppercase date and an orange current-weekday badge. The orange battery ring follows the live battery percentage. The step ring fills from a compatible provider's goal-progress value and target, clamped at a full circle. Missing count data shows a dash; missing goal data leaves the ring neutral instead of inventing progress. Fixed-position calibrated digit strokes, time-only dim outlined always-on mode and a clear lower centre for native Wear OS indicators. Bundled fonts include their SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker. Choose a compatible GOAL_PROGRESS steps provider for the orange step-goal fill; text-only providers can show a count but cannot supply a goal, so the ring stays neutral. Provider availability and permissions vary. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface5/en-US/icon_AP4rxpdGXTPz9Wmz5yvgMPhce3Wva44ceQ8CgymA61g=.png",
+            "sha256": "00fe2bc697465d33f3f569b3e72be030f85c7b75af6b8e1c790f02832980eb58",
+            "size": 32894
+          }
+        },
+        "preferredSigner": "0ccb2e6c17288b53ea0e076eaf36ffdfdb0a91a99ad8401aa7fd8a6ce9f2dde6"
+      },
+      "versions": {
+        "e914cf6aa57a7776e17c3fffe4d03cfc114070bd5cca611c288307b9226b5834": {
+          "added": 1798210486000,
+          "file": {
+            "name": "/EZWatchFace5-0.1.1.apk",
+            "sha256": "e914cf6aa57a7776e17c3fffe4d03cfc114070bd5cca611c288307b9226b5834",
+            "size": 82451
+          },
+          "manifest": {
+            "versionName": "0.1.1",
+            "versionCode": 2,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "0ccb2e6c17288b53ea0e076eaf36ffdfdb0a91a99ad8401aa7fd8a6ce9f2dde6"
               ]
             }
           }
