@@ -356,15 +356,15 @@
       "name": "EZ Watch Face 1",
       "platform": "Watch",
       "preview": false,
-      "summary": "A bold split-digit digital face with steps and battery.",
-      "description": "A resource-only Watch Face Format design with a black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.",
+      "summary": "Bold, clean digital time with steps and battery.",
+      "description": "A resource-only Watch Face Format design with uninterrupted digits, a compact BAT label, black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.",
       "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.",
       "license": "LicenseRef-Proprietary",
       "signer": "7a00bc3d4b6f9a320f1d3e250adad9c2dcea03d4cdf69b8d6fbdd01600806239",
       "package": "com.silvershadow.ezwatchface1",
-      "versionCode": 17,
-      "version": "0.1.16",
-      "sha256": "7f0a1b0046532b1b093f92205509031b5744b8aa28767b22a9bf5df666302ecc",
+      "versionCode": 18,
+      "version": "0.1.17",
+      "sha256": "3b9602939303760dd24459c7c8db73ed7636b3f4f3e6cc5d289c7bedfa5742b1",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -374,8 +374,8 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWatchFace1-0.1.16.apk",
-      "bytes": 31731,
+      "download": "repo/EZWatchFace1-0.1.17.apk",
+      "bytes": 31699,
       "minSdk": 34,
       "icon": "icons/EZWatchFace1.png",
       "source": null,
@@ -384,9 +384,9 @@
           "src": "screenshots/EZWatchFace1/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.16",
-          "alt": "EZ Watch Face 1 split-digit time with date, battery and simulated steps",
-          "caption": "Interactive face with simulated steps. Heart-rate data is unavailable in the emulator."
+          "version": "0.1.17",
+          "alt": "EZ Watch Face 1 with clean uninterrupted digits, BAT label, date and simulated steps",
+          "caption": "Native emulator capture with clean digits and BAT label. Steps are simulated; heart-rate data is unavailable."
         }
       ]
     },
@@ -426,6 +426,45 @@
           "version": "0.1.19",
           "alt": "EZ Watch Face 2 with solid hours, outlined minutes, date and gray steps",
           "caption": "Interactive face with simulated step data from the emulator test provider."
+        }
+      ]
+    },
+    {
+      "project": "EZWatchFace3",
+      "name": "EZ Watch Face 3",
+      "platform": "Watch",
+      "preview": false,
+      "summary": "Stacked solid hours and outlined minutes with live date.",
+      "description": "A resource-only Watch Face Format face with calibrated digit strokes, fixed aligned columns and a live day/month date. Battery, steps, heart rate and calories sit beside the time. Missing readings show a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.",
+      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose compatible steps, heart-rate and calorie complication providers; health data availability depends on those providers and permissions. Physical-watch compatibility and battery/offload performance remain unverified.",
+      "license": "LicenseRef-Proprietary",
+      "signer": "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a",
+      "package": "com.silvershadow.ezwatchface3",
+      "versionCode": 1,
+      "version": "0.1.0",
+      "sha256": "58defd5ff9865722c45cdb0c3013b2efe2b4f2171c7552088a1459ac65df5c9d",
+      "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "none"
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
+      "download": "repo/EZWatchFace3-0.1.0.apk",
+      "bytes": 41747,
+      "minSdk": 34,
+      "icon": "icons/EZWatchFace3.png",
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZWatchFace3/face.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.0",
+          "alt": "EZ Watch Face 3 with solid hours over outlined minutes, live date and side complications",
+          "caption": "Native round-watch emulator capture. Battery, steps and heart rate are emulator samples; calories is unavailable."
         }
       ]
     },

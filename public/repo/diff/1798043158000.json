@@ -3,7 +3,7 @@
     "description": {
       "en-US": "Android apps for your phone and Wear OS watch."
     },
-    "timestamp": 1798100901000
+    "timestamp": 1798158665000
   },
   "packages": {
     "app.devswitch.wear": null,
@@ -460,8 +460,42 @@
     },
     "com.silvershadow.ezwatchface1": {
       "metadata": {
+        "added": 1798158662000,
+        "lastUpdated": 1798158662000,
+        "summary": {
+          "en-US": "Bold, clean digital time with steps and battery."
+        },
         "description": {
-          "en-US": "A resource-only Watch Face Format design with a black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nADB: Not required.\n\nShizuku: Not required."
+          "en-US": "A resource-only Watch Face Format design with uninterrupted digits, a compact BAT label, black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nADB: Not required.\n\nShizuku: Not required."
+        }
+      },
+      "versions": {
+        "7f0a1b0046532b1b093f92205509031b5744b8aa28767b22a9bf5df666302ecc": null,
+        "3b9602939303760dd24459c7c8db73ed7636b3f4f3e6cc5d289c7bedfa5742b1": {
+          "added": 1798158662000,
+          "file": {
+            "name": "/EZWatchFace1-0.1.17.apk",
+            "sha256": "3b9602939303760dd24459c7c8db73ed7636b3f4f3e6cc5d289c7bedfa5742b1",
+            "size": 31699
+          },
+          "manifest": {
+            "versionName": "0.1.17",
+            "versionCode": 18,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "7a00bc3d4b6f9a320f1d3e250adad9c2dcea03d4cdf69b8d6fbdd01600806239"
+              ]
+            }
+          }
         }
       }
     },
@@ -469,6 +503,63 @@
       "metadata": {
         "description": {
           "en-US": "A clean resource-only Watch Face Format design with solid hours, outlined minutes, gray steps and a time-only always-on display. Unavailable or redacted steps show a dash.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nADB: Not required.\n\nShizuku: Not required."
+        }
+      }
+    },
+    "com.silvershadow.ezwatchface3": {
+      "metadata": {
+        "added": 1798158663000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1798158663000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace3",
+        "name": {
+          "en-US": "EZ Watch Face 3"
+        },
+        "summary": {
+          "en-US": "Stacked solid hours and outlined minutes with live date."
+        },
+        "description": {
+          "en-US": "A resource-only Watch Face Format face with calibrated digit strokes, fixed aligned columns and a live day/month date. Battery, steps, heart rate and calories sit beside the time. Missing readings show a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose compatible steps, heart-rate and calorie complication providers; health data availability depends on those providers and permissions. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface3/en-US/icon_qcNoyoUy-W6vg7Rm0_5Ku1XtdkWXeHE6uQKIfq9kOv8=.png",
+            "sha256": "a9c368ca8532f96eaf83b466d3fe4abb55ed76459778713ab902887eaf643aff",
+            "size": 22373
+          }
+        },
+        "preferredSigner": "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a"
+      },
+      "versions": {
+        "58defd5ff9865722c45cdb0c3013b2efe2b4f2171c7552088a1459ac65df5c9d": {
+          "added": 1798158663000,
+          "file": {
+            "name": "/EZWatchFace3-0.1.0.apk",
+            "sha256": "58defd5ff9865722c45cdb0c3013b2efe2b4f2171c7552088a1459ac65df5c9d",
+            "size": 41747
+          },
+          "manifest": {
+            "versionName": "0.1.0",
+            "versionCode": 1,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a"
+              ]
+            }
+          }
         }
       }
     },

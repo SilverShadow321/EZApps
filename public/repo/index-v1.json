@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798100901000,
+    "timestamp": 1798158665000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -214,17 +214,17 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "0.1.16",
-      "suggestedVersionCode": "17",
-      "description": "A resource-only Watch Face Format design with a black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nADB: Not required.\n\nShizuku: Not required.",
+      "suggestedVersionName": "0.1.17",
+      "suggestedVersionCode": "18",
+      "description": "A resource-only Watch Face Format design with uninterrupted digits, a compact BAT label, black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.\n\nADB: Not required.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Watch Face 1",
-      "summary": "A bold split-digit digital face with steps and battery.",
+      "summary": "Bold, clean digital time with steps and battery.",
       "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace1",
-      "added": 1797960474000,
+      "added": 1798158662000,
       "packageName": "com.silvershadow.ezwatchface1",
-      "lastUpdated": 1797960474000,
+      "lastUpdated": 1798158662000,
       "localized": {
         "en-US": {
           "icon": "icon_zIuTR9VUnx3UmUnSQIXBFCXhNu62EOza-WTXl0VTlms=.png"
@@ -252,6 +252,30 @@
       "localized": {
         "en-US": {
           "icon": "icon_NTgn2sBulyd7e-h8wAJ9zKzY_Zf0_XuAvaajh59Uuk8=.png"
+        }
+      }
+    },
+    {
+      "allowedAPKSigningKeys": [
+        "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a"
+      ],
+      "categories": [
+        "System"
+      ],
+      "suggestedVersionName": "0.1.0",
+      "suggestedVersionCode": "1",
+      "description": "A resource-only Watch Face Format face with calibrated digit strokes, fixed aligned columns and a live day/month date. Battery, steps, heart rate and calories sit beside the time. Missing readings show a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose compatible steps, heart-rate and calorie complication providers; health data availability depends on those providers and permissions. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required.",
+      "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+      "license": "LicenseRef-Proprietary",
+      "name": "EZ Watch Face 3",
+      "summary": "Stacked solid hours and outlined minutes with live date.",
+      "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace3",
+      "added": 1798158663000,
+      "packageName": "com.silvershadow.ezwatchface3",
+      "lastUpdated": 1798158663000,
+      "localized": {
+        "en-US": {
+          "icon": "icon_qcNoyoUy-W6vg7Rm0_5Ku1XtdkWXeHE6uQKIfq9kOv8=.png"
         }
       }
     },
@@ -874,21 +898,21 @@
     ],
     "com.silvershadow.ezwatchface1": [
       {
-        "added": 1797960474000,
-        "apkName": "EZWatchFace1-0.1.16.apk",
+        "added": 1798158662000,
+        "apkName": "EZWatchFace1-0.1.17.apk",
         "features": [
           "android.hardware.type.watch"
         ],
-        "hash": "7f0a1b0046532b1b093f92205509031b5744b8aa28767b22a9bf5df666302ecc",
+        "hash": "3b9602939303760dd24459c7c8db73ed7636b3f4f3e6cc5d289c7bedfa5742b1",
         "hashType": "sha256",
         "minSdkVersion": 34,
         "packageName": "com.silvershadow.ezwatchface1",
         "sig": "cfc1312f8ec7982fe56f2dcd0156e073",
         "signer": "7a00bc3d4b6f9a320f1d3e250adad9c2dcea03d4cdf69b8d6fbdd01600806239",
-        "size": 31731,
+        "size": 31699,
         "targetSdkVersion": 36,
-        "versionCode": 17,
-        "versionName": "0.1.16"
+        "versionCode": 18,
+        "versionName": "0.1.17"
       }
     ],
     "com.silvershadow.ezwatchface2": [
@@ -908,6 +932,25 @@
         "targetSdkVersion": 36,
         "versionCode": 20,
         "versionName": "0.1.19"
+      }
+    ],
+    "com.silvershadow.ezwatchface3": [
+      {
+        "added": 1798158663000,
+        "apkName": "EZWatchFace3-0.1.0.apk",
+        "features": [
+          "android.hardware.type.watch"
+        ],
+        "hash": "58defd5ff9865722c45cdb0c3013b2efe2b4f2171c7552088a1459ac65df5c9d",
+        "hashType": "sha256",
+        "minSdkVersion": 34,
+        "packageName": "com.silvershadow.ezwatchface3",
+        "sig": "f78b9401c9509c48f63483131bbc0579",
+        "signer": "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a",
+        "size": 41747,
+        "targetSdkVersion": 36,
+        "versionCode": 1,
+        "versionName": "0.1.0"
       }
     ],
     "com.silvershadow.ezwatchmonitor": [
