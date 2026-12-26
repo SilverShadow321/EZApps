@@ -356,15 +356,15 @@
       "name": "EZ Watch Face 1",
       "platform": "Watch",
       "preview": false,
-      "summary": "Bold, clean digital time with steps and battery.",
-      "description": "A resource-only Watch Face Format design with uninterrupted digits, a compact BAT label, black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.",
-      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.",
+      "summary": "Bold digital time with selectable label colors.",
+      "description": "A resource-only Watch Face Format design with uninterrupted digits, a compact BAT label, black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked. Item color offers Original plus 78 color presets for BAT, weekday, HEART and STEPS labels only. Clock and data values retain their original colors.",
+      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary. Long-press the face, choose Edit and select Item color. Dark presets intentionally have lower contrast on black. These are named presets, not an arbitrary RGB picker.",
       "license": "LicenseRef-Proprietary",
       "signer": "7a00bc3d4b6f9a320f1d3e250adad9c2dcea03d4cdf69b8d6fbdd01600806239",
       "package": "com.silvershadow.ezwatchface1",
-      "versionCode": 18,
-      "version": "0.1.17",
-      "sha256": "3b9602939303760dd24459c7c8db73ed7636b3f4f3e6cc5d289c7bedfa5742b1",
+      "versionCode": 19,
+      "version": "0.1.18",
+      "sha256": "ab120e3671209500238c16b6a8957c3b9b8a836ab7ee1fa9cf98b22dc7df72aa",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -374,8 +374,8 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWatchFace1-0.1.17.apk",
-      "bytes": 31699,
+      "download": "repo/EZWatchFace1-0.1.18.apk",
+      "bytes": 37891,
       "minSdk": 34,
       "icon": "icons/EZWatchFace1.png",
       "source": null,
@@ -384,9 +384,17 @@
           "src": "screenshots/EZWatchFace1/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.17",
-          "alt": "EZ Watch Face 1 with clean uninterrupted digits, BAT label, date and simulated steps",
-          "caption": "Native emulator capture with clean digits and BAT label. Steps are simulated; heart-rate data is unavailable."
+          "version": "0.1.18",
+          "alt": "EZ Watch Face 1 with the Original item palette",
+          "caption": "Native 466x466 Wear OS emulator capture. Steps use a synthetic test provider; unavailable readings are not invented. No physical battery measurement."
+        },
+        {
+          "src": "screenshots/EZWatchFace1/colors.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.18",
+          "alt": "EZ Watch Face 1 with Coral selected for BAT, weekday, HEART and STEPS labels",
+          "caption": "Native emulator capture of the saved Coral color setting. Only the requested items change color; clock, sizes and data layout are preserved. Steps are synthetic."
         }
       ]
     },
@@ -395,15 +403,15 @@
       "name": "EZ Watch Face 2",
       "platform": "Watch",
       "preview": false,
-      "summary": "Large digital time, date, day, steps and battery.",
-      "description": "A clean resource-only Watch Face Format design with solid hours, outlined minutes, gray steps and a time-only always-on display. Unavailable or redacted steps show a dash.",
-      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.",
+      "summary": "Solid/outline time with selectable weekday and steps colors.",
+      "description": "A clean resource-only Watch Face Format design with solid hours, outlined minutes, selectable steps colors and a time-only always-on display. Unavailable or redacted steps show a dash. Item color offers Original plus 78 presets, shared by the weekday, step count and unavailable-step dash. Clock, date and battery colors remain unchanged.",
+      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary. Long-press the face, choose Edit and select Item color. Dark presets intentionally have lower contrast on black. These are named presets, not an arbitrary RGB picker.",
       "license": "LicenseRef-Proprietary",
       "signer": "be2d45c4cee3f026b20cee5361d06c6c201c85cf50ea3684fb5d949ad2faa95b",
       "package": "com.silvershadow.ezwatchface2",
-      "versionCode": 20,
-      "version": "0.1.19",
-      "sha256": "76018fd7a8fa6351d45c5b998562d76e0b41b1a9f7579a3bb241d5bf588e97ec",
+      "versionCode": 21,
+      "version": "0.1.20",
+      "sha256": "bba021008cb7eba673e4a2b707ff774cc8a0f5078bea602199bffef788e4c060",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -413,8 +421,8 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWatchFace2-0.1.19.apk",
-      "bytes": 28935,
+      "download": "repo/EZWatchFace2-0.1.20.apk",
+      "bytes": 35167,
       "minSdk": 34,
       "icon": "icons/EZWatchFace2.png",
       "source": null,
@@ -423,9 +431,17 @@
           "src": "screenshots/EZWatchFace2/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.19",
-          "alt": "EZ Watch Face 2 with solid hours, outlined minutes, date and gray steps",
-          "caption": "Interactive face with simulated step data from the emulator test provider."
+          "version": "0.1.20",
+          "alt": "EZ Watch Face 2 with the Original item palette",
+          "caption": "Native 466x466 Wear OS emulator capture. Steps use a synthetic test provider; unavailable readings are not invented. No physical battery measurement."
+        },
+        {
+          "src": "screenshots/EZWatchFace2/colors.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.20",
+          "alt": "EZ Watch Face 2 with Coral selected for weekday and steps",
+          "caption": "Native emulator capture of the saved Coral color setting. Only the requested items change color; clock, sizes and data layout are preserved. Steps are synthetic."
         }
       ]
     },
@@ -434,15 +450,15 @@
       "name": "EZ Watch Face 3",
       "platform": "Watch",
       "preview": false,
-      "summary": "Stacked time, battery, steps and a compact weekday calendar.",
-      "description": "A resource-only Watch Face Format face with calibrated digit strokes and fixed aligned clock columns. Bat and Steps labels sit on the left; the live day/month date and weekday calendar sit on the right. Larger weekday circles have wider spacing while retaining the original font. Today has black letters in a white-filled circle; all other labels and circle outlines remain white, including Friday and Saturday. The two weekend circles are vertically centred beside the five-day column. Heart-rate and calorie complications are removed; missing step data shows a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.",
-      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; step availability depends on that provider and its permissions. The face does not disable the watch's separate health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.",
+      "summary": "Stacked time, weekday above date and selectable item colors.",
+      "description": "A resource-only Watch Face Format face with calibrated digit strokes and fixed aligned clock columns. Bat and Steps labels sit on the left; the weekday sits above the live day/month date on the right, above the compact calendar. Larger weekday circles have wider spacing while retaining the original font. Item color offers Original plus 78 presets shared by Bat, Steps, weekday text and the selected weekday circle. Selected-day lettering is black on lighter circles and white on dark ones. Original retains the white circle. All other calendar labels and circle outlines stay white, including Friday and Saturday. Date, data values and clock retain their colors. The two weekend circles are vertically centred beside the five-day column. Heart-rate and calorie complications are removed; missing step data shows a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.",
+      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; step availability depends on that provider and its permissions. The face does not disable the watch's separate health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified. Long-press the face, choose Edit and select Item color. Dark presets intentionally have lower contrast on black. These are named presets, not an arbitrary RGB picker.",
       "license": "LicenseRef-Proprietary",
       "signer": "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a",
       "package": "com.silvershadow.ezwatchface3",
-      "versionCode": 5,
-      "version": "0.1.4",
-      "sha256": "bd22f39d374c943f913d9fe17b4120b4cd8e44ecd48158c3a6adbbb91e21640a",
+      "versionCode": 6,
+      "version": "0.1.5",
+      "sha256": "3f7be2d3626615c0f1c2bec3c117961e5464204af9a0b3e391055c188726bbc0",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -452,8 +468,8 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWatchFace3-0.1.4.apk",
-      "bytes": 28391,
+      "download": "repo/EZWatchFace3-0.1.5.apk",
+      "bytes": 34579,
       "minSdk": 34,
       "icon": "icons/EZWatchFace3.png",
       "source": null,
@@ -462,9 +478,17 @@
           "src": "screenshots/EZWatchFace3/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.4",
-          "alt": "EZ Watch Face 3 with Bat and Steps on the left, live date and a compact weekday calendar on the right",
-          "caption": "Native round-watch emulator capture of version 0.1.4. Battery and steps are emulator samples. Larger weekday circles have wider spacing, with the same font. Friday/Saturday remain vertically centred beside the five-day column; today has black letters in a white circle."
+          "version": "0.1.5",
+          "alt": "EZ Watch Face 3 with weekday above date and the Original item palette",
+          "caption": "Native 466x466 Wear OS emulator capture. Steps use a synthetic test provider; unavailable readings are not invented. No physical battery measurement."
+        },
+        {
+          "src": "screenshots/EZWatchFace3/colors.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.5",
+          "alt": "EZ Watch Face 3 with Coral selected for Bat, Steps, weekday and selected-day circle",
+          "caption": "Native emulator capture of the saved Coral color setting. Only the requested items change color; clock, sizes and data layout are preserved. Steps are synthetic."
         }
       ]
     },
@@ -565,14 +589,14 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Horizontal solid/outline time with a white-filled current weekday.",
-      "description": "An entirely black-and-white resource-only Watch Face Format face. Solid hours and outlined minutes use calibrated constant digit strokes and fixed positions. A live uppercase date and horizontal weekday row sit above the clock; a solid white rectangle with black text marks today. Battery and footsteps sit below. Missing step data shows a dash. Always-on mode keeps only thin dim clock outlines, and the lower centre is reserved for native Wear OS indicators. Bundled Big Shoulders-derived fonts retain their SIL Open Font License.",
+      "description": "An entirely black-and-white resource-only Watch Face Format face. Solid hours and outlined minutes use calibrated constant digit strokes and fixed positions. A live uppercase date and horizontal weekday row sit above the clock; a solid white rectangle with black text marks today, while non-selected weekdays are dark gray (#505050). Battery and footsteps sit below. Missing step data shows a dash. Always-on mode keeps only thin dim clock outlines, and the lower centre is reserved for native Wear OS indicators. Bundled Big Shoulders-derived fonts retain their SIL Open Font License.",
       "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; availability depends on the provider and its permissions. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.",
       "license": "LicenseRef-Proprietary",
       "signer": "c3ae74355115b67e1c09624ce860bea878a5b47d3ba1463d4a9bed2b1b0ce303",
       "package": "com.silvershadow.ezwatchface4",
-      "versionCode": 2,
-      "version": "0.1.1",
-      "sha256": "71e85fb112edd33145324e61eb4ea81814b4ab1dc43647a9ccc33985d5b239f6",
+      "versionCode": 3,
+      "version": "0.1.2",
+      "sha256": "6be4c9f9da409db3173335ce9fb3d53b0389cef0514b4e5e6edf78b558fc6720",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -582,7 +606,7 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWatchFace4-0.1.1.apk",
+      "download": "repo/EZWatchFace4-0.1.2.apk",
       "bytes": 71471,
       "minSdk": 34,
       "icon": "icons/EZWatchFace4.png",
@@ -592,9 +616,9 @@
           "src": "screenshots/EZWatchFace4/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.1",
-          "alt": "Monochrome EZ Watch Face 4 with black Friday text in a solid white rectangle, solid hours, outlined minutes, battery and footprints",
-          "caption": "Native round-watch emulator capture. Time and battery are comparison fixtures; steps are emulator-provider test data, not real activity. No physical battery measurement."
+          "version": "0.1.2",
+          "alt": "EZ Watch Face 4 with a white selected-day badge and dark-gray other weekdays",
+          "caption": "Native 466x466 Wear OS emulator capture. Steps use a synthetic test provider; unavailable readings are not invented. No physical battery measurement."
         }
       ]
     },

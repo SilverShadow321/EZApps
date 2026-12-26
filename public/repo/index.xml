@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <fdroid>
-	<repo icon="repo-icon.png" name="EZ Apps" pubkey="3082053030820318a003020102020900bd135e77c71f7bd2300d06092a864886f70d01010b0500304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a20417070733020170d3236313232323136323433375a180f32303534303530393136323433375a304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a204170707330820222300d06092a864886f70d01010105000382020f003082020a02820201009d10490c7803b27a0cfcd8dba56ee75a6d29d6cccb6f45984490b44100c0edb845bf315cf6b0a576a7d33e862e8966e9f6187fc980820e51b70e5dc3d69d0de14f9cc71be192a92e2eff364a4f5b32b5ba1e137b864c1809c5395f47a5af2df4b760573d832c6b497d8da0f27c566fc4ad8b2c659630f400b742efd7895a4c2845b80a1baf2ad150ba943dd5d8a9f1cb2e88a3c9a5d7771e764bedb30de6d03deca17df9a427017bd86da057c2558d1340d15c11373ffe68f43060cf13360be2b40727f87b2fe074ca7738655bb537beec24c80f624f1f8db205ac8f68fedc4c42c3ba689e226175c4f2aa7800cbdeb738662096e3ee14c03bd185317284080bb4e60ae316e047850eaf584f8b3ce7500cfd96dbc0e46e75ddd3ce4b8ebb5009d82929c084bf240f00c00eff15c964c27384687a4c4ffa9c2fde2366c75ccb1d29114a9ba8614230761281d46c83c767aa8da88231206fc9119980978f5c04a2023eded291f3b44d30b906820b47966e5b053be625ad27c3ffdcaf08676888a8a3ff730f27e760e29045d13c87d7abaff9ef08cc72c1aa8cc61c15c7c4f40ac28b6d1c037c0d1efd23f62f58d722974df553e0b1e95d7079ab6508278d978bdbd0a373c4a94f8307deff8204a0f80d448ab1ba2f7553f9102eba9e851718c9c10e45c99e9b11fde019cd66db3770f25e793a8fcb8ddf9777ce66f2343806360b0203010001a321301f301d0603551d0e04160414a3ce6f20731ac9632e592586955e094aebd4cbdc300d06092a864886f70d01010b05000382020100889abcc2c1b7b79dc6af4cc029eaeb34470a138d1939656b5f0dd7003aead997095ada9ba4eb72c602bc51c2a8b62f27cf81146d16281dfadb28c5ddfffd71c50426958a1e9d93bcddef6383cc87c8e9f56bafdd7811082c048027a094ea7833e9cf0b601eadf7f758a07ec2455325cd6b0032c24e3293bd9da83351602bc61b994237f00e35439576f593e671c47c0a005856963cbbcf678feffde7708fd928c6b027bc58c7e3d32ee48d54fc23be5863d2442420dbdd914c2025e578acaf71b120e6a851cf33a727a574d88d973996df555b0dec0f05a7c09ebb4ba70b5d9cb6564cab372b7f8345c927f9e24d32a2c9fbba4bfa7478c3e7bbc947a6a868e1f0a811efdb9f56b1174cde49ef647765f613ca30c98a68b3a67ceaee59fd12e95ef8f9ed5b76d8fa20b5f562a286fcecb89291de8487bab76d51a1350e5f7ca71c74509ac5454110a918dc452423a3c1d62c5db3d1bc8a415edaf37ae2fc4ed63cbe859ab50c1eb5631f913b13fc4d3e0cb5f1b3f90799401e75f6e6b677d754e83a92614e4e6defed574274f54a732d38ed1700ce75078defbc535b70c9bbd329c5cb3e450e78fff4f710b9b7eccae1be1c18a267acbb652ab34082088cb5e221d45aa6a25d5031bac978603e4a51f84cff8c8997f90404e9131f1366417ae71cb44e310f1ed3117d548d0f39687bf55707932133c8ff02e59f9a24be9897a1" timestamp="1798304669" url="https://silvershadow321.github.io/EZApps/repo" version="20002">
+	<repo icon="repo-icon.png" name="EZ Apps" pubkey="3082053030820318a003020102020900bd135e77c71f7bd2300d06092a864886f70d01010b0500304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a20417070733020170d3236313232323136323433375a180f32303534303530393136323433375a304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a204170707330820222300d06092a864886f70d01010105000382020f003082020a02820201009d10490c7803b27a0cfcd8dba56ee75a6d29d6cccb6f45984490b44100c0edb845bf315cf6b0a576a7d33e862e8966e9f6187fc980820e51b70e5dc3d69d0de14f9cc71be192a92e2eff364a4f5b32b5ba1e137b864c1809c5395f47a5af2df4b760573d832c6b497d8da0f27c566fc4ad8b2c659630f400b742efd7895a4c2845b80a1baf2ad150ba943dd5d8a9f1cb2e88a3c9a5d7771e764bedb30de6d03deca17df9a427017bd86da057c2558d1340d15c11373ffe68f43060cf13360be2b40727f87b2fe074ca7738655bb537beec24c80f624f1f8db205ac8f68fedc4c42c3ba689e226175c4f2aa7800cbdeb738662096e3ee14c03bd185317284080bb4e60ae316e047850eaf584f8b3ce7500cfd96dbc0e46e75ddd3ce4b8ebb5009d82929c084bf240f00c00eff15c964c27384687a4c4ffa9c2fde2366c75ccb1d29114a9ba8614230761281d46c83c767aa8da88231206fc9119980978f5c04a2023eded291f3b44d30b906820b47966e5b053be625ad27c3ffdcaf08676888a8a3ff730f27e760e29045d13c87d7abaff9ef08cc72c1aa8cc61c15c7c4f40ac28b6d1c037c0d1efd23f62f58d722974df553e0b1e95d7079ab6508278d978bdbd0a373c4a94f8307deff8204a0f80d448ab1ba2f7553f9102eba9e851718c9c10e45c99e9b11fde019cd66db3770f25e793a8fcb8ddf9777ce66f2343806360b0203010001a321301f301d0603551d0e04160414a3ce6f20731ac9632e592586955e094aebd4cbdc300d06092a864886f70d01010b05000382020100889abcc2c1b7b79dc6af4cc029eaeb34470a138d1939656b5f0dd7003aead997095ada9ba4eb72c602bc51c2a8b62f27cf81146d16281dfadb28c5ddfffd71c50426958a1e9d93bcddef6383cc87c8e9f56bafdd7811082c048027a094ea7833e9cf0b601eadf7f758a07ec2455325cd6b0032c24e3293bd9da83351602bc61b994237f00e35439576f593e671c47c0a005856963cbbcf678feffde7708fd928c6b027bc58c7e3d32ee48d54fc23be5863d2442420dbdd914c2025e578acaf71b120e6a851cf33a727a574d88d973996df555b0dec0f05a7c09ebb4ba70b5d9cb6564cab372b7f8345c927f9e24d32a2c9fbba4bfa7478c3e7bbc947a6a868e1f0a811efdb9f56b1174cde49ef647765f613ca30c98a68b3a67ceaee59fd12e95ef8f9ed5b76d8fa20b5f562a286fcecb89291de8487bab76d51a1350e5f7ca71c74509ac5454110a918dc452423a3c1d62c5db3d1bc8a415edaf37ae2fc4ed63cbe859ab50c1eb5631f913b13fc4d3e0cb5f1b3f90799401e75f6e6b677d754e83a92614e4e6defed574274f54a732d38ed1700ce75078defbc535b70c9bbd329c5cb3e450e78fff4f710b9b7eccae1be1c18a267acbb652ab34082088cb5e221d45aa6a25d5031bac978603e4a51f84cff8c8997f90404e9131f1366417ae71cb44e310f1ed3117d548d0f39687bf55707932133c8ff02e59f9a24be9897a1" timestamp="1798309836" url="https://silvershadow321.github.io/EZApps/repo" version="20002">
 		<description>Android apps for your phone and Wear OS watch.</description>
 	</repo>
 	<application id="com.silvershadow.devswitchwear">
@@ -322,13 +322,13 @@ Shizuku: Not required.</desc>
 	</application>
 	<application id="com.silvershadow.ezwatchface1">
 		<id>com.silvershadow.ezwatchface1</id>
-		<added>2026-12-25</added>
-		<lastupdated>2026-12-25</lastupdated>
+		<added>2026-12-26</added>
+		<lastupdated>2026-12-26</lastupdated>
 		<name>EZ Watch Face 1</name>
-		<summary>Bold, clean digital time with steps and battery.</summary>
-		<desc>A resource-only Watch Face Format design with uninterrupted digits, a compact BAT label, black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked.
+		<summary>Bold digital time with selectable label colors.</summary>
+		<desc>A resource-only Watch Face Format design with uninterrupted digits, a compact BAT label, black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked. Item color offers Original plus 78 color presets for BAT, weekday, HEART and STEPS labels only. Clock and data values retain their original colors.
 
-Setup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.
+Setup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary. Long-press the face, choose Edit and select Item color. Dark presets intentionally have lower contrast on black. These are named presets, not an arbitrary RGB picker.
 
 ADB: Not required.
 
@@ -339,30 +339,30 @@ Shizuku: Not required.</desc>
 		<web>https://silvershadow321.github.io/EZApps/#EZWatchFace1</web>
 		<source></source>
 		<tracker>https://github.com/SilverShadow321/EZApps/issues</tracker>
-		<marketversion>0.1.17</marketversion>
-		<marketvercode>18</marketvercode>
+		<marketversion>0.1.18</marketversion>
+		<marketvercode>19</marketvercode>
 		<package>
-			<version>0.1.17</version>
-			<versioncode>18</versioncode>
-			<apkname>EZWatchFace1-0.1.17.apk</apkname>
-			<hash type="sha256">3b9602939303760dd24459c7c8db73ed7636b3f4f3e6cc5d289c7bedfa5742b1</hash>
-			<size>31699</size>
+			<version>0.1.18</version>
+			<versioncode>19</versioncode>
+			<apkname>EZWatchFace1-0.1.18.apk</apkname>
+			<hash type="sha256">ab120e3671209500238c16b6a8957c3b9b8a836ab7ee1fa9cf98b22dc7df72aa</hash>
+			<size>37891</size>
 			<sdkver>34</sdkver>
 			<targetSdkVersion>36</targetSdkVersion>
-			<added>2026-12-25</added>
+			<added>2026-12-26</added>
 			<sig>cfc1312f8ec7982fe56f2dcd0156e073</sig>
 			<features>android.hardware.type.watch</features>
 		</package>
 	</application>
 	<application id="com.silvershadow.ezwatchface2">
 		<id>com.silvershadow.ezwatchface2</id>
-		<added>2026-12-22</added>
-		<lastupdated>2026-12-22</lastupdated>
+		<added>2026-12-26</added>
+		<lastupdated>2026-12-26</lastupdated>
 		<name>EZ Watch Face 2</name>
-		<summary>Large digital time, date, day, steps and battery.</summary>
-		<desc>A clean resource-only Watch Face Format design with solid hours, outlined minutes, gray steps and a time-only always-on display. Unavailable or redacted steps show a dash.
+		<summary>Solid/outline time with selectable weekday and steps colors.</summary>
+		<desc>A clean resource-only Watch Face Format design with solid hours, outlined minutes, selectable steps colors and a time-only always-on display. Unavailable or redacted steps show a dash. Item color offers Original plus 78 presets, shared by the weekday, step count and unavailable-step dash. Clock, date and battery colors remain unchanged.
 
-Setup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary.
+Setup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary. Long-press the face, choose Edit and select Item color. Dark presets intentionally have lower contrast on black. These are named presets, not an arbitrary RGB picker.
 
 ADB: Not required.
 
@@ -373,30 +373,30 @@ Shizuku: Not required.</desc>
 		<web>https://silvershadow321.github.io/EZApps/#EZWatchFace2</web>
 		<source></source>
 		<tracker>https://github.com/SilverShadow321/EZApps/issues</tracker>
-		<marketversion>0.1.19</marketversion>
-		<marketvercode>20</marketvercode>
+		<marketversion>0.1.20</marketversion>
+		<marketvercode>21</marketvercode>
 		<package>
-			<version>0.1.19</version>
-			<versioncode>20</versioncode>
-			<apkname>EZWatchFace2-0.1.19.apk</apkname>
-			<hash type="sha256">76018fd7a8fa6351d45c5b998562d76e0b41b1a9f7579a3bb241d5bf588e97ec</hash>
-			<size>28935</size>
+			<version>0.1.20</version>
+			<versioncode>21</versioncode>
+			<apkname>EZWatchFace2-0.1.20.apk</apkname>
+			<hash type="sha256">bba021008cb7eba673e4a2b707ff774cc8a0f5078bea602199bffef788e4c060</hash>
+			<size>35167</size>
 			<sdkver>34</sdkver>
 			<targetSdkVersion>36</targetSdkVersion>
-			<added>2026-12-22</added>
+			<added>2026-12-26</added>
 			<sig>d98c0d64b10567e8d7b4da036ad3ac80</sig>
 			<features>android.hardware.type.watch</features>
 		</package>
 	</application>
 	<application id="com.silvershadow.ezwatchface3">
 		<id>com.silvershadow.ezwatchface3</id>
-		<added>2026-12-25</added>
-		<lastupdated>2026-12-25</lastupdated>
+		<added>2026-12-26</added>
+		<lastupdated>2026-12-26</lastupdated>
 		<name>EZ Watch Face 3</name>
-		<summary>Stacked time, battery, steps and a compact weekday calendar.</summary>
-		<desc>A resource-only Watch Face Format face with calibrated digit strokes and fixed aligned clock columns. Bat and Steps labels sit on the left; the live day/month date and weekday calendar sit on the right. Larger weekday circles have wider spacing while retaining the original font. Today has black letters in a white-filled circle; all other labels and circle outlines remain white, including Friday and Saturday. The two weekend circles are vertically centred beside the five-day column. Heart-rate and calorie complications are removed; missing step data shows a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.
+		<summary>Stacked time, weekday above date and selectable item colors.</summary>
+		<desc>A resource-only Watch Face Format face with calibrated digit strokes and fixed aligned clock columns. Bat and Steps labels sit on the left; the weekday sits above the live day/month date on the right, above the compact calendar. Larger weekday circles have wider spacing while retaining the original font. Item color offers Original plus 78 presets shared by Bat, Steps, weekday text and the selected weekday circle. Selected-day lettering is black on lighter circles and white on dark ones. Original retains the white circle. All other calendar labels and circle outlines stay white, including Friday and Saturday. Date, data values and clock retain their colors. The two weekend circles are vertically centred beside the five-day column. Heart-rate and calorie complications are removed; missing step data shows a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.
 
-Setup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; step availability depends on that provider and its permissions. The face does not disable the watch's separate health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.
+Setup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; step availability depends on that provider and its permissions. The face does not disable the watch's separate health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified. Long-press the face, choose Edit and select Item color. Dark presets intentionally have lower contrast on black. These are named presets, not an arbitrary RGB picker.
 
 ADB: Not required.
 
@@ -407,28 +407,28 @@ Shizuku: Not required.</desc>
 		<web>https://silvershadow321.github.io/EZApps/#EZWatchFace3</web>
 		<source></source>
 		<tracker>https://github.com/SilverShadow321/EZApps/issues</tracker>
-		<marketversion>0.1.4</marketversion>
-		<marketvercode>5</marketvercode>
+		<marketversion>0.1.5</marketversion>
+		<marketvercode>6</marketvercode>
 		<package>
-			<version>0.1.4</version>
-			<versioncode>5</versioncode>
-			<apkname>EZWatchFace3-0.1.4.apk</apkname>
-			<hash type="sha256">bd22f39d374c943f913d9fe17b4120b4cd8e44ecd48158c3a6adbbb91e21640a</hash>
-			<size>28391</size>
+			<version>0.1.5</version>
+			<versioncode>6</versioncode>
+			<apkname>EZWatchFace3-0.1.5.apk</apkname>
+			<hash type="sha256">3f7be2d3626615c0f1c2bec3c117961e5464204af9a0b3e391055c188726bbc0</hash>
+			<size>34579</size>
 			<sdkver>34</sdkver>
 			<targetSdkVersion>36</targetSdkVersion>
-			<added>2026-12-25</added>
+			<added>2026-12-26</added>
 			<sig>f78b9401c9509c48f63483131bbc0579</sig>
 			<features>android.hardware.type.watch</features>
 		</package>
 	</application>
 	<application id="com.silvershadow.ezwatchface4">
 		<id>com.silvershadow.ezwatchface4</id>
-		<added>2026-12-25</added>
-		<lastupdated>2026-12-25</lastupdated>
+		<added>2026-12-26</added>
+		<lastupdated>2026-12-26</lastupdated>
 		<name>EZ Watch Face 4</name>
 		<summary>Horizontal solid/outline time with a white-filled current weekday.</summary>
-		<desc>An entirely black-and-white resource-only Watch Face Format face. Solid hours and outlined minutes use calibrated constant digit strokes and fixed positions. A live uppercase date and horizontal weekday row sit above the clock; a solid white rectangle with black text marks today. Battery and footsteps sit below. Missing step data shows a dash. Always-on mode keeps only thin dim clock outlines, and the lower centre is reserved for native Wear OS indicators. Bundled Big Shoulders-derived fonts retain their SIL Open Font License.
+		<desc>An entirely black-and-white resource-only Watch Face Format face. Solid hours and outlined minutes use calibrated constant digit strokes and fixed positions. A live uppercase date and horizontal weekday row sit above the clock; a solid white rectangle with black text marks today, while non-selected weekdays are dark gray (#505050). Battery and footsteps sit below. Missing step data shows a dash. Always-on mode keeps only thin dim clock outlines, and the lower centre is reserved for native Wear OS indicators. Bundled Big Shoulders-derived fonts retain their SIL Open Font License.
 
 Setup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; availability depends on the provider and its permissions. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.
 
@@ -441,17 +441,17 @@ Shizuku: Not required.</desc>
 		<web>https://silvershadow321.github.io/EZApps/#EZWatchFace4</web>
 		<source></source>
 		<tracker>https://github.com/SilverShadow321/EZApps/issues</tracker>
-		<marketversion>0.1.1</marketversion>
-		<marketvercode>2</marketvercode>
+		<marketversion>0.1.2</marketversion>
+		<marketvercode>3</marketvercode>
 		<package>
-			<version>0.1.1</version>
-			<versioncode>2</versioncode>
-			<apkname>EZWatchFace4-0.1.1.apk</apkname>
-			<hash type="sha256">71e85fb112edd33145324e61eb4ea81814b4ab1dc43647a9ccc33985d5b239f6</hash>
+			<version>0.1.2</version>
+			<versioncode>3</versioncode>
+			<apkname>EZWatchFace4-0.1.2.apk</apkname>
+			<hash type="sha256">6be4c9f9da409db3173335ce9fb3d53b0389cef0514b4e5e6edf78b558fc6720</hash>
 			<size>71471</size>
 			<sdkver>34</sdkver>
 			<targetSdkVersion>36</targetSdkVersion>
-			<added>2026-12-25</added>
+			<added>2026-12-26</added>
 			<sig>29dec4a4102703c2abcb6dd067b329a7</sig>
 			<features>android.hardware.type.watch</features>
 		</package>

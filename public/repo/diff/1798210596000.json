@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798304669000
+    "timestamp": 1798309836000
   },
   "packages": {
     "com.silvershadow.ezappsstore": {
@@ -201,36 +201,180 @@
         }
       }
     },
+    "com.silvershadow.ezwatchface1": {
+      "metadata": {
+        "added": 1798309832000,
+        "lastUpdated": 1798309832000,
+        "summary": {
+          "en-US": "Bold digital time with selectable label colors."
+        },
+        "description": {
+          "en-US": "A resource-only Watch Face Format design with uninterrupted digits, a compact BAT label, black background and time-only always-on display. Unavailable steps show a dash, including when the system hides step data while locked. Item color offers Original plus 78 color presets for BAT, weekday, HEART and STEPS labels only. Clock and data values retain their original colors.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary. Long-press the face, choose Edit and select Item color. Dark presets intentionally have lower contrast on black. These are named presets, not an arbitrary RGB picker.\n\nADB: Not required.\n\nShizuku: Not required."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface1/en-US/icon_U-hrC2WDM8_XYBuuKzMHrwLqNDPSIy8IBWhdXjKgxQE=.png",
+            "sha256": "53e86b0b658333cfd7601bae2b3307af02ea3433d2232f0805685d5e32a0c501",
+            "size": 27815
+          }
+        }
+      },
+      "versions": {
+        "3b9602939303760dd24459c7c8db73ed7636b3f4f3e6cc5d289c7bedfa5742b1": null,
+        "ab120e3671209500238c16b6a8957c3b9b8a836ab7ee1fa9cf98b22dc7df72aa": {
+          "added": 1798309832000,
+          "file": {
+            "name": "/EZWatchFace1-0.1.18.apk",
+            "sha256": "ab120e3671209500238c16b6a8957c3b9b8a836ab7ee1fa9cf98b22dc7df72aa",
+            "size": 37891
+          },
+          "manifest": {
+            "versionName": "0.1.18",
+            "versionCode": 19,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "7a00bc3d4b6f9a320f1d3e250adad9c2dcea03d4cdf69b8d6fbdd01600806239"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezwatchface2": {
+      "metadata": {
+        "added": 1798309832000,
+        "lastUpdated": 1798309832000,
+        "summary": {
+          "en-US": "Solid/outline time with selectable weekday and steps colors."
+        },
+        "description": {
+          "en-US": "A clean resource-only Watch Face Format design with solid hours, outlined minutes, selectable steps colors and a time-only always-on display. Unavailable or redacted steps show a dash. Item color offers Original plus 78 presets, shared by the weekday, step count and unavailable-step dash. Clock, date and battery colors remain unchanged.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. After installation, select the face in the watch-face picker and choose your steps complication if necessary. Long-press the face, choose Edit and select Item color. Dark presets intentionally have lower contrast on black. These are named presets, not an arbitrary RGB picker.\n\nADB: Not required.\n\nShizuku: Not required."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface2/en-US/icon_jroT8nsYaX7WCIEiNee0hHzq4z5Y5cUyPt8QalguBNU=.png",
+            "sha256": "8eba13f27b18697ed608812235e7b4847ceae33e58e5c5323edf106a582e04d5",
+            "size": 26479
+          }
+        }
+      },
+      "versions": {
+        "76018fd7a8fa6351d45c5b998562d76e0b41b1a9f7579a3bb241d5bf588e97ec": null,
+        "bba021008cb7eba673e4a2b707ff774cc8a0f5078bea602199bffef788e4c060": {
+          "added": 1798309832000,
+          "file": {
+            "name": "/EZWatchFace2-0.1.20.apk",
+            "sha256": "bba021008cb7eba673e4a2b707ff774cc8a0f5078bea602199bffef788e4c060",
+            "size": 35167
+          },
+          "manifest": {
+            "versionName": "0.1.20",
+            "versionCode": 21,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "be2d45c4cee3f026b20cee5361d06c6c201c85cf50ea3684fb5d949ad2faa95b"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezwatchface3": {
+      "metadata": {
+        "added": 1798309833000,
+        "lastUpdated": 1798309833000,
+        "summary": {
+          "en-US": "Stacked time, weekday above date and selectable item colors."
+        },
+        "description": {
+          "en-US": "A resource-only Watch Face Format face with calibrated digit strokes and fixed aligned clock columns. Bat and Steps labels sit on the left; the weekday sits above the live day/month date on the right, above the compact calendar. Larger weekday circles have wider spacing while retaining the original font. Item color offers Original plus 78 presets shared by Bat, Steps, weekday text and the selected weekday circle. Selected-day lettering is black on lighter circles and white on dark ones. Original retains the white circle. All other calendar labels and circle outlines stay white, including Friday and Saturday. Date, data values and clock retain their colors. The two weekend circles are vertically centred beside the five-day column. Heart-rate and calorie complications are removed; missing step data shows a dash. The lower centre stays clear for native Wear OS status indicators; always-on mode shows only thin, dim time outlines. Bundled digit font includes its SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; step availability depends on that provider and its permissions. The face does not disable the watch's separate health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified. Long-press the face, choose Edit and select Item color. Dark presets intentionally have lower contrast on black. These are named presets, not an arbitrary RGB picker.\n\nADB: Not required.\n\nShizuku: Not required."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface3/en-US/icon_OaIN_e3jWZJmGmDVa0Mx_9XF-S2EsAKSv1vxoYZu-Js=.png",
+            "sha256": "39a20dfdede35992661a60d56b4331ffd5c5f92d84b00292bf5bf1a1866ef89b",
+            "size": 34394
+          }
+        }
+      },
+      "versions": {
+        "bd22f39d374c943f913d9fe17b4120b4cd8e44ecd48158c3a6adbbb91e21640a": null,
+        "3f7be2d3626615c0f1c2bec3c117961e5464204af9a0b3e391055c188726bbc0": {
+          "added": 1798309833000,
+          "file": {
+            "name": "/EZWatchFace3-0.1.5.apk",
+            "sha256": "3f7be2d3626615c0f1c2bec3c117961e5464204af9a0b3e391055c188726bbc0",
+            "size": 34579
+          },
+          "manifest": {
+            "versionName": "0.1.5",
+            "versionCode": 6,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a"
+              ]
+            }
+          }
+        }
+      }
+    },
     "com.silvershadow.ezwatchface4": {
       "metadata": {
-        "added": 1798225058000,
-        "lastUpdated": 1798225058000,
+        "added": 1798309833000,
+        "lastUpdated": 1798309833000,
         "summary": {
           "en-US": "Horizontal solid/outline time with a white-filled current weekday."
         },
         "description": {
-          "en-US": "An entirely black-and-white resource-only Watch Face Format face. Solid hours and outlined minutes use calibrated constant digit strokes and fixed positions. A live uppercase date and horizontal weekday row sit above the clock; a solid white rectangle with black text marks today. Battery and footsteps sit below. Missing step data shows a dash. Always-on mode keeps only thin dim clock outlines, and the lower centre is reserved for native Wear OS indicators. Bundled Big Shoulders-derived fonts retain their SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; availability depends on the provider and its permissions. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required."
+          "en-US": "An entirely black-and-white resource-only Watch Face Format face. Solid hours and outlined minutes use calibrated constant digit strokes and fixed positions. A live uppercase date and horizontal weekday row sit above the clock; a solid white rectangle with black text marks today, while non-selected weekdays are dark gray (#505050). Battery and footsteps sit below. Missing step data shows a dash. Always-on mode keeps only thin dim clock outlines, and the lower centre is reserved for native Wear OS indicators. Bundled Big Shoulders-derived fonts retain their SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker after installation. Choose a compatible steps complication provider if needed; availability depends on the provider and its permissions. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required."
         },
         "icon": {
           "en-US": {
-            "name": "/com.silvershadow.ezwatchface4/en-US/icon_1pqczIfo-r7b8f88Jeor3Uo8oOjoIJ5raO6KPg0tATg=.png",
-            "sha256": "d69a9ccc87e8fabedbf1ff3c25ea2bdd4a3ca0e8e8209e6b68ee8a3e0d2d0138",
-            "size": 25410
+            "name": "/com.silvershadow.ezwatchface4/en-US/icon_yCNTF1KOt_fsqAVE7LNMj8SCviS7a_D8izkMDSk53sY=.png",
+            "sha256": "c8235317528eb7f7eca80544ecb34c8fc482be24bb6bf0fc8b390c0d2939dec6",
+            "size": 25731
           }
         }
       },
       "versions": {
         "e0019a4889e4f0c32b4b29c24d3dc82cfad0576557917088d84bc130af95e7a6": null,
-        "71e85fb112edd33145324e61eb4ea81814b4ab1dc43647a9ccc33985d5b239f6": {
-          "added": 1798225058000,
+        "6be4c9f9da409db3173335ce9fb3d53b0389cef0514b4e5e6edf78b558fc6720": {
+          "added": 1798309833000,
           "file": {
-            "name": "/EZWatchFace4-0.1.1.apk",
-            "sha256": "71e85fb112edd33145324e61eb4ea81814b4ab1dc43647a9ccc33985d5b239f6",
+            "name": "/EZWatchFace4-0.1.2.apk",
+            "sha256": "6be4c9f9da409db3173335ce9fb3d53b0389cef0514b4e5e6edf78b558fc6720",
             "size": 71471
           },
           "manifest": {
-            "versionName": "0.1.1",
-            "versionCode": 2,
+            "versionName": "0.1.2",
+            "versionCode": 3,
             "features": [
               {
                 "name": "android.hardware.type.watch"

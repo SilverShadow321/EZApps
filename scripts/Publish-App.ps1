@@ -1,9 +1,13 @@
 param(
     [Parameter(Mandatory=$true)][string]$Project,
     [Parameter(Mandatory=$true)][string]$Apk,
-    [switch]$PrepareOnly
+    [switch]$PrepareOnly,
+    # Release batches may stage validated APK metadata; the final call must
+    # omit StageOnly to build and verify the complete signed catalog.
+    [switch]$StageOnly
 )
 $ErrorActionPreference='Stop'
+if($StageOnly -and -not $PrepareOnly){throw 'StageOnly requires PrepareOnly. Finish the release batch with a full catalog build/verification before publication.'}
 $root=Split-Path $PSScriptRoot -Parent
 & git -C $root config --local user.name 'Silver Shadow'
 if($LASTEXITCODE -ne 0){throw 'Unable to configure public author alias.'}
@@ -56,6 +60,7 @@ try {
         $app.sourceSha256=$sourceHash
     }
     [IO.File]::WriteAllText($catalogPath,($catalog | ConvertTo-Json -Depth 20)+"`n",[Text.UTF8Encoding]::new($false))
+    if($StageOnly){Write-Host 'Verified APK metadata staged only. Catalog build/verification and publication remain pending.'; return}
     $linuxRoot=(& wsl -d Ubuntu -- wslpath -a $root).Trim()
     & wsl -d Ubuntu -- python3 "$linuxRoot/scripts/build_catalog.py"
     if($LASTEXITCODE -ne 0){throw 'Public catalog build failed; existing hosted release is unchanged.'}
