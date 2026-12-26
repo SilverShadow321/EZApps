@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798291434000
+    "timestamp": 1798299790000
   },
   "packages": {
     "com.silvershadow.ezappsstore": {
@@ -251,34 +251,34 @@
     },
     "com.silvershadow.ezwatchface5": {
       "metadata": {
-        "added": 1798291431000,
-        "lastUpdated": 1798291431000,
+        "added": 1798299787000,
+        "lastUpdated": 1798299787000,
         "summary": {
-          "en-US": "60-color palettes for accents and separate weekday labels."
+          "en-US": "78-color palettes, now with dark olive greens and muted blues."
         },
         "description": {
-          "en-US": "A resource-only Watch Face Format face with solid hours, outlined minutes and a live uppercase date. Two independent 60-color preset palettes include multiple green, blue and gray shades. Accent color controls both progress rings and the current-weekday badge; Other weekdays controls only the non-selected weekday labels. Defaults remain orange accents and white weekdays, and the original 21 accent options are preserved. These are preset palettes, not an arbitrary RGB/HEX picker. Clock, date and value colors, sizes and layout remain unchanged. The battery ring follows the live battery percentage. The step ring fills from a compatible provider's goal-progress value and target, clamped at a full circle. Missing count data shows a dash; missing goal data leaves the ring neutral instead of inventing progress. Time-only dim outlined always-on mode and a clear lower centre for native Wear OS indicators. No executable code, permissions or network access. Bundled fonts include their SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker. Long-press the face, choose Edit, and swipe between Accent color and Other weekdays. Choose a compatible GOAL_PROGRESS steps provider for the colored step-goal fill; text-only providers can show a count but cannot supply a goal, so the ring stays neutral. Provider availability and permissions vary. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required."
+          "en-US": "A resource-only Watch Face Format face with solid hours, outlined minutes and a live uppercase date. Two independent 78-color preset palettes include green, blue and gray shades, with 18 darker additions such as Strap olive, Forest green, Navy and Muted blue. Accent color controls both progress rings and the current-weekday badge; Other weekdays controls only the non-selected weekday labels. Selected-day text is white on dark badges and black on the original lighter colors. Defaults remain orange accents and white weekdays, and the original 60 option IDs and primary colors are preserved. Dark non-selected weekday presets intentionally have lower contrast on black. These are preset palettes, not an arbitrary RGB/HEX picker. Clock, date and value colors, sizes and layout remain unchanged. The battery ring follows the live battery percentage. The step ring fills from a compatible provider's goal-progress value and target, clamped at a full circle. Missing count data shows a dash; missing goal data leaves the ring neutral instead of inventing progress. Time-only dim outlined always-on mode and a clear lower centre for native Wear OS indicators. No executable code, permissions or network access. Bundled fonts include their SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker. Long-press the face, choose Edit, and swipe between Accent color and Other weekdays. Choose a compatible GOAL_PROGRESS steps provider for the colored step-goal fill; text-only providers can show a count but cannot supply a goal, so the ring stays neutral. Provider availability and permissions vary. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required."
         },
         "icon": {
           "en-US": {
-            "name": "/com.silvershadow.ezwatchface5/en-US/icon_omozLEZbV5h2ODRFWHaiQKf-p87KPEsPQo6kP1KAkcE=.png",
-            "sha256": "a26a332c465b5798763834455876a240a7fea7ceca3c4b0f428ea43f528091c1",
-            "size": 31646
+            "name": "/com.silvershadow.ezwatchface5/en-US/icon_TVChJsGZLMiy17fHraaTHkZKLQoI1F429g1wE8jJ7uM=.png",
+            "sha256": "4d50a126c1992cc8b2d7b7c7ada6931e464a2d0a08d45e36f60d7013c8c9eee3",
+            "size": 32246
           }
         }
       },
       "versions": {
         "e914cf6aa57a7776e17c3fffe4d03cfc114070bd5cca611c288307b9226b5834": null,
-        "d815749ce692ad6123e83c4b8d930726c9dfacdc51499f037d82914b68e28988": {
-          "added": 1798291431000,
+        "d2fbb68dfdbed3b4f766a7840726ea76e35f58277c535f0cde81effae96e9904": {
+          "added": 1798299787000,
           "file": {
-            "name": "/EZWatchFace5-0.1.5.apk",
-            "sha256": "d815749ce692ad6123e83c4b8d930726c9dfacdc51499f037d82914b68e28988",
-            "size": 87319
+            "name": "/EZWatchFace5-0.1.6.apk",
+            "sha256": "d2fbb68dfdbed3b4f766a7840726ea76e35f58277c535f0cde81effae96e9904",
+            "size": 89019
           },
           "manifest": {
-            "versionName": "0.1.5",
-            "versionCode": 6,
+            "versionName": "0.1.6",
+            "versionCode": 7,
             "features": [
               {
                 "name": "android.hardware.type.watch"
