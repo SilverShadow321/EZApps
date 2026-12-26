@@ -603,15 +603,15 @@
       "name": "EZ Watch Face 5",
       "platform": "Watch",
       "preview": false,
-      "summary": "Horizontal time with 21 selectable ring and weekday colors.",
-      "description": "A resource-only Watch Face Format face with solid hours, outlined minutes and a live uppercase date. Choose one of 21 accent colors for both progress rings and the current-weekday badge: orange by default, plus white and 19 other colors. Clock, date and value colors, sizes and layout remain unchanged. The battery ring follows the live battery percentage. The step ring fills from a compatible provider's goal-progress value and target, clamped at a full circle. Missing count data shows a dash; missing goal data leaves the ring neutral instead of inventing progress. Fixed-position calibrated digit strokes, time-only dim outlined always-on mode and a clear lower centre for native Wear OS indicators. No executable code, permissions or network access. Bundled fonts include their SIL Open Font License.",
-      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker. Long-press the face, choose Edit, then Accent color to select and save a color. Choose a compatible GOAL_PROGRESS steps provider for the colored step-goal fill; text-only providers can show a count but cannot supply a goal, so the ring stays neutral. Provider availability and permissions vary. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.",
+      "summary": "60-color palettes for accents and separate weekday labels.",
+      "description": "A resource-only Watch Face Format face with solid hours, outlined minutes and a live uppercase date. Two independent 60-color preset palettes include multiple green, blue and gray shades. Accent color controls both progress rings and the current-weekday badge; Other weekdays controls only the non-selected weekday labels. Defaults remain orange accents and white weekdays, and the original 21 accent options are preserved. These are preset palettes, not an arbitrary RGB/HEX picker. Clock, date and value colors, sizes and layout remain unchanged. The battery ring follows the live battery percentage. The step ring fills from a compatible provider's goal-progress value and target, clamped at a full circle. Missing count data shows a dash; missing goal data leaves the ring neutral instead of inventing progress. Time-only dim outlined always-on mode and a clear lower centre for native Wear OS indicators. No executable code, permissions or network access. Bundled fonts include their SIL Open Font License.",
+      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker. Long-press the face, choose Edit, and swipe between Accent color and Other weekdays. Choose a compatible GOAL_PROGRESS steps provider for the colored step-goal fill; text-only providers can show a count but cannot supply a goal, so the ring stays neutral. Provider availability and permissions vary. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.",
       "license": "LicenseRef-Proprietary",
       "signer": "0ccb2e6c17288b53ea0e076eaf36ffdfdb0a91a99ad8401aa7fd8a6ce9f2dde6",
       "package": "com.silvershadow.ezwatchface5",
-      "versionCode": 5,
-      "version": "0.1.4",
-      "sha256": "5da1a57026c717713c9c788a8de62871de4959d6f8e0eb47cddf5a94d3e918f4",
+      "versionCode": 6,
+      "version": "0.1.5",
+      "sha256": "d815749ce692ad6123e83c4b8d930726c9dfacdc51499f037d82914b68e28988",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -621,8 +621,8 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWatchFace5-0.1.4.apk",
-      "bytes": 84027,
+      "download": "repo/EZWatchFace5-0.1.5.apk",
+      "bytes": 87319,
       "minSdk": 34,
       "icon": "icons/EZWatchFace5.png",
       "source": null,
@@ -631,17 +631,17 @@
           "src": "screenshots/EZWatchFace5/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.4",
-          "alt": "EZ Watch Face 5 with default orange ring and selected-weekday accents; 21 colors are available in the native editor",
+          "version": "0.1.5",
+          "alt": "EZ Watch Face 5 with default orange accents and white weekday labels; each of the two native color selectors has 60 choices",
           "caption": "Native round-watch emulator capture with the default Orange accent. Time and battery are comparison fixtures. Steps and goal progress depend on provider data; missing readings are not invented. No physical battery measurement."
         },
         {
-          "src": "screenshots/EZWatchFace5/white.png",
+          "src": "screenshots/EZWatchFace5/colors.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.4",
-          "alt": "EZ Watch Face 5 after saving the White accent, with a white battery ring and white selected-weekday badge",
-          "caption": "Native round-watch emulator capture after saving White in the stock color editor. Clock, date and value styles are unchanged. Missing steps remain a dash. Emulator data, not a physical battery or activity measurement."
+          "version": "0.1.5",
+          "alt": "EZ Watch Face 5 with independently saved Emerald ring and current-day accents and Azure blue non-selected weekday labels",
+          "caption": "Native round-watch emulator capture after saving different colors in the two selectors: Emerald accents and Azure other weekdays. Clock, date, values and layout are unchanged. Missing steps remain a dash. Emulator data, not a physical activity measurement."
         }
       ]
     }
