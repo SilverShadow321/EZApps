@@ -1,12 +1,12 @@
 {
   "repo": {
-    "timestamp": 1798327385000
+    "timestamp": 1798327949000
   },
   "packages": {
     "com.silvershadow.ezwatchface6": {
       "metadata": {
-        "added": 1798327382000,
-        "lastUpdated": 1798327382000,
+        "added": 1798327946000,
+        "lastUpdated": 1798327946000,
         "summary": {
           "en-US": "Larger Celsius forecasts with today first and a wide battery/steps gap."
         },
@@ -15,24 +15,24 @@
         },
         "icon": {
           "en-US": {
-            "name": "/com.silvershadow.ezwatchface6/en-US/icon_0p1s9Q7_YUQNE0zAQ1PDvvYyeJyml5RjSfCdV7jQAdw=.png",
-            "sha256": "d29d6cf50eff61440d134cc04353c3bef632789ca697946349f09d57b8d001dc",
-            "size": 38132
+            "name": "/com.silvershadow.ezwatchface6/en-US/icon_EnbtE2ejfVLblFFNV1cS2dV2JcHLrId_bjF218RHR8c=.png",
+            "sha256": "1276ed1367a37d52db94514d575712d9d57625c1cbac877f6e3176d7c44747c7",
+            "size": 41128
           }
         }
       },
       "versions": {
         "9139f94d35a0db61ff1f8986b86bed1eaf410d1de5291a5a104fea1b7f7a2b86": null,
-        "7a8e4122f5a27147265fd2d037c0c5751b1d13a329c064f8a687c2dd51e0b67c": {
-          "added": 1798327382000,
+        "db29c9fb93922b6b6656fb9fb76bc1972e29fd2551031cbb15669efd9f165441": {
+          "added": 1798327946000,
           "file": {
-            "name": "/EZWatchFace6-0.1.5.apk",
-            "sha256": "7a8e4122f5a27147265fd2d037c0c5751b1d13a329c064f8a687c2dd51e0b67c",
-            "size": 46647
+            "name": "/EZWatchFace6-0.1.6.apk",
+            "sha256": "db29c9fb93922b6b6656fb9fb76bc1972e29fd2551031cbb15669efd9f165441",
+            "size": 46627
           },
           "manifest": {
-            "versionName": "0.1.5",
-            "versionCode": 6,
+            "versionName": "0.1.6",
+            "versionCode": 7,
             "features": [
               {
                 "name": "android.hardware.type.watch"

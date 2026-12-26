@@ -680,9 +680,9 @@
       "license": "LicenseRef-Proprietary",
       "signer": "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713",
       "package": "com.silvershadow.ezwatchface6",
-      "versionCode": 6,
-      "version": "0.1.5",
-      "sha256": "7a8e4122f5a27147265fd2d037c0c5751b1d13a329c064f8a687c2dd51e0b67c",
+      "versionCode": 7,
+      "version": "0.1.6",
+      "sha256": "db29c9fb93922b6b6656fb9fb76bc1972e29fd2551031cbb15669efd9f165441",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -692,8 +692,8 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWatchFace6-0.1.5.apk",
-      "bytes": 46647,
+      "download": "repo/EZWatchFace6-0.1.6.apk",
+      "bytes": 46627,
       "minSdk": 34,
       "icon": "icons/EZWatchFace6.png",
       "source": null,
@@ -702,15 +702,15 @@
           "src": "screenshots/EZWatchFace6/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.5",
-          "alt": "EZ Watch Face 6 with enlarged weather labels and icons, today in the left column, and widely spaced battery and steps",
+          "version": "0.1.6",
+          "alt": "EZ Watch Face 6 with aligned sun and cloud icons clear of weekday labels, today first, and widely spaced battery and steps",
           "caption": "Native 466x466 emulator capture from the visibly labeled weather/steps demo. Forecasts, steps, time and battery are fixtures; the delivery APK never includes sample weather. Layout and live weather display were also checked privately on the physical watch."
         },
         {
           "src": "screenshots/EZWatchFace6/unavailable.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.5",
+          "version": "0.1.6",
           "alt": "EZ Watch Face 6 live release showing unavailable native weather rather than fabricated forecasts",
           "caption": "Exact delivery APK on an emulator without a weather feed. Missing weather and steps show dashes; time and battery are fixtures. The connected physical watch displays live weather. Location-following and battery performance are not established by this screenshot."
         }

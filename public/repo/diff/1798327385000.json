@@ -1,0 +1,49 @@
+{
+  "repo": {
+    "timestamp": 1798327949000
+  },
+  "packages": {
+    "com.silvershadow.ezwatchface6": {
+      "metadata": {
+        "added": 1798327946000,
+        "lastUpdated": 1798327946000,
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface6/en-US/icon_EnbtE2ejfVLblFFNV1cS2dV2JcHLrId_bjF218RHR8c=.png",
+            "sha256": "1276ed1367a37d52db94514d575712d9d57625c1cbac877f6e3176d7c44747c7",
+            "size": 41128
+          }
+        }
+      },
+      "versions": {
+        "7a8e4122f5a27147265fd2d037c0c5751b1d13a329c064f8a687c2dd51e0b67c": null,
+        "db29c9fb93922b6b6656fb9fb76bc1972e29fd2551031cbb15669efd9f165441": {
+          "added": 1798327946000,
+          "file": {
+            "name": "/EZWatchFace6-0.1.6.apk",
+            "sha256": "db29c9fb93922b6b6656fb9fb76bc1972e29fd2551031cbb15669efd9f165441",
+            "size": 46627
+          },
+          "manifest": {
+            "versionName": "0.1.6",
+            "versionCode": 7,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
