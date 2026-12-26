@@ -1,47 +1,47 @@
 {
   "repo": {
-    "timestamp": 1798326901000
+    "timestamp": 1798327385000
   },
   "packages": {
     "com.silvershadow.ezwatchface6": {
       "metadata": {
-        "added": 1798326898000,
+        "added": 1798327382000,
         "categories": [
           "System"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1798326898000,
+        "lastUpdated": 1798327382000,
         "license": "LicenseRef-Proprietary",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace6",
         "name": {
           "en-US": "EZ Watch Face 6"
         },
         "summary": {
-          "en-US": "Celsius forecasts, lower-right update time and widely spaced battery/steps."
+          "en-US": "Larger Celsius forecasts with today first and a wide battery/steps gap."
         },
         "description": {
-          "en-US": "A resource-only Watch Face Format weather face with a larger 140-pixel white clock, 36-pixel date and a wider six-day forecast that uses more of the round display. Orange high-temperature and pale-blue low-temperature curves retain both sets of values, with weather icons and blue rain-probability bars behind the curves. The background stays pure black. Battery text docks to the right of the left half, and steps text docks to the left of the right half, with a central gap and no icons. Their vertical positions are unchanged. Readings use up to 38 pixels, with smaller sizes for longer values to avoid the circular edge. The source update time is right-aligned below the graph. Always-on mode retains thin dim clock outlines. Weather comes from the native Wear OS feed, without a hardcoded city or separate weather account. Missing data shows dashes; failed weather refreshes show a stale indicator and source update time. Rain is probability in percent, not rainfall amounts in mm. No executable code or face-owned location/network permissions. Public screenshots label synthetic weather and steps; the demo package is never distributed.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 and working native weather support. Select it in the watch-face picker after installation. Enable normal watch/paired-phone weather and location setup. Temperatures always use Celsius, converting Fahrenheit feed values without changing the watch settings. Layout, docked battery/steps and live native weather display were checked on an OPWWE261 watch. Weather availability and refresh timing vary by device; location-following and physical battery/offload performance remain unverified. Today plus five forecast days are supported. Choose a compatible steps complication provider if necessary. This does not disable separate watch health or sleep tracking.\n\nADB: Not required.\n\nShizuku: Not required."
+          "en-US": "A resource-only Watch Face Format weather face with a larger 140-pixel white clock, 36-pixel date and a wider six-day forecast that uses more of the round display. Orange high-temperature and pale-blue low-temperature curves retain both sets of values, with weather icons and blue rain-probability bars behind the curves. The background stays pure black. Battery text docks to the right of the left half, and steps text docks to the left of the right half, with a central gap and no icons. Their vertical positions are unchanged. Readings use up to 38 pixels, with smaller sizes for longer values to avoid the circular edge. The source update time is right-aligned below the graph. Always-on mode retains thin dim clock outlines. Weather comes from the native Wear OS feed, without a hardcoded city or separate weather account. Missing data shows dashes; failed weather refreshes show a stale indicator and source update time. Rain is probability in percent, not rainfall amounts in mm. No executable code or face-owned location/network permissions. Public screenshots label synthetic weather and steps; the demo package is never distributed.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 and working native weather support. Select it in the watch-face picker after installation. Enable normal watch/paired-phone weather and location setup. Temperatures always use Celsius, converting Fahrenheit feed values without changing the watch settings. Forecast labels and weather icons are 20% larger; the leftmost column always shows today. Layout, docked battery/steps and live native weather display were checked on an OPWWE261 watch. Weather availability and refresh timing vary by device; location-following and physical battery/offload performance remain unverified. Today plus five forecast days are supported. Choose a compatible steps complication provider if necessary. This does not disable separate watch health or sleep tracking.\n\nADB: Not required.\n\nShizuku: Not required."
         },
         "icon": {
           "en-US": {
-            "name": "/com.silvershadow.ezwatchface6/en-US/icon_N090kYDa10xVv0krGsOqspUV-IgSpom-R0rIDbTQl3w=.png",
-            "sha256": "374f749180dad74c55bf492b1ac3aab29515f88812a689be474ac80db4d0977c",
-            "size": 36759
+            "name": "/com.silvershadow.ezwatchface6/en-US/icon_0p1s9Q7_YUQNE0zAQ1PDvvYyeJyml5RjSfCdV7jQAdw=.png",
+            "sha256": "d29d6cf50eff61440d134cc04353c3bef632789ca697946349f09d57b8d001dc",
+            "size": 38132
           }
         },
         "preferredSigner": "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713"
       },
       "versions": {
-        "f42704d9eebb5a1fa7c77c72e438e8ecbd62d89bcf1a7ee9ecdc9f1249617460": {
-          "added": 1798326898000,
+        "7a8e4122f5a27147265fd2d037c0c5751b1d13a329c064f8a687c2dd51e0b67c": {
+          "added": 1798327382000,
           "file": {
-            "name": "/EZWatchFace6-0.1.4.apk",
-            "sha256": "f42704d9eebb5a1fa7c77c72e438e8ecbd62d89bcf1a7ee9ecdc9f1249617460",
-            "size": 46391
+            "name": "/EZWatchFace6-0.1.5.apk",
+            "sha256": "7a8e4122f5a27147265fd2d037c0c5751b1d13a329c064f8a687c2dd51e0b67c",
+            "size": 46647
           },
           "manifest": {
-            "versionName": "0.1.4",
-            "versionCode": 5,
+            "versionName": "0.1.5",
+            "versionCode": 6,
             "features": [
               {
                 "name": "android.hardware.type.watch"
