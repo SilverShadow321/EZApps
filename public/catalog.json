@@ -668,6 +668,53 @@
           "caption": "Native emulator: Navy accents with light-gray (#B0B0B0) unfilled tracks and Strap olive weekdays. White text and icons stay unchanged. Battery is an 83% test fixture. Missing steps show a dash and only the unfilled track. No physical battery measurement."
         }
       ]
+    },
+    {
+      "project": "EZWatchFace6",
+      "name": "EZ Watch Face 6",
+      "platform": "Watch",
+      "preview": false,
+      "summary": "Large white time and a compact six-day weather chart on pure black.",
+      "description": "A resource-only Watch Face Format weather face with large white hours and minutes, a live date, battery and steps. Six forecast columns combine orange high-temperature and pale-blue low-temperature curves with both sets of values, weather icons and blue rain-probability bars behind the curves. The background is pure black throughout. Battery and steps sit close together, with each value beside its icon. Always-on mode shows only thin dim clock outlines. Weather comes from the native Wear OS weather feed; the face has no hardcoded city or separate weather account. Missing forecasts and readings show dashes, not sample data. Failed weather refreshes show a stale indicator and the source update time. Rain is probability in percent, not rainfall amounts in mm. No executable code or face-owned location/network permissions. Store screenshots explicitly label synthetic weather and steps; the sample-data package is never distributed.",
+      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2 and working native weather support. Select it in the watch-face picker after installation. Enable the watch/paired phone's normal weather and location setup. Weather availability and refresh timing depend on the device and platform weather feed; physical-watch location/weather support remains unverified. Today plus five forecast days are supported. Choose a compatible steps complication provider if necessary. This does not disable separate watch health or sleep tracking. Physical battery/offload performance remains unverified.",
+      "license": "LicenseRef-Proprietary",
+      "signer": "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713",
+      "package": "com.silvershadow.ezwatchface6",
+      "versionCode": 2,
+      "version": "0.1.1",
+      "sha256": "dbf22e2f3137c028c9bb3958af5ebe509263fb9d85f39eae9ca7b16c75d3d6cb",
+      "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "none"
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
+      "download": "repo/EZWatchFace6-0.1.1.apk",
+      "bytes": 38915,
+      "minSdk": 34,
+      "icon": "icons/EZWatchFace6.png",
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZWatchFace6/face.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.1",
+          "alt": "EZ Watch Face 6 with a pure-black background, white clock and combined high/low temperature curves and rain bars",
+          "caption": "Native 466x466 Wear OS emulator capture from the separate, visibly labeled sample-weather/steps demo. Forecasts, steps, time and battery are fixtures. The delivery APK never includes sample weather. Physical location/weather support is unverified."
+        },
+        {
+          "src": "screenshots/EZWatchFace6/unavailable.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.1",
+          "alt": "EZ Watch Face 6 live release showing unavailable native weather rather than fabricated forecasts",
+          "caption": "Native capture of the exact delivery APK on an emulator without a weather feed. Missing weather and steps show dashes. Time and battery are comparison fixtures. Physical weather/location compatibility still requires watch testing."
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798309836000
+    "timestamp": 1798324350000
   },
   "packages": {
     "com.silvershadow.ezwatchface1": {
@@ -186,6 +186,63 @@
             "signer": {
               "sha256": [
                 "c3ae74355115b67e1c09624ce860bea878a5b47d3ba1463d4a9bed2b1b0ce303"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezwatchface6": {
+      "metadata": {
+        "added": 1798324347000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1798324347000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace6",
+        "name": {
+          "en-US": "EZ Watch Face 6"
+        },
+        "summary": {
+          "en-US": "Large white time and a compact six-day weather chart on pure black."
+        },
+        "description": {
+          "en-US": "A resource-only Watch Face Format weather face with large white hours and minutes, a live date, battery and steps. Six forecast columns combine orange high-temperature and pale-blue low-temperature curves with both sets of values, weather icons and blue rain-probability bars behind the curves. The background is pure black throughout. Battery and steps sit close together, with each value beside its icon. Always-on mode shows only thin dim clock outlines. Weather comes from the native Wear OS weather feed; the face has no hardcoded city or separate weather account. Missing forecasts and readings show dashes, not sample data. Failed weather refreshes show a stale indicator and the source update time. Rain is probability in percent, not rainfall amounts in mm. No executable code or face-owned location/network permissions. Store screenshots explicitly label synthetic weather and steps; the sample-data package is never distributed.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 and working native weather support. Select it in the watch-face picker after installation. Enable the watch/paired phone's normal weather and location setup. Weather availability and refresh timing depend on the device and platform weather feed; physical-watch location/weather support remains unverified. Today plus five forecast days are supported. Choose a compatible steps complication provider if necessary. This does not disable separate watch health or sleep tracking. Physical battery/offload performance remains unverified.\n\nADB: Not required.\n\nShizuku: Not required."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface6/en-US/icon_NwS1NtCRVZLBOcBk2Pt2t7n9sYerYbccxTL31wppZQI=.png",
+            "sha256": "3704b536d0915592c139c064d8fb76b7b9fdb187ab61b71cc532f7d70a696502",
+            "size": 33100
+          }
+        },
+        "preferredSigner": "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713"
+      },
+      "versions": {
+        "dbf22e2f3137c028c9bb3958af5ebe509263fb9d85f39eae9ca7b16c75d3d6cb": {
+          "added": 1798324347000,
+          "file": {
+            "name": "/EZWatchFace6-0.1.1.apk",
+            "sha256": "dbf22e2f3137c028c9bb3958af5ebe509263fb9d85f39eae9ca7b16c75d3d6cb",
+            "size": 38915
+          },
+          "manifest": {
+            "versionName": "0.1.1",
+            "versionCode": 2,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713"
               ]
             }
           }
