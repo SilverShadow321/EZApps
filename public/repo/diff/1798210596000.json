@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798302944000
+    "timestamp": 1798304669000
   },
   "packages": {
     "com.silvershadow.ezappsstore": {
@@ -251,34 +251,34 @@
     },
     "com.silvershadow.ezwatchface5": {
       "metadata": {
-        "added": 1798302941000,
-        "lastUpdated": 1798302941000,
+        "added": 1798304667000,
+        "lastUpdated": 1798304667000,
         "summary": {
-          "en-US": "Matching dark-gray or white ring tracks; two 78-color palettes."
+          "en-US": "Softer light-gray or dark-gray ring tracks; 78-color palettes."
         },
         "description": {
-          "en-US": "A resource-only Watch Face Format face with solid hours, outlined minutes and a live uppercase date. Two independent 78-color preset palettes include bright and dark green, blue and gray shades. Accent color controls both filled progress arcs and the current-weekday badge. Both unfilled ring tracks follow its secondary tone: dark gray with black-secondary palettes, white with white-secondary palettes. No extra selector is needed. Other weekdays controls only the non-selected weekday labels. Selected-day text is white on dark badges and black on lighter colors. Defaults remain orange accents, dark-gray tracks and white weekdays. All existing option IDs and accent/text colors are preserved. Dark weekday presets intentionally have lower contrast on black. These are preset palettes, not an arbitrary RGB/HEX picker. Clock, date and value colors, sizes and layout remain unchanged. The battery ring follows the live battery percentage. The step ring fills from a compatible provider's goal-progress value and target, clamped at a full circle. Missing count data shows a dash; missing goal data leaves only the palette's unfilled track, without inventing progress. Time-only dim outlined always-on mode and a clear lower centre for native Wear OS indicators. No executable code, permissions or network access. Bundled fonts include their SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker. Long-press the face, choose Edit, and swipe between Accent color and Other weekdays. Choose a compatible GOAL_PROGRESS steps provider for the colored step-goal fill; text-only providers can show a count but cannot supply a goal, so the ring stays neutral. Provider availability and permissions vary. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required."
+          "en-US": "A resource-only Watch Face Format face with solid hours, outlined minutes and a live uppercase date. Two independent 78-color preset palettes include bright and dark green, blue and gray shades. Accent color controls both filled progress arcs and the current-weekday badge. Both unfilled ring tracks follow its secondary tone: dark gray with black-secondary palettes, softer light gray (#B0B0B0) with white-secondary palettes. Pure-white unfilled tracks are no longer used. No extra selector is needed. Other weekdays controls only the non-selected weekday labels. Selected-day text stays white on dark badges and black on lighter colors. Defaults remain orange accents, dark-gray tracks and white weekdays. All existing option IDs and accent/text colors are preserved. Dark weekday presets intentionally have lower contrast on black. These are preset palettes, not an arbitrary RGB/HEX picker. Clock, date, icons and values retain their colors, sizes and layout. The battery ring follows the live battery percentage. The step ring fills from a compatible provider's goal-progress value and target, clamped at a full circle. Missing count data shows a dash; missing goal data leaves only the palette's unfilled track, without inventing progress. Time-only dim outlined always-on mode and a clear lower centre for native Wear OS indicators. No executable code, permissions or network access. Bundled fonts include their SIL Open Font License.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 support. Select it in the watch-face picker. Long-press the face, choose Edit, and swipe between Accent color and Other weekdays. Choose a compatible GOAL_PROGRESS steps provider for the colored step-goal fill; text-only providers can show a count but cannot supply a goal, so the ring stays neutral. Provider availability and permissions vary. The face does not disable separate watch health or sleep tracking. Physical-watch compatibility and battery/offload performance remain unverified.\n\nADB: Not required.\n\nShizuku: Not required."
         },
         "icon": {
           "en-US": {
-            "name": "/com.silvershadow.ezwatchface5/en-US/icon_jJmUHw2KKGyhTQAijl1Xce42qO4Xyf0_MKUvPi3PvEE=.png",
-            "sha256": "8c99941f0d8a286ca14d00228e5d5771ee36a8ee17c9fd3f30a52f3e2dcfbc41",
-            "size": 32600
+            "name": "/com.silvershadow.ezwatchface5/en-US/icon_ojz1OnSdubdg0RMpwhaKGduPM-xcdri7Qrf362zw0MI=.png",
+            "sha256": "a23cf53a749db9b760d11329c2168a19db8f33ec5c76b8bb42b7f7eb6cf0d0c2",
+            "size": 31848
           }
         }
       },
       "versions": {
         "e914cf6aa57a7776e17c3fffe4d03cfc114070bd5cca611c288307b9226b5834": null,
-        "f9af336d57f10c68ba571c69662c0156488967ecc7e2026bfd63c979c8356473": {
-          "added": 1798302941000,
+        "3ab53a5d1d10471b2933c4630ca4dd287a5771f1aab693dd628920940664e5ae": {
+          "added": 1798304667000,
           "file": {
-            "name": "/EZWatchFace5-0.1.7.apk",
-            "sha256": "f9af336d57f10c68ba571c69662c0156488967ecc7e2026bfd63c979c8356473",
-            "size": 89035
+            "name": "/EZWatchFace5-0.1.8.apk",
+            "sha256": "3ab53a5d1d10471b2933c4630ca4dd287a5771f1aab693dd628920940664e5ae",
+            "size": 89039
           },
           "manifest": {
-            "versionName": "0.1.7",
-            "versionCode": 8,
+            "versionName": "0.1.8",
+            "versionCode": 9,
             "features": [
               {
                 "name": "android.hardware.type.watch"
