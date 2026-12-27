@@ -620,10 +620,10 @@
       "license": "LicenseRef-Proprietary",
       "signer": "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713",
       "package": "com.silvershadow.ezwatchface6",
-      "versionCode": 7,
-      "version": "0.1.6",
-      "sha256": "db29c9fb93922b6b6656fb9fb76bc1972e29fd2551031cbb15669efd9f165441",
-      "apk": "EZWatchFace6-0.1.6.apk",
+      "versionCode": 8,
+      "version": "0.1.7",
+      "sha256": "6fc68f6ff3a7f27cca742d420f25e2a42e28c500d4f339fb09b855a27700f78c",
+      "apk": "EZWatchFace6-0.1.7.apk",
       "access": {
         "adb": {
           "status": "none"
@@ -639,7 +639,7 @@
           "height": 466,
           "version": "0.1.7",
           "alt": "EZ Watch Face 6 with Google Weather on the left of the update-time line, today first, and widely spaced battery and steps",
-          "caption": "Native 466x466 emulator capture from the visibly labeled weather/steps demo. Forecasts, steps, time and battery are fixtures; the delivery APK never includes sample weather. Google Weather is a fixed label matching the provider confirmed on the owner's watch, not a dynamically detected provider or city."
+          "caption": "Labeled native emulator demo with synthetic weather, steps, time and battery; sample forecasts are never distributed. Google Weather is a fixed label matching the provider confirmed on the tested watch, not a dynamically detected provider or city."
         },
         {
           "src": "screenshots/EZWatchFace6/unavailable.png",

@@ -1,0 +1,45 @@
+{
+  "repo": {
+    "timestamp": 1798330972000
+  },
+  "packages": {
+    "com.silvershadow.ezwatchface6": {
+      "metadata": {
+        "added": 1798330969000,
+        "lastUpdated": 1798330969000,
+        "summary": {
+          "en-US": "Six-day Celsius forecast with Google Weather attribution and a wide battery/steps gap."
+        }
+      },
+      "versions": {
+        "db29c9fb93922b6b6656fb9fb76bc1972e29fd2551031cbb15669efd9f165441": null,
+        "6fc68f6ff3a7f27cca742d420f25e2a42e28c500d4f339fb09b855a27700f78c": {
+          "added": 1798330969000,
+          "file": {
+            "name": "/EZWatchFace6-0.1.7.apk",
+            "sha256": "6fc68f6ff3a7f27cca742d420f25e2a42e28c500d4f339fb09b855a27700f78c",
+            "size": 46655
+          },
+          "manifest": {
+            "versionName": "0.1.7",
+            "versionCode": 8,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

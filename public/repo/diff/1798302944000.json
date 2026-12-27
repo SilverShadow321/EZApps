@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798327949000
+    "timestamp": 1798330972000
   },
   "packages": {
     "com.silvershadow.ezwatchface1": {
@@ -242,19 +242,19 @@
     },
     "com.silvershadow.ezwatchface6": {
       "metadata": {
-        "added": 1798327946000,
+        "added": 1798330969000,
         "categories": [
           "System"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1798327946000,
+        "lastUpdated": 1798330969000,
         "license": "LicenseRef-Proprietary",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace6",
         "name": {
           "en-US": "EZ Watch Face 6"
         },
         "summary": {
-          "en-US": "Larger Celsius forecasts with today first and a wide battery/steps gap."
+          "en-US": "Six-day Celsius forecast with Google Weather attribution and a wide battery/steps gap."
         },
         "description": {
           "en-US": "A resource-only Watch Face Format weather face with a larger 140-pixel white clock, 36-pixel date and a wider six-day forecast that uses more of the round display. Orange high-temperature and pale-blue low-temperature curves retain both sets of values, with weather icons and blue rain-probability bars behind the curves. The background stays pure black. Battery text docks to the right of the left half, and steps text docks to the left of the right half, with a central gap and no icons. Their vertical positions are unchanged. Readings use up to 38 pixels, with smaller sizes for longer values to avoid the circular edge. The source update time is right-aligned below the graph. Always-on mode retains thin dim clock outlines. Weather comes from the native Wear OS feed, without a hardcoded city or separate weather account. Missing data shows dashes; failed weather refreshes show a stale indicator and source update time. Rain is probability in percent, not rainfall amounts in mm. No executable code or face-owned location/network permissions. Public screenshots label synthetic weather and steps; the demo package is never distributed.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2 and working native weather support. Select it in the watch-face picker after installation. Enable normal watch/paired-phone weather and location setup. Temperatures always use Celsius, converting Fahrenheit feed values without changing the watch settings. Forecast labels and weather icons are 20% larger; the leftmost column always shows today. Layout, docked battery/steps and live native weather display were checked on an OPWWE261 watch. Weather availability and refresh timing vary by device; location-following and physical battery/offload performance remain unverified. Today plus five forecast days are supported. Choose a compatible steps complication provider if necessary. This does not disable separate watch health or sleep tracking.\n\nADB: Not required.\n\nShizuku: Not required."
@@ -269,16 +269,16 @@
         "preferredSigner": "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713"
       },
       "versions": {
-        "db29c9fb93922b6b6656fb9fb76bc1972e29fd2551031cbb15669efd9f165441": {
-          "added": 1798327946000,
+        "6fc68f6ff3a7f27cca742d420f25e2a42e28c500d4f339fb09b855a27700f78c": {
+          "added": 1798330969000,
           "file": {
-            "name": "/EZWatchFace6-0.1.6.apk",
-            "sha256": "db29c9fb93922b6b6656fb9fb76bc1972e29fd2551031cbb15669efd9f165441",
-            "size": 46627
+            "name": "/EZWatchFace6-0.1.7.apk",
+            "sha256": "6fc68f6ff3a7f27cca742d420f25e2a42e28c500d4f339fb09b855a27700f78c",
+            "size": 46655
           },
           "manifest": {
-            "versionName": "0.1.6",
-            "versionCode": 7,
+            "versionName": "0.1.7",
+            "versionCode": 8,
             "features": [
               {
                 "name": "android.hardware.type.watch"
