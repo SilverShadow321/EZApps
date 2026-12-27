@@ -727,9 +727,9 @@
       "license": "LicenseRef-Proprietary",
       "signer": "3d1cb0c41ac112595a1927101f02ad159f690da2eee4058f9525f92a5493782a",
       "package": "com.silvershadow.ezwatchface7",
-      "versionCode": 1,
-      "version": "0.1.0",
-      "sha256": "12613594b9816d91bc975cba3f514fb0663c941a61a17e07ec4584539d30ed3f",
+      "versionCode": 2,
+      "version": "0.1.1",
+      "sha256": "8e16ebd2b104fcc49be60d1d3bf44541301c790b95abe0b506c90060377efd80",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -739,8 +739,8 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWatchFace7-0.1.0.apk",
-      "bytes": 29179,
+      "download": "repo/EZWatchFace7-0.1.1.apk",
+      "bytes": 30275,
       "minSdk": 34,
       "icon": "icons/EZWatchFace7.png",
       "source": null,
@@ -749,17 +749,17 @@
           "src": "screenshots/EZWatchFace7/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.0",
-          "alt": "EZ Watch Face 7 with white date, weekday, large time, steps, estimated KM and battery on black",
+          "version": "0.1.1",
+          "alt": "EZ Watch Face 7 with centred expanded layout, broad medium-weight white clock, date, activity and battery on black",
           "caption": "Exact release APK on the native Wear OS emulator. Time, battery and synthetic steps are test fixtures, not live activity. KM is a configurable stride estimate, not GPS distance. No physical battery benchmark."
         },
         {
           "src": "screenshots/EZWatchFace7/ambient.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.0",
+          "version": "0.1.1",
           "alt": "EZ Watch Face 7 native always-on mode with only a dim thin clock outline",
-          "caption": "Native runtime ambient mode from the exact release APK. Only the outlined clock remains; about 1.83% of circular-display pixels are lit. This is not a physical battery-life measurement."
+          "caption": "Native runtime ambient mode from the exact release APK. Only the outlined clock remains; about 2.10% of circular-display pixels are lit. This is not a physical battery-life measurement."
         }
       ]
     }

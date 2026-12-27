@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798400446000
+    "timestamp": 1798402841000
   },
   "packages": {
     "com.silvershadow.ezappsstore": {
@@ -241,12 +241,12 @@
     },
     "com.silvershadow.ezwatchface7": {
       "metadata": {
-        "added": 1798400443000,
+        "added": 1798402839000,
         "categories": [
           "System"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1798400443000,
+        "lastUpdated": 1798402839000,
         "license": "LicenseRef-Proprietary",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace7",
         "name": {
@@ -260,24 +260,24 @@
         },
         "icon": {
           "en-US": {
-            "name": "/com.silvershadow.ezwatchface7/en-US/icon_qJyOIM4E3aSjkITICB9cYVvUY8MGC_jMxU_aauegeU0=.png",
-            "sha256": "a89c8e20ce04dda4a39084c8081f5c615bd463c3060bf8ccc54fda6ae7a0794d",
-            "size": 13843
+            "name": "/com.silvershadow.ezwatchface7/en-US/icon_BBIo2kbIK5L0Zgh9No1KIHZiSJTQGFPjtgQhxS3kI_M=.png",
+            "sha256": "041228da46c82b92f466087d368d4a2076624894d01853e3b60421c52de423f3",
+            "size": 15654
           }
         },
         "preferredSigner": "3d1cb0c41ac112595a1927101f02ad159f690da2eee4058f9525f92a5493782a"
       },
       "versions": {
-        "12613594b9816d91bc975cba3f514fb0663c941a61a17e07ec4584539d30ed3f": {
-          "added": 1798400443000,
+        "8e16ebd2b104fcc49be60d1d3bf44541301c790b95abe0b506c90060377efd80": {
+          "added": 1798402839000,
           "file": {
-            "name": "/EZWatchFace7-0.1.0.apk",
-            "sha256": "12613594b9816d91bc975cba3f514fb0663c941a61a17e07ec4584539d30ed3f",
-            "size": 29179
+            "name": "/EZWatchFace7-0.1.1.apk",
+            "sha256": "8e16ebd2b104fcc49be60d1d3bf44541301c790b95abe0b506c90060377efd80",
+            "size": 30275
           },
           "manifest": {
-            "versionName": "0.1.0",
-            "versionCode": 1,
+            "versionName": "0.1.1",
+            "versionCode": 2,
             "features": [
               {
                 "name": "android.hardware.type.watch"
