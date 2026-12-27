@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798334415000
+    "timestamp": 1798400446000
   },
   "packages": {
     "com.silvershadow.ezappsstore": {
@@ -230,6 +230,63 @@
             "signer": {
               "sha256": [
                 "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezwatchface7": {
+      "metadata": {
+        "added": 1798400443000,
+        "categories": [
+          "System"
+        ],
+        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+        "lastUpdated": 1798400443000,
+        "license": "LicenseRef-Proprietary",
+        "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace7",
+        "name": {
+          "en-US": "EZ Watch Face 7"
+        },
+        "summary": {
+          "en-US": "Minimal white clock, condensed date, steps, estimated kilometres and battery."
+        },
+        "description": {
+          "en-US": "A resource-only Watch Face Format 2 face with a pure-black background and white text. Two condensed rows show DD.MM.YY and the full English weekday above a large 24-hour minute-only clock. Steps and estimated kilometres sit beneath it, with battery percentage centred below. Static OFL-licensed font derivatives are calibrated to the owner's reference proportions; original proprietary font identity and pixel-perfect photographic equivalence are not claimed. Steps and estimated distance use the same native numeric complication payload. Kilometres are a stride-based estimate, NOT GPS or measured health-app distance; the default is 75 cm per step. Missing or redacted readings show dashes, not fabricated zeroes. Always-on mode shows only a dim thin clock outline. No executable code, permissions, face-owned network/location/health collector, seconds, blinking or animation. Both font licenses are bundled.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2. Install and select it in the watch-face picker. Long-press, Edit, then Stride length to choose 60-100 cm in 5-cm steps. The Steps / estimated distance complication defaults to the system STEP_COUNT GOAL_PROGRESS provider; select a compatible numeric steps provider if necessary. Short-text-only providers can show steps but cannot supply numeric distance, so KM stays a dash. Provider availability and permissions depend on the watch. Native exact-APK, date rollover, missing/zero data, stride editor, WFF schema, memory and ambient-pixel tests passed on the emulator. Manual engineering audit: 9/10. Physical-watch compatibility and battery endurance are unmeasured; no percentage battery-life improvement is claimed. The lower centre stays free for native status indicators.\n\nADB: Not required.\n\nShizuku: Not required."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface7/en-US/icon_qJyOIM4E3aSjkITICB9cYVvUY8MGC_jMxU_aauegeU0=.png",
+            "sha256": "a89c8e20ce04dda4a39084c8081f5c615bd463c3060bf8ccc54fda6ae7a0794d",
+            "size": 13843
+          }
+        },
+        "preferredSigner": "3d1cb0c41ac112595a1927101f02ad159f690da2eee4058f9525f92a5493782a"
+      },
+      "versions": {
+        "12613594b9816d91bc975cba3f514fb0663c941a61a17e07ec4584539d30ed3f": {
+          "added": 1798400443000,
+          "file": {
+            "name": "/EZWatchFace7-0.1.0.apk",
+            "sha256": "12613594b9816d91bc975cba3f514fb0663c941a61a17e07ec4584539d30ed3f",
+            "size": 29179
+          },
+          "manifest": {
+            "versionName": "0.1.0",
+            "versionCode": 1,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "3d1cb0c41ac112595a1927101f02ad159f690da2eee4058f9525f92a5493782a"
               ]
             }
           }

@@ -715,6 +715,53 @@
           "caption": "Exact delivery APK on an emulator without a weather feed. Missing weather and steps show dashes; time and battery are fixtures. The connected physical watch displays live weather. Location-following and battery performance are not established by this screenshot."
         }
       ]
+    },
+    {
+      "project": "EZWatchFace7",
+      "name": "EZ Watch Face 7",
+      "platform": "Watch",
+      "preview": false,
+      "summary": "Minimal white clock, condensed date, steps, estimated kilometres and battery.",
+      "description": "A resource-only Watch Face Format 2 face with a pure-black background and white text. Two condensed rows show DD.MM.YY and the full English weekday above a large 24-hour minute-only clock. Steps and estimated kilometres sit beneath it, with battery percentage centred below. Static OFL-licensed font derivatives are calibrated to the owner's reference proportions; original proprietary font identity and pixel-perfect photographic equivalence are not claimed. Steps and estimated distance use the same native numeric complication payload. Kilometres are a stride-based estimate, NOT GPS or measured health-app distance; the default is 75 cm per step. Missing or redacted readings show dashes, not fabricated zeroes. Always-on mode shows only a dim thin clock outline. No executable code, permissions, face-owned network/location/health collector, seconds, blinking or animation. Both font licenses are bundled.",
+      "setup": "Requires Wear OS 5 or newer with Watch Face Format 2. Install and select it in the watch-face picker. Long-press, Edit, then Stride length to choose 60-100 cm in 5-cm steps. The Steps / estimated distance complication defaults to the system STEP_COUNT GOAL_PROGRESS provider; select a compatible numeric steps provider if necessary. Short-text-only providers can show steps but cannot supply numeric distance, so KM stays a dash. Provider availability and permissions depend on the watch. Native exact-APK, date rollover, missing/zero data, stride editor, WFF schema, memory and ambient-pixel tests passed on the emulator. Manual engineering audit: 9/10. Physical-watch compatibility and battery endurance are unmeasured; no percentage battery-life improvement is claimed. The lower centre stays free for native status indicators.",
+      "license": "LicenseRef-Proprietary",
+      "signer": "3d1cb0c41ac112595a1927101f02ad159f690da2eee4058f9525f92a5493782a",
+      "package": "com.silvershadow.ezwatchface7",
+      "versionCode": 1,
+      "version": "0.1.0",
+      "sha256": "12613594b9816d91bc975cba3f514fb0663c941a61a17e07ec4584539d30ed3f",
+      "showInCollection": true,
+      "access": {
+        "adb": {
+          "status": "none"
+        },
+        "shizuku": {
+          "status": "none"
+        }
+      },
+      "download": "repo/EZWatchFace7-0.1.0.apk",
+      "bytes": 29179,
+      "minSdk": 34,
+      "icon": "icons/EZWatchFace7.png",
+      "source": null,
+      "screenshots": [
+        {
+          "src": "screenshots/EZWatchFace7/face.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.0",
+          "alt": "EZ Watch Face 7 with white date, weekday, large time, steps, estimated KM and battery on black",
+          "caption": "Exact release APK on the native Wear OS emulator. Time, battery and synthetic steps are test fixtures, not live activity. KM is a configurable stride estimate, not GPS distance. No physical battery benchmark."
+        },
+        {
+          "src": "screenshots/EZWatchFace7/ambient.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.0",
+          "alt": "EZ Watch Face 7 native always-on mode with only a dim thin clock outline",
+          "caption": "Native runtime ambient mode from the exact release APK. Only the outlined clock remains; about 1.83% of circular-display pixels are lit. This is not a physical battery-life measurement."
+        }
+      ]
     }
   ]
 }
