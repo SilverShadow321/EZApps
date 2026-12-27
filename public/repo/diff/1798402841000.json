@@ -1,0 +1,49 @@
+{
+  "repo": {
+    "timestamp": 1798405221000
+  },
+  "packages": {
+    "com.silvershadow.ezwatchface7": {
+      "metadata": {
+        "added": 1798405219000,
+        "lastUpdated": 1798405219000,
+        "icon": {
+          "en-US": {
+            "name": "/com.silvershadow.ezwatchface7/en-US/icon_zRKv4k59bHpimvxnedys_1F7gGtZuiE77aG2jooNazo=.png",
+            "sha256": "cd12afe24e7d6c7a629afc6779dcacff517b806b59ba213beda1b68e8a0d6b3a",
+            "size": 15428
+          }
+        }
+      },
+      "versions": {
+        "8e16ebd2b104fcc49be60d1d3bf44541301c790b95abe0b506c90060377efd80": null,
+        "29197688b6eb818daad5666bd962f2e6ad27e29dbab937da009a6155fc6b11d9": {
+          "added": 1798405219000,
+          "file": {
+            "name": "/EZWatchFace7-0.1.2.apk",
+            "sha256": "29197688b6eb818daad5666bd962f2e6ad27e29dbab937da009a6155fc6b11d9",
+            "size": 30223
+          },
+          "manifest": {
+            "versionName": "0.1.2",
+            "versionCode": 3,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 34,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "3d1cb0c41ac112595a1927101f02ad159f690da2eee4058f9525f92a5493782a"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

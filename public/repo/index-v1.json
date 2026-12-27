@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798402841000,
+    "timestamp": 1798405221000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -358,20 +358,20 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "0.1.1",
-      "suggestedVersionCode": "2",
+      "suggestedVersionName": "0.1.2",
+      "suggestedVersionCode": "3",
       "description": "A resource-only Watch Face Format 2 face with a pure-black background and white text. Two condensed rows show DD.MM.YY and the full English weekday above a large 24-hour minute-only clock. Steps and estimated kilometres sit beneath it, with battery percentage centred below. Static OFL-licensed font derivatives are calibrated to the owner's reference proportions; original proprietary font identity and pixel-perfect photographic equivalence are not claimed. Steps and estimated distance use the same native numeric complication payload. Kilometres are a stride-based estimate, NOT GPS or measured health-app distance; the default is 75 cm per step. Missing or redacted readings show dashes, not fabricated zeroes. Always-on mode shows only a dim thin clock outline. No executable code, permissions, face-owned network/location/health collector, seconds, blinking or animation. Both font licenses are bundled.\n\nSetup: Requires Wear OS 5 or newer with Watch Face Format 2. Install and select it in the watch-face picker. Long-press, Edit, then Stride length to choose 60-100 cm in 5-cm steps. The Steps / estimated distance complication defaults to the system STEP_COUNT GOAL_PROGRESS provider; select a compatible numeric steps provider if necessary. Short-text-only providers can show steps but cannot supply numeric distance, so KM stays a dash. Provider availability and permissions depend on the watch. Native exact-APK, date rollover, missing/zero data, stride editor, WFF schema, memory and ambient-pixel tests passed on the emulator. Manual engineering audit: 9/10. Physical-watch compatibility and battery endurance are unmeasured; no percentage battery-life improvement is claimed. The lower centre stays free for native status indicators.\n\nADB: Not required.\n\nShizuku: Not required.",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Watch Face 7",
       "summary": "Minimal white clock, condensed date, steps, estimated kilometres and battery.",
       "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace7",
-      "added": 1798402839000,
+      "added": 1798405219000,
       "packageName": "com.silvershadow.ezwatchface7",
-      "lastUpdated": 1798402839000,
+      "lastUpdated": 1798405219000,
       "localized": {
         "en-US": {
-          "icon": "icon_BBIo2kbIK5L0Zgh9No1KIHZiSJTQGFPjtgQhxS3kI_M=.png"
+          "icon": "icon_zRKv4k59bHpimvxnedys_1F7gGtZuiE77aG2jooNazo=.png"
         }
       }
     },
@@ -1108,21 +1108,21 @@
     ],
     "com.silvershadow.ezwatchface7": [
       {
-        "added": 1798402839000,
-        "apkName": "EZWatchFace7-0.1.1.apk",
+        "added": 1798405219000,
+        "apkName": "EZWatchFace7-0.1.2.apk",
         "features": [
           "android.hardware.type.watch"
         ],
-        "hash": "8e16ebd2b104fcc49be60d1d3bf44541301c790b95abe0b506c90060377efd80",
+        "hash": "29197688b6eb818daad5666bd962f2e6ad27e29dbab937da009a6155fc6b11d9",
         "hashType": "sha256",
         "minSdkVersion": 34,
         "packageName": "com.silvershadow.ezwatchface7",
         "sig": "31e17a16109d634901c8eca3f836bd65",
         "signer": "3d1cb0c41ac112595a1927101f02ad159f690da2eee4058f9525f92a5493782a",
-        "size": 30275,
+        "size": 30223,
         "targetSdkVersion": 36,
-        "versionCode": 2,
-        "versionName": "0.1.1"
+        "versionCode": 3,
+        "versionName": "0.1.2"
       }
     ],
     "com.silvershadow.ezwatchmonitor": [
