@@ -22,6 +22,7 @@ class AppVersionsTest {
     val versions = AppVersions(InstalledAppVersion(20, "2.0-local"), "2.0", 20)
     assertEquals(VersionRelation.CURRENT, versions.relation)
     assertEquals("Installed v2.0-local", versions.installedLine)
+    assertNull(versions.availableLine)
     assertEquals("Up to date", versions.statusLine)
   }
   @Test fun sameDisplayNameDoesNotHideAnUpdate() {
@@ -32,7 +33,7 @@ class AppVersionsTest {
     val versions = AppVersions(InstalledAppVersion(21, "2.1"), "2.0", 20)
     assertEquals(VersionRelation.NEWER, versions.relation)
     assertEquals("Installed v2.1", versions.installedLine)
-    assertEquals("Catalog v2.0", versions.availableLine)
+    assertNull(versions.availableLine)
     assertEquals("Newer version installed", versions.statusLine)
   }
   @Test fun absentVersionNameUsesRealCodeNotCatalogName() {

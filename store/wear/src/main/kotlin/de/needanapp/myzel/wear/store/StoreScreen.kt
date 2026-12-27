@@ -179,7 +179,7 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
               item {
                 Column(Modifier.fillMaxWidth().transformedHeight(this, spec), horizontalAlignment = Alignment.CenterHorizontally) {
                   versions.installedLine?.let { StoreNote(it, Green) }
-                  if (versions.relation != VersionRelation.CURRENT) StoreNote("${versions.availableLine} · ${formatApkSize(app.bytes)}")
+                  versions.availableLine?.let { StoreNote("$it · ${formatApkSize(app.bytes)}") }
                   if (versions.relation == VersionRelation.CURRENT || versions.relation == VersionRelation.NEWER)
                     StoreNote(versions.statusLine, Green)
                 }
@@ -224,10 +224,11 @@ fun StoreScreen(onPhoneLink: () -> Unit) {
                     StoreIcon(target)
                     Column(Modifier.weight(1f)) {
                       Text(target.name, fontSize = 13.sp, lineHeight = 17.sp, maxLines = 2)
-                      Text(versions.installedLine ?: versions.availableLine, fontSize = 10.sp,
+                      Text(versions.installedLine ?: versions.availableLine.orEmpty(), fontSize = 10.sp,
                         lineHeight = 13.sp, color = if (versions.installed != null) Green else Blue)
-                      if (versions.relation == VersionRelation.UPDATE || versions.relation == VersionRelation.NEWER)
-                        Text(versions.availableLine, fontSize = 10.sp, lineHeight = 13.sp, color = Blue)
+                      if (versions.installed != null) versions.availableLine?.let {
+                        Text(it, fontSize = 10.sp, lineHeight = 13.sp, color = Blue)
+                      }
                     }
                   }
                 }

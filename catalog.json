@@ -448,7 +448,7 @@
     },
     {
       "project": "EZAppsStore",
-      "apk": "EZAppsStore-0.24.3-ez10.apk",
+      "apk": "EZAppsStore-0.24.3-ez11.apk",
       "name": "EZ Apps Store",
       "showInCollection": false,
       "platform": "Phone",
@@ -459,11 +459,11 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "version": "0.24.3-ez10",
-      "versionCode": 1057,
-      "sha256": "7f09dc7e50e7a77680176e6f39fe25614c1afdb81b360e5072ab056c14d8e51b",
-      "sourceArchive": "EZAppsStore-0.24.3-ez10-source.zip",
-      "sourceSha256": "2579b1d916d2f02f01f941c91f14939a931235231655e5ef126c9ac880a74274",
+      "version": "0.24.3-ez11",
+      "versionCode": 1058,
+      "sha256": "24b3e3bfa609940cca48c469651d4def6e7fff667ef4712a3f9845d161ff770d",
+      "sourceArchive": "EZAppsStore-0.24.3-ez11-source.zip",
+      "sourceSha256": "96920c849438037388b8b13306eecf95d626a2a4d06fccf0791b79d0dab795d9",
       "screenshots": [
         {
           "src": "screenshots/EZAppsStore/discover.png",
@@ -486,7 +486,7 @@
     },
     {
       "project": "EZWearStore",
-      "apk": "EZWearStore-0.1.7.apk",
+      "apk": "EZWearStore-0.1.8.apk",
       "name": "EZ Wear Store",
       "showInCollection": false,
       "platform": "Watch",
@@ -497,17 +497,17 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "version": "0.1.7",
-      "versionCode": 56,
-      "sha256": "9dde90455c6ebcf2838448484be889b5a3800cd93382468da528ffdb464f9c4e",
-      "sourceArchive": "EZAppsStore-0.24.3-ez10-source.zip",
-      "sourceSha256": "2579b1d916d2f02f01f941c91f14939a931235231655e5ef126c9ac880a74274",
+      "version": "0.1.8",
+      "versionCode": 57,
+      "sha256": "bc10fea5055a1b1d73239ea9b72ba9b3b914d807b5f3008931287a34a270cc3a",
+      "sourceArchive": "EZAppsStore-0.24.3-ez11-source.zip",
+      "sourceSha256": "96920c849438037388b8b13306eecf95d626a2a4d06fccf0791b79d0dab795d9",
       "screenshots": [
         {
           "src": "screenshots/EZWearStore/catalog.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.6",
+          "version": "0.1.8",
           "alt": "Compact EZ Wear Store catalog showing two complete app cards and installed versions",
           "caption": "More watch apps visible, with the same readable text sizes."
         },
@@ -515,7 +515,7 @@
           "src": "screenshots/EZWearStore/details.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.6",
+          "version": "0.1.8",
           "alt": "Compact watch update page showing installed and available versions above the Update button",
           "caption": "Compare installed and available versions before updating."
         }
@@ -620,10 +620,10 @@
       "license": "LicenseRef-Proprietary",
       "signer": "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713",
       "package": "com.silvershadow.ezwatchface6",
-      "versionCode": 8,
-      "version": "0.1.7",
-      "sha256": "6fc68f6ff3a7f27cca742d420f25e2a42e28c500d4f339fb09b855a27700f78c",
-      "apk": "EZWatchFace6-0.1.7.apk",
+      "versionCode": 9,
+      "version": "0.1.8",
+      "sha256": "b0072f26213436799f9e806143656ddca65b0447012f4495cd1cff9397d9ca6f",
+      "apk": "EZWatchFace6-0.1.8.apk",
       "access": {
         "adb": {
           "status": "none"
@@ -637,7 +637,7 @@
           "src": "screenshots/EZWatchFace6/face.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.7",
+          "version": "0.1.8",
           "alt": "EZ Watch Face 6 with Google Weather on the left of the update-time line, today first, and widely spaced battery and steps",
           "caption": "Labeled native emulator demo with synthetic weather, steps, time and battery; sample forecasts are never distributed. Google Weather is a fixed label matching the provider confirmed on the tested watch, not a dynamically detected provider or city."
         },
@@ -645,7 +645,7 @@
           "src": "screenshots/EZWatchFace6/unavailable.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.7",
+          "version": "0.1.8",
           "alt": "EZ Watch Face 6 live release showing unavailable native weather rather than fabricated forecasts",
           "caption": "Exact delivery APK on an emulator without a weather feed. Missing weather and steps show dashes; time and battery are fixtures. The connected physical watch displays live weather. Location-following and battery performance are not established by this screenshot."
         }

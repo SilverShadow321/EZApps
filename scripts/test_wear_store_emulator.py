@@ -143,7 +143,18 @@ def main():
                             key=lambda app: app["name"].casefold())
         for target in watch_apps:
             assert tap(target["name"], exact=True), "Missing card: " + target["name"]
-            assert see("v" + target["version"]), "Wrong detail version: " + target["name"]
+            installed_info = shell("dumpsys", "package", target["package"])
+            installed_code = re.search(r"versionCode=(\d+)", installed_info)
+            if installed_code and int(installed_code.group(1)) > target["versionCode"]:
+                installed_name = re.search(r"versionName=([^\r\n]+)", installed_info).group(1).strip()
+                assert see("Installed v" + installed_name), "Actual newer installed version missing"
+                assert see("Newer version installed"), "Missing newer-installed status"
+                detail = texts(tree("newer-installed"))
+                assert "Catalog v" not in detail and "Update v" not in detail, detail
+                screenshot("newer-installed")
+                results.append("newer installed version hides older Catalog and Update lines")
+            else:
+                assert see("v" + target["version"]), "Wrong detail version: " + target["name"]
             shell("input", "keyevent", "KEYCODE_BACK")
             assert wait_text(count_label, 5), "System Back did not return to apps"
             print("PASS card/version/Back: " + target["name"], flush=True)

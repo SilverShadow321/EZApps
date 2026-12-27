@@ -15,10 +15,10 @@ data class AppVersions(val installed: InstalledAppVersion?, val availableName: S
     else -> VersionRelation.NEWER
   }
   val installedLine: String? get() = installed?.let { "Installed ${it.label}" }
-  val availableLine: String get() = when (relation) {
+  val availableLine: String? get() = when (relation) {
+    VersionRelation.NOT_INSTALLED -> "v$availableName"
     VersionRelation.UPDATE -> "Update v$availableName"
-    VersionRelation.NEWER -> "Catalog v$availableName"
-    else -> "v$availableName"
+    else -> null
   }
   val statusLine: String get() = when (relation) {
     VersionRelation.NOT_INSTALLED -> "Not installed"

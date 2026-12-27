@@ -10,9 +10,9 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez10`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.3-ez11`. It installs beside
 regular Myzel. Phone/head unit requires Android 10+. The bundled watch app is now
-**EZ Wear Store 0.1.7**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
+**EZ Wear Store 0.1.8**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
 can update without uninstalling or losing their phone pairing.
 
@@ -114,7 +114,7 @@ An emulator-only predecessor can be built with -Pez.wear.testVersionCode=49; it 
 not a delivery and is rejected by release identity/version verification.
 The shared corresponding-source archive includes both editions, the complete
 watch overlay, bundled signed catalog and test fixtures. The watch APK is also
-published separately as `EZWearStore-0.1.7.apk`. Existing GPL source archives are
+published separately as `EZWearStore-0.1.8.apk`. Existing GPL source archives are
 retained when delivery APKs are replaced.
 
 ## Navigation regression gates
@@ -159,3 +159,11 @@ The emulator regression script covers both Android's approval fallback and a
 store-attributed update fixture that must complete without another prompt. The
 fixture's installer attribution is set by the emulator shell, while the separate
 fresh-install test verifies attribution from an actual store-owned session.
+
+### Version labels (Wear 0.1.8)
+
+Installed apps show Installed vX. Only a genuinely newer available release adds
+Update vY. Equal or newer installed versions retain their status without showing
+an older Catalog version line, on both app cards and the detail screen. Version
+comparison and downgrade protection are unchanged. The phone edition bundles the
+matching updated watch companion.

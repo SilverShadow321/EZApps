@@ -28,7 +28,8 @@ def main():
     (OUTPUT / "emulator-tests.json").unlink(missing_ok=True)
 
     def adb(*command, check=True):
-        return subprocess.run([args.adb, "-s", args.serial, *command], capture_output=True, check=check)
+        return subprocess.run([args.adb, "-s", args.serial, *command], capture_output=True, check=check,
+                              timeout=180 if command[0] == "install" else 70)
 
     existing = adb("shell", "pm", "path", PACKAGE, check=False).stdout
     assert args.reuse or not existing.strip(), "Fresh test requires a previously unused store package"
@@ -43,7 +44,13 @@ def main():
     # Normalize the launch even when installed-only verification starts on a
     # different retained tab; never clear app data or replace install attribution.
     adb("shell", "am", "force-stop", PACKAGE)
-    adb("logcat", "-c")
+    for attempt in range(3):
+        cleared = adb("logcat", "-c", check=False)
+        if cleared.returncode == 0:
+            break
+        time.sleep(.6)
+    else:
+        raise AssertionError("Could not clear emulator logs: " + cleared.stderr.decode(errors="replace")[:180])
 
     def launch():
         adb("shell", "am", "start", "-W", "-n", PACKAGE + "/org.fdroid.MainActivity")
