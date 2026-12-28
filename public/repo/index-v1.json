@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798492510000,
+    "timestamp": 1798495777000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -142,18 +142,18 @@
       "categories": [
         "Utilities"
       ],
-      "suggestedVersionName": "0.2.0",
-      "suggestedVersionCode": "7",
-      "description": "Standard Android screenshots without debugging, plus optional built-in Wireless Debugging and Shizuku helpers for supported protected capture, Auto Capture and silent recording on compatible Android 14+ firmware (two-minute limit; no DRM). Draggable, translucent four-icon controls: screenshot, video, app and X. Default 56dp height, 50% opacity and one-second screenshot delay. Supported recording APIs exclude the compact Stop layer; otherwise it hides, leaving notification/Quick Settings Stop. Full controls return during saving with capture disabled but app/X usable. English, Hebrew (RTL) and Russian, selectable in app or system settings. Clear Settings sections with initially closed description expanders; no Diagnostics, Feedback or updater. Continuous lazy Gallery uses a persistent local metadata index, paged queries and bounded private thumbnail caches. Private/Phone gallery labels, selected image/video sharing, validated rename, confirmed delete and export-copy retaining originals. Up to 100 selected files per action. No account, analytics, cloud uploads or broad gallery access. Modified GPL-3.0 Secure Snap fork by Sazen Labs; matching source ZIP supplied directly. Emulator testing does not certify physical/OEM/Nova compatibility, battery life, endurance or in-app wireless pairing.\n\nSetup: Android 12+ for Standard screenshots. Select a capture method, approve Android screen-capture consent for each Standard session, and allow notifications/display over other apps for floating controls. For optional advanced features use Android 14+ and either pair/start the built-in helper through Wireless Debugging or install/start Shizuku and explicitly grant access. Standard mode has no recording or automatic watching. App-private means Android sandbox, not additional file encryption; export before uninstalling or clearing data. No automatic media upload.\n\nADB: Optional.\n\nShizuku: Optional.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.0-source.zip",
+      "suggestedVersionName": "0.2.1",
+      "suggestedVersionCode": "8",
+      "description": "Standard Android screenshots without debugging, plus optional built-in Wireless Debugging and Shizuku helpers for supported protected capture, Auto Capture and silent recording on compatible Android 14+ firmware (two-minute limit; no DRM). Draggable, translucent four-icon controls: screenshot, video, app and X. Default 56dp height, 50% opacity and one-second screenshot delay. Supported recording APIs exclude the compact Stop layer; otherwise it hides, leaving notification/Quick Settings Stop. Full controls return during saving with capture disabled but app/X usable. English, Hebrew (RTL) and Russian, selectable in app or system settings. Clear Settings sections with initially closed description expanders; no Diagnostics, Feedback or updater. Continuous lazy Gallery uses a persistent local metadata index, paged queries and bounded private thumbnail caches. Private/Phone gallery labels, selected image/video sharing, validated rename, confirmed delete and export-copy retaining originals. Up to 100 selected files per action. No account, analytics, cloud uploads or broad gallery access. Modified GPL-3.0 Secure Snap fork by Sazen Labs; matching source ZIP supplied directly. Emulator testing does not certify physical/OEM/Nova compatibility, battery life, endurance or in-app wireless pairing.\n\nSetup: Android 12+ for Standard screenshots. Select a capture method, approve Android screen-capture consent for each Standard session, and allow notifications/display over other apps for floating controls. For optional advanced features use Android 14+ and either pair/start the built-in helper through Wireless Debugging or install/start Shizuku and explicitly grant access. Standard mode has no recording or automatic watching. App-private means Android sandbox, not additional file encryption; export before uninstalling or clearing data. No automatic media upload.\n\nADB: Optional.\n\nShizuku: Optional.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.1-source.zip",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "GPL-3.0-only",
       "name": "EZ ScreenShot",
-      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.0-source.zip",
+      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.1-source.zip",
       "summary": "Floating screenshots, optional recording and a private media gallery.",
       "webSite": "https://silvershadow321.github.io/EZApps/#EZScreenShot",
-      "added": 1798492507000,
+      "added": 1798495774000,
       "packageName": "com.silvershadow.ezscreenshot",
-      "lastUpdated": 1798492507000,
+      "lastUpdated": 1798495774000,
       "localized": {
         "en-US": {
           "icon": "icon_qcm9VfSgVaKUe14G-MpAXcmi_LPpL3oq5aICxlHaSX8=.png"
@@ -876,9 +876,9 @@
     ],
     "com.silvershadow.ezscreenshot": [
       {
-        "added": 1798492507000,
-        "apkName": "EZScreenShot-0.2.0.apk",
-        "hash": "07f1b74012ef51b4a58a7231d996efa32682ac760ff3d551c00ff529b2ea9260",
+        "added": 1798495774000,
+        "apkName": "EZScreenShot-0.2.1.apk",
+        "hash": "e904c4085fcf3f5c486f3c1b0cd5b97a8f7ea0ce36076b5fef82093a964998ce",
         "hashType": "sha256",
         "minSdkVersion": 31,
         "nativecode": [
@@ -889,7 +889,7 @@
         "packageName": "com.silvershadow.ezscreenshot",
         "sig": "be7723ec50f5523dcc9c753de3890a7b",
         "signer": "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641",
-        "size": 22831050,
+        "size": 22851290,
         "targetSdkVersion": 36,
         "uses-permission": [
           [
@@ -945,8 +945,8 @@
             null
           ]
         ],
-        "versionCode": 7,
-        "versionName": "0.2.0"
+        "versionCode": 8,
+        "versionName": "0.2.1"
       }
     ],
     "com.silvershadow.ezsystemmonitor": [
