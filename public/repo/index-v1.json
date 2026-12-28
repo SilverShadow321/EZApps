@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798405221000,
+    "timestamp": 1798460971000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -132,6 +132,31 @@
       "localized": {
         "en-US": {
           "icon": "icon_XWv7V9gD5sTrATF8SvC-cqdHRUl2ZUV56bW4ANLpcVY=.png"
+        }
+      }
+    },
+    {
+      "allowedAPKSigningKeys": [
+        "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641"
+      ],
+      "categories": [
+        "Utilities"
+      ],
+      "suggestedVersionName": "0.1.0-preview.1",
+      "suggestedVersionCode": "1",
+      "description": "Configurable translucent, draggable icon panel with a large screenshot button, advanced recording start/stop and Settings. Independent capture timers; the panel hides for screenshots and returns afterward. Standard Android screenshots need no debugging. Optional built-in Wireless Debugging and Shizuku backends support protected capture and silent recording on compatible Android 14+ firmware, up to two minutes. No DRM support. Choose app-private or phone-gallery storage; private images and videos support rename, confirmed delete and export-copy while keeping the private original. Retains Secure Snap's viewer, watcher, tiles and user-controlled diagnostics. Modified GPL-3.0 fork of Secure Snap by Sazen Labs; matching source ZIP is supplied directly. Emulator-tested preview: physical/OEM compatibility, endurance, battery life and in-app wireless pairing are not yet certified. Floating controls may appear in recordings.\n\nSetup: Android 12+ for Standard screenshots. Select a capture method, approve Android screen-capture consent for each Standard session, and allow notifications/display over other apps for floating controls. For optional advanced features use Android 14+ and either pair/start the built-in helper through Wireless Debugging or install/start Shizuku and explicitly grant access. Standard mode has no recording or automatic watching. App-private means Android sandbox, not additional file encryption; export before uninstalling or clearing data. No automatic media upload.\n\nADB: Optional.\n\nShizuku: Optional.\n\nTesting preview. Device-specific behavior may require further validation.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.1.0-preview.1-source.zip",
+      "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
+      "license": "GPL-3.0-only",
+      "name": "EZ ScreenShot",
+      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.1.0-preview.1-source.zip",
+      "summary": "Floating screenshots, optional recording and a private media gallery.",
+      "webSite": "https://silvershadow321.github.io/EZApps/#EZScreenShot",
+      "added": 1798460966000,
+      "packageName": "com.silvershadow.ezscreenshot",
+      "lastUpdated": 1798460966000,
+      "localized": {
+        "en-US": {
+          "icon": "icon_qcm9VfSgVaKUe14G-MpAXcmi_LPpL3oq5aICxlHaSX8=.png"
         }
       }
     },
@@ -847,6 +872,81 @@
         ],
         "versionCode": 36,
         "versionName": "0.5.8"
+      }
+    ],
+    "com.silvershadow.ezscreenshot": [
+      {
+        "added": 1798460966000,
+        "apkName": "EZScreenShot-0.1.0-preview.1.apk",
+        "hash": "d23c058ccf44405280cd27e388fe8b2c9c1d36d181646012e8296fb12e35ccfa",
+        "hashType": "sha256",
+        "minSdkVersion": 31,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86_64"
+        ],
+        "packageName": "com.silvershadow.ezscreenshot",
+        "sig": "be7723ec50f5523dcc9c753de3890a7b",
+        "signer": "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641",
+        "size": 21858560,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+            null
+          ],
+          [
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+            null
+          ],
+          [
+            "com.silvershadow.ezscreenshot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ],
+          [
+            "moe.shizuku.manager.permission.API_V23",
+            null
+          ],
+          [
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            null
+          ],
+          [
+            "android.permission.READ_PHONE_STATE",
+            null
+          ],
+          [
+            "android.permission.READ_EXTERNAL_STORAGE",
+            null
+          ]
+        ],
+        "versionCode": 1,
+        "versionName": "0.1.0-preview.1"
       }
     ],
     "com.silvershadow.ezsystemmonitor": [
