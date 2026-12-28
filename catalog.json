@@ -12,7 +12,7 @@
           "status": "optional"
         }
       },
-      "apk": "EZScreenShot-0.1.0.apk",
+      "apk": "EZScreenShot-0.1.1.apk",
       "name": "EZ ScreenShot",
       "platform": "Phone",
       "preview": false,
@@ -21,12 +21,12 @@
       "setup": "Android 12+ for Standard screenshots. Select a capture method, approve Android screen-capture consent for each Standard session, and allow notifications/display over other apps for floating controls. For optional advanced features use Android 14+ and either pair/start the built-in helper through Wireless Debugging or install/start Shizuku and explicitly grant access. Standard mode has no recording or automatic watching. App-private means Android sandbox, not additional file encryption; export before uninstalling or clearing data. No automatic media upload.",
       "license": "GPL-3.0-only",
       "signer": "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641",
-      "sha256": "a4f55273cb88667378db71927e310c4f34fb378c3bcd672df08d903a98132cc5",
+      "sha256": "983f94e2c0195ea01b8b8a7caa7204de7b9f6fb8034b9f9547a3f87632af3f82",
       "package": "com.silvershadow.ezscreenshot",
-      "versionCode": 4,
-      "version": "0.1.0",
-      "sourceArchive": "EZScreenShot-0.1.0-source.zip",
-      "sourceSha256": "cbf41cb4908313276fec6f768f3629ae660fe0f5aadccc5d33eb42e83f74be2f"
+      "versionCode": 5,
+      "version": "0.1.1",
+      "sourceArchive": "EZScreenShot-0.1.1-source.zip",
+      "sourceSha256": "d50729d12d3e467411c0eaf6737a98c21a7c3f5f509a3aa3529568868ce1f404"
     },
     {
       "project": "EZVolumeSlider",
