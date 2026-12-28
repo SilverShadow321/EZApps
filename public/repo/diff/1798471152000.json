@@ -1,0 +1,87 @@
+{
+  "repo": {
+    "timestamp": 1798476199000
+  },
+  "packages": {
+    "com.silvershadow.ezscreenshot": {
+      "metadata": {
+        "added": 1798476196000,
+        "lastUpdated": 1798476196000,
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.1.0-source.zip",
+        "description": {
+          "en-US": "Configurable translucent, draggable toolbar with four equal screenshot, video, app and X buttons; 56dp high and 50% opacity by default. X closes controls without opening the app; gear opens Home. Home has one large Start/Stop toggle and How it works, without duplicate capture buttons. Gallery has its own top-bar icon, back arrow and media actions. Settings use uniform larger headings and blue section backgrounds. Screenshot delay defaults to 1 second; the toolbar hides for screenshots and returns afterward. Recording uses a half-transparent circular Stop layer at the safe top right, excluded from video on supported Android 14-16 capture APIs; unsupported or replaced layers are hidden instead, with notification/Quick Settings Stop available. Stop hides immediately; the full toolbar returns after capture-stop acknowledgement, before saving completes. Camera/video stay disabled while saving; app and X remain usable. Standard Android screenshots need no debugging. Optional built-in Wireless Debugging and Shizuku support protected capture and silent recording on compatible Android 14+ firmware, up to two minutes. No DRM support. Choose app-private or phone-gallery storage; private images/videos support rename, confirmed delete and export-copy while keeping the private original. Retains Secure Snap's viewer, watcher, tiles and user-controlled diagnostics. Badge-disabled notification channels. Modified GPL-3.0 fork of Secure Snap by Sazen Labs; matching source ZIP supplied directly. Emulator-tested: physical/OEM/Nova compatibility, endurance, battery life and in-app wireless pairing are not certified.\n\nSetup: Android 12+ for Standard screenshots. Select a capture method, approve Android screen-capture consent for each Standard session, and allow notifications/display over other apps for floating controls. For optional advanced features use Android 14+ and either pair/start the built-in helper through Wireless Debugging or install/start Shizuku and explicitly grant access. Standard mode has no recording or automatic watching. App-private means Android sandbox, not additional file encryption; export before uninstalling or clearing data. No automatic media upload.\n\nADB: Optional.\n\nShizuku: Optional.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.1.0-source.zip"
+        }
+      },
+      "versions": {
+        "de6ca34581536882d4363c3d454bd0c931a1d6a48875e395c2b83b18826130de": null,
+        "a4f55273cb88667378db71927e310c4f34fb378c3bcd672df08d903a98132cc5": {
+          "added": 1798476196000,
+          "file": {
+            "name": "/EZScreenShot-0.1.0.apk",
+            "sha256": "a4f55273cb88667378db71927e310c4f34fb378c3bcd672df08d903a98132cc5",
+            "size": 21902264
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86_64"
+            ],
+            "versionName": "0.1.0",
+            "versionCode": 4,
+            "usesSdk": {
+              "minSdkVersion": 31,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.SYSTEM_ALERT_WINDOW"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+              },
+              {
+                "name": "com.silvershadow.ezscreenshot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.READ_PHONE_STATE"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
