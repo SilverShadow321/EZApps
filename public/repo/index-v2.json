@@ -14,7 +14,7 @@
       }
     },
     "address": "https://silvershadow321.github.io/EZApps/repo",
-    "timestamp": 1798495777000,
+    "timestamp": 1798498006000,
     "categories": {
       "System": {
         "name": {
@@ -599,14 +599,14 @@
     },
     "com.silvershadow.ezscreenshot": {
       "metadata": {
-        "added": 1798495774000,
+        "added": 1798498003000,
         "categories": [
           "Utilities"
         ],
         "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1798495774000,
+        "lastUpdated": 1798498003000,
         "license": "GPL-3.0-only",
-        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.1-source.zip",
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.2-source.zip",
         "webSite": "https://silvershadow321.github.io/EZApps/#EZScreenShot",
         "name": {
           "en-US": "EZ ScreenShot"
@@ -615,7 +615,7 @@
           "en-US": "Floating screenshots, optional recording and a private media gallery."
         },
         "description": {
-          "en-US": "Standard Android screenshots without debugging, plus optional built-in Wireless Debugging and Shizuku helpers for supported protected capture, Auto Capture and silent recording on compatible Android 14+ firmware (two-minute limit; no DRM). Draggable, translucent four-icon controls: screenshot, video, app and X. Default 56dp height, 50% opacity and one-second screenshot delay. Supported recording APIs exclude the compact Stop layer; otherwise it hides, leaving notification/Quick Settings Stop. Full controls return during saving with capture disabled but app/X usable. English, Hebrew (RTL) and Russian, selectable in app or system settings. Clear Settings sections with initially closed description expanders; no Diagnostics, Feedback or updater. Continuous lazy Gallery uses a persistent local metadata index, paged queries and bounded private thumbnail caches. Private/Phone gallery labels, selected image/video sharing, validated rename, confirmed delete and export-copy retaining originals. Up to 100 selected files per action. No account, analytics, cloud uploads or broad gallery access. Modified GPL-3.0 Secure Snap fork by Sazen Labs; matching source ZIP supplied directly. Emulator testing does not certify physical/OEM/Nova compatibility, battery life, endurance or in-app wireless pairing.\n\nSetup: Android 12+ for Standard screenshots. Select a capture method, approve Android screen-capture consent for each Standard session, and allow notifications/display over other apps for floating controls. For optional advanced features use Android 14+ and either pair/start the built-in helper through Wireless Debugging or install/start Shizuku and explicitly grant access. Standard mode has no recording or automatic watching. App-private means Android sandbox, not additional file encryption; export before uninstalling or clearing data. No automatic media upload.\n\nADB: Optional.\n\nShizuku: Optional.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.1-source.zip"
+          "en-US": "Standard Android screenshots without debugging, plus optional built-in Wireless Debugging and Shizuku helpers for supported protected capture, Auto Capture and silent recording on compatible Android 14+ firmware (two-minute limit; no DRM). Draggable, translucent four-icon controls: screenshot, video, app and X. Default 56dp height, 50% opacity and one-second screenshot delay. Supported recording APIs exclude the compact Stop layer; otherwise it hides, leaving notification/Quick Settings Stop. Full controls return during saving with capture disabled but app/X usable. English, Hebrew (RTL) and Russian, selectable in app or system settings. Clear Settings sections with initially closed description expanders; no Diagnostics, Feedback or updater. Continuous lazy Gallery uses a persistent local metadata index, paged queries and bounded private thumbnail caches. Private/Phone gallery labels, selected image/video sharing, validated rename, confirmed delete and export-copy retaining originals. Up to 100 selected files per action. No account, analytics, cloud uploads or broad gallery access. Modified GPL-3.0 Secure Snap fork by Sazen Labs; matching source ZIP supplied directly. Emulator testing does not certify physical/OEM/Nova compatibility, battery life, endurance or in-app wireless pairing.\n\nSetup: Android 12+ for Standard screenshots. Select a capture method, approve Android screen-capture consent for each Standard session, and allow notifications/display over other apps for floating controls. For optional advanced features use Android 14+ and either pair/start the built-in helper through Wireless Debugging or install/start Shizuku and explicitly grant access. Standard mode has no recording or automatic watching. App-private means Android sandbox, not additional file encryption; export before uninstalling or clearing data. No automatic media upload.\n\nADB: Optional.\n\nShizuku: Optional.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.2-source.zip"
         },
         "icon": {
           "en-US": {
@@ -627,12 +627,12 @@
         "preferredSigner": "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641"
       },
       "versions": {
-        "e904c4085fcf3f5c486f3c1b0cd5b97a8f7ea0ce36076b5fef82093a964998ce": {
-          "added": 1798495774000,
+        "a6ab9bd7772d4dc21a724767ee7192c46b8122819878355b8005a706108ff2f2": {
+          "added": 1798498003000,
           "file": {
-            "name": "/EZScreenShot-0.2.1.apk",
-            "sha256": "e904c4085fcf3f5c486f3c1b0cd5b97a8f7ea0ce36076b5fef82093a964998ce",
-            "size": 22851290
+            "name": "/EZScreenShot-0.2.2.apk",
+            "sha256": "a6ab9bd7772d4dc21a724767ee7192c46b8122819878355b8005a706108ff2f2",
+            "size": 22855038
           },
           "manifest": {
             "nativecode": [
@@ -640,8 +640,8 @@
               "armeabi-v7a",
               "x86_64"
             ],
-            "versionName": "0.2.1",
-            "versionCode": 8,
+            "versionName": "0.2.2",
+            "versionCode": 9,
             "usesSdk": {
               "minSdkVersion": 31,
               "targetSdkVersion": 36
