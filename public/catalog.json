@@ -10,14 +10,14 @@
       "platform": "Phone",
       "preview": true,
       "summary": "Floating screenshots, optional recording and a private media gallery.",
-      "description": "Configurable translucent, draggable icon panel with a large screenshot button, advanced recording start/stop and Settings. Independent capture timers; the panel hides for screenshots and returns afterward. Standard Android screenshots need no debugging. Optional built-in Wireless Debugging and Shizuku backends support protected capture and silent recording on compatible Android 14+ firmware, up to two minutes. No DRM support. Choose app-private or phone-gallery storage; private images and videos support rename, confirmed delete and export-copy while keeping the private original. Retains Secure Snap's viewer, watcher, tiles and user-controlled diagnostics. Modified GPL-3.0 fork of Secure Snap by Sazen Labs; matching source ZIP is supplied directly. Emulator-tested preview: physical/OEM compatibility, endurance, battery life and in-app wireless pairing are not yet certified. Floating controls may appear in recordings.",
+      "description": "Configurable translucent, draggable toolbar with three equal screenshot, video and app buttons; 56dp high at default size. Home has one large Start/Stop toggle. Independent capture timers default to 1 second for screenshots; the toolbar hides for screenshots and returns afterward. Recording replaces it with a small half-transparent circular Stop button at the safe top right; this Stop button remains visible in video. Blue section backgrounds, readable slider controls and badge-disabled notification channels. Standard Android screenshots need no debugging. Optional built-in Wireless Debugging and Shizuku backends support protected capture and silent recording on compatible Android 14+ firmware, up to two minutes. No DRM support. Choose app-private or phone-gallery storage; private images and videos support rename, confirmed delete and export-copy while keeping the private original. Retains Secure Snap's viewer, watcher, tiles and user-controlled diagnostics. Modified GPL-3.0 fork of Secure Snap by Sazen Labs; matching source ZIP is supplied directly. Emulator-tested preview: physical/OEM/Nova compatibility, endurance, battery life and in-app wireless pairing are not yet certified.",
       "setup": "Android 12+ for Standard screenshots. Select a capture method, approve Android screen-capture consent for each Standard session, and allow notifications/display over other apps for floating controls. For optional advanced features use Android 14+ and either pair/start the built-in helper through Wireless Debugging or install/start Shizuku and explicitly grant access. Standard mode has no recording or automatic watching. App-private means Android sandbox, not additional file encryption; export before uninstalling or clearing data. No automatic media upload.",
       "license": "GPL-3.0-only",
       "signer": "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641",
       "package": "com.silvershadow.ezscreenshot",
-      "versionCode": 1,
-      "version": "0.1.0-preview.1",
-      "sha256": "d23c058ccf44405280cd27e388fe8b2c9c1d36d181646012e8296fb12e35ccfa",
+      "versionCode": 2,
+      "version": "0.1.0-preview.2",
+      "sha256": "840841e71e34f7b00125870d0fdcf4d3da29a4854fa3b78b6a928f141bb7fe54",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -27,11 +27,11 @@
           "status": "optional"
         }
       },
-      "download": "repo/EZScreenShot-0.1.0-preview.1.apk",
-      "bytes": 21858560,
+      "download": "repo/EZScreenShot-0.1.0-preview.2.apk",
+      "bytes": 21880896,
       "minSdk": 31,
       "icon": "icons/EZScreenShot.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.1.0-preview.1-source.zip",
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.1.0-preview.2-source.zip",
       "screenshots": []
     },
     {

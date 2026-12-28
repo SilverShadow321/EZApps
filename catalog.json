@@ -12,21 +12,21 @@
           "status": "optional"
         }
       },
-      "apk": "EZScreenShot-0.1.0-preview.1.apk",
+      "apk": "EZScreenShot-0.1.0-preview.2.apk",
       "name": "EZ ScreenShot",
       "platform": "Phone",
       "preview": true,
       "summary": "Floating screenshots, optional recording and a private media gallery.",
-        "description": "Configurable translucent, draggable toolbar with three equal screenshot, video and app buttons; 56dp high at default size. Home has one large Start/Stop toggle. Independent capture timers default to 1 second for screenshots; the toolbar hides for screenshots and returns afterward. Recording replaces it with a small half-transparent circular Stop button at the safe top right; this Stop button remains visible in video. Blue section backgrounds, readable slider controls and badge-disabled notification channels. Standard Android screenshots need no debugging. Optional built-in Wireless Debugging and Shizuku backends support protected capture and silent recording on compatible Android 14+ firmware, up to two minutes. No DRM support. Choose app-private or phone-gallery storage; private images and videos support rename, confirmed delete and export-copy while keeping the private original. Retains Secure Snap's viewer, watcher, tiles and user-controlled diagnostics. Modified GPL-3.0 fork of Secure Snap by Sazen Labs; matching source ZIP is supplied directly. Emulator-tested preview: physical/OEM/Nova compatibility, endurance, battery life and in-app wireless pairing are not yet certified.",
+      "description": "Configurable translucent, draggable toolbar with three equal screenshot, video and app buttons; 56dp high at default size. Home has one large Start/Stop toggle. Independent capture timers default to 1 second for screenshots; the toolbar hides for screenshots and returns afterward. Recording replaces it with a small half-transparent circular Stop button at the safe top right; this Stop button remains visible in video. Blue section backgrounds, readable slider controls and badge-disabled notification channels. Standard Android screenshots need no debugging. Optional built-in Wireless Debugging and Shizuku backends support protected capture and silent recording on compatible Android 14+ firmware, up to two minutes. No DRM support. Choose app-private or phone-gallery storage; private images and videos support rename, confirmed delete and export-copy while keeping the private original. Retains Secure Snap's viewer, watcher, tiles and user-controlled diagnostics. Modified GPL-3.0 fork of Secure Snap by Sazen Labs; matching source ZIP is supplied directly. Emulator-tested preview: physical/OEM/Nova compatibility, endurance, battery life and in-app wireless pairing are not yet certified.",
       "setup": "Android 12+ for Standard screenshots. Select a capture method, approve Android screen-capture consent for each Standard session, and allow notifications/display over other apps for floating controls. For optional advanced features use Android 14+ and either pair/start the built-in helper through Wireless Debugging or install/start Shizuku and explicitly grant access. Standard mode has no recording or automatic watching. App-private means Android sandbox, not additional file encryption; export before uninstalling or clearing data. No automatic media upload.",
       "license": "GPL-3.0-only",
       "signer": "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641",
-      "sha256": "d23c058ccf44405280cd27e388fe8b2c9c1d36d181646012e8296fb12e35ccfa",
+      "sha256": "840841e71e34f7b00125870d0fdcf4d3da29a4854fa3b78b6a928f141bb7fe54",
       "package": "com.silvershadow.ezscreenshot",
-      "versionCode": 1,
-      "version": "0.1.0-preview.1",
-      "sourceArchive": "EZScreenShot-0.1.0-preview.1-source.zip",
-      "sourceSha256": "b67a440e0b9c41a6ee0af90078c70bc799d1e4e5142ea735e35a7b2eed396c7e"
+      "versionCode": 2,
+      "version": "0.1.0-preview.2",
+      "sourceArchive": "EZScreenShot-0.1.0-preview.2-source.zip",
+      "sourceSha256": "c2163a0e0e77b927d29209da6c331e985615042997a4c6955cba16761fd922c3"
     },
     {
       "project": "EZVolumeSlider",
