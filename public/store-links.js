@@ -30,7 +30,7 @@ fetchLinkMetadata("installers/store.json")
       if (typeof version !== "string" || !version.trim() ||
           !Number.isSafeInteger(bytes) || bytes <= 0) continue;
       const size = (bytes / 1048576).toFixed(bytes < 1048576 ? 2 : 1);
-      line.textContent = `v${version} · ${size} MB`;
+      line.textContent = `v${version.replace(/-ez\d+$/i, "")} · ${size} MB`;
       line.hidden = false;
     }
   })

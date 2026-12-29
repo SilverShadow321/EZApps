@@ -1,5 +1,26 @@
 "use strict";
 
+const t = window.EZLanguage?.pick || ((en) => en);
+const platformLabel = value => value === "Phone" ? t("Phone","טלפון","Телефон") : t("Watch","שעון","Часы");
+const showVersion = value => value.replace(/-ez\d+$/i, "");
+const downloadLabel = app => t("Download", "הורדת", "Скачать") + " " + app.name + " " + showVersion(app.version) + " APK";
+const apkLabel = () => t("Download APK", "הורדת APK", "Скачать APK");
+function localized(app) {
+  const copy = app.translations?.[document.documentElement.lang];
+  const isText = value => typeof value === "string" && value.trim().length > 0;
+  if (![copy?.summary, copy?.description, copy?.setup].every(isText)) return app;
+  // Only translated text is eligible for replacement, never links, commands or identity.
+  const access = {};
+  for (const [kind, entry] of Object.entries(app.access))
+    access[kind] = {...entry, note: isText(copy.notes?.[kind]) ? copy.notes[kind] : entry.note};
+  return {...app, access, summary: copy.summary, description: copy.description, setup: copy.setup,
+    screenshots: app.screenshots.map(shot => {
+      const translated = copy.screenshots?.[shot.src.split("/").at(-1)];
+      return {...shot, alt: isText(translated?.alt) ? translated.alt : shot.alt,
+        caption: isText(translated?.caption) ? translated.caption : shot.caption};
+    })};
+}
+
 let catalog;
 let repositoryLink;
 let filter = "All";
@@ -86,12 +107,12 @@ function accessNotes(app, detailed = false) {
   );
   section.hidden = relevant.length === 0;
   if (detailed && relevant.length)
-    section.append(el("h3", "", `${relevant.map(([, label]) => label).join(" & ")} setup`));
+    section.append(el("h3", "", t(`${relevant.map(([, label]) => label).join(" & ")} setup`, "הגדרת " + relevant.map(([, label]) => label).join(" / "), "Настройка " + relevant.map(([, label]) => label).join(" и "))));
   for (const [kind, label] of relevant) {
     const entry = app.access?.[kind];
-    const status = { optional: "Optional", required: "Required" }[entry.status] || "Check setup";
+    const status = { optional: t("Optional", "רשות", "По желанию"), required: t("Required", "חובה", "Обязательно") }[entry.status] || "Check setup";
     const line = el("p");
-    line.append(el("strong", "", `${label}: ${status}${!detailed && kind === "adb" && entry.commands?.length ? " · Commands in Details" : ""}`));
+    line.append(el("strong", "", `${label}: ${status}${!detailed && kind === "adb" && entry.commands?.length ? t(" · Commands in Details"," · פקודות בפרטים"," · Команды в описании") : ""}`));
     section.append(line);
     if (detailed && entry?.note) section.append(el("p", "access-help", entry.note));
     if (detailed) {
@@ -103,7 +124,7 @@ function accessNotes(app, detailed = false) {
     }
   }
   if (detailed && app.access?.adb?.commands?.length)
-    section.append(el("p", "access-help", "Run these commands from a computer with ADB connected to the intended device. If several devices are connected, use adb -s DEVICE_SERIAL shell ... instead of adb shell ... . No continuous ADB connection is needed afterward."));
+    section.append(el("p", "access-help", t("Run these commands from a computer with ADB connected to the intended device. If several devices are connected, use adb -s DEVICE_SERIAL shell ... instead of adb shell ... . No continuous ADB connection is needed afterward.", "יש להריץ את הפקודות ממחשב המחובר למכשיר הנכון דרך ADB. אם מחוברים כמה מכשירים, השתמשו ב־adb -s DEVICE_SERIAL shell במקום adb shell. לאחר מכן אין צורך בחיבור קבוע.", "Выполните команды на компьютере с подключением ADB к нужному устройству. Если устройств несколько, используйте adb -s DEVICE_SERIAL shell вместо adb shell. Затем соединение можно закрыть.")));
   return section;
 }
 
@@ -127,22 +148,26 @@ function formattedCopy(text, headingTag = "h3") {
   return content;
 }
 
-function openDetails(app) {
+function openDetails(original) {
+  const app = localized(original);
+  dialog.querySelector(".close-icon").setAttribute("aria-label", t("Close app details","סגירת פרטי היישום","Закрыть описание"));
+  dialog.querySelector(".dialog-footer button").textContent = t("Close","סגירה","Закрыть");
+  dialog.querySelector("#detail-download").textContent = apkLabel();
   document.querySelector("#detail-title").textContent = app.name;
-  document.querySelector("#detail-platform").textContent = app.platform;
+  document.querySelector("#detail-platform").textContent = platformLabel(app.platform);
   document.querySelector("#detail-icon").src = app.icon;
   const body = document.querySelector("#detail-body");
   const summary = el("p", "detail-summary", app.summary);
   summary.id = "detail-summary";
   const metadata = el("dl", "detail-metadata");
   for (const [label, value] of [
-    ["Version", `${app.version} · ${size(app)}`],
-    ["Minimum Android API", `${app.minSdk}`],
-    ["Package", app.package],
-    ["License", app.license],
+    [t("Version", "גרסה", "Версия"), `${showVersion(app.version)} · ${size(app)}`],
+    [t("Minimum Android API", "רמת API מינימלית של Android", "Минимальный API Android"), `${app.minSdk}`],
+    [t("Package", "מזהה חבילה", "Пакет"), app.package],
+    [t("License", "רישיון", "Лицензия"), app.license],
   ])
     metadata.append(el("dt", "", label), el("dd", "", value));
-  const installHeading = el("h3", "", "Before you install");
+  const installHeading = el("h3", "", t("Before you install", "לפני ההתקנה", "Перед установкой"));
   body.replaceChildren(
     summary,
     formattedCopy(app.description),
@@ -154,14 +179,14 @@ function openDetails(app) {
   if (screenshots.length) {
     const section = el("section", "screenshots");
     section.setAttribute("aria-labelledby", "screenshots-title");
-    const title = el("h3", "", "Screenshots");
+    const title = el("h3", "", t("Screenshots", "צילומי מסך", "Снимки экрана"));
     title.id = "screenshots-title";
     section.append(
       title,
       el(
         "p",
         "screenshot-help",
-        "Captured in Android emulators. Tap an image to open the original in a new tab.",
+        t("Captured in Android emulators. Tap an image to open the original in a new tab.", "התמונות צולמו בהדמיית Android. לחיצה על תמונה תפתח אותה בגודל מלא בכרטיסייה חדשה.", "Снимки сделаны в эмуляторах Android. Нажмите на изображение, чтобы открыть оригинал в новой вкладке."),
       ),
     );
     const gallery = el("div", "screenshot-gallery");
@@ -173,7 +198,7 @@ function openDetails(app) {
       link.rel = "noopener";
       link.setAttribute(
         "aria-label",
-        `Open full-size ${app.name} screenshot: ${shot.alt} (new tab)`,
+        t(`Open full-size ${app.name} screenshot: ${shot.alt} (new tab)`, `פתיחת תמונה של ${app.name} בכרטיסייה חדשה בגודל מלא · ${shot.alt}`, `Открыть снимок ${app.name} в новой вкладке в полном размере · ${shot.alt}`),
       );
       const image = el("img");
       image.src = shot.src;
@@ -185,10 +210,10 @@ function openDetails(app) {
       // CDN rollout where the new gallery stylesheet has not arrived yet.
       image.style.maxWidth = "100%";
       image.style.height = "auto";
-      link.append(image, el("span", "screenshot-expand", "View full size"));
+      link.append(image, el("span", "screenshot-expand", t("View full size", "לגודל מלא", "В полном размере")));
       figure.append(
         link,
-        el("figcaption", "", `${shot.caption} · v${shot.version}`),
+        el("figcaption", "", `${shot.caption} · v${showVersion(shot.version)}`),
       );
       gallery.append(figure);
     }
@@ -196,7 +221,7 @@ function openDetails(app) {
     installHeading.before(section);
   }
   if (app.source) {
-    const source = el("a", "source-link", "Download corresponding source");
+    const source = el("a", "source-link", t("Download corresponding source", "הורדת קוד המקור התואם", "Скачать исходный код этой версии"));
     // Keep downloads on this website, rather than linking to a maintainer profile.
     source.href = "sources/" + app.source.split("/").at(-1);
     source.setAttribute("download", "");
@@ -204,17 +229,17 @@ function openDetails(app) {
   }
   const hashes = el("details", "technical");
   hashes.append(
-    el("summary", "", "Technical details and verification"),
+    el("summary", "", t("Technical details and verification", "פרטים טכניים ואימות", "Технические данные и проверка")),
     metadata,
     el("p", "", `APK SHA-256: ${app.sha256}`),
-    el("p", "", `Signing certificate SHA-256: ${app.signer}`),
+    el("p", "", t("Signing certificate", "תעודת חתימה", "Сертификат подписи") + ` SHA-256: ${app.signer}`),
   );
   body.append(hashes);
   const download = document.querySelector("#detail-download");
   download.href = app.download;
   download.setAttribute(
     "aria-label",
-    `Download ${app.name} ${app.version} APK`,
+    downloadLabel(app),
   );
   dialog.showModal();
   document.body.classList.add("dialog-open");
@@ -269,12 +294,12 @@ dialog.addEventListener("pointercancel", () => {
 
 function render() {
   const term = search.value.trim().toLocaleLowerCase();
-  const apps = catalog.apps
+  const apps = catalog.apps.map(localized)
     .filter(
       (app) =>
         app.showInCollection !== false &&
         (filter === "All" || app.platform === filter) &&
-        `${app.name} ${app.summary} ${app.description} ${app.setup}`
+        `${app.name} ${platformLabel(app.platform)} ${app.summary} ${app.description} ${app.setup}`
           .toLocaleLowerCase()
           .includes(term),
     )
@@ -296,24 +321,24 @@ function render() {
     const heading = el("div", "app-heading");
     heading.append(el("h3", "", app.name));
     const badges = el("div", "badges");
-    badges.append(el("span", "badge", app.platform));
-    if (app.preview) badges.append(el("span", "badge preview", "Preview"));
+    badges.append(el("span", "badge", platformLabel(app.platform)));
+    if (app.preview) badges.append(el("span", "badge preview", t("Preview", "תצוגה מקדימה", "Предварительная версия")));
     heading.append(badges);
     top.append(icon, heading);
     card.append(top, el("p", "summary", app.summary));
     card.append(accessNotes(app));
     const actions = el("div", "card-actions");
-    actions.append(el("p", "release-line", `v${app.version} · ${size(app)}`));
-    const download = el("a", "download", "Download APK");
+    actions.append(el("p", "release-line", `v${showVersion(app.version)} · ${size(app)}`));
+    const download = el("a", "download", apkLabel());
     download.href = app.download;
     download.setAttribute("download", "");
     download.setAttribute(
       "aria-label",
-      `Download ${app.name} ${app.version} APK`,
+      downloadLabel(app),
     );
-    const details = el("button", "details-button", "Details & setup");
+    const details = el("button", "details-button", t("Details & setup", "פרטים והגדרה", "Описание и настройка"));
     details.type = "button";
-    details.setAttribute("aria-label", `Details and setup for ${app.name}`);
+    details.setAttribute("aria-label", t(`Details and setup for ${app.name}`, `פרטים והגדרה של ${app.name}`, `Описание и настройка ${app.name}`));
     details.setAttribute("aria-haspopup", "dialog");
     details.setAttribute("aria-controls", "app-details");
     details.addEventListener("click", () => openDetails(app));
@@ -324,7 +349,8 @@ function render() {
   grid.replaceChildren(cards);
   grid.setAttribute("aria-busy", "false");
   document.querySelector("#count").textContent =
-    `${apps.length} ${apps.length === 1 ? "app" : "apps"}${filter === "All" && !term ? "" : " found"}`;
+    t(`${apps.length} ${apps.length === 1 ? "app" : "apps"}${filter === "All" && !term ? "" : " found"}`,
+      "מספר היישומים: " + apps.length, "Приложений: " + apps.length);
   document.querySelector("#empty").hidden = apps.length !== 0;
 }
 
@@ -360,16 +386,23 @@ document.querySelector("#copy-repo").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(repositoryLink);
     status.textContent =
-      "Copied. Paste it into your client’s Add repository screen.";
+      t("Copied. Paste it into your client’s Add repository screen.", "הקישור הועתק. הדביקו אותו במסך הוספת המאגר ביישום.", "Ссылка скопирована. Вставьте её в поле добавления репозитория в клиенте.");
   } catch {
     const input = document.querySelector("#repo-url");
     input.closest("details").open = true;
     input.focus();
     input.select();
-    status.textContent = "Select and copy the repository link below.";
+    status.textContent = t("Select and copy the repository link below.", "בחרו והעתיקו את הקישור למאגר למטה.", "Выделите и скопируйте ссылку на репозиторий ниже.");
   }
 });
 
+window.addEventListener("ez-language", () => {
+  document.querySelector("#copy-status").textContent = "";
+  if (catalog) render();
+  else if (!document.querySelector("#error").hidden)
+    document.querySelector("#count").textContent = unavailable();
+});
+const unavailable = () => t("Catalog unavailable", "הקטלוג אינו זמין", "Каталог недоступен");
 const catalogController = new AbortController();
 const catalogTimeout = setTimeout(() => catalogController.abort(), 12000);
 fetch("catalog.json", { cache: "no-cache", signal: catalogController.signal })
@@ -418,6 +451,6 @@ fetch("catalog.json", { cache: "no-cache", signal: catalogController.signal })
   .catch(() => {
     grid.setAttribute("aria-busy", "false");
     document.querySelector("#error").hidden = false;
-    document.querySelector("#count").textContent = "Catalog unavailable";
+    document.querySelector("#count").textContent = unavailable();
   })
   .finally(() => clearTimeout(catalogTimeout));

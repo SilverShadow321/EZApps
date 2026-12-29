@@ -47,6 +47,7 @@ def main():
     check_file(entry["index"])
     assert set(index["packages"]) == {app["package"] for app in catalog["apps"]}, "Catalog/index mismatch"
     for app in catalog["apps"]:
+        assert app.get("translations", {}) == sources[app["project"]].get("translations", {}), "Website translations diverged"
         for field in ("name", "summary", "description", "setup", "license"):
             assert app[field] == sources[app["project"]][field], "Website product copy diverged from maintainer catalog"
         assert app.get("access") == validated_access(sources[app["project"]]), "Website access setup diverged from maintainer catalog"

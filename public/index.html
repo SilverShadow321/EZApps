@@ -12,9 +12,10 @@
     <meta name="theme-color" content="#173b68" />
     <title>EZ Apps · Small tools. Everyday freedom.</title>
     <link rel="icon" href="logo.svg?v=20261222-blue" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=20261229-site-audit" />
-    <script src="store-links.js?v=20261229-site-audit" defer></script>
-    <script src="app.js?v=20261229-site-audit" defer></script>
+    <link rel="stylesheet" href="style.css?v=1.0.0" />
+    <script src="language.js?v=1.0.0" defer></script>
+    <script src="store-links.js?v=1.0.0" defer></script>
+    <script src="app.js?v=1.0.0" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#apps">Skip to apps</a>
@@ -25,11 +26,16 @@
           width="38"
           height="38"
           alt=""
-        /><span>EZ Apps</span></a
+        /><span class="brand-label" dir="ltr">EZ Apps<small class="site-version">v1.0.0</small></span></a
       >
       <nav aria-label="Main">
         <a href="#apps">Apps</a><a href="#install">Get the stores</a>
       </nav>
+      <div class="languages" role="group" aria-label="Language" dir="ltr" hidden>
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="he" lang="he">עברית</button>
+        <button type="button" data-lang="ru" lang="ru">Русский</button>
+      </div>
     </header>
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
@@ -41,8 +47,7 @@
             Small tools.<br /><span>Everyday freedom.</span>
           </h1>
           <p class="intro">
-            Useful Android apps for your phone and your wrist. Find a
-            favorite and make it yours.
+            Download an app for your Android phone or Wear OS watch, or install the store to keep your apps up to date.
           </p>
           <p class="hero-foot">
             Direct APK downloads · Original app signatures
@@ -75,8 +80,7 @@
           <div class="install-heading">
             <h2 id="install-title">Get EZ Apps Store.</h2>
             <p class="store-intro">
-              One catalog, ready on your devices. Choose your store to browse,
-              install and update EZ apps.
+              Choose the store for your device. Both editions open with the EZ Apps catalog ready to browse.
             </p>
           </div>
           <div class="store-downloads">
@@ -131,9 +135,8 @@
             <details id="wear-setup">
               <summary>First-time watch setup</summary>
               <p>
-                The watch APK is for Wear OS, not your phone. Install EZ Apps
-                Store on your phone, open its Watch page and complete setup
-                once. It installs EZ Wear Store and enables app installation.
+                Install the watch APK on a Wear OS watch. Install EZ Apps
+                Store on your phone, open its Watch page and follow the one-time wireless debugging setup. It installs EZ Wear Store and enables app installation.
                 Alternatively, sideload the watch APK with ADB and grant its
                 installation access.
               </p>

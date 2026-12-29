@@ -244,7 +244,8 @@ def main():
                        "download": "repo/" + app["apk"], "bytes": apk.stat().st_size,
                        "minSdk": int(re.search(r"sdkVersion:'(\d+)'", badging).group(1)),
                        "icon": "icons/" + icon.name, "source": source_url,
-                       "screenshots": validated_screenshots(app)})
+                       "screenshots": validated_screenshots(app),
+                       "translations": app.get("translations", {})})
         output.append(result)
         print(f"Verified {app['name']} {version}: {digest[:12]}", flush=True)
     validate_package_variants(output)

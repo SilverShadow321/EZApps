@@ -1,4 +1,4 @@
-"""Website-only screenshot metadata, sourced from the single maintainer catalog.
+"""Website-only screenshots and translations from the single maintainer catalog.
 
 Refresh galleries without rebuilding/re-signing unchanged APK or F-Droid files:
     python scripts/site_screenshots.py --refresh
@@ -23,6 +23,12 @@ def sanitize_repository_landing(public=PUBLIC):
         return
     text = path.read_text(encoding="utf-8")
     text = text.replace(" Published by Silver Shadow.", "")
+    text = text.replace('href="index.css"', 'href="../style.css?v=1.0.0"')
+    text = text.replace('<body>', '<body class="repository-page">')
+    text = re.sub(r'<meta content="width=device-width[^"]+" name="viewport">',
+                  '<meta content="width=device-width, initial-scale=1" name="viewport">', text)
+    if 'data-repo-language' not in text:
+        text = text.replace("</head>", '  <script data-repo-language src="../language.js?v=1.0.0" defer></script>\n  </head>')
     text = text.replace("https://silvershadow321.github.io/EZApps/repo", PUBLIC_REPOSITORY)
     text = re.sub(r'<span style="float:right;width:100px;margin-left:.5em;">.*?</span>', "", text, flags=re.S)
     text = text.replace("scan the QR code (click it to enlarge) or use this link:", "use this link:")
@@ -79,6 +85,7 @@ def refresh():
         if any(original[k] != app[k] for k in ("sha256", "version", "versionCode", "package", "signer")):
             raise ValueError("APK identity changed; use the full catalog build")
         app["screenshots"] = validated_screenshots(original)
+        app["translations"] = original.get("translations", {})
         count += len(app["screenshots"])
     destination.write_text(json.dumps(website, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     sanitize_repository_landing()

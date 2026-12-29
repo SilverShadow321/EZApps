@@ -255,7 +255,7 @@ const path = require("node:path");
       const line = page.locator(`[data-store-release="${variant}"]`);
       await line.waitFor({ state: "visible" });
       assert.equal(await line.innerText(),
-        `v${version} · ${(bytes / 1048576).toFixed(bytes < 1048576 ? 2 : 1)} MB`);
+        `v${version.replace(/-ez\d+$/i, "")} · ${(bytes / 1048576).toFixed(bytes < 1048576 ? 2 : 1)} MB`);
       const app = catalog.apps.find(item => item.project ===
         (variant === "wear" ? "EZWearStore" : "EZAppsStore"));
       assert.equal(version, app.version, "Store label must match catalog version");

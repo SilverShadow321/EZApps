@@ -34,6 +34,26 @@ class CatalogCopyTest(unittest.TestCase):
                         self.assertLessEqual(len(paragraph.split()), 80, "Avoid walls of text")
                         self.assertNotIn("<", section, "Catalog copy is plain text, not HTML")
 
+    def test_site_translations(self):
+        for app in self.apps:
+            for lang in ("he", "ru"):
+                with self.subTest(app=app["project"], lang=lang):
+                    copy = app["translations"][lang]
+                    self.assertTrue(0 < len(copy["summary"]) <= 80)
+                    self.assertEqual(set(copy["screenshots"]), {Path(s["src"]).name for s in app.get("screenshots", [])})
+                    for shot in copy["screenshots"].values():
+                        self.assertTrue(shot["alt"] and shot["caption"])
+                    for kind, entry in app["access"].items():
+                        if entry["status"] != "none" and entry.get("note"):
+                            self.assertTrue(copy["notes"][kind])
+                    for field in ("description", "setup"):
+                        blocks = copy[field].split("\n\n")
+                        self.assertGreaterEqual(len(blocks), 2)
+                        for block in blocks:
+                            title, body = block.split("\n", 1)
+                            self.assertTrue(title.strip() and body.strip())
+                            self.assertNotIn("<", block)
+
     def test_screenshot_requirements_and_limitations_stay_explicit(self):
         app = self.by_project["EZScreenShot"]
         self.assertIn("Protected screenshots", app["summary"])

@@ -1,5 +1,39 @@
 # EZ Apps website audit
 
+## 2026-12-29 — Website v1.0.0 and multilingual catalog
+
+All 18 entries have revised English summaries and descriptions. The site also
+offers Hebrew and Russian summaries, feature sections, installation notes,
+permission explanations and captions for all 26 screenshots. English is the
+default. Use `?lang=en`, `?lang=he` or `?lang=ru` to override the language saved
+in this browser for this origin. The language selector updates the current URL
+and retains the search, filter and fragment. It needs no cookies or IP lookup.
+
+The website version under EZ Apps is independent of both installers. The phone
+version label omits the build suffix. APK filenames, version names and codes,
+signatures, source archives and installer metadata remain unchanged. The
+signed repository was regenerated to carry the revised English product copy.
+
+### Findings and verification
+
+- The earlier header occupied three rows on small phones. Shorter navigation
+  labels and a full-width language selector keep it to two rows at 390 px.
+- Hebrew uses right-to-left layout with left-to-right commands, fingerprints,
+  version numbers and package identifiers. Product names remain searchable.
+- The catalog test suite passed all 41 tests. The public verifier confirmed
+  package identities, all 18 APKs, the repository signature and index hashes.
+- Chrome passed the main, accessibility and audit browser suites, including
+  36 zoomed dialogs, 12 invalid metadata cases and four network failure cases.
+- Chrome, Firefox and WebKit each passed `scripts/test_site_languages.cjs`
+  with 54 localized dialogs, eight widths per language from 320 to 1440 px,
+  nine automated accessibility scans, saved and blocked storage, language
+  links, navigation, privacy and the repository landing page.
+
+These are desktop browser and emulated viewport checks. Physical device,
+screen reader and independent native-language reviews remain outside this run.
+The site requires JavaScript for interactive translations. With scripting
+disabled, the original English installer and source links remain available.
+
 ## 2026-12-29: content, resilience and browser follow-up
 
 Scope: all 18 catalog entries (16 collection cards and two dedicated store

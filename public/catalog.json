@@ -9,8 +9,8 @@
       "name": "EZ ScreenShot",
       "platform": "Phone",
       "preview": false,
-      "summary": "Protected screenshots, screen recording and a gallery with private storage.",
-      "description": "Capture protected screens\nSave screenshots from apps that block ordinary screen capture on supported Android 14+ devices. Choose the built-in Wireless Debugging helper or Shizuku. Compatibility varies by app and device; DRM-protected content is not supported.\n\nControls within reach\nTake a screenshot, start recording or open your gallery from a draggable floating toolbar. Personalize its size, transparency and capture delay. With an advanced capture mode active, Auto Capture can also handle your normal screenshot shortcut.\n\nScreen recording\nRecord silent videos of up to two minutes. A compact Stop button stays within reach and is excluded from the saved video on supported devices. A warning tells you when the button may appear in the recording.\n\nYour media, your choice\nSave to app-private storage or the phone gallery. Browse, rename, delete, share and select multiple images or videos. Export private files to the phone gallery while keeping the originals.\n\nPrivate by design\nNo account, analytics or automatic cloud uploads. Available in English, Hebrew and Russian, with right-to-left support for Hebrew.",
+      "summary": "Protected screenshots on supported devices, video and a private gallery.",
+      "description": "Capture protected screens\nOn compatible Android 14+ devices, save screenshots from apps that block the usual shortcut. Use Wireless Debugging or Shizuku. Support varies by app and device. DRM-protected video is excluded.\n\nControls within reach\nMove the floating toolbar wherever it fits. Adjust its size, opacity and capture delay. In advanced modes, Auto Capture can also respond to your usual screenshot shortcut.\n\nScreen recording\nRecord up to two minutes of silent video. A small Stop button stays on screen. The app warns you if your device might include that button in the recording.\n\nYour media, your choice\nSave to the phone gallery or keep files inside EZ ScreenShot. Select several items to share, export or delete. You can also rename files and export copies without moving the originals.\n\nPrivate by design\nNo account, analytics or automatic cloud uploads. The app supports English, Russian and right-to-left Hebrew.",
       "setup": "Standard mode - Android 12+\nOrdinary screenshots without debugging or Shizuku. Approve Android screen-capture consent for each session. This mode does not capture protected screens, record video or provide Auto Capture.\n\nAdvanced modes - Android 14+\nPair and start the built-in helper through Wireless Debugging, or install and start Shizuku and grant EZ ScreenShot access. Protected capture and recording require compatible firmware and are not guaranteed in every app. DRM-protected streaming content is unsupported.\n\nPermissions and private storage\nAllow display over other apps and notifications for floating controls. App-private files use Android's app sandbox, not additional encryption. Export files before uninstalling or clearing app data.",
       "license": "GPL-3.0-only",
       "signer": "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641",
@@ -32,15 +32,31 @@
       "minSdk": 31,
       "icon": "icons/EZScreenShot.png",
       "source": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.5-source.zip",
-      "screenshots": []
+      "screenshots": [],
+      "translations": {
+        "ru": {
+          "summary": "Снимки защищённых экранов, запись видео и личная галерея.",
+          "description": "Защищённые экраны\nНа совместимых устройствах с Android 14 и новее можно делать снимки в приложениях, которые блокируют обычный захват экрана. Результат зависит от приложения и прошивки. Видео с защитой DRM не поддерживается.\n\nПлавающая панель\nПеремещайте панель, меняйте её размер, прозрачность и задержку съёмки. В расширенных режимах автозахват работает и с привычной комбинацией клавиш.\n\nЗапись экрана\nЗаписывайте до двух минут видео без звука. Кнопка остановки остаётся на экране. Если устройство может включить её в запись, приложение предупредит об этом.\n\nГалерея\nХраните файлы в приложении или в галерее телефона. Переименовывайте их, выбирайте сразу несколько для отправки или удаления и экспортируйте копии, сохраняя оригиналы.\n\nКонфиденциальность\nБез регистрации, аналитики и автоматической отправки в облако. Интерфейс доступен на русском, английском и иврите.",
+          "setup": "Обычный режим · Android 12 и новее\nДля обычных снимков не нужны отладка и Shizuku. Подтверждайте доступ к экрану в начале каждого сеанса. Защищённые экраны, видео и автозахват в этом режиме недоступны.\n\nРасширенные режимы · Android 14 и новее\nПодключите и запустите встроенный модуль через беспроводную отладку либо запустите Shizuku и разрешите доступ для EZ ScreenShot. Совместимость зависит от прошивки и приложения. Потоковое видео с DRM не поддерживается.\n\nРазрешения и личные файлы\nДля панели разрешите уведомления и показ поверх окон. Файлы защищает изоляция приложений Android без дополнительного шифрования. Экспортируйте их до удаления приложения или очистки данных.",
+          "screenshots": {},
+          "notes": {}
+        },
+        "he": {
+          "summary": "צילומי מסך מוגנים במכשירים תואמים, הקלטת וידאו וגלריה פרטית.",
+          "description": "צילום מסכים מוגנים\nבמכשירים תואמים עם Android 14 ומעלה אפשר לצלם גם ביישומים שחוסמים צילום רגיל. התמיכה תלויה ביישום ובקושחה. אין תמיכה בווידאו מוגן ב־DRM.\n\nסרגל צף\nאפשר להזיז את הסרגל ולשנות את הגודל, השקיפות וההשהיה לפני הצילום. במצבים המתקדמים אפשר להפעיל צילום אוטומטי גם דרך קיצור הדרך הרגיל.\n\nהקלטת מסך\nאפשר להקליט עד שתי דקות ללא קול. כפתור עצירה קטן נשאר על המסך. אם הוא עלול להופיע בהקלטה, תוצג אזהרה.\n\nבחירת מקום השמירה\nאפשר לשמור בגלריה של הטלפון או באחסון הפרטי של היישום, לשנות שמות, לבחור כמה קבצים לשיתוף או למחיקה ולייצא עותקים בלי להזיז את המקור.\n\nפרטיות ושפות\nאין צורך בחשבון, אין איסוף נתוני שימוש ואין העלאה אוטומטית לענן. הממשק זמין בעברית מימין לשמאל, באנגלית וברוסית.",
+          "setup": "מצב רגיל · Android 12 ומעלה\nלצילום רגיל אין צורך בניפוי באגים או ב־Shizuku. יש לאשר את הגישה למסך בתחילת כל הפעלה. במצב זה אין צילום של מסכים מוגנים, הקלטת וידאו או צילום אוטומטי.\n\nמצבים מתקדמים · Android 14 ומעלה\nיש לצמד ולהפעיל את הרכיב המובנה דרך ניפוי באגים אלחוטי, או להפעיל את Shizuku ולאשר גישה ל־EZ ScreenShot. התמיכה תלויה בקושחה וביישום. אין תמיכה בתוכן מוזרם מוגן ב־DRM.\n\nהרשאות וקבצים פרטיים\nלסרגל הצף דרושות הרשאות להצגה מעל יישומים אחרים ולהתראות. הבידוד המובנה של Android מגן על הקבצים הפרטיים ללא הצפנה נוספת. יש לייצא אותם לפני הסרת היישום או ניקוי הנתונים.",
+          "screenshots": {},
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZVolumeSlider",
       "name": "EZ Volume Slider",
       "platform": "Phone",
       "preview": false,
-      "summary": "Floating volume controls for compatible QF Android head units.",
-      "description": "Floating volume controls\nAdjust volume by tapping or dragging a horizontal or vertical slider. Resize the controls and place them above other apps, including along the bottom edge.\n\nAppearance\nChoose themes and adjust slider and drag-handle transparency separately. The top status bar stays clear so the handle remains reachable.\n\nCompatible car audio\nSupports compatible QF Android head units; proprietary audio controls depend on the unit's firmware. This is a standalone Android app, not Android Auto projection.",
+      "summary": "Adjust volume over any app on a compatible QF Android car stereo.",
+      "description": "Keep the volume within reach\nTap or drag the slider without leaving your map or music player. Place it horizontally along the bottom edge or vertically beside your app.\n\nFit your dashboard\nResize the slider, choose a theme and set the opacity of the handle and slider separately. The handle stays clear of the status bar.\n\nCheck your head unit\nVolume control depends on the QF hardware and firmware. The app runs on the head unit itself. This is not Android Auto projection.",
       "setup": "Overlay permission\nAllow display over other apps. On a car head unit, enable any background-app protection needed to keep the controls running.\n\nHardware compatibility\nQF audio control requires a compatible interface and firmware. An ordinary phone may show unavailable controls.",
       "license": "LicenseRef-Proprietary",
       "signer": "ba559173e6609ee3f08fd59bcfd335105ef2f82cf57ea1cad27e2eb23c619a71",
@@ -79,15 +95,49 @@
           "alt": "EZ Volume Slider floating vertical control adjusted to 84 percent with its drag handle below",
           "caption": "Vertical volume slider with a drag handle. Illustrative QF interface; no car audio is connected."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Регулируйте громкость поверх других приложений на автомагнитолах QF.",
+          "description": "Громкость под рукой\nКоснитесь ползунка или перетащите его, оставаясь в навигаторе или плеере. Разместите его внизу экрана или сбоку.\n\nНастройка панели\nМеняйте тему и размер, задавайте прозрачность ползунка и ручки по отдельности. Строка состояния не перекрывает ручку.\n\nСовместимость\nУправление звуком зависит от оборудования и прошивки QF. Приложение работает на самой магнитоле и не использует Android Auto.",
+          "setup": "Поверх других окон\nРазрешите показ поверх окон. Если магнитола завершает фоновые приложения, разрешите работу в фоне.\n\nОборудование\nНужны совместимый интерфейс QF и прошивка. На обычном телефоне управление звуком может быть недоступно.",
+          "screenshots": {
+            "horizontal.png": {
+              "alt": "Горизонтальный ползунок на отметке 59 %",
+              "caption": "Пример горизонтального ползунка QF без подключения к магнитоле."
+            },
+            "vertical.png": {
+              "alt": "Вертикальный ползунок на отметке 84 % с ручкой внизу",
+              "caption": "Пример вертикального ползунка QF без подключения к магнитоле."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "שליטה בעוצמת הקול מעל יישומים אחרים במערכות רכב תואמות של QF.",
+          "description": "שליטה בזמן ניווט\nנגיעה או גרירה במחוון משנות את עוצמת הקול בלי לצאת מהמפה או מנגן המוזיקה. אפשר להציב אותו לרוחב בתחתית המסך או לאורך בצד.\n\nהתאמה ללוח המחוונים\nאפשר לבחור ערכת נושא וגודל, ולהגדיר בנפרד את שקיפות המחוון והידית. הידית נשארת נגישה מתחת לשורת המצב.\n\nתאימות לרכב\nהשליטה תלויה בחומרה ובקושחה של QF. היישום פועל על מערכת הרכב עצמה ואינו מיועד להקרנה דרך Android Auto.",
+          "setup": "הצגה מעל יישומים\nיש לאשר הצגה מעל יישומים אחרים. במידת הצורך יש לאפשר למערכת הרכב להשאיר את היישום פעיל ברקע.\n\nחומרה\nנדרשים ממשק וקושחה תואמים של QF. בטלפון רגיל ייתכן שהפקדים לא יהיו זמינים.",
+          "screenshots": {
+            "horizontal.png": {
+              "alt": "מחוון אופקי בעוצמה של 59%",
+              "caption": "הדמיית מחוון אופקי של QF ללא חיבור למערכת שמע ברכב."
+            },
+            "vertical.png": {
+              "alt": "מחוון אנכי בעוצמה של 84% עם ידית למטה",
+              "caption": "הדמיית מחוון אנכי של QF ללא חיבור למערכת שמע ברכב."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZTranslate",
       "name": "EZ Translate",
       "platform": "Phone",
       "preview": false,
-      "summary": "Translate and refine selected text, right where you work.",
-      "description": "Translate selected text\nSelect text in another app and open EZ Translate to review alternative translations. Copy your preferred result or replace the original text.\n\nImprove your writing\nReview AI-generated rewrites alongside translations without switching between separate writing tools.",
+      "summary": "Compare translations and rewrites, then replace the text you selected.",
+      "description": "Translate a selection\nSelect a sentence in another app and open EZ Translate. Compare translations before choosing the wording that fits.\n\nPut the result to work\nReview AI rewrites alongside translations. Replace the selection in an editable field or copy the result to use elsewhere.",
       "setup": "AI provider and costs\nConfigure your own supported AI provider and credentials in the app. Provider access and usage charges are separate. Selected text is sent to the provider you choose.\n\nUpgrading from the legacy app\nVersion 1.0.18 replaces the legacy package and installs as a new app. Reconfigure providers and preferences: settings and encrypted keys do not transfer automatically. Verify the new setup before removing the old copy.",
       "license": "LicenseRef-Proprietary",
       "signer": "ba7f9caeb84a04def0969869e99a9d76e76d00ae249b8785e8dc7980f6e44f68",
@@ -118,15 +168,41 @@
           "alt": "EZ Translate results for a sample sentence with corrected and natural alternatives and Replace and Copy actions",
           "caption": "Review alternatives, then replace or copy your text. Sample responses, not a live AI request."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Сравните варианты перевода и замените выделенный текст в приложении.",
+          "description": "Перевод выделенного текста\nВыделите фразу в другом приложении и откройте EZ Translate. Сравните варианты перевода и выберите подходящий по смыслу.\n\nПравка текста\nОцените формулировки, предложенные ИИ. Замените выделенный фрагмент в поле ввода или скопируйте результат.",
+          "setup": "Сервис ИИ и оплата\nУкажите данные для доступа к поддерживаемому сервису ИИ. Выделенный текст отправляется выбранному поставщику. Доступ и использование оплачиваются отдельно по его тарифам.\n\nПереход со старой версии\nВерсия 1.0.18 устанавливается как новое приложение. Настройки и зашифрованные ключи автоматически не переносятся. Заново подключите сервисы и проверьте их до удаления старой версии.",
+          "screenshots": {
+            "results.png": {
+              "alt": "Варианты правки и кнопки замены и копирования",
+              "caption": "Пример ответа без обращения к сервису ИИ. Результат можно скопировать или вставить вместо выделенного текста."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "השוואת תרגומים וניסוחים והחלפת הטקסט המסומן במקום.",
+          "description": "תרגום של קטע מסומן\nמסמנים משפט ביישום אחר ופותחים את EZ Translate כדי להשוות בין תרגומים ולבחור את הניסוח המתאים להקשר.\n\nשיפור הניסוח\nלצד התרגומים מוצעות חלופות ניסוח בעזרת בינה מלאכותית. אפשר להחליף את הקטע בשדה עריכה או להעתיק את התוצאה לשימוש אחר.",
+          "setup": "ספק השירות ועלויות\nיש להגדיר פרטי גישה לספק בינה מלאכותית נתמך. הטקסט המסומן נשלח לספק שבחרתם. הגישה והשימוש עשויים להיות כרוכים בתשלום נפרד.\n\nמעבר מהיישום הישן\nגרסה 1.0.18 מותקנת כיישום חדש. ההגדרות והמפתחות המוצפנים אינם עוברים אוטומטית. יש להגדיר מחדש את הספקים ולבדוק שהכול עובד לפני הסרת העותק הישן.",
+          "screenshots": {
+            "results.png": {
+              "alt": "חלופות ניסוח וכפתורים להחלפה ולהעתקה",
+              "caption": "תשובות לדוגמה ללא פנייה לשירות בינה מלאכותית. אפשר להחליף את הקטע או להעתיק את התוצאה."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZCallerId",
       "name": "EZ Caller ID",
       "platform": "Phone",
       "preview": false,
-      "summary": "WhatsApp caller profiles for eligible incoming Israeli mobile calls.",
-      "description": "Incoming caller cards\nSee available WhatsApp profile information in a floating card for eligible incoming Israeli mobile calls. Customize the card's appearance.\n\nManual lookup\nLook up supported numbers manually after linking your account. Profile information is not available for every number.\n\nKnow the limits\nResults are not verified identity information or scam detection.",
+      "summary": "See WhatsApp profiles when supported Israeli mobile numbers call.",
+      "description": "While the phone rings\nA floating card shows available WhatsApp profile details for eligible incoming Israeli mobile calls. Adjust the card to fit your screen.\n\nLook up a number\nOnce you link your account, you can also check a supported number manually. Some profiles have no visible details.\n\nWhat a profile tells you\nA profile can help you recognize a caller. It cannot verify identity or flag a scam.",
       "setup": "Account and permissions\nLink your own WhatsApp account and grant the requested caller-ID and overlay permissions.\n\nUnofficial integration\nThe WhatsApp integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested.",
       "license": "LicenseRef-Proprietary",
       "signer": "f9dc16aafa0de6e5bba33b10e6f9b065054f217cdff215389e4a55a546e8d574",
@@ -165,15 +241,49 @@
           "alt": "EZ Caller ID home screen with caller filters and manual lookup controls",
           "caption": "Home screen and manual lookup. Account and permission setup are still required."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Профиль WhatsApp при звонках с поддерживаемых мобильных номеров Израиля.",
+          "description": "Когда звонит телефон\nПлавающая карточка показывает доступные сведения из WhatsApp при входящих звонках с поддерживаемых израильских мобильных номеров. Настройте её внешний вид.\n\nПоиск вручную\nПосле подключения аккаунта можно проверить номер вручную. Данные доступны не для каждого номера.\n\nЧто означает результат\nПрофиль может помочь узнать звонящего, но не подтверждает личность и не выявляет мошенничество.",
+          "setup": "Аккаунт и разрешения\nПодключите свой аккаунт WhatsApp. Разрешите определение номера и показ поверх окон.\n\nНеофициальное подключение\nИспользование неофициальной интеграции с WhatsApp может привести к ограничениям аккаунта. Диагностические отчёты отправляются только по вашему запросу.",
+          "screenshots": {
+            "sample.png": {
+              "alt": "Образец плавающей карточки звонящего",
+              "caption": "Вымышленные данные. Поиск номера не выполнялся."
+            },
+            "home.png": {
+              "alt": "Фильтры звонков и ручной поиск",
+              "caption": "Для поиска нужно связать аккаунт и выдать разрешения."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "פרטי פרופיל WhatsApp בשיחות נכנסות ממספרים ניידים נתמכים בישראל.",
+          "description": "כשהטלפון מצלצל\nכרטיס צף מציג פרטי פרופיל זמינים מ־WhatsApp בשיחות נכנסות ממספרי נייד נתמכים בישראל. אפשר להתאים את מראה הכרטיס.\n\nחיפוש ידני\nלאחר קישור החשבון אפשר גם לחפש מספר נתמך באופן ידני. לא לכל מספר יש פרטים גלויים.\n\nמשמעות התוצאה\nהפרופיל עשוי לעזור לזהות מי מתקשר. הוא אינו מאמת זהות ואינו מזהה הונאות.",
+          "setup": "חשבון והרשאות\nיש לקשר את חשבון WhatsApp שלכם ולאשר זיהוי מתקשרים והצגה מעל יישומים אחרים.\n\nחיבור לא רשמי\nהשימוש בחיבור הלא רשמי ל־WhatsApp עלול להוביל להגבלות בחשבון. דוחות אבחון נשלחים רק לבקשתכם.",
+          "screenshots": {
+            "sample.png": {
+              "alt": "כרטיס מתקשר צף לדוגמה",
+              "caption": "הכרטיס מכיל פרטים בדויים. לא בוצע חיפוש."
+            },
+            "home.png": {
+              "alt": "מסך הבית עם מסנני שיחות וחיפוש ידני",
+              "caption": "כדי לחפש מספר יש לקשר חשבון ולאשר הרשאות."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZFloatingStocks",
       "name": "EZ Floating Stocks",
       "platform": "Phone",
       "preview": false,
-      "summary": "Follow stocks, crypto and charts without leaving your current app.",
-      "description": "Markets above other apps\nFollow stocks, cryptocurrencies and charts in a draggable floating window.\n\nCustomizable display\nChoose tickers, chart options, colors and text sizes to suit your screen.\n\nData freshness\nQuotes come from external providers. Data-age and availability indicators help identify delayed or missing prices.",
+      "summary": "Keep stock and crypto quotes in view while you use other apps.",
+      "description": "A watchlist above your apps\nFollow prices and charts in a floating window. Drag it out of the way when you need the rest of the screen.\n\nFocus on your tickers\nChoose stocks and cryptocurrencies, adjust the charts and set colors and type size for your display.\n\nCheck the age of a quote\nData comes from external providers. The window shows how recent each quote is and flags missing prices.",
       "setup": "Floating window permission\nAllow display over other apps to keep the window visible while using other apps.\n\nMarket data\nInternet access is required. Provider availability and delays vary; prices may be delayed or unavailable.",
       "license": "LicenseRef-Proprietary",
       "signer": "413df91b2a3bdd939411d655aa56fae53895273eb0f582fc596cc5506ddb6673",
@@ -204,15 +314,41 @@
           "alt": "EZ Floating Stocks floating quote window above the Android home screen",
           "caption": "Sample quote display above Android home. Illustrative snapshot, not live market data."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Следите за акциями и криптовалютами в окне поверх других приложений.",
+          "description": "Котировки поверх окон\nСледите за ценами и графиками в плавающем окне. Перетащите его, чтобы освободить нужную часть экрана.\n\nСвоя подборка\nВыберите активы, настройте графики, цвета и размер шрифта.\n\nАктуальность цен\nВремя обновления показывает, насколько свежие данные прислал поставщик. Отсутствующие котировки отмечены отдельно.",
+          "setup": "Плавающее окно\nРазрешите показ поверх других приложений.\n\nРыночные данные\nТребуется интернет. Цены могут поступать с задержкой или быть временно недоступны у поставщика.",
+          "screenshots": {
+            "overlay.png": {
+              "alt": "Окно котировок на главном экране Android",
+              "caption": "Пример отображения цен. Котировки на снимке демонстрационные."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "מעקב אחר מחירי מניות ומטבעות דיגיטליים בחלון צף.",
+          "description": "רשימת מעקב מעל היישומים\nהמחירים והגרפים נשארים בחלון צף שאפשר לגרור כדי לפנות מקום על המסך.\n\nבחירת נכסים\nאפשר לבחור מניות ומטבעות דיגיטליים ולהתאים את הגרפים, הצבעים וגודל הכתב.\n\nעדכניות המחירים\nזמן העדכון מראה עד כמה הנתון שהתקבל מהספק עדכני. מחירים חסרים מסומנים בנפרד.",
+          "setup": "חלון צף\nיש לאשר הצגה מעל יישומים אחרים.\n\nנתוני שוק\nנדרש חיבור לאינטרנט. מחירים מספקים חיצוניים עלולים להתעכב או לא להיות זמינים.",
+          "screenshots": {
+            "overlay.png": {
+              "alt": "חלון מחירים מעל מסך הבית של Android",
+              "caption": "נתוני שוק לדוגמה בלבד. המחירים אינם בזמן אמת."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZRoute",
       "name": "EZ Route",
       "platform": "Phone",
       "preview": false,
-      "summary": "Create, save and simulate routes for Android location testing.",
-      "description": "Plan test routes\nDraw and save routes for location testing.\n\nSimulate movement\nUse Android mock location to move along a route at a chosen speed, with controls for the simulation.",
+      "summary": "Draw a route and simulate travel at a speed you choose.",
+      "description": "Build a repeatable test\nPlot a route on the map and save it to use again when you test location-based features.\n\nSimulate a journey\nChoose a speed and use the playback controls to send mock locations to Android as you move along the route.",
       "setup": "Device requirements\nGoogle Play services are required. Select EZ Route as the mock-location app in Android Developer options.\n\nIntended use\nDesigned for location testing. No ADB command or Shizuku setup is needed.",
       "license": "LicenseRef-Proprietary",
       "signer": "32bb7735e795b3623c13fd1dfb00d3e27bb3de63592aefb33013a82fd634ba41",
@@ -244,15 +380,41 @@
           "alt": "EZ Route map with a three-point example loop and simulation controls",
           "caption": "Create a route and choose your simulation controls. Example route with simulation stopped."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Стройте маршруты и моделируйте движение с заданной скоростью.",
+          "description": "Повторяемый маршрут\nНарисуйте маршрут на карте и сохраните его для повторных проверок функций геолокации.\n\nИмитация движения\nВыберите скорость и управляйте воспроизведением маршрута. Android будет получать тестовые координаты.",
+          "setup": "Требования\nНужны сервисы Google Play. В параметрах разработчика Android выберите EZ Route в качестве приложения для фиктивных местоположений.\n\nНазначение\nДля тестирования геолокации. Команды ADB и Shizuku не требуются.",
+          "screenshots": {
+            "map.png": {
+              "alt": "Кольцевой маршрут с тремя точками и панель управления",
+              "caption": "Пример маршрута. Имитация движения остановлена."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "שרטוט מסלולים והדמיית תנועה במהירות נבחרת לבדיקת שירותי מיקום.",
+          "description": "מסלול לבדיקות חוזרות\nמשרטטים מסלול במפה ושומרים אותו כדי לחזור על בדיקות של תכונות מבוססות מיקום.\n\nהדמיית נסיעה\nבוחרים מהירות ומשתמשים בפקדי ההדמיה כדי להעביר ל־Android מיקומים מדומים לאורך המסלול.",
+          "setup": "דרישות\nנדרשים שירותי Google Play. באפשרויות המפתחים של Android יש לבחור ב־EZ Route כיישום למיקום מדומה.\n\nשימוש מיועד\nהיישום נועד לבדיקות מיקום. אין צורך בפקודות ADB או ב־Shizuku.",
+          "screenshots": {
+            "map.png": {
+              "alt": "מפה עם מסלול מעגלי בן שלוש נקודות ופקדי הדמיה",
+              "caption": "מסלול לדוגמה כשההדמיה עצורה."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZSystemMonitor",
       "name": "EZ System Monitor",
       "platform": "Phone",
       "preview": false,
-      "summary": "Keep CPU activity and battery insights visible above your apps.",
-      "description": "Floating system monitor\nView system activity and CPU readings in a customizable window above other apps. Available detail depends on your device and permissions.\n\nBattery history\nReview battery history and estimated usage. Battery attribution is an estimate, not a precise measurement for each app.",
+      "summary": "Watch CPU activity over your apps and review battery use over time.",
+      "description": "See what uses the CPU\nKeep a floating monitor above the app you’re testing. Customize the display and see the process details your device makes available.\n\nFollow battery use\nReview battery history and compare estimated usage by app. These estimates help identify patterns but cannot measure each app’s exact power draw.",
       "setup": "Floating window\nAllow display over other apps to keep the monitor visible.\n\nDetailed readings\nDetailed CPU and battery diagnostics may require optional ADB permissions or Shizuku. Follow the instructions below. Available readings depend on device support.\n\nBattery estimates\nTreat battery attribution as an estimate. Overnight accuracy and the monitor's own battery impact have not been independently measured.",
       "license": "LicenseRef-Proprietary",
       "signer": "a4a0743ef58d3dfb89307c4d69f9af733a0750806c1b8bc525293d274f69eb60",
@@ -290,15 +452,47 @@
           "alt": "EZ System Monitor floating CPU list with sample browser, navigation and music processes, marked Local demo",
           "caption": "CPU activity above other apps. Illustrative readings, not live device measurements."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Следите за нагрузкой на процессор и расходом заряда поверх других окон.",
+          "description": "Нагрузка на процессор\nОставьте плавающее окно над открытым приложением. Настройте вид списка процессов. Состав данных зависит от устройства и разрешений.\n\nРасход заряда\nСравнивайте историю заряда и расчётный расход по приложениям. Эти значения помогают заметить тенденции, но не измеряют точное энергопотребление.",
+          "setup": "Плавающее окно\nРазрешите показ поверх других приложений.\n\nПодробная диагностика\nДля части показателей нужны разрешения ADB или Shizuku. Доступность зависит от устройства.\n\nТочность\nРасход заряда приблизительный. Точность за ночь и влияние самого монитора на батарею независимо не проверялись.",
+          "screenshots": {
+            "operation.png": {
+              "alt": "Пример списка процессов браузера, навигации и музыки",
+              "caption": "Демонстрационные данные о загрузке процессора поверх других окон."
+            }
+          },
+          "notes": {
+            "adb": "Только для подробной диагностики процессора и батареи. Для базового индикатора заряда доступ не нужен. Проверьте выбранное устройство. Возможности зависят от прошивки.",
+            "shizuku": "На некоторых устройствах для чтения нагрузки нужен Shizuku даже после выдачи разрешений ADB. Запустите Shizuku и разрешите доступ для EZ System Monitor. После перезагрузки обычно нужно снова запустить Shizuku."
+          }
+        },
+        "he": {
+          "summary": "מעקב אחר עומס המעבד בחלון צף ובדיקת צריכת הסוללה לאורך זמן.",
+          "description": "מה מעמיס על המעבד\nמשאירים את החלון הצף מעל היישום הנבדק ומתאימים את התצוגה. פרטי התהליכים הזמינים תלויים במכשיר ובהרשאות.\n\nצריכת הסוללה\nאפשר לעיין בהיסטוריית הטעינה ולהשוות אומדני צריכה בין יישומים. האומדנים מסייעים לזהות מגמות אך אינם מדידה מדויקת לכל יישום.",
+          "setup": "חלון צף\nיש לאשר הצגה מעל יישומים אחרים.\n\nנתונים מפורטים\nחלק ממדדי המעבד והסוללה מצריכים הרשאות דרך ADB או Shizuku. הזמינות תלויה במכשיר.\n\nדיוק האומדנים\nדיוק המדידות בלילה והשפעת היישום עצמו על הסוללה לא נבדקו באופן עצמאי.",
+          "screenshots": {
+            "operation.png": {
+              "alt": "רשימת תהליכים לדוגמה של דפדפן, ניווט ומוזיקה",
+              "caption": "הדגמה של עומס המעבד מעל יישומים אחרים. הערכים אינם מדידות חיות."
+            }
+          },
+          "notes": {
+            "adb": "גישה זו נדרשת לאבחון מפורט של המעבד והסוללה בלבד. לתצוגת הסוללה הבסיסית אין בה צורך. יש לוודא שהמכשיר הנכון מחובר. התמיכה תלויה בקושחה.",
+            "shizuku": "בחלק מהמכשירים דרוש Shizuku לנתוני מעבד גם אחרי מתן הרשאות ADB. יש להפעיל את Shizuku ולאשר גישה ל־EZ System Monitor. בדרך כלל יש להפעיל את Shizuku שוב לאחר אתחול המכשיר."
+          }
+        }
+      }
     },
     {
       "project": "DevSwitchWear",
       "name": "DevSwitch Wear",
       "platform": "Watch",
       "preview": false,
-      "summary": "Manage wireless debugging and timed keep-awake on your Wear OS watch.",
-      "description": "Debugging on your wrist\nControl wireless debugging from a Wear OS app or Tile. Refresh the displayed state and see separate status messages.\n\nTimed keep-awake\nKeep the watch awake for a chosen period. Firmware may restrict this behavior.\n\nOpen-source foundation\nA GPL-licensed adaptation of retransmit/DevSwitch. Matching source code is available below.",
+      "summary": "Toggle wireless debugging and keep your watch awake for a timed session.",
+      "description": "Control debugging from a Tile\nSwitch wireless debugging on or off from the watch app or its Wear OS Tile. Refresh the status to check whether the change took effect.\n\nKeep the screen awake\nChoose how long to keep the display on while you work. Some watch firmware limits this feature.\n\nOpen source\nBased on retransmit/DevSwitch and distributed under the GPL. Download the matching source below.",
       "setup": "Required ADB permission\nConnect ADB to the watch and grant WRITE_SECURE_SETTINGS using the command below. Installation alone grants no permissions. Configure optional notification and battery access, then add the Tile.\n\nReplacing the old app\nVersion 0.1.2 uses the new package com.silvershadow.devswitchwear and installs separately. Stop Keep awake in the old app before removing it. Repeat the ADB grant and Tile setup: existing settings, grants and Tile configuration do not transfer automatically.",
       "license": "GPL-3.0-or-later",
       "signer": "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387",
@@ -333,15 +527,45 @@
           "alt": "DevSwitch Wear with separate wireless debugging status, Turn on action and connected Wi-Fi status",
           "caption": "Wireless debugging controls with separate status and action labels."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Управляйте беспроводной отладкой и таймером экрана на часах Wear OS.",
+          "description": "Отладка с плитки\nВключайте и выключайте беспроводную отладку в приложении или на плитке Wear OS. Обновите статус, чтобы проверить результат.\n\nТаймер экрана\nЗадайте, сколько времени экран должен оставаться включённым. Прошивка часов может ограничить эту функцию.\n\nОткрытый код\nВерсия проекта retransmit/DevSwitch под лицензией GPL. Исходный код доступен ниже.",
+          "setup": "Обязательное разрешение ADB\nПодключите часы к ADB и выдайте WRITE_SECURE_SETTINGS командой ниже. Установка не выдаёт это разрешение. При необходимости настройте уведомления и доступ к батарее, затем добавьте плитку.\n\nЗамена старой версии\nВерсия 0.1.2 с пакетом com.silvershadow.devswitchwear устанавливается отдельно. Перед удалением старой версии отключите в ней Keep awake. Настройки, разрешения ADB и плитка не переносятся автоматически. Настройте их заново.",
+          "screenshots": {
+            "controls.png": {
+              "alt": "Статус отладки, кнопка включения и состояние Wi-Fi",
+              "caption": "Текущее состояние и действие показаны отдельно."
+            }
+          },
+          "notes": {
+            "adb": "Подключите ADB к часам. Команда даёт широкие права на изменение системных настроек для управления отладкой. Выдавайте их только доверенному приложению. После переустановки повторите команду."
+          }
+        },
+        "he": {
+          "summary": "הפעלת ניפוי באגים אלחוטי והשארת מסך השעון דולק לזמן קצוב.",
+          "description": "שליטה מאריח בשעון\nאפשר להפעיל או לכבות ניפוי באגים אלחוטי מהיישום או מאריח ב־Wear OS. רענון המצב מציג אם השינוי נכנס לתוקף.\n\nטיימר למסך\nבוחרים כמה זמן המסך יישאר דולק בזמן העבודה. הקושחה עשויה להגביל את האפשרות.\n\nקוד פתוח\nמבוסס על retransmit/DevSwitch ברישיון GPL. קוד המקור התואם זמין להורדה בהמשך.",
+          "setup": "הרשאת ADB נדרשת\nיש לחבר את השעון ל־ADB ולהעניק WRITE_SECURE_SETTINGS בפקודה שבהמשך. ההתקנה לבדה אינה מעניקה הרשאות. אפשר להגדיר גישה להתראות ולסוללה ולהוסיף את האריח.\n\nהחלפת היישום הישן\nגרסה 0.1.2 מותקנת בנפרד בחבילה com.silvershadow.devswitchwear. יש לכבות את Keep awake ביישום הישן לפני הסרתו. ההגדרות, ההרשאות והאריח אינם עוברים אוטומטית. יש לחזור על הגדרת האריח והרשאת ADB.",
+          "screenshots": {
+            "controls.png": {
+              "alt": "מצב ניפוי הבאגים, כפתור הפעלה ומצב החיבור האלחוטי",
+              "caption": "המצב הנוכחי והפעולה האפשרית מוצגים בנפרד."
+            }
+          },
+          "notes": {
+            "adb": "תחילה יש לחבר את השעון ל־ADB. הפקודה מעניקה גישה רחבה להגדרות המערכת לצורך שליטה בניפוי הבאגים. יש לתת הרשאה זו רק ליישום מהימן ולחזור על הפעולה אחרי התקנה מחדש."
+          }
+        }
+      }
     },
     {
       "project": "EZWatchMonitor",
       "name": "EZ Watch Monitor",
       "platform": "Watch",
       "preview": false,
-      "summary": "Explore your watch's battery history, usage estimates and device readings.",
-      "description": "Watch battery history\nReview battery history, estimated usage and available temperature or current readings on your Wear OS watch.\n\nCPU diagnostics and complications\nView CPU diagnostics while the screen is visible. Add battery complications to a compatible watch face.",
+      "summary": "Review watch battery history, check CPU activity and add battery complications.",
+      "description": "Follow your watch’s battery\nCheck charge history and estimated usage on your wrist. Supported watches also show temperature or current readings.\n\nSee activity as it happens\nView CPU diagnostics while the app is on screen, or add a battery complication to a compatible watch face.",
       "setup": "Getting started\nGrant the permissions requested in the app. Available readings depend on your watch's hardware and software.\n\nDetailed readings\nPer-app battery attribution and detailed CPU readings need optional ADB access. Follow the commands below; this watch app does not use Shizuku.\n\nBattery estimates\nOvernight accuracy and the monitor's own battery impact have not been independently measured.",
       "license": "LicenseRef-Proprietary",
       "signer": "b1985c4e4853dfdd7685c6bbf3870f5b4cc5fe6faa4fcff4c461010724ea7d3f",
@@ -379,15 +603,45 @@
           "alt": "EZ Watch Monitor battery overview showing charge and data-collection status",
           "caption": "Battery overview and collection status. This preview has no recorded drain history."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "История заряда, нагрузка на процессор и индикаторы батареи для циферблата.",
+          "description": "Батарея часов\nПроверяйте историю заряда и примерный расход. На совместимых часах доступны температура или сила тока.\n\nНагрузка и индикаторы\nПока приложение открыто, можно следить за процессором. Добавьте индикатор батареи на совместимый циферблат.",
+          "setup": "Начало работы\nВыдайте запрошенные разрешения. Набор показателей зависит от часов и прошивки.\n\nПодробные данные\nДля данных по процессам и расходу заряда по приложениям нужны дополнительные разрешения ADB. Shizuku не используется.\n\nТочность\nТочность за ночь и влияние самого монитора на батарею независимо не проверялись.",
+          "screenshots": {
+            "battery.png": {
+              "alt": "Уровень заряда часов и статус сбора данных",
+              "caption": "В этом примере история разряда ещё не накоплена."
+            }
+          },
+          "notes": {
+            "adb": "Сначала подключите часы к ADB. Команды открывают доступ к диагностике и статистике использования, не сбрасывая её. Для обычной истории заряда они не нужны. Прошивка может ограничить выдачу прав."
+          }
+        },
+        "he": {
+          "summary": "היסטוריית סוללה בשעון, עומס המעבד ומחווני סוללה ללוח השעון.",
+          "description": "מצב הסוללה בשעון\nאפשר לעיין בהיסטוריית הטעינה ובאומדני השימוש. בשעונים תומכים מוצגים גם נתוני טמפרטורה או זרם.\n\nעומס ומחוונים\nנתוני המעבד מוצגים כשהיישום פתוח. אפשר להוסיף מחוון סוללה ללוח שעון תואם.",
+          "setup": "תחילת העבודה\nיש לאשר את ההרשאות המבוקשות. הנתונים הזמינים תלויים בחומרת השעון ובתוכנה.\n\nפירוט לפי יישום\nלנתוני מעבד מפורטים ולאומדן צריכה לפי יישום דרושות הרשאות ADB נוספות. היישום בשעון אינו משתמש ב־Shizuku.\n\nדיוק האומדנים\nהדיוק בלילה והשפעת היישום על צריכת הסוללה לא נבדקו באופן עצמאי.",
+          "screenshots": {
+            "battery.png": {
+              "alt": "רמת הטעינה ומצב איסוף הנתונים בשעון",
+              "caption": "בדוגמה זו עדיין לא נאספה היסטוריית פריקה."
+            }
+          },
+          "notes": {
+            "adb": "יש לחבר את השעון ל־ADB. הפקודות מאפשרות אבחון וגישה לנתוני שימוש בלי לאפס את נתוני הסוללה. להיסטוריה בסיסית אין צורך בהן. הקושחה עשויה להגביל הרשאות."
+          }
+        }
+      }
     },
     {
       "project": "EZWatchFace1",
       "name": "EZ Watch Face 1",
       "platform": "Watch",
       "preview": false,
-      "summary": "Bold digital time with a clean black background and colorful labels.",
-      "description": "Bold, easy-to-read time\nLarge uninterrupted digits and a clean black background keep the time front and centre. A compact BAT label complements the daily readings.\n\nMake it your own\nChoose Original or one of 78 color presets for the BAT, weekday, HEART and STEPS labels. Clock and reading colors remain unchanged.\n\nA simpler always-on view\nAlways-on mode keeps just the time visible. Unavailable steps show a dash, including when the watch hides step data while locked.",
+      "summary": "Large digital time on black, with 78 accent colors for the labels.",
+      "description": "Time takes center stage\nBold digits sit on a black background. Smaller labels separate battery, weekday, heart rate and steps from the time.\n\nChoose your accents\nKeep the original palette or choose one of 78 presets for BAT, the weekday, HEART and STEPS. The clock and readings retain their colors.\n\nAlways-on display\nOnly the time stays visible. When step data is missing or hidden on a locked watch, a dash replaces the count.",
       "setup": "Watch requirements\nRequires Wear OS 5 or newer with Watch Face Format 2 support. Install it, then select it in the watch-face picker. Choose a compatible steps complication if needed.\n\nColor customization\nLong-press the face, choose Edit, then Item color. These are named presets, not an arbitrary RGB picker. Dark presets have lower contrast against black.",
       "license": "LicenseRef-Proprietary",
       "signer": "7a00bc3d4b6f9a320f1d3e250adad9c2dcea03d4cdf69b8d6fbdd01600806239",
@@ -426,15 +680,49 @@
           "alt": "EZ Watch Face 1 with Coral selected for BAT, weekday, HEART and STEPS labels",
           "caption": "Coral accents highlight selected labels while preserving the clock and layout. Step readings are illustrative."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Крупные цифры на чёрном фоне и 78 вариантов цвета подписей.",
+          "description": "Время в центре\nНа чёрном фоне хорошо видны крупные цифры. Компактные подписи обозначают заряд, день недели, пульс и шаги.\n\nЦветовые акценты\nОставьте исходную палитру или выберите один из 78 цветов для BAT, дня недели, HEART и STEPS. Цвета часов и показаний сохраняются.\n\nПостоянное отображение\nНа экране остаётся только время. Если шаги недоступны или скрыты на заблокированных часах, появляется прочерк.",
+          "setup": "Требования к часам\nНужна Wear OS 5 или новее с поддержкой Watch Face Format 2. После установки выберите циферблат на часах. При необходимости выберите совместимый источник шагов.\n\nЦвета\nНажмите и удерживайте циферблат, выберите «Изменить», затем Item color. Доступны готовые цвета без ручной настройки RGB. Тёмные оттенки хуже видны на чёрном фоне.",
+          "screenshots": {
+            "face.png": {
+              "alt": "Первый циферблат в исходной палитре",
+              "caption": "Если шаги недоступны, отображается прочерк. Значения шагов приведены для примера."
+            },
+            "colors.png": {
+              "alt": "Коралловые подписи заряда, дня недели, пульса и шагов",
+              "caption": "Цвет времени и расположение элементов сохранены. Значения шагов приведены для примера."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "שעה בספרות גדולות על רקע שחור ו־78 צבעים לבחירת גוון התוויות.",
+          "description": "השעה במרכז\nספרות גדולות בולטות על רקע שחור. תוויות קטנות מסמנות את הסוללה, היום בשבוע, הדופק והצעדים.\n\nצבעי התוויות\nאפשר לשמור על הצבעים המקוריים או לבחור אחד מ־78 גוונים עבור BAT, היום בשבוע, HEART ו־STEPS. צבעי השעה והנתונים נשארים קבועים.\n\nתצוגה פעילה תמיד\nרק השעה נשארת על המסך. כשהצעדים חסרים או מוסתרים בשעון נעול מופיע מקף במקום המספר.",
+          "setup": "דרישות השעון\nנדרשת Wear OS 5 ומעלה עם תמיכה ב־Watch Face Format 2. לאחר ההתקנה יש לבחור בלוח מתוך מבחר לוחות השעון. במידת הצורך יש לבחור מקור תואם לנתוני צעדים.\n\nבחירת צבעים\nלוחצים לחיצה ארוכה על הלוח, בוחרים בעריכה ואז באפשרות Item color. הבחירה היא מתוך צבעים מוכנים ללא כוונון RGB חופשי. צבעים כהים בולטים פחות על שחור.",
+          "screenshots": {
+            "face.png": {
+              "alt": "לוח 1 בצבעים המקוריים",
+              "caption": "מקף מחליף נתון חסר. מספר הצעדים להמחשה בלבד."
+            },
+            "colors.png": {
+              "alt": "תוויות סוללה, יום, דופק וצעדים בגוון אלמוג",
+              "caption": "גוון התוויות משתנה בלי לשנות את השעה או את הפריסה. מספר הצעדים להמחשה בלבד."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZWatchFace2",
       "name": "EZ Watch Face 2",
       "platform": "Watch",
       "preview": false,
-      "summary": "A modern digital face with solid hours, outlined minutes and color options.",
-      "description": "A distinctive digital clock\nSolid hours and outlined minutes create a balanced, modern display. Always-on mode keeps just the time visible.\n\nPersonalized color\nChoose Original or one of 78 presets for the weekday and steps. Clock, date and battery colors stay unchanged.\n\nClear daily readings\nUnavailable or hidden step data appears as a dash rather than an incorrect count.",
+      "summary": "Solid hours, outlined minutes and a choice of 78 accent colors.",
+      "description": "Read hours and minutes at a glance\nSolid hour digits sit beside outlined minutes. In always-on mode, only the time remains visible.\n\nHighlight the weekday and steps\nKeep the original colors or choose one of 78 presets. The clock, date and battery retain their colors. A dash indicates hidden or unavailable steps.",
       "setup": "Watch requirements\nRequires Wear OS 5 or newer with Watch Face Format 2 support. Install it, then select it in the watch-face picker. Choose a compatible steps complication if needed.\n\nColor customization\nLong-press the face, choose Edit, then Item color. These are named presets, not an arbitrary RGB picker. Dark presets have lower contrast against black.",
       "license": "LicenseRef-Proprietary",
       "signer": "be2d45c4cee3f026b20cee5361d06c6c201c85cf50ea3684fb5d949ad2faa95b",
@@ -473,15 +761,49 @@
           "alt": "EZ Watch Face 2 with Coral selected for weekday and steps",
           "caption": "Coral weekday and steps accents, with the original clock colors. Step readings are illustrative."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Сплошные цифры часов, контурные минуты и 78 цветов для акцентов.",
+          "description": "Разные начертания\nЧасы показаны сплошными цифрами, а минуты обведены контуром. В режиме постоянного отображения остаётся только время.\n\nВыделите день недели и шаги\nСохраните исходные цвета или выберите один из 78 вариантов. Время, дата и заряд сохраняют свои цвета. Прочерк означает, что шаги скрыты или недоступны.",
+          "setup": "Требования к часам\nНужна Wear OS 5 или новее с поддержкой Watch Face Format 2. После установки выберите циферблат на часах. При необходимости выберите совместимый источник шагов.\n\nЦвета\nНажмите и удерживайте циферблат, выберите «Изменить», затем Item color. Доступны готовые цвета без ручной настройки RGB. Тёмные оттенки хуже видны на чёрном фоне.",
+          "screenshots": {
+            "face.png": {
+              "alt": "Второй циферблат в исходной палитре",
+              "caption": "Сплошные часы и контурные минуты. Значения шагов приведены для примера."
+            },
+            "colors.png": {
+              "alt": "День недели и шаги выделены коралловым",
+              "caption": "Цвета времени сохранены. Значения шагов приведены для примера."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "שעות בספרות מלאות, דקות בקווי מתאר ו־78 צבעים להדגשה.",
+          "description": "הבחנה בין שעות לדקות\nהשעות מוצגות בספרות מלאות והדקות בקווי מתאר. בתצוגה הפעילה תמיד נשארת רק השעה.\n\nהדגשת היום והצעדים\nאפשר להשאיר את הצבעים המקוריים או לבחור מתוך 78 גוונים. צבעי השעון, התאריך והסוללה נשמרים. מקף מציין שנתוני הצעדים חסרים או מוסתרים.",
+          "setup": "דרישות השעון\nנדרשת Wear OS 5 ומעלה עם תמיכה ב־Watch Face Format 2. לאחר ההתקנה יש לבחור בלוח מתוך מבחר לוחות השעון. במידת הצורך יש לבחור מקור תואם לנתוני צעדים.\n\nבחירת צבעים\nלוחצים לחיצה ארוכה על הלוח, בוחרים בעריכה ואז באפשרות Item color. הבחירה היא מתוך צבעים מוכנים ללא כוונון RGB חופשי. צבעים כהים בולטים פחות על שחור.",
+          "screenshots": {
+            "face.png": {
+              "alt": "לוח 2 בצבעים המקוריים",
+              "caption": "שעות בספרות מלאות ודקות בקווי מתאר. מספר הצעדים להמחשה בלבד."
+            },
+            "colors.png": {
+              "alt": "היום והצעדים בגוון אלמוג",
+              "caption": "צבעי השעה המקוריים נשמרים. מספר הצעדים להמחשה בלבד."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZWatchFace3",
       "name": "EZ Watch Face 3",
       "platform": "Watch",
       "preview": false,
-      "summary": "Stacked digital time, battery, steps and a compact calendar.",
-      "description": "Time and calendar, together\nStacked clock columns sit beside a compact calendar, with the weekday above the day and month. Battery and steps appear on the left for a balanced daily overview.\n\nPersonalized accents\nChoose Original or one of 78 presets for Bat, Steps, weekday text and today's circle. Selected-day text adapts to light or dark accents; the clock, date and readings retain their colors.\n\nA quieter always-on view\nAlways-on mode shows thin, dim clock outlines. The lower centre stays clear for the watch's status indicators.",
+      "summary": "Stacked time beside a compact calendar, with battery and steps on the left.",
+      "description": "See the date beside the time\nThe clock stacks hours and minutes next to a small calendar. The weekday sits above the date, with battery level and steps on the left.\n\nPick out today\nKeep the original palette or choose one of 78 accents for labels and today’s circle. The selected day’s text adjusts for contrast. The clock, date and readings keep their colors.\n\nAlways-on display\nDim outlines show the time and leave the lower center clear for watch status icons.",
       "setup": "Watch requirements\nRequires Wear OS 5 or newer with Watch Face Format 2 support. Install it, then select it in the watch-face picker.\n\nSteps and colors\nChoose a compatible steps complication if needed; availability depends on the provider and permissions. Missing steps show a dash. Long-press, choose Edit, then Item color. Choose from preset colors; dark choices have lower contrast on black. This design does not include heart-rate or calorie complications.\n\nCompatibility\nSeparate watch health and sleep tracking are not disabled. Compatibility across physical watch models and battery performance have not been independently verified.",
       "license": "LicenseRef-Proprietary",
       "signer": "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a",
@@ -520,15 +842,49 @@
           "alt": "EZ Watch Face 3 with Coral selected for Bat, Steps, weekday and selected-day circle",
           "caption": "Coral labels and a matching current-day circle. Step readings are illustrative."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Часы над минутами, компактный календарь, заряд и шаги.",
+          "description": "Время рядом с календарём\nЧасы и минуты расположены друг над другом. Рядом с ними день недели показан над датой, а слева видны заряд и шаги.\n\nВыделите сегодняшний день\nИсходную палитру можно заменить одним из 78 вариантов для подписей и круга вокруг даты. Цвет текста в круге подстраивается для контраста. Время, дата и показания сохраняют свои цвета.\n\nПостоянное отображение\nТонкие приглушённые контуры цифр оставляют место внизу для системных значков.",
+          "setup": "Требования к часам\nНужна Wear OS 5 или новее с поддержкой Watch Face Format 2. После установки выберите циферблат на часах.\n\nШаги и цвета\nПри необходимости выберите совместимый источник шагов. Доступ зависит от источника и разрешений. Вместо недоступных значений виден прочерк. Удерживайте циферблат и выберите «Изменить» → Item color. Тёмные оттенки менее контрастны. Индикаторов пульса и калорий нет.\n\nСовместимость\nОтдельное отслеживание сна и здоровья продолжает работать. Совместимость со всеми моделями и время работы от батареи независимо не проверялись.",
+          "screenshots": {
+            "face.png": {
+              "alt": "День недели над датой в исходной палитре",
+              "caption": "Компактный календарь рядом с часами. Значения шагов приведены для примера."
+            },
+            "colors.png": {
+              "alt": "Коралловые подписи и круг вокруг сегодняшней даты",
+              "caption": "Один цвет связывает подписи и выделенную дату. Значения шагов приведены для примера."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "שעות מעל דקות לצד לוח שנה קטן, עם סוללה וצעדים משמאל.",
+          "description": "השעה לצד התאריך\nהשעות והדקות מוצגות זו מעל זו. בלוח השנה הסמוך מופיע היום בשבוע מעל התאריך. משמאל מופיעים הסוללה והצעדים.\n\nהדגשת היום הנוכחי\nאפשר לשמור על העיצוב המקורי או לבחור מתוך 78 צבעים לתוויות ולעיגול סביב היום. צבע הטקסט בעיגול מותאם לניגודיות. השעה, התאריך והנתונים שומרים על צבעיהם.\n\nתצוגה פעילה תמיד\nקווי מתאר דקים ומעומעמים משאירים מקום בתחתית לסמלי המערכת.",
+          "setup": "דרישות השעון\nנדרשת Wear OS 5 ומעלה עם תמיכה ב־Watch Face Format 2. לאחר ההתקנה יש לבחור בלוח מתוך מבחר לוחות השעון.\n\nצעדים וצבעים\nבמידת הצורך יש לבחור מקור תואם לנתוני צעדים. הזמינות תלויה במקור ובהרשאות. מקף מסמן נתון חסר. בלחיצה ארוכה בוחרים בעריכה ואז ב־Item color. גוונים כהים בולטים פחות. אין מחווני דופק וקלוריות.\n\nתאימות\nהמעקב הנפרד אחר שינה ובריאות ממשיך לפעול. התאימות לכל הדגמים ומשך חיי הסוללה לא נבדקו באופן עצמאי.",
+          "screenshots": {
+            "face.png": {
+              "alt": "היום מעל התאריך בצבעים המקוריים",
+              "caption": "לוח שנה קטן לצד השעה. מספר הצעדים להמחשה בלבד."
+            },
+            "colors.png": {
+              "alt": "תוויות ועיגול היום בגוון אלמוג",
+              "caption": "צבע משותף לתוויות ולסימון היום. מספר הצעדים להמחשה בלבד."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZAppsStore",
       "name": "EZ Apps Store",
       "platform": "Phone",
       "preview": false,
-      "summary": "Discover, install and update EZ apps for your phone and watch.",
-      "description": "EZ apps in one place\nBrowse, install and update apps from the signed EZ Apps catalog. This edition of the open-source Myzel client is preconfigured with only that catalog.\n\nPhone-to-watch installation\nSet up your watch and install watch apps from your phone. EZ Wear Store is available separately for browsing directly on the watch.\n\nStore updates\nThe store itself is included in the catalog for compatible in-place updates.",
+      "summary": "Install and update EZ apps on your Android phone and Wear OS watch.",
+      "description": "Start with the EZ catalog\nOpen the store to browse signed EZ releases. This edition of Myzel comes with the EZ Apps catalog already configured.\n\nSet up your watch\nThe included EZ Wear Store lets you browse on your wrist. You can also send watch apps from your phone over Bluetooth after setup.\n\nKeep the store current\nThe catalog includes updates for the store itself. Install over your existing copy to keep your preferences.",
       "setup": "Phone requirements\nRequires Android 10 or newer. Allow app installations from EZ Apps Store when Android asks. Update over the existing installation to keep your settings.\n\nOptional watch setup\nWatch setup includes a one-time wireless-debugging step. Later phone-to-watch transfers use Bluetooth.",
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
@@ -560,15 +916,41 @@
           "alt": "EZ Apps Store Discover screen with the EZ catalog and device categories",
           "caption": "Discover the EZ catalog on a phone emulator."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Устанавливайте и обновляйте приложения EZ для телефона и часов Wear OS.",
+          "description": "Каталог уже подключён\nВ этой версии Myzel сразу доступен подписанный каталог EZ Apps. Другие репозитории по умолчанию не добавлены.\n\nНастройте часы\nВ комплект входит EZ Wear Store для загрузок с часов. После настройки приложения также можно передавать с телефона по Bluetooth.\n\nОбновления магазина\nМагазин обновляется через тот же каталог. Устанавливайте обновления поверх текущей версии, чтобы сохранить настройки.",
+          "setup": "Требования к телефону\nНужен Android 10 или новее. Если система запросит разрешение на установку из EZ Apps Store, предоставьте его.\n\nПодключение часов по желанию\nОдин раз настройте беспроводную отладку. В дальнейшем передача с телефона на часы идёт по Bluetooth.",
+          "screenshots": {
+            "discover.png": {
+              "alt": "Экран Discover с категориями устройств",
+              "caption": "Каталог EZ Apps на эмуляторе телефона."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "התקנה ועדכון של יישומי EZ בטלפון Android ובשעון Wear OS.",
+          "description": "הקטלוג כבר מוכן\nמהדורה זו של Myzel מגיעה עם הקטלוג החתום של EZ Apps בלבד. אפשר לעיין ביישומים מיד עם הפתיחה.\n\nהגדרת השעון\nהחבילה כוללת את EZ Wear Store לגלישה ישירות מהשעון. לאחר ההגדרה אפשר גם להעביר יישומים מהטלפון דרך Bluetooth.\n\nעדכונים לחנות\nגם עדכוני החנות זמינים בקטלוג. כדי לשמור על ההעדפות מתקינים מעל העותק הקיים.",
+          "setup": "דרישות הטלפון\nנדרש Android 10 ומעלה. אם המערכת מבקשת, יש לאשר התקנה מ־EZ Apps Store.\n\nחיבור שעון לפי בחירה\nההגדרה הראשונית מצריכה ניפוי באגים אלחוטי פעם אחת. בהמשך ההעברה מהטלפון לשעון נעשית דרך Bluetooth.",
+          "screenshots": {
+            "discover.png": {
+              "alt": "מסך Discover עם קטגוריות מכשירים",
+              "caption": "קטלוג EZ Apps בהדמיה של טלפון."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZWearStore",
       "name": "EZ Wear Store",
       "platform": "Watch",
       "preview": false,
-      "summary": "Discover and update EZ watch apps, directly from your wrist.",
-      "description": "A store on your watch\nBrowse, install and update watch apps directly on Wear OS. Uses the same signed EZ Apps catalog as the website and phone store, showing only watch-compatible APKs.\n\nCompact app details\nApp cards keep versions and installation controls visible, with expandable descriptions and help.\n\nUpdates and approval\nIncludes its own entry for future on-watch updates. Eligible user-requested updates avoid an extra approval screen; Android's required installation confirmations still apply.",
+      "summary": "Browse, install and update Wear OS apps directly on your watch.",
+      "description": "Choose apps on your wrist\nSee the watch apps in the signed EZ catalog. After setup you can download them directly from your watch.\n\nCheck what’s changing\nCompare installed and available versions on compact cards. Expand a description or setup guide before installing.\n\nUpdate from the watch\nEZ Wear Store can update itself. Some updates need fewer prompts, though Android may still ask you to confirm installation.",
       "setup": "Watch requirements\nRequires Wear OS 3 or newer. For first-time install access, use the phone store's Watch page or the optional ADB fallback below. Android may ask you to confirm installation.\n\nUpgrading from version 0.1.0\nUpdate once through the phone store or a direct watch download to enable on-watch self-updates. Phone and watch editions share their existing package and signing identity, but use device-specific APKs.",
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
@@ -611,15 +993,53 @@
           "alt": "Compact watch update page showing installed and available versions above the Update button",
           "caption": "Compare installed and available versions before updating."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Загружайте и обновляйте приложения Wear OS прямо на часах.",
+          "description": "Каталог на запястье\nВ подписанном каталоге EZ Apps отображаются только приложения для часов. После настройки загружайте их прямо на часы.\n\nСравнение версий\nКарточки показывают установленную и доступную версии. Откройте описание или инструкцию перед установкой.\n\nОбновление магазина\nEZ Wear Store может обновляться сам. Для некоторых обновлений требуется меньше действий, но Android может запросить подтверждение.",
+          "setup": "Требования к часам\nНужна Wear OS 3 или новее. Настройте право установки через раздел Watch на телефоне или с помощью ADB. Android может попросить подтвердить установку.\n\nПереход с версии 0.1.0\nОдин раз обновите магазин с телефона или прямой загрузкой на часы. После этого можно обновляться с часов. Пакет и подпись у двух версий общие, но файлы APK предназначены для разных устройств.",
+          "screenshots": {
+            "catalog.png": {
+              "alt": "Каталог с двумя карточками и установленными версиями",
+              "caption": "Список приложений для часов и их версии."
+            },
+            "details.png": {
+              "alt": "Две версии над кнопкой обновления",
+              "caption": "Сравните текущую и доступную версии."
+            }
+          },
+          "notes": {
+            "adb": "Сначала подключите часы к ADB. Если часы не открывают экран разрешения установки, выполните команду один раз или воспользуйтесь разделом Watch на телефоне. Android может запрашивать подтверждение каждой установки."
+          }
+        },
+        "he": {
+          "summary": "עיון, התקנה ועדכון של יישומי Wear OS ישירות מהשעון.",
+          "description": "קטלוג על פרק היד\nהחנות מציגה רק יישומים לשעון מתוך הקטלוג החתום של EZ Apps. לאחר ההגדרה אפשר להוריד אותם ישירות לשעון.\n\nהשוואת גרסאות\nהכרטיסים מציגים את הגרסה המותקנת ואת הגרסה הזמינה. אפשר לפתוח את התיאור או את הוראות ההגדרה לפני ההתקנה.\n\nעדכון מהשעון\nגם EZ Wear Store עצמו מתעדכן מהשעון. בחלק מהעדכונים יש פחות שלבי אישור, אך Android עדיין עשוי לבקש אישור התקנה.",
+          "setup": "דרישות השעון\nנדרשת Wear OS 3 ומעלה. יש להגדיר גישת התקנה דרך מסך Watch בטלפון או בעזרת ADB. ייתכן שיידרש אישור התקנה.\n\nמעבר מגרסה 0.1.0\nכדי לאפשר עדכונים מהשעון יש לעדכן פעם אחת דרך הטלפון או בהורדה ישירה לשעון. לשתי המהדורות אותו מזהה חבילה ואותה חתימה, אך לכל מכשיר קובץ APK משלו.",
+          "screenshots": {
+            "catalog.png": {
+              "alt": "שתי כרטיסיות עם הגרסאות המותקנות",
+              "caption": "עיון ביישומי שעון ובגרסאות המותקנות."
+            },
+            "details.png": {
+              "alt": "הגרסה המותקנת והגרסה הזמינה מעל כפתור העדכון",
+              "caption": "השוואת גרסאות לפני עדכון."
+            }
+          },
+          "notes": {
+            "adb": "יש לחבר את השעון ל־ADB תחילה. אם מסך הרשאת ההתקנה אינו נפתח בשעון, אפשר להשתמש בפקודה פעם אחת או במסך Watch בטלפון. ייתכן שיידרש אישור לכל התקנה."
+          }
+        }
+      }
     },
     {
       "project": "EZWatchFace4",
       "name": "EZ Watch Face 4",
       "platform": "Watch",
       "preview": false,
-      "summary": "A clean monochrome face with digital time, date, steps and battery.",
-      "description": "Clean monochrome time\nSolid hours and outlined minutes stand out against a black background, with battery and steps neatly placed below.\n\nToday at a glance\nAn uppercase date and horizontal weekday row sit above the clock. A white highlight marks today while other weekdays stay understated in dark gray.\n\nA quieter always-on view\nAlways-on mode shows thin, dim clock outlines and leaves room for the watch's status indicators.",
+      "summary": "A monochrome clock with a weekday strip that highlights today.",
+      "description": "Find today in the week\nA white marker picks out today in a row of gray weekdays. The date sits above the clock.\n\nRead the essentials\nSolid hours and outlined minutes stand out against black. Battery and step count sit beneath the time.\n\nAlways-on display\nDim clock outlines leave room for the watch’s status icons.",
       "setup": "Watch requirements\nRequires Wear OS 5 or newer with Watch Face Format 2 support. Install it, then select it in the watch-face picker.\n\nSteps data\nChoose a compatible steps complication if needed. Availability depends on the provider and permissions; missing steps show a dash. Separate watch health and sleep tracking are not disabled.\n\nCompatibility\nCompatibility across physical watch models and battery performance have not been independently verified.",
       "license": "LicenseRef-Proprietary",
       "signer": "c3ae74355115b67e1c09624ce860bea878a5b47d3ba1463d4a9bed2b1b0ce303",
@@ -650,15 +1070,41 @@
           "alt": "EZ Watch Face 4 with a white selected-day badge and dark-gray other weekdays",
           "caption": "A monochrome layout with today's weekday highlighted. Step readings are illustrative."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Чёрно-белый циферблат с подсветкой текущего дня недели.",
+          "description": "Какой сегодня день\nБелая метка выделяет сегодняшний день среди серых обозначений недели. Дата расположена над временем.\n\nОсновные показатели\nНа чёрном фоне видны сплошные цифры часов и контурные минуты. Под ними расположены заряд и шаги.\n\nПостоянное отображение\nНа экране остаются приглушённые контуры цифр и место для системных значков.",
+          "setup": "Требования к часам\nНужна Wear OS 5 или новее с поддержкой Watch Face Format 2. После установки выберите циферблат на часах.\n\nШаги\nПри необходимости выберите совместимый источник шагов. Доступ зависит от источника и разрешений. При отсутствии данных виден прочерк.\n\nСовместимость\nОтдельное отслеживание сна и здоровья продолжает работать. Совместимость со всеми моделями и время работы от батареи независимо не проверялись.",
+          "screenshots": {
+            "face.png": {
+              "alt": "Сегодняшний день выделен белым, остальные дни серые",
+              "caption": "Монохромная шкала дней недели. Значения шагов приведены для примера."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "שעון בשחור ולבן עם שורת ימי השבוע והדגשה של היום הנוכחי.",
+          "description": "היום בשבוע\nסימון לבן מבליט את היום בשורת ימי השבוע האפורים. התאריך מופיע מעל השעה.\n\nהנתונים החשובים\nהשעות בספרות מלאות והדקות בקווי מתאר על רקע שחור. מתחת לשעה מופיעים הסוללה והצעדים.\n\nתצוגה פעילה תמיד\nקווי מתאר מעומעמים משאירים מקום לסמלי המערכת.",
+          "setup": "דרישות השעון\nנדרשת Wear OS 5 ומעלה עם תמיכה ב־Watch Face Format 2. לאחר ההתקנה יש לבחור בלוח מתוך מבחר לוחות השעון.\n\nנתוני צעדים\nבמידת הצורך יש לבחור מקור תואם לנתוני צעדים. הזמינות תלויה במקור ובהרשאות. מקף מציין נתון חסר.\n\nתאימות\nהמעקב הנפרד אחר שינה ובריאות ממשיך לפעול. התאימות לכל הדגמים ומשך חיי הסוללה לא נבדקו באופן עצמאי.",
+          "screenshots": {
+            "face.png": {
+              "alt": "היום הנוכחי בלבן ושאר הימים באפור",
+              "caption": "שורת ימי השבוע בשחור ולבן. מספר הצעדים להמחשה בלבד."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZWatchFace5",
       "name": "EZ Watch Face 5",
       "platform": "Watch",
       "preview": false,
-      "summary": "Digital time with colorful battery and step-goal progress rings.",
-      "description": "See your day take shape\nSolid hours, outlined minutes and an uppercase date are paired with rings for battery level and step-goal progress. Missing counts show a dash; without goal data, the step ring stays neutral.\n\nColor to suit your style\nChoose from 78 presets for Accent color and 78 for Other weekdays. Accents color the progress arcs and today's badge, with complementary gray tracks. Selected-day text adapts for contrast. The default combines orange accents, dark-gray tracks and white weekdays.\n\nA simpler always-on view\nAlways-on mode keeps dim clock outlines visible and leaves the lower centre clear for system indicators. The face itself does not request permissions or access the network.",
+      "summary": "Track battery level and your step goal with two color-coded rings.",
+      "description": "Two rings for daily progress\nSee the battery level and progress toward your step goal beside a digital clock and date. A dash means steps are missing. Without a goal, the step ring stays neutral.\n\nChoose two colors\nSelect from 78 presets each for the progress arcs and today’s badge, and for the other weekdays. The default pairs orange arcs with gray tracks and white weekdays. The selected day’s text adjusts for contrast.\n\nAlways-on display\nThin, dim clock outlines leave the lower center clear for status icons. The face requests no permissions and makes no network connections.",
       "setup": "Watch requirements\nRequires Wear OS 5 or newer with Watch Face Format 2 support. Install it, then select it in the watch-face picker.\n\nColors and step goals\nLong-press, choose Edit, then swipe between Accent color and Other weekdays. Choose from preset palettes; dark weekday colors have lower contrast on black. For the colored step-goal ring, select a steps provider with GOAL_PROGRESS support. Text-only providers can show counts but cannot supply a goal. Clock, date, icons and reading colors stay unchanged.\n\nCompatibility\nProvider availability and permissions vary. Separate watch health and sleep tracking are not disabled. Compatibility across physical watch models and battery performance have not been independently verified.",
       "license": "LicenseRef-Proprietary",
       "signer": "0ccb2e6c17288b53ea0e076eaf36ffdfdb0a91a99ad8401aa7fd8a6ce9f2dde6",
@@ -697,15 +1143,49 @@
           "alt": "EZ Watch Face 5 with Navy filled arcs, softer light-gray unfilled tracks on both circles, unchanged white text and icons, and Strap olive weekdays",
           "caption": "Navy accents and olive weekday labels with light-gray ring tracks. Battery is illustrative; unavailable steps show a dash and a neutral ring."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Следите за зарядом и целью по шагам с помощью двух цветных колец.",
+          "description": "Два индикатора\nКольца рядом с часами и датой показывают заряд и выполнение цели по шагам. Если шаги недоступны, виден прочерк. Без цели кольцо остаётся нейтральным.\n\nДве палитры\nДля дуг и метки сегодняшнего дня, а также для остальных дней недели доступно по 78 цветов. По умолчанию дуги оранжевые, дорожки серые, а дни недели белые. Контраст текста подстраивается автоматически.\n\nПостоянное отображение\nВидны только тонкие контуры цифр. Внизу остаётся место для значков. Циферблат не запрашивает разрешений и не подключается к сети.",
+          "setup": "Требования к часам\nНужна Wear OS 5 или новее с поддержкой Watch Face Format 2. После установки выберите циферблат на часах.\n\nЦвета и цель по шагам\nУдерживайте циферблат, выберите «Изменить» и пролистайте Accent color и Other weekdays. Тёмные цвета хуже видны на чёрном. Для цветного кольца нужен источник GOAL_PROGRESS. Текстовый источник показывает только число шагов. Цвета времени, даты, значков и показаний сохраняются. Доступ зависит от источника и разрешений.\n\nСовместимость\nОтдельное отслеживание сна и здоровья продолжает работать. Совместимость со всеми моделями и время работы от батареи независимо не проверялись.",
+          "screenshots": {
+            "face.png": {
+              "alt": "Оранжевые дуги, серые дорожки и белые дни недели",
+              "caption": "Время и заряд приведены для примера. Прогресс зависит от источника шагов."
+            },
+            "colors.png": {
+              "alt": "Синие дуги, светлые дорожки и оливковые дни недели",
+              "caption": "Заряд показан для примера. При отсутствии шагов видны прочерк и нейтральное кольцо."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "שתי טבעות צבעוניות מציגות את מצב הסוללה ואת ההתקדמות ליעד הצעדים.",
+          "description": "שתי טבעות מעקב\nלצד השעה והתאריך מופיעות טבעות לסוללה וליעד הצעדים. כשאין נתוני צעדים מופיע מקף. ללא יעד הטבעת נשארת ניטרלית.\n\nשילוב צבעים\nלכל אחת משתי הקבוצות יש 78 גוונים לבחירה. האחת קובעת את צבע הקשתות והיום הנוכחי, והשנייה את שאר ימי השבוע. ברירת המחדל משלבת כתום, אפור ולבן. צבע הטקסט מותאם לניגודיות.\n\nתצוגה פעילה תמיד\nקווי מתאר מעומעמים משאירים מקום לסמלי המערכת. הלוח אינו מבקש הרשאות ואינו מתחבר לרשת.",
+          "setup": "דרישות השעון\nנדרשת Wear OS 5 ומעלה עם תמיכה ב־Watch Face Format 2. לאחר ההתקנה יש לבחור בלוח מתוך מבחר לוחות השעון.\n\nצבעים ויעד צעדים\nלוחצים לחיצה ארוכה, בוחרים בעריכה ומחליקים בין Accent color לבין Other weekdays. צבעים כהים בולטים פחות על שחור. לטבעת צבעונית דרוש מקור שתומך ב־GOAL_PROGRESS. מקור טקסטואלי יכול להציג רק את מספר הצעדים. צבעי השעה, התאריך, הסמלים והנתונים נשמרים. הזמינות תלויה במקור ובהרשאות.\n\nתאימות\nהמעקב הנפרד אחר שינה ובריאות ממשיך לפעול. התאימות לכל הדגמים ומשך חיי הסוללה לא נבדקו באופן עצמאי.",
+          "screenshots": {
+            "face.png": {
+              "alt": "קשתות כתומות על מסילות אפורות וימי שבוע בלבן",
+              "caption": "השעה והסוללה להמחשה. ההתקדמות תלויה במקור נתוני הצעדים."
+            },
+            "colors.png": {
+              "alt": "קשתות כחולות, מסילות בהירות וימי שבוע בירוק זית",
+              "caption": "הסוללה להמחשה. כשאין נתוני צעדים מופיעים מקף וטבעת ניטרלית."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZWatchFace6",
       "name": "EZ Watch Face 6",
       "platform": "Watch",
       "preview": false,
-      "summary": "Six-day weather in Celsius, with time, battery and steps at a glance.",
-      "description": "Six-day weather panel\nSee today plus five forecast days, with today always on the left. Orange high-temperature and pale-blue low-temperature curves show values in Celsius. Weather icons and blue rain-probability bars complete the panel; rain means probability in percent, not rainfall in millimetres.\n\nTime and daily readings\nA large white clock, date, battery and steps on a pure-black background. Always-on mode shows thin, dim clock outlines. The source update time appears below the graph; missing data shows dashes and failed weather refreshes show a stale indicator.\n\nNative weather source\nUses the native Wear OS weather feed, with no hardcoded city or separate weather account. The Google Weather label is attribution text, not a detected provider or city. The face has no executable code or its own location or network permissions.",
+      "summary": "Compare six days of highs, lows and rain chances on your wrist.",
+      "description": "Plan for the next six days\nToday appears on the left, followed by five forecast days. Orange and blue lines show highs and lows in Celsius. Blue bars show the probability of rain as a percentage, not rainfall totals.\n\nCheck when the forecast changed\nThe update time sits below the chart. A warning flags stale weather and dashes mark missing data. The clock, date, battery and steps share a black background. Always-on mode shows dim clock outlines.\n\nWeather from your watch\nThe face uses the Wear OS feed. The Google Weather label is fixed and cannot identify the actual provider or city. No separate weather account is needed. The face has no executable code, network access or location permission of its own.",
       "setup": "Watch and weather requirements\nRequires Wear OS 5 or newer with Watch Face Format 2 and working native weather support. Install it, select it in the watch-face picker, and enable normal watch/paired-phone weather and location setup. Temperatures use Celsius even when the feed supplies Fahrenheit, without changing watch settings.\n\nSteps and compatibility\nChoose a compatible steps complication if needed. Separate watch health and sleep tracking are not disabled. Weather availability, location updates and refresh timing depend on the device and its weather service. Location-following and battery performance have not been independently verified.\n\nIllustrative screenshots\nLabeled weather and step examples in store screenshots are illustrative, not live readings. The downloadable face uses your watch's data.",
       "license": "LicenseRef-Proprietary",
       "signer": "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713",
@@ -744,15 +1224,49 @@
           "alt": "EZ Watch Face 6 live release showing unavailable native weather rather than fabricated forecasts",
           "caption": "When weather or steps are unavailable, the face shows dashes. Time and battery are illustrative; this preview has no weather feed."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Сравните температуру и вероятность дождя на шесть дней вперёд.",
+          "description": "Прогноз на шесть дней\nСлева показан сегодняшний день, дальше ещё пять дней. Оранжевая и голубая линии показывают максимумы и минимумы в градусах Цельсия. Синие столбики обозначают вероятность дождя в процентах.\n\nСвежесть прогноза\nПод графиком указано время обновления. Предупреждение отмечает устаревший прогноз, а прочерки заменяют недоступные данные. Время, дата, заряд и шаги видны на чёрном фоне. В режиме постоянного отображения остаётся контур часов.\n\nИсточник погоды\nИспользуются данные Wear OS. Надпись Google Weather фиксирована и не определяет поставщика или город. Отдельный аккаунт не нужен. У циферблата нет исполняемого кода и собственных разрешений на сеть или геолокацию.",
+          "setup": "Требования к часам\nНужна Wear OS 5 или новее с поддержкой Watch Face Format 2. После установки выберите циферблат на часах.\n\nПогода\nНужна штатная поддержка погоды. Настройте погоду и геолокацию на часах и сопряжённом телефоне. Температура всегда показывается в градусах Цельсия без изменения системных настроек.\n\nДанные и совместимость\nПри необходимости выберите совместимый источник шагов. Отслеживание здоровья и сна продолжает работать. Обновление прогноза и местоположения зависит от устройства и сервиса. Смена местоположения и расход батареи независимо не проверялись. На снимках показаны примеры.",
+          "screenshots": {
+            "face.png": {
+              "alt": "Прогноз с сегодняшним днём слева и временем обновления",
+              "caption": "Погода и показания условные. Google Weather — постоянная подпись. После установки данные поступают с часов."
+            },
+            "unavailable.png": {
+              "alt": "Прочерки вместо недоступных данных о погоде",
+              "caption": "Пример без прогноза и шагов. Время и заряд условные."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "תחזית לשישה ימים עם טמפרטורות מינימום ומקסימום וסיכוי לגשם.",
+          "description": "תחזית לשישה ימים\nהיום מוצג משמאל ואחריו חמשת הימים הבאים. הקווים בכתום ובתכלת מציגים את טמפרטורות המקסימום והמינימום במעלות צלזיוס. העמודות הכחולות מציגות את הסיכוי לגשם באחוזים.\n\nמתי התחזית עודכנה\nזמן העדכון מופיע מתחת לתרשים. חיווי מסמן תחזית לא עדכנית ומקפים מציינים נתונים חסרים. השעה, התאריך, הסוללה והצעדים מופיעים על רקע שחור. בתצוגה הפעילה תמיד נשארים קווי המתאר של השעה.\n\nמזג האוויר מהשעון\nהנתונים מגיעים משירות מזג האוויר של Wear OS. הכיתוב Google Weather קבוע ואינו מזהה את הספק או את העיר. אין צורך בחשבון נוסף. ללוח אין קוד הרצה או הרשאות רשת ומיקום משלו.",
+          "setup": "דרישות השעון\nנדרשת Wear OS 5 ומעלה עם תמיכה ב־Watch Face Format 2. לאחר ההתקנה יש לבחור בלוח מתוך מבחר לוחות השעון.\n\nהגדרת מזג האוויר\nנדרשת תמיכה מובנית במזג אוויר. יש להגדיר מזג אוויר ומיקום בשעון ובטלפון המקושר. הטמפרטורות מוצגות תמיד בצלזיוס בלי לשנות את הגדרות המערכת.\n\nנתונים ותאימות\nבמידת הצורך יש לבחור מקור תואם לנתוני צעדים. המעקב הנפרד אחר בריאות ושינה ממשיך לפעול. עדכוני התחזית והמיקום תלויים במכשיר ובשירות. מעקב אחר שינויי מיקום וצריכת הסוללה לא נבדקו באופן עצמאי. התמונות להמחשה.",
+          "screenshots": {
+            "face.png": {
+              "alt": "תחזית עם היום משמאל וזמן העדכון מתחת לתרשים",
+              "caption": "נתונים לדוגמה. Google Weather הוא כיתוב קבוע. לאחר ההתקנה התחזית מגיעה מהשעון."
+            },
+            "unavailable.png": {
+              "alt": "מקפים במקום נתוני מזג אוויר חסרים",
+              "caption": "דוגמה ללא תחזית וצעדים. השעה והסוללה להמחשה."
+            }
+          },
+          "notes": {}
+        }
+      }
     },
     {
       "project": "EZWatchFace7",
       "name": "EZ Watch Face 7",
       "platform": "Watch",
       "preview": false,
-      "summary": "A minimalist white-on-black face with time, steps and estimated distance.",
-      "description": "Minimal design, essential information\nA large 24-hour clock stands out against pure black. The date and full English weekday sit above it, with steps, estimated kilometres and battery percentage neatly arranged below.\n\nYour stride, your estimate\nPersonalize the distance estimate with your stride length. Distance is calculated from the watch's numeric step count; it is not GPS or measured health-app distance. The default is 75 cm per step.\n\nA quieter always-on view\nAlways-on mode shows only a thin, dim clock outline, with no seconds, blinking or animation. The lower centre stays clear for status indicators. The face has no separate network, location or health-data collector.",
+      "summary": "A white 24-hour clock with steps, estimated kilometers and battery level.",
+      "description": "A high-contrast 24-hour clock\nWhite digits fill the center of the black dial. The date and full English weekday sit above the time, with steps, estimated distance and battery percentage below.\n\nEstimate your walking distance\nSet your step length to turn the watch’s numeric step count into kilometers. The default is 75 cm per step. This is a step-based estimate, not GPS or a distance reading from a health app.\n\nAlways-on display\nOnly a dim clock outline remains, with no seconds, blinking or animation. The lower center stays clear for status icons. The face has no separate network, location or health-data collector.",
       "setup": "Watch requirements\nRequires Wear OS 5 or newer with Watch Face Format 2. Install it, then select it in the watch-face picker.\n\nStride length and steps\nLong-press, choose Edit, then Stride length: select 60-100 cm in 5-cm steps. The Steps / estimated distance complication defaults to the system STEP_COUNT GOAL_PROGRESS provider. Choose a compatible numeric steps provider if needed. Text-only providers can show steps but leave KM as a dash. Missing or hidden readings show dashes.\n\nCompatibility\nProvider availability and permissions depend on the watch. Compatibility across physical watch models and battery endurance have not been independently measured. No specific battery-life improvement is guaranteed.",
       "license": "LicenseRef-Proprietary",
       "signer": "3d1cb0c41ac112595a1927101f02ad159f690da2eee4058f9525f92a5493782a",
@@ -791,7 +1305,41 @@
           "alt": "EZ Watch Face 7 native always-on mode with only a dim thin clock outline",
           "caption": "Always-on mode keeps only a thin, dim clock outline visible. This preview is not a battery-life measurement."
         }
-      ]
+      ],
+      "translations": {
+        "ru": {
+          "summary": "Белые цифры на чёрном фоне, шаги, расчётное расстояние и заряд.",
+          "description": "Время в формате 24 часов\nНад крупными цифрами видны дата и полное название дня недели на английском. Внизу показаны шаги, расстояние в километрах и заряд в процентах.\n\nДлина шага\nРасстояние рассчитывается по числу шагов и длине шага, по умолчанию 75 см. Измерения GPS и данные о расстоянии из приложений здоровья не используются.\n\nПостоянное отображение\nТонкий контур часов без секунд, мигания и анимации оставляет место для значков. Циферблат самостоятельно не собирает данные здоровья и геолокации и не подключается к сети.",
+          "setup": "Требования к часам\nНужна Wear OS 5 или новее с поддержкой Watch Face Format 2. После установки выберите циферблат на часах.\n\nШаги и расстояние\nУдерживайте циферблат и выберите «Изменить» → Stride length. Доступны значения от 60 до 100 см с интервалом 5 см. По умолчанию используется STEP_COUNT GOAL_PROGRESS. Для расчёта нужен числовой источник шагов. С текстовым источником вместо километров виден прочерк, как и при скрытых данных.\n\nСовместимость\nИсточники и разрешения зависят от часов. Автономность и совместимость со всеми моделями независимо не проверялись. Экономия заряда не гарантируется.",
+          "screenshots": {
+            "face.png": {
+              "alt": "Белые часы, дата, шаги и заряд на чёрном фоне",
+              "caption": "Показания условные. Расстояние рассчитано по шагам без GPS."
+            },
+            "ambient.png": {
+              "alt": "Тонкий контур времени на постоянно включённом экране",
+              "caption": "Пример режима постоянного отображения без замера расхода батареи."
+            }
+          },
+          "notes": {}
+        },
+        "he": {
+          "summary": "שעון לבן על שחור בתצוגת 24 שעות, עם צעדים, אומדן מרחק וסוללה.",
+          "description": "תצוגה ברורה של 24 שעות\nהתאריך והיום בשבוע באנגלית מופיעים מעל הספרות הלבנות הגדולות. מתחתיהן מוצגים צעדים, מרחק משוער בקילומטרים ואחוז הסוללה.\n\nאומדן מרחק ההליכה\nהמרחק מחושב ממספר הצעדים ומאורך הצעד שבחרתם. ברירת המחדל היא 75 ס״מ לצעד. החישוב אינו מבוסס על GPS או על מרחק שנמדד ביישום בריאות.\n\nתצוגה פעילה תמיד\nנשאר רק קו מתאר עדין של השעה ללא שניות, הבהוב או הנפשה. בתחתית נשאר מקום לסמלי המערכת. ללוח אין מנגנון משלו לאיסוף נתוני בריאות ומיקום או לגישה לרשת.",
+          "setup": "דרישות השעון\nנדרשת Wear OS 5 ומעלה עם תמיכה ב־Watch Face Format 2. לאחר ההתקנה יש לבחור בלוח מתוך מבחר לוחות השעון.\n\nאורך צעד ונתוני צעדים\nלוחצים לחיצה ארוכה, בוחרים בעריכה ואז ב־Stride length. אפשר לבחור בין 60 ל־100 ס״מ במרווחים של 5 ס״מ. ברירת המחדל היא STEP_COUNT GOAL_PROGRESS. לחישוב דרוש מקור מספרי. במקור טקסטואלי יוצג מקף במקום קילומטרים, כמו במקרה של נתונים מוסתרים.\n\nתאימות\nהמקורות וההרשאות תלויים בשעון. התאימות לכל הדגמים ומשך חיי הסוללה לא נבדקו באופן עצמאי. אין התחייבות לחיסכון בסוללה.",
+          "screenshots": {
+            "face.png": {
+              "alt": "שעה, תאריך, צעדים וסוללה בלבן על שחור",
+              "caption": "הנתונים לדוגמה. המרחק מחושב לפי צעדים ללא GPS."
+            },
+            "ambient.png": {
+              "alt": "קווי מתאר עדינים של השעה בתצוגה הפעילה תמיד",
+              "caption": "הדגמה של התצוגה ללא מדידה של צריכת הסוללה."
+            }
+          },
+          "notes": {}
+        }
+      }
     }
   ]
 }
