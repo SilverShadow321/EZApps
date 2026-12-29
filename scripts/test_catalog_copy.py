@@ -1,0 +1,62 @@
+"""Store copy remains concise, structured and explicit about setup limits."""
+import json
+from pathlib import Path
+import unittest
+
+
+class CatalogCopyTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.apps = json.loads((Path(__file__).resolve().parents[1] / "catalog.json").read_text(encoding="utf-8"))["apps"]
+        cls.by_project = {app["project"]: app for app in cls.apps}
+
+    def test_all_summaries_are_short_plain_sentences(self):
+        for app in self.apps:
+            with self.subTest(app=app["project"]):
+                summary = app["summary"]
+                self.assertLessEqual(len(summary), 80)
+                self.assertNotIn("\n", summary)
+                self.assertNotIn("<", summary)
+                self.assertTrue(summary.endswith("."))
+
+    def test_every_description_and_setup_has_readable_sections(self):
+        for app in self.apps:
+            for field in ("description", "setup"):
+                with self.subTest(app=app["project"], field=field):
+                    sections = app[field].split("\n\n")
+                    self.assertGreaterEqual(len(sections), 2)
+                    for section in sections:
+                        heading, separator, paragraph = section.partition("\n")
+                        self.assertTrue(separator, "Each section needs a heading")
+                        self.assertGreater(len(heading), 2)
+                        self.assertLessEqual(len(heading), 48)
+                        self.assertTrue(paragraph.strip())
+                        self.assertLessEqual(len(paragraph.split()), 80, "Avoid walls of text")
+                        self.assertNotIn("<", section, "Catalog copy is plain text, not HTML")
+
+    def test_screenshot_requirements_and_limitations_stay_explicit(self):
+        app = self.by_project["EZScreenShot"]
+        self.assertIn("Protected screenshots", app["summary"])
+        for required in ("Android 12+", "Android 14+", "Wireless Debugging", "Shizuku",
+                         "does not capture protected screens", "DRM-protected", "not additional encryption"):
+            self.assertIn(required, app["setup"])
+
+    def test_watch_and_provider_limits_stay_explicit(self):
+        for number in range(1, 8):
+            app = self.by_project[f"EZWatchFace{number}"]
+            self.assertIn("Wear OS 5", app["setup"])
+            self.assertIn("Watch Face Format 2", app["setup"])
+        self.assertIn("Celsius", self.by_project["EZWatchFace6"]["description"])
+        self.assertIn("probability", self.by_project["EZWatchFace6"]["description"])
+        self.assertIn("not GPS", self.by_project["EZWatchFace7"]["description"])
+
+    def test_account_and_identity_warnings_stay_explicit(self):
+        self.assertIn("unofficial", self.by_project["EZCallerId"]["setup"])
+        self.assertIn("charges", self.by_project["EZTranslate"]["setup"])
+        self.assertIn("do not transfer", self.by_project["EZTranslate"]["setup"])
+        self.assertIn("do not transfer", self.by_project["DevSwitchWear"]["setup"])
+        self.assertIn("not Android Auto", self.by_project["EZVolumeSlider"]["description"])
+
+
+if __name__ == "__main__":
+    unittest.main()

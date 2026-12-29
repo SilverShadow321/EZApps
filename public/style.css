@@ -918,6 +918,13 @@ dialog::backdrop {
   margin: 22px 0 6px;
   font-size: 1rem;
 }
+.dialog-body h4.detail-copy-heading {
+  margin: 18px 0 6px;
+  font-size: 0.9375rem;
+}
+.dialog-body .detail-copy-heading + p {
+  margin-top: 6px;
+}
 .detail-metadata {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);

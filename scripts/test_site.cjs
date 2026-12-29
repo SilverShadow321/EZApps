@@ -340,6 +340,29 @@ const path = require("node:path");
       assert.ok(
         (await page.locator("#detail-body").textContent()).includes(app.setup),
       );
+      assert.ok(
+        (await page.locator("#detail-body").textContent()).includes(app.description),
+        "Structured description must preserve every word of the plain-text catalog",
+      );
+      for (const [field, tag] of [["description", "h3"], ["setup", "h4"]]) {
+        const headings = app[field].split("\n\n").filter(block => block.includes("\n"))
+          .map(block => block.split("\n")[0]);
+        assert.deepEqual(await page.locator(`${tag}.detail-copy-heading`).allTextContents(),
+          headings, `${app.name}: ${field} headings`);
+      }
+      assert.equal(await page.locator(".detail-metadata").isVisible(), false,
+        "Package and API details should not interrupt the product description");
+      if (app.project === "EZScreenShot") {
+        assert.match(await page.locator(`#${app.project} .summary`).innerText(), /Protected screenshots/);
+        assert.deepEqual(await page.locator("h3.detail-copy-heading").allTextContents(),
+          ["Capture protected screens", "Controls within reach", "Screen recording", "Your media, your choice", "Private by design"]);
+        assert.deepEqual(await page.locator("h4.detail-copy-heading").allTextContents(),
+          ["Standard mode - Android 12+", "Advanced modes - Android 14+", "Permissions and private storage"]);
+        assert.match(await page.locator("#detail-body").innerText(), /DRM-protected streaming content is unsupported/);
+        await page.locator("#app-details").screenshot({
+          path: path.join(__dirname, "../.private/structured-details-desktop.png"),
+        });
+      }
       assert.deepEqual(await page.locator(".access-details code").allTextContents(),
         [...(app.access.adb.commands || []), ...(app.access.shizuku.commands || [])], app.name);
       assert.ok(!(await page.locator(".access-details").textContent()).includes("Not required"));
@@ -380,7 +403,7 @@ const path = require("node:path");
     }
     async function checkScreenshots(app) {
       assert.ok(
-        app.screenshots.length >= 1 && app.screenshots.length <= 2,
+        Array.isArray(app.screenshots) && app.screenshots.length <= 2,
         app.name,
       );
       const images = page.locator(".screenshot-gallery img");
@@ -388,6 +411,12 @@ const path = require("node:path");
       await images.evaluateAll((nodes) =>
         Promise.all(nodes.map((node) => node.decode())),
       );
+      if (app.screenshots.length) {
+        assert.ok(await page.locator("#detail-body").evaluate(body =>
+          [...body.children].findIndex(node => node.matches(".detail-copy-heading")) <
+          [...body.children].findIndex(node => node.matches(".screenshots"))),
+        "Product features should appear before preview images");
+      }
       for (const [index, shot] of app.screenshots.entries()) {
         assert.equal(await images.nth(index).getAttribute("src"), shot.src);
         assert.equal(await images.nth(index).getAttribute("alt"), shot.alt);
@@ -553,11 +582,21 @@ const path = require("node:path");
         `Overflow at ${width}: ${overflow.join(", ")}`,
       );
       await checkDeviceLabels();
-      for (const project of ["EZCallerId", "EZVolumeSlider"]) {
-        await page.locator(`#${project} .details-button`).click();
+      const detailProjects = width === 320 || width === 390
+        ? catalog.apps.map(app => app.project) : ["EZCallerId", "EZVolumeSlider"];
+      for (const project of detailProjects) {
+        const app = catalog.apps.find(item => item.project === project);
+        const trigger = app.showInCollection === false
+          ? page.locator(`[data-store-details="${project}"]`)
+          : page.locator(`#${project} .details-button`);
+        await trigger.click();
         await checkScreenshots(
-          catalog.apps.find((app) => app.project === project),
+          app,
         );
+        if (project === "EZScreenShot" && width === 320)
+          await page.locator("#app-details").screenshot({
+            path: path.join(__dirname, "../.private/structured-details-mobile.png"),
+          });
         await page.keyboard.press("Escape");
       }
       if (width === 390) {

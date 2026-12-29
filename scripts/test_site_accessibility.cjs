@@ -266,11 +266,16 @@ const path = require("node:path");
       await staticPage.locator("noscript a").getAttribute("href"),
       "repo/index.html",
     );
+    const release = await (await page.request.get(new URL("installers/store.json", base).href)).json();
+    for (const [selector, field] of [["#download-store", "download"],
+      ["#download-wear-store", "wearDownload"], ["#store-source", "source"]]) {
+      assert.equal(await staticPage.locator(selector).getAttribute("href"), release[field],
+        "JavaScript-disabled downloads must point to the current release");
+    }
     await staticPage.goto(new URL("privacy.html", base).href);
     const source = await staticPage
       .locator('[data-store-field="source"]')
       .getAttribute("href");
-    const release = await (await page.request.get(new URL("installers/store.json", base).href)).json();
     assert.equal(
       source, release.source,
       "Static privacy fallback points at the current source",

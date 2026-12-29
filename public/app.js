@@ -61,6 +61,26 @@ function accessNotes(app, detailed = false) {
   return section;
 }
 
+// Plain-text catalog sections stay readable in F-Droid as well as on the site.
+// A first line followed by a newline is a heading, never executable markup.
+function formattedCopy(text, headingTag = "h3") {
+  const content = document.createDocumentFragment();
+  for (const [index, block] of text.split("\n\n").entries()) {
+    if (index) content.append(document.createTextNode("\n\n"));
+    const newline = block.indexOf("\n");
+    if (newline > 0) {
+      content.append(
+        el(headingTag, "detail-copy-heading", block.slice(0, newline)),
+        document.createTextNode("\n"),
+        el("p", "", block.slice(newline + 1)),
+      );
+    } else {
+      content.append(el("p", "", block));
+    }
+  }
+  return content;
+}
+
 function openDetails(app) {
   document.querySelector("#detail-title").textContent = app.name;
   document.querySelector("#detail-platform").textContent = app.platform;
@@ -75,13 +95,13 @@ function openDetails(app) {
     ["Package", app.package],
   ])
     metadata.append(el("dt", "", label), el("dd", "", value));
+  const installHeading = el("h3", "", "Before you install");
   body.replaceChildren(
     summary,
-    el("p", "", app.description),
-    el("h3", "", "Before you install"),
-    el("p", "", app.setup),
+    formattedCopy(app.description),
+    installHeading,
+    formattedCopy(app.setup, "h4"),
     accessNotes(app, true),
-    metadata,
   );
   const screenshots = app.screenshots || [];
   if (screenshots.length) {
@@ -126,7 +146,7 @@ function openDetails(app) {
       gallery.append(figure);
     }
     section.append(gallery);
-    summary.after(section);
+    installHeading.before(section);
   }
   if (app.source) {
     const source = el("a", "source-link", "Download corresponding source");
@@ -137,7 +157,8 @@ function openDetails(app) {
   }
   const hashes = el("details", "technical");
   hashes.append(
-    el("summary", "", "Verify this download"),
+    el("summary", "", "Technical details and verification"),
+    metadata,
     el("p", "", `APK SHA-256: ${app.sha256}`),
     el("p", "", `Signing certificate SHA-256: ${app.signer}`),
   );
