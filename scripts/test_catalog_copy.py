@@ -41,6 +41,13 @@ class CatalogCopyTest(unittest.TestCase):
                          "does not capture protected screens", "DRM-protected", "not additional encryption"):
             self.assertIn(required, app["setup"])
 
+    def test_preview_captions_are_concise_product_copy(self):
+        for app in self.apps:
+            for shot in app.get("screenshots", []):
+                with self.subTest(app=app["project"], image=shot["src"]):
+                    self.assertLessEqual(len(shot["caption"]), 180)
+                    self.assertNotRegex(shot["caption"], r"(?i)exact (?:release|delivery) APK|test fixture|[0-9]+x[0-9]+|pixel")
+
     def test_watch_and_provider_limits_stay_explicit(self):
         for number in range(1, 8):
             app = self.by_project[f"EZWatchFace{number}"]

@@ -14,7 +14,7 @@
       }
     },
     "address": "https://silvershadow321.github.io/EZApps/repo",
-    "timestamp": 1798539405000,
+    "timestamp": 1798540333000,
     "categories": {
       "System": {
         "name": {
@@ -353,7 +353,7 @@
           "en-US": "EZ Caller ID"
         },
         "summary": {
-          "en-US": "See available caller profiles in a customizable floating card."
+          "en-US": "WhatsApp caller profiles for eligible incoming Israeli mobile calls."
         },
         "description": {
           "en-US": "Incoming caller cards\nSee available WhatsApp profile information in a floating card for eligible incoming Israeli mobile calls. Customize the card's appearance.\n\nManual lookup\nLook up supported numbers manually after linking your account. Profile information is not available for every number.\n\nKnow the limits\nResults are not verified identity information or scam detection.\n\nSetup: Account and permissions\nLink your own WhatsApp account and grant the requested caller-ID and overlay permissions.\n\nUnofficial integration\nThe WhatsApp integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested.\n\nADB: Not required.\n\nShizuku: Not required."
@@ -859,7 +859,7 @@
           "en-US": "EZ Volume Slider"
         },
         "summary": {
-          "en-US": "Flexible floating volume sliders with themes and compatible QF audio support."
+          "en-US": "Floating volume controls for compatible QF Android head units."
         },
         "description": {
           "en-US": "Floating volume controls\nAdjust volume by tapping or dragging a horizontal or vertical slider. Resize the controls and place them above other apps, including along the bottom edge.\n\nAppearance\nChoose themes and adjust slider and drag-handle transparency separately. The top status bar stays clear so the handle remains reachable.\n\nCompatible car audio\nSupports compatible QF Android head units; proprietary audio controls depend on the unit's firmware. This is a standalone Android app, not Android Auto projection.\n\nSetup: Overlay permission\nAllow display over other apps. On a car head unit, enable any background-app protection needed to keep the controls running.\n\nHardware compatibility\nQF audio control requires a compatible interface and firmware. An ordinary phone may show unavailable controls.\n\nADB: Not required.\n\nShizuku: Not required."

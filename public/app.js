@@ -33,6 +33,52 @@ if (!dialog) {
 const size = (app) =>
   `${(app.bytes / 1048576).toFixed(app.bytes < 1048576 ? 2 : 1)} MB`;
 
+// Reject incomplete/malformed metadata before any link reaches the document.
+// This is input validation, not a replacement for the stores' signed-index checks.
+function validateCatalog(data) {
+  const text = (value, limit = 20000) =>
+    typeof value === "string" && value.trim().length > 0 && value.length <= limit;
+  const positive = value => Number.isSafeInteger(value) && value > 0;
+  const hash = value => typeof value === "string" && /^[a-f0-9]{64}$/i.test(value);
+  const projects = new Set();
+  if (!data || !hash(data.fingerprint) || !Array.isArray(data.apps) ||
+      !data.apps.length || data.apps.length > 1000) throw new Error("Invalid catalog");
+  for (const app of data.apps) {
+    if (!app || !text(app.project, 100) || !/^[A-Za-z][A-Za-z0-9]*$/.test(app.project) || projects.has(app.project) ||
+        !text(app.name, 100) || !["Phone", "Watch"].includes(app.platform) ||
+        !text(app.summary, 80) || !text(app.description) || !text(app.setup) ||
+        !text(app.version, 100) || !text(app.license, 100) ||
+        !positive(app.bytes) || !positive(app.versionCode) || !positive(app.minSdk) ||
+        !hash(app.sha256) || !hash(app.signer) ||
+        !/^com\.silvershadow\.[a-z][a-z0-9]*$/.test(app.package) ||
+        !/^repo\/[A-Za-z0-9][A-Za-z0-9._-]*\.apk$/.test(app.download) ||
+        app.icon !== `icons/${app.project}.png` ||
+        (app.source != null && (!text(app.source, 500) ||
+          !/^(?:https:\/\/[^?#\s]+\/)?sources\/[A-Za-z0-9][A-Za-z0-9._-]*\.zip$/.test(app.source))))
+      throw new Error("Invalid app metadata");
+    for (const kind of ["adb", "shizuku"]) {
+      const entry = app.access?.[kind];
+      if (!entry || !["none", "optional", "required"].includes(entry.status) ||
+          (entry.note !== undefined && !text(entry.note, 2000)) ||
+          (entry.commands !== undefined && (!Array.isArray(entry.commands) ||
+            entry.commands.length > 20 || entry.commands.some(command => !text(command, 1000)))))
+        throw new Error("Invalid setup metadata");
+    }
+    if (!Array.isArray(app.screenshots) || app.screenshots.length > 2)
+      throw new Error("Invalid screenshots");
+    for (const shot of app.screenshots) {
+      if (!shot || !text(shot.src, 200) ||
+          !shot.src.startsWith(`screenshots/${app.project}/`) ||
+          !/^screenshots\/[A-Za-z0-9]+\/[a-z0-9-]+\.png$/.test(shot.src) ||
+          !positive(shot.width) || !positive(shot.height) ||
+          !text(shot.alt, 300) || !text(shot.caption, 300) || !text(shot.version, 100))
+        throw new Error("Invalid screenshot metadata");
+    }
+    projects.add(app.project);
+  }
+  return data;
+}
+
 function accessNotes(app, detailed = false) {
   const section = el("div", detailed ? "access-notes access-details" : "access-notes");
   const relevant = [["adb", "ADB"], ["shizuku", "Shizuku"]].filter(
@@ -93,6 +139,7 @@ function openDetails(app) {
     ["Version", `${app.version} · ${size(app)}`],
     ["Minimum Android API", `${app.minSdk}`],
     ["Package", app.package],
+    ["License", app.license],
   ])
     metadata.append(el("dt", "", label), el("dd", "", value));
   const installHeading = el("h3", "", "Before you install");
@@ -227,7 +274,7 @@ function render() {
       (app) =>
         app.showInCollection !== false &&
         (filter === "All" || app.platform === filter) &&
-        `${app.name} ${app.summary} ${app.description}`
+        `${app.name} ${app.summary} ${app.description} ${app.setup}`
           .toLocaleLowerCase()
           .includes(term),
     )
@@ -323,14 +370,15 @@ document.querySelector("#copy-repo").addEventListener("click", async () => {
   }
 });
 
-fetch("catalog.json", { cache: "no-cache" })
+const catalogController = new AbortController();
+const catalogTimeout = setTimeout(() => catalogController.abort(), 12000);
+fetch("catalog.json", { cache: "no-cache", signal: catalogController.signal })
   .then((response) => {
     if (!response.ok) throw new Error("Catalog unavailable");
     return response.json();
   })
   .then((data) => {
-    if (!Array.isArray(data.apps)) throw new Error("Invalid catalog");
-    catalog = data;
+    catalog = validateCatalog(data);
     // Public joining instructions use the branded mirror. Existing installed
     // clients retain their original signed repository address and trust pin.
     repositoryLink = `https://ezapp.store/repo?fingerprint=${data.fingerprint}`;
@@ -371,4 +419,5 @@ fetch("catalog.json", { cache: "no-cache" })
     grid.setAttribute("aria-busy", "false");
     document.querySelector("#error").hidden = false;
     document.querySelector("#count").textContent = "Catalog unavailable";
-  });
+  })
+  .finally(() => clearTimeout(catalogTimeout));

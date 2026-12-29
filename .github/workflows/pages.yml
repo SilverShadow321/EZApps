@@ -26,6 +26,7 @@ jobs:
           python3 scripts/test_access_setup.py
           python3 scripts/test_catalog_copy.py
           python3 scripts/test_site_screenshots.py
+          python3 scripts/test_site_content.py
           python3 scripts/verify_public.py
           python3 scripts/check_public_identity.py
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa

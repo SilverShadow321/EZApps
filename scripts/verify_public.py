@@ -8,6 +8,7 @@ import zipfile
 from public_privacy import assert_public_text
 from catalog_rules import validate_package_variants, validated_access
 from site_screenshots import validated_screenshots
+from site_content import validate_static_links
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "public"
@@ -31,6 +32,7 @@ def main():
     catalog = json.loads((SITE / "catalog.json").read_text(encoding="utf-8"))
     source_catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     sources = {app["project"]: app for app in source_catalog["apps"]}
+    validate_static_links()
     advertised_screenshots = set()
     index = json.loads((REPO / "index-v2.json").read_text(encoding="utf-8"))
     validate_package_variants(catalog["apps"])
@@ -45,6 +47,8 @@ def main():
     check_file(entry["index"])
     assert set(index["packages"]) == {app["package"] for app in catalog["apps"]}, "Catalog/index mismatch"
     for app in catalog["apps"]:
+        for field in ("name", "summary", "description", "setup", "license"):
+            assert app[field] == sources[app["project"]][field], "Website product copy diverged from maintainer catalog"
         assert app.get("access") == validated_access(sources[app["project"]]), "Website access setup diverged from maintainer catalog"
         screenshots = validated_screenshots(sources[app["project"]])
         assert app.get("screenshots", []) == screenshots, "Website screenshots diverged from maintainer catalog"
@@ -54,6 +58,10 @@ def main():
         assert digest(path) == app["sha256"]
         assert (SITE / app["icon"]).is_file()
         package = index["packages"][app["package"]]
+        description = package["metadata"]["description"]["en-US"]
+        assert app["description"] in description and app["setup"] in description, "Signed repository product copy diverged"
+        if app["project"] not in {"EZAppsStore", "EZWearStore"}:
+            assert package["metadata"]["summary"]["en-US"] == app["summary"], "Signed repository summary diverged"
         versions = list(package["versions"].values())
         expected = {a["sha256"] for a in catalog["apps"] if a["package"] == app["package"]}
         assert {v["file"]["sha256"] for v in versions} == expected

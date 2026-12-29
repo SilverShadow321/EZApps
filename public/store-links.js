@@ -2,11 +2,18 @@
 
 // Keep store and GPL source links in sync with the published installer metadata.
 // Verified HTML links remain available if this optional request fails.
-fetch("installers/store.json", { cache: "no-cache" })
+function fetchLinkMetadata(path) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  return fetch(path, { cache: "no-cache", signal: controller.signal })
   .then((response) => {
     if (!response.ok) throw new Error("Installer metadata unavailable");
     return response.json();
   })
+  .finally(() => clearTimeout(timeout));
+}
+
+fetchLinkMetadata("installers/store.json")
   .then((store) => {
     document.querySelectorAll("[data-store-field]").forEach((link) => {
       const value = store[link.dataset.storeField];
@@ -28,3 +35,19 @@ fetch("installers/store.json", { cache: "no-cache" })
     }
   })
   .catch(() => {});
+
+// GPL source links on the privacy page use the same reviewed catalog as cards.
+// Static links remain usable without JavaScript or when metadata is unavailable.
+if (document.querySelector("[data-app-source]")) {
+  fetchLinkMetadata("catalog.json")
+    .then(data => {
+      if (!Array.isArray(data.apps)) return;
+      for (const link of document.querySelectorAll("[data-app-source]")) {
+        const app = data.apps.find(item => item.project === link.dataset.appSource);
+        const filename = typeof app?.source === "string" ? app.source.split("/").at(-1) : "";
+        if (/^[A-Za-z0-9][A-Za-z0-9._-]*\.zip$/.test(filename))
+          link.href = "sources/" + filename;
+      }
+    })
+    .catch(() => {});
+}

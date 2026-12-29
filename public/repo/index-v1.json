@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798539405000,
+    "timestamp": 1798540333000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -76,7 +76,7 @@
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Caller ID",
-      "summary": "See available caller profiles in a customizable floating card.",
+      "summary": "WhatsApp caller profiles for eligible incoming Israeli mobile calls.",
       "webSite": "https://silvershadow321.github.io/EZApps/#EZCallerId",
       "added": 1797956680000,
       "packageName": "com.silvershadow.ezcallerid",
@@ -221,7 +221,7 @@
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "LicenseRef-Proprietary",
       "name": "EZ Volume Slider",
-      "summary": "Flexible floating volume sliders with themes and compatible QF audio support.",
+      "summary": "Floating volume controls for compatible QF Android head units.",
       "webSite": "https://silvershadow321.github.io/EZApps/#EZVolumeSlider",
       "added": 1798045108000,
       "packageName": "com.silvershadow.ezvolumeslider",

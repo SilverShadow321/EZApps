@@ -1,0 +1,21 @@
+{
+  "repo": {
+    "timestamp": 1798540333000
+  },
+  "packages": {
+    "com.silvershadow.ezcallerid": {
+      "metadata": {
+        "summary": {
+          "en-US": "WhatsApp caller profiles for eligible incoming Israeli mobile calls."
+        }
+      }
+    },
+    "com.silvershadow.ezvolumeslider": {
+      "metadata": {
+        "summary": {
+          "en-US": "Floating volume controls for compatible QF Android head units."
+        }
+      }
+    }
+  }
+}

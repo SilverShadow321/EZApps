@@ -16,6 +16,7 @@ import qrcode
 from public_privacy import export_source
 from catalog_rules import validate_enrollment, validate_update, validate_package_variants, validated_access
 from site_screenshots import validated_screenshots, sanitize_repository_landing
+from site_content import sync_static_links
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -286,6 +287,7 @@ def main():
     address = catalog["baseUrl"] + "/repo?fingerprint=" + fingerprint
     public_catalog = {"name": catalog["name"], "repoUrl": catalog["baseUrl"] + "/repo", "addUrl": address, "fingerprint": fingerprint, "apps": output}
     (PUBLIC / "catalog.json").write_text(json.dumps(public_catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    sync_static_links()
     qrcode.make(address).save(PUBLIC / "repo-qr.png")
     (PUBLIC / ".nojekyll").touch()
     # Persist verified public identity/hash pins; no secrets or machine paths.

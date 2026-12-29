@@ -45,7 +45,7 @@
           "height": 720,
           "version": "0.1.3",
           "alt": "EZ Volume Slider floating horizontal control adjusted to 59 percent above Android home",
-          "caption": "Horizontal floating control in use. Native UI demo with a simulated QF interface; no real car audio changed."
+          "caption": "Horizontal volume slider. Illustrative QF interface; no car audio is connected."
         },
         {
           "src": "screenshots/EZVolumeSlider/vertical.png",
@@ -53,14 +53,14 @@
           "height": 720,
           "version": "0.1.3",
           "alt": "EZ Volume Slider floating vertical control adjusted to 84 percent with its drag handle below",
-          "caption": "Vertical floating control in use. Native UI demo with a simulated QF interface; no real car audio changed."
+          "caption": "Vertical volume slider with a drag handle. Illustrative QF interface; no car audio is connected."
         }
       ],
       "apk": "EZVolumeSlider-0.1.3.apk",
       "name": "EZ Volume Slider",
       "platform": "Phone",
       "preview": false,
-      "summary": "Flexible floating volume sliders with themes and compatible QF audio support.",
+      "summary": "Floating volume controls for compatible QF Android head units.",
       "description": "Floating volume controls\nAdjust volume by tapping or dragging a horizontal or vertical slider. Resize the controls and place them above other apps, including along the bottom edge.\n\nAppearance\nChoose themes and adjust slider and drag-handle transparency separately. The top status bar stays clear so the handle remains reachable.\n\nCompatible car audio\nSupports compatible QF Android head units; proprietary audio controls depend on the unit's firmware. This is a standalone Android app, not Android Auto projection.",
       "setup": "Overlay permission\nAllow display over other apps. On a car head unit, enable any background-app protection needed to keep the controls running.\n\nHardware compatibility\nQF audio control requires a compatible interface and firmware. An ordinary phone may show unavailable controls.",
       "license": "LicenseRef-Proprietary",
@@ -87,7 +87,7 @@
           "height": 1280,
           "version": "1.0.18",
           "alt": "EZ Translate results for a sample sentence with corrected and natural alternatives and Replace and Copy actions",
-          "caption": "Native results and Replace/Copy actions using local sample responses. Demo, not a live AI request."
+          "caption": "Review alternatives, then replace or copy your text. Sample responses, not a live AI request."
         }
       ],
       "apk": "EZTranslate-1.0.18.apk",
@@ -125,7 +125,7 @@
           "height": 1280,
           "version": "0.3.4",
           "alt": "EZ Caller ID built-in sample floating caller card",
-          "caption": "Built-in sample caller card with fictional details. No lookup was sent."
+          "caption": "A customizable caller card with fictional sample details. No lookup was made."
         },
         {
           "src": "screenshots/EZCallerId/home.png",
@@ -140,7 +140,7 @@
       "name": "EZ Caller ID",
       "platform": "Phone",
       "preview": false,
-      "summary": "See available caller profiles in a customizable floating card.",
+      "summary": "WhatsApp caller profiles for eligible incoming Israeli mobile calls.",
       "description": "Incoming caller cards\nSee available WhatsApp profile information in a floating card for eligible incoming Israeli mobile calls. Customize the card's appearance.\n\nManual lookup\nLook up supported numbers manually after linking your account. Profile information is not available for every number.\n\nKnow the limits\nResults are not verified identity information or scam detection.",
       "setup": "Account and permissions\nLink your own WhatsApp account and grant the requested caller-ID and overlay permissions.\n\nUnofficial integration\nThe WhatsApp integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested.",
       "license": "LicenseRef-Proprietary",
@@ -202,7 +202,7 @@
           "height": 1280,
           "version": "0.5.8",
           "alt": "EZ Route map with a three-point example loop and simulation controls",
-          "caption": "Example route drawn in the emulator. Simulation is stopped; not a personal journey."
+          "caption": "Create a route and choose your simulation controls. Example route with simulation stopped."
         }
       ],
       "apk": "EZRoute-0.5.8.apk",
@@ -243,7 +243,7 @@
           "height": 1280,
           "version": "0.1.1",
           "alt": "EZ System Monitor floating CPU list with sample browser, navigation and music processes, marked Local demo",
-          "caption": "Native floating CPU list with illustrative local sample readings. Not real measurements or a battery-accuracy claim."
+          "caption": "CPU activity above other apps. Illustrative readings, not live device measurements."
         }
       ],
       "apk": "EZSystemMonitor-0.1.1.apk",
@@ -329,7 +329,7 @@
           "height": 466,
           "version": "0.5.5",
           "alt": "EZ Watch Monitor battery overview showing charge and data-collection status",
-          "caption": "Battery overview. Drain history is not yet available on this emulator."
+          "caption": "Battery overview and collection status. This preview has no recorded drain history."
         }
       ],
       "apk": "EZWatchMonitor-0.5.7.apk",
@@ -363,7 +363,7 @@
           "height": 466,
           "version": "0.1.18",
           "alt": "EZ Watch Face 1 with the Original item palette",
-          "caption": "Native 466x466 Wear OS emulator capture. Steps use a synthetic test provider; unavailable readings are not invented. No physical battery measurement."
+          "caption": "Original color palette. Step readings are illustrative; unavailable data appears as a dash."
         },
         {
           "src": "screenshots/EZWatchFace1/colors.png",
@@ -371,7 +371,7 @@
           "height": 466,
           "version": "0.1.18",
           "alt": "EZ Watch Face 1 with Coral selected for BAT, weekday, HEART and STEPS labels",
-          "caption": "Native emulator capture of the saved Coral color setting. Only the requested items change color; clock, sizes and data layout are preserved. Steps are synthetic."
+          "caption": "Coral accents highlight selected labels while preserving the clock and layout. Step readings are illustrative."
         }
       ],
       "apk": "EZWatchFace1-0.1.18.apk",
@@ -405,7 +405,7 @@
           "height": 466,
           "version": "0.1.20",
           "alt": "EZ Watch Face 2 with the Original item palette",
-          "caption": "Native 466x466 Wear OS emulator capture. Steps use a synthetic test provider; unavailable readings are not invented. No physical battery measurement."
+          "caption": "Solid hours and outlined minutes in the Original palette. Step readings are illustrative."
         },
         {
           "src": "screenshots/EZWatchFace2/colors.png",
@@ -413,7 +413,7 @@
           "height": 466,
           "version": "0.1.20",
           "alt": "EZ Watch Face 2 with Coral selected for weekday and steps",
-          "caption": "Native emulator capture of the saved Coral color setting. Only the requested items change color; clock, sizes and data layout are preserved. Steps are synthetic."
+          "caption": "Coral weekday and steps accents, with the original clock colors. Step readings are illustrative."
         }
       ],
       "apk": "EZWatchFace2-0.1.20.apk",
@@ -447,7 +447,7 @@
           "height": 466,
           "version": "0.1.5",
           "alt": "EZ Watch Face 3 with weekday above date and the Original item palette",
-          "caption": "Native 466x466 Wear OS emulator capture. Steps use a synthetic test provider; unavailable readings are not invented. No physical battery measurement."
+          "caption": "Stacked time and a compact calendar in the Original palette. Step readings are illustrative."
         },
         {
           "src": "screenshots/EZWatchFace3/colors.png",
@@ -455,7 +455,7 @@
           "height": 466,
           "version": "0.1.5",
           "alt": "EZ Watch Face 3 with Coral selected for Bat, Steps, weekday and selected-day circle",
-          "caption": "Native emulator capture of the saved Coral color setting. Only the requested items change color; clock, sizes and data layout are preserved. Steps are synthetic."
+          "caption": "Coral labels and a matching current-day circle. Step readings are illustrative."
         }
       ],
       "apk": "EZWatchFace3-0.1.5.apk",
@@ -535,7 +535,7 @@
           "height": 466,
           "version": "0.1.8",
           "alt": "Compact EZ Wear Store catalog showing two complete app cards and installed versions",
-          "caption": "More watch apps visible, with the same readable text sizes."
+          "caption": "Browse watch apps and see installed versions at a glance."
         },
         {
           "src": "screenshots/EZWearStore/details.png",
@@ -589,7 +589,7 @@
           "height": 466,
           "version": "0.1.2",
           "alt": "EZ Watch Face 4 with a white selected-day badge and dark-gray other weekdays",
-          "caption": "Native 466x466 Wear OS emulator capture. Steps use a synthetic test provider; unavailable readings are not invented. No physical battery measurement."
+          "caption": "A monochrome layout with today's weekday highlighted. Step readings are illustrative."
         }
       ]
     },
@@ -623,7 +623,7 @@
           "height": 466,
           "version": "0.1.8",
           "alt": "EZ Watch Face 5 with default orange accents, dark-gray unfilled ring tracks and white weekday labels; each native color selector has 78 choices",
-          "caption": "Native round-watch emulator capture with the default Orange accent. Time and battery are comparison fixtures. Steps and goal progress depend on provider data; missing readings are not invented. No physical battery measurement."
+          "caption": "Default orange accents with battery and step-goal rings. Time and battery are illustrative; step progress depends on your provider."
         },
         {
           "src": "screenshots/EZWatchFace5/colors.png",
@@ -631,7 +631,7 @@
           "height": 466,
           "version": "0.1.8",
           "alt": "EZ Watch Face 5 with Navy filled arcs, softer light-gray unfilled tracks on both circles, unchanged white text and icons, and Strap olive weekdays",
-          "caption": "Native emulator: Navy accents with light-gray (#B0B0B0) unfilled tracks and Strap olive weekdays. White text and icons stay unchanged. Battery is an 83% test fixture. Missing steps show a dash and only the unfilled track. No physical battery measurement."
+          "caption": "Navy accents and olive weekday labels with light-gray ring tracks. Battery is illustrative; unavailable steps show a dash and a neutral ring."
         }
       ]
     },
@@ -665,7 +665,7 @@
           "height": 466,
           "version": "0.1.8",
           "alt": "EZ Watch Face 6 with Google Weather on the left of the update-time line, today first, and widely spaced battery and steps",
-          "caption": "Labeled native emulator demo with synthetic weather, steps, time and battery; sample forecasts are never distributed. Google Weather is a fixed label matching the provider confirmed on the tested watch, not a dynamically detected provider or city."
+          "caption": "Illustrative weather, time, battery and steps. Google Weather is a fixed attribution label, not a detected provider or city; the installed face uses your watch's feed."
         },
         {
           "src": "screenshots/EZWatchFace6/unavailable.png",
@@ -673,7 +673,7 @@
           "height": 466,
           "version": "0.1.8",
           "alt": "EZ Watch Face 6 live release showing unavailable native weather rather than fabricated forecasts",
-          "caption": "Exact delivery APK on an emulator without a weather feed. Missing weather and steps show dashes; time and battery are fixtures. The connected physical watch displays live weather. Location-following and battery performance are not established by this screenshot."
+          "caption": "When weather or steps are unavailable, the face shows dashes. Time and battery are illustrative; this preview has no weather feed."
         }
       ]
     },
@@ -707,7 +707,7 @@
           "height": 466,
           "version": "0.1.2",
           "alt": "EZ Watch Face 7 with centred expanded layout, balanced-width medium-weight white clock, date, activity and battery on black",
-          "caption": "Exact release APK on the native Wear OS emulator. Time, battery and synthetic steps are test fixtures, not live activity. KM is a configurable stride estimate, not GPS distance. No physical battery benchmark."
+          "caption": "White-on-black time and daily readings. Time, battery and steps are illustrative; kilometres are a stride-based estimate, not GPS distance."
         },
         {
           "src": "screenshots/EZWatchFace7/ambient.png",
@@ -715,7 +715,7 @@
           "height": 466,
           "version": "0.1.2",
           "alt": "EZ Watch Face 7 native always-on mode with only a dim thin clock outline",
-          "caption": "Native runtime ambient mode from the exact release APK. Only the outlined clock remains; about 2.02% of circular-display pixels are lit. This is not a physical battery-life measurement."
+          "caption": "Always-on mode keeps only a thin, dim clock outline visible. This preview is not a battery-life measurement."
         }
       ]
     }

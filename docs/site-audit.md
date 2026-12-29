@@ -1,5 +1,92 @@
 # EZ Apps website audit
 
+## 2026-12-29: content, resilience and browser follow-up
+
+Scope: all 18 catalog entries (16 collection cards and two dedicated store
+previews), website navigation, descriptions, setup, privacy/licenses, downloads
+and corresponding source links. This is a website audit, not a new APK release
+or a certification of app behavior on every Android device.
+
+### Findings and fixes
+
+| Finding | Fix and regression coverage |
+| --- | --- |
+| Several screenshot captions still read like internal test logs. | Reviewed all 26 captions and shortened 21, preserving clear sample-data disclosures. Clarified the QF head-unit and Israeli-caller summaries. Existing sectioned product descriptions remain intact. |
+| Privacy/licenses omitted EZ ScreenShot. | Added its local-storage behavior, Android-sandbox limitation, upstream credit and matching GPL source download. Added a direct DevSwitch Wear source link and a keyboard skip link. |
+| Searching Shizuku missed System Monitor because setup was excluded. | Search now includes setup text; the browser test checks both matching apps. |
+| Stalled catalog requests could leave loading unresolved. | A 12-second abort reaches the accessible error/retry state. Installer/source metadata requests are bounded too; static download links survive failure. A deliberately stalled request and successful retry are tested. |
+| Malformed catalog values could create unusable or unexpected download links. | Validate required fields, local APK/icon/screenshot paths, source filenames, sizes, hashes and setup metadata before rendering. Twelve malformed-data cases and end-to-end invalid JSON/download/empty-catalog cases are tested. This is defensive input validation, not an independent security assessment. |
+| Future releases could leave no-JavaScript installer/source links stale. | The catalog build now synchronizes marked HTML links from generated metadata. Publication rejects drift or missing files. Python tests cover update idempotence, both attribute orders, invalid paths, missing files and static-link availability. |
+| Copy consistency was not checked across every output. | Verification now compares root, website and signed-index descriptions/setup, plus individual app summaries. The stores retain their intentional shared-package summary. |
+
+### Repeated verification
+
+- Main Chrome regression: all 18 app entries, screenshots/original links,
+  filters/search, dialog content and focus restoration, download responses,
+  installer sizes, privacy/source links, dark mode and 12 viewport widths from
+  320 to 1920 CSS pixels.
+- Additional audit passed on installed Chrome and Edge, plus Playwright Firefox
+  and WebKit. Each engine exercised all 18 dialogs at 200% text in both 320x480
+  portrait and 568x320 landscape, including expanded technical details: 144
+  combined tight-layout checks, with a usable scroll area and reachable footer.
+- Each engine passed 12 malformed-metadata checks and four degraded catalog
+  scenarios: invalid JSON, invalid download, empty catalog and stalled request.
+  Recovery/retry works and no uncaught browser errors were observed.
+- Nine axe scans with WCAG A/AA rule tags through WCAG 2.2 passed for tested
+  desktop, dialog, mobile, dark, privacy and failure states. Keyboard, 44px
+  primary controls, reduced motion, 200% text and no-JavaScript links passed.
+- Initial local page resource transfer stayed below the 750,000-byte regression
+  budget in each engine. No screenshot gallery loaded before opening Details,
+  no third-party resource request was observed during initial browsing, and the
+  test browser received no cookies. These are controlled local observations,
+  not a real-world performance benchmark or a claim about hosting access logs.
+- 34 Python tests passed across privacy, catalog workflow, access requirements,
+  product copy, screenshots and static content. The signed repository, all 18
+  APK identities/hashes, source archives, privacy checks and trust pin passed
+  verification. Existing APK bytes, versions, signing keys and permissions are
+  unchanged.
+- Visually inspected the desktop catalog and mobile product dialog. Browser
+  captures and machine-readable test results remain ignored under `.private/`.
+
+### Assessment
+
+Expanded-scope baseline: **8.3/10**. After fixes and repeat testing:
+**9.2/10**, an internal maintainer assessment using this weighted rubric:
+
+| Area | Weight | Final grade |
+| --- | ---: | ---: |
+| Content clarity and accuracy | 25% | 9.2 |
+| Layout and navigation | 25% | 9.2 |
+| Functional behavior | 20% | 9.4 |
+| Accessibility checks | 20% | 9.2 |
+| Resilience and publication consistency | 10% | 9.0 |
+
+The weighted result is 9.22, rounded to 9.2. This is not a Lighthouse score,
+penetration test or accessibility/legal certification. Remaining polish includes
+an approved EZ ScreenShot product preview. Physical phones, actual iOS Safari,
+screen-reader sessions and long-term slow-network/hosting behavior were not
+separately certified; automated WebKit is not a substitute for an iPhone test.
+
+Browser commands (use `CATALOG_URL` for live-site repetition):
+
+```text
+node scripts/test_site.cjs
+node scripts/test_site_accessibility.cjs
+node scripts/test_site_audit.cjs
+```
+
+The additional audit accepts `BROWSER_CHANNEL=msedge`, or
+`BROWSER_ENGINE=firefox` / `BROWSER_ENGINE=webkit`, with matching local
+Playwright browser builds. Initial missing test-browser binaries were installed
+locally and those checks were rerun successfully. Test binaries are not site
+dependencies or public downloads.
+
+Publication requires both Pages deployments to succeed, followed by live
+catalog, HTML/JS/CSS, signed-index and delivery-asset hash checks. Record the
+deployment outcome separately after these checks finish.
+
+## Historical review: 2026-12-24
+
 Reviewed on 2026-12-24. Scope: the shared public website served on ezapp.store and GitHub Pages. APK bytes, app identities, signing keys and signed repository files are unchanged. Website-only screenshot metadata and the unsigned repository landing page were updated.
 
 ## Screenshot and privacy follow-up
