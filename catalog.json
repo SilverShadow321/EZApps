@@ -926,7 +926,7 @@
     },
     {
       "project": "EZAppsStore",
-      "apk": "EZAppsStore-0.24.4.apk",
+      "apk": "EZAppsStore-0.24.5.apk",
       "name": "EZ Apps Store",
       "showInCollection": false,
       "platform": "Phone",
@@ -937,11 +937,11 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "version": "0.24.4",
-      "versionCode": 1059,
-      "sha256": "9cd0846f798790f7647bc0fc6431d64f2f0831c953498ca1da356638c3e03466",
-      "sourceArchive": "EZAppsStore-0.24.4-source.zip",
-      "sourceSha256": "80cc4f508f7469a7934164465033fb277b1169cfefa61bec45bdee0fc39dba34",
+      "version": "0.24.5",
+      "versionCode": 1060,
+      "sha256": "5a7307549162850b2d616743828bcb347ed61d2237850680ba9641a0aef606ad",
+      "sourceArchive": "EZAppsStore-0.24.5-source.zip",
+      "sourceSha256": "bdb7cb16a9a501c17a57e55235cd3f75103334a25a0576bbd65f85cfaa98799b",
       "translations": {
         "ru": {
           "summary": "Устанавливайте и обновляйте приложения EZ для телефона и часов Wear OS.",
@@ -990,7 +990,7 @@
     },
     {
       "project": "EZWearStore",
-      "apk": "EZWearStore-0.1.9.apk",
+      "apk": "EZWearStore-0.1.10.apk",
       "name": "EZ Wear Store",
       "showInCollection": false,
       "platform": "Watch",
@@ -1001,11 +1001,11 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "version": "0.1.9",
-      "versionCode": 58,
-      "sha256": "151dda9f4c41de773e6080f10146bf7085c38c110125e4c1c067e77c5a6b0e39",
-      "sourceArchive": "EZAppsStore-0.24.4-source.zip",
-      "sourceSha256": "80cc4f508f7469a7934164465033fb277b1169cfefa61bec45bdee0fc39dba34",
+      "version": "0.1.10",
+      "versionCode": 59,
+      "sha256": "69d9a666bbb57542c8f0f1c71f13676ba683cb66ac503aa390548cead7ccb909",
+      "sourceArchive": "EZAppsStore-0.24.5-source.zip",
+      "sourceSha256": "bdb7cb16a9a501c17a57e55235cd3f75103334a25a0576bbd65f85cfaa98799b",
       "translations": {
         "ru": {
           "summary": "Загружайте и обновляйте приложения Wear OS прямо на часах.",

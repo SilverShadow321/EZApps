@@ -1,4 +1,11 @@
-# EZ Wear Store 0.1.9 / EZ Apps Store 0.24.4
+# EZ Wear Store 0.1.10 / EZ Apps Store 0.24.5
+
+Added a sky-blue rim for dark watch launchers and shortened the middle
+bar of the E. Checked the installed icon in the Wear OS emulator and
+matched the watch APK hash against the phone bundle. This artwork update
+used a focused review. The full navigation suite last ran on 0.1.9.
+
+## EZ Wear Store 0.1.9 / EZ Apps Store 0.24.4
 
 EZ Wear Store now uses a round navy and cyan EZ icon in the watch launcher,
 its own app listing and the website. The phone store keeps its original

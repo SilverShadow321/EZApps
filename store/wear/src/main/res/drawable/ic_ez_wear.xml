@@ -3,7 +3,7 @@
     <path android:fillColor="#02152F"
         android:pathData="M185,0A185,185 0,1 1,185,370A185,185 0,1 1,185,0Z" />
     <path android:fillColor="#FFFFFF"
-        android:pathData="M83,84H207L187,115H114L107,142H213L191,173H100L93,201H183L161,234H46Z" />
+        android:pathData="M83,84H207L187,115H114L107,142H192L170,173H100L93,201H183L161,234H46Z" />
     <path android:fillColor="#00CFFA"
         android:pathData="M222,85H326L245,201H320L311,234H176L260,115H201Z" />
     <path android:fillColor="#00CFFA"
@@ -11,4 +11,6 @@
     <path android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFF"
         android:strokeWidth="12.5" android:strokeLineCap="round" android:strokeLineJoin="round"
         android:pathData="M155,298L185,329L215,298" />
+    <path android:fillColor="@android:color/transparent" android:strokeColor="#65CAFF"
+        android:strokeWidth="7" android:pathData="M185,4A181,181 0,1 1,185,366A181,181 0,1 1,185,4Z" />
 </vector>

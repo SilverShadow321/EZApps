@@ -16,8 +16,9 @@ class BrandingTests(unittest.TestCase):
         icon = ET.parse(wear / "res/drawable/ic_ez_wear.xml").getroot()
         paths = icon.findall("path")
         self.assertEqual([node.get(ANDROID + "fillColor") for node in paths],
-                         ["#02152F", "#FFFFFF", "#00CFFA", "#00CFFA", "@android:color/transparent"])
-        self.assertEqual(paths[-1].get(ANDROID + "strokeColor"), "#FFFFFF")
+                         ["#02152F", "#FFFFFF", "#00CFFA", "#00CFFA", "@android:color/transparent", "@android:color/transparent"])
+        self.assertEqual(paths[4].get(ANDROID + "strokeColor"), "#FFFFFF")
+        self.assertEqual(paths[-1].get(ANDROID + "strokeColor"), "#65CAFF")
         screen = (wear / "kotlin/de/needanapp/myzel/wear/store/StoreScreen.kt").read_text(encoding="utf-8")
         self.assertIn("R.drawable.ic_ez_wear", screen)
 
