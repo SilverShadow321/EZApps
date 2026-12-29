@@ -1,5 +1,12 @@
 # EZ Apps website audit
 
+## Website v1.1.4
+
+Restored the illustration's sizing container for the phone and watch borders
+and shadows. The responsive suite checks the container and caption removal.
+The comparison baseline is v1.1.2 with both captions hidden in Chrome.
+Physical devices were outside the browser review.
+
 ## 2026-12-29 — Website v1.1.3
 
 Removed the two device captions from the homepage artwork. The responsive

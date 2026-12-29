@@ -66,6 +66,7 @@ const path = require("node:path");
       const art = page.locator(".device-art");
       assert.equal(await art.innerText(), "");
       assert.equal(await art.locator("img").count(), 2);
+      assert.equal(await art.evaluate(node => getComputedStyle(node).containerType), "inline-size");
     }
     await checkStoreArtwork();
     const headerGap = await page.evaluate(() => ({

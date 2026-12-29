@@ -322,6 +322,8 @@ nav a:hover {
   width: min(100%, 600px);
   margin-inline: auto;
   aspect-ratio: 5 / 3;
+  /* Keep device frames and shadows proportional to the artwork width. */
+  container-type: inline-size;
   isolation: isolate;
 }
 .device-art::before,
