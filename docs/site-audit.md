@@ -1,5 +1,13 @@
 # EZ Apps website audit
 
+## 2026-12-29 — Website v1.1.2
+
+The homepage uses a blue variation of the phone store illustration. The
+gallery retains the original release screenshot. Reviewed English desktop
+in light mode and Hebrew mobile in dark mode with Chrome. The site audit
+verified both header images and the initial download budget. Physical
+devices were outside this check.
+
 ## 2026-12-29 — Website v1.1.1 store artwork
 
 The homepage now shows the phone and watch stores together using the original
