@@ -15,9 +15,9 @@
       "license": "GPL-3.0-only",
       "signer": "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641",
       "package": "com.silvershadow.ezscreenshot",
-      "versionCode": 11,
-      "version": "0.2.3",
-      "sha256": "28cba925fa61aa3f664f230175ed431bf05f7c1cf1b847e0ab68b13dfeaed770",
+      "versionCode": 12,
+      "version": "0.2.4",
+      "sha256": "d1ea52d29822031c115cc4733cf5f5bdca6be450e1d663698bf01e9a9baee9d9",
       "showInCollection": true,
       "access": {
         "adb": {
@@ -27,11 +27,11 @@
           "status": "optional"
         }
       },
-      "download": "repo/EZScreenShot-0.2.3.apk",
-      "bytes": 22888054,
+      "download": "repo/EZScreenShot-0.2.4.apk",
+      "bytes": 22921222,
       "minSdk": 31,
       "icon": "icons/EZScreenShot.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.3-source.zip",
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZScreenShot-0.2.4-source.zip",
       "screenshots": []
     },
     {
