@@ -188,7 +188,7 @@ h2 {
   font: 500 .92rem/1.6 monospace;
   margin-top: .6rem;
 }
-html[lang="he"] :is(h1,h2,h3,.eyebrow,.art-tag) { letter-spacing: normal; }
+html[lang="he"] :is(h1,h2,h3,.eyebrow) { letter-spacing: normal; }
 html[lang="he"] :is(.intro, .summary, .dialog-body p, .legal p) { line-height: 1.7; }
 :is(.release-line, #repo-url, #fingerprint, .command-block, .detail-metadata dd) {
   direction: ltr;
@@ -322,7 +322,6 @@ nav a:hover {
   width: min(100%, 600px);
   margin-inline: auto;
   aspect-ratio: 5 / 3;
-  container-type: inline-size;
   isolation: isolate;
 }
 .device-art::before,
@@ -386,30 +385,6 @@ nav a:hover {
   background: black;
   box-shadow: 0 0 0 .667cqw #778fa7, 0 0 0 1cqw #374e67, 0 2.33cqw 5cqw #112e5e55;
 }
-.art-tag {
-  position: absolute;
-  padding: 1.17cqw 2.83cqw;
-  border: 1px solid #bfd6f2;
-  border-radius: 22px;
-  background: var(--surface);
-  color: var(--accent);
-  box-shadow: 0 6px 26px #102e4f24;
-  font-size: clamp(14px, 2.67cqw, 16px);
-  font-weight: 700;
-}
-.tag-phone {
-  left: 8.67%;
-  top: 76.11%;
-}
-.tag-watch {
-  left: 71.83%;
-  top: 72.5%;
-}
-@container (max-width: 420px) {
-  .tag-phone { left: 2%; }
-  .tag-watch { left: auto; right: 2%; }
-}
-
 /* Balanced installer: copy on the left, equal download groups on the right. */
 .install {
   margin: 4px 0 28px;
@@ -1086,7 +1061,6 @@ footer > a:not(.brand) {
   }
   .device-art::before { background: #1d3452; }
   .device-art::after { background: #284668; }
-  .art-tag { border-color: var(--border); }
   .hero-title span {
     color: #97c5ff;
   }

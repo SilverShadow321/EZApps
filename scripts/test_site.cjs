@@ -62,68 +62,12 @@ const path = require("node:path");
       }
     }
     await checkTheme();
-    async function checkDeviceLabels() {
-      const tags = await page.locator(".art-tag").evaluateAll((nodes) =>
-        nodes.map((node) => {
-          const s = getComputedStyle(node),
-            r = node.getBoundingClientRect(),
-            art = node.parentElement.getBoundingClientRect();
-          return {
-            text: node.textContent,
-            size: parseFloat(s.fontSize),
-            weight: Number(s.fontWeight),
-            color: s.color,
-            bg: s.backgroundColor,
-            x: r.left,
-            y: r.top,
-            right: r.right,
-            bottom: r.bottom,
-            within:
-              r.left >= art.left - 1 &&
-              r.right <= art.right + 1 &&
-              r.top >= art.top - 1 &&
-              r.bottom <= art.bottom + 1,
-          };
-        }),
-      );
-      assert.deepEqual(
-        tags.map((t) => t.text),
-        ["Phone", "Watch"],
-      );
-      const lum = (color) =>
-        color
-          .match(/[\d.]+/g)
-          .slice(0, 3)
-          .map(Number)
-          .map((v) => v / 255)
-          .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-          .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-      for (const tag of tags) {
-        assert.ok(
-          tag.size >= 14 && tag.weight >= 700 && tag.within,
-          `Device label too small or clipped: ${tag.text}`,
-        );
-        const a = lum(tag.color),
-          b = lum(tag.bg);
-        assert.ok(
-          (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5,
-          `Device label contrast: ${tag.text}`,
-        );
-      }
-      for (let i = 0; i < tags.length; i++)
-        for (let j = i + 1; j < tags.length; j++) {
-          const a = tags[i],
-            b = tags[j];
-          assert.ok(
-            a.right <= b.x ||
-              b.right <= a.x ||
-              a.bottom <= b.y ||
-              b.bottom <= a.y,
-            "Device labels overlap",
-          );
-        }
+    async function checkStoreArtwork() {
+      const art = page.locator(".device-art");
+      assert.equal(await art.innerText(), "");
+      assert.equal(await art.locator("img").count(), 2);
     }
-    await checkDeviceLabels();
+    await checkStoreArtwork();
     const headerGap = await page.evaluate(() => ({
       height: document.querySelector("header").getBoundingClientRect().height,
       gap:
@@ -171,7 +115,7 @@ const path = require("node:path");
       for (const line of await notes.locator("strong").all())
         assert.ok(Number(await line.evaluate(n => getComputedStyle(n).fontWeight)) >= 700);
       assert.equal(await notes.evaluate(n => getComputedStyle(n).color),
-        await page.locator(".art-tag").first().evaluate(n => getComputedStyle(n).color),
+        await page.locator(".dot").first().evaluate(n => getComputedStyle(n).backgroundColor),
         "Access requirements must use the blue theme accent");
     }
     assert.deepEqual(
@@ -581,7 +525,7 @@ const path = require("node:path");
         true,
         `Overflow at ${width}: ${overflow.join(", ")}`,
       );
-      await checkDeviceLabels();
+      await checkStoreArtwork();
       const detailProjects = width === 320 || width === 390
         ? catalog.apps.map(app => app.project) : ["EZCallerId", "EZVolumeSlider"];
       for (const project of detailProjects) {
@@ -631,7 +575,7 @@ const path = require("node:path");
     }
     await page.emulateMedia({ colorScheme: "dark" });
     await checkTheme();
-    await checkDeviceLabels();
+    await checkStoreArtwork();
     await page.screenshot({
       path: path.join(__dirname, "../.private/site-dark.png"),
       fullPage: true,

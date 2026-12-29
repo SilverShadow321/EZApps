@@ -93,8 +93,8 @@
     bind(".hero-title span", "לכל יום.", "на каждый день.");
     bind(".intro", "אפשר להוריד יישום לטלפון Android או לשעון Wear OS, או להתקין את החנות כדי לקבל עדכונים.", "Скачайте приложение для телефона Android или часов Wear OS. Чтобы получать обновления, установите магазин.");
     bind(".hero-foot", "הורדה ישירה של קובצי APK עם חתימות המקור", "Прямая загрузка APK с оригинальными подписями");
-    bind(".tag-phone,[data-filter=Phone]", "טלפון", "Телефон");
-    bind(".tag-watch,[data-filter=Watch]", "שעון", "Часы");
+    bind("[data-filter=Phone]", "טלפון", "Телефон");
+    bind("[data-filter=Watch]", "שעון", "Часы");
     bind("#install-title", "הורדת EZ Apps Store", "Магазины EZ Apps");
     bind(".store-intro", "בחרו את החנות המתאימה למכשיר שלכם. בשתי המהדורות הקטלוג של EZ Apps כבר מוגדר.", "Выберите магазин для своего устройства. В обеих версиях каталог EZ Apps уже подключён.");
     bind("#download-store", "הורדת EZ Apps Store", "Скачать EZ Apps Store");

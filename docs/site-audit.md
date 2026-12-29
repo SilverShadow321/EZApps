@@ -1,5 +1,12 @@
 # EZ Apps website audit
 
+## 2026-12-29 — Website v1.1.3
+
+Removed the two device captions from the homepage artwork. The responsive
+browser check now verifies that both store images appear without overlay
+text. Device filters retain their translations. Testing used desktop Chrome
+and simulated mobile viewports. Physical devices were outside this check.
+
 ## 2026-12-29 — Website v1.1.2
 
 The homepage uses a blue variation of the phone store illustration. The
