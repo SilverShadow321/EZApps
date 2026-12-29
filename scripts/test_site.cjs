@@ -296,7 +296,8 @@ const path = require("node:path");
       if (app.project === "EZScreenShot") {
         assert.match(await page.locator(`#${app.project} .summary`).innerText(), /Protected screenshots/);
         assert.deepEqual(await page.locator("h3.detail-copy-heading").allTextContents(),
-          ["Capture protected screens", "Controls within reach", "Screen recording", "Your media, your choice", "Private by design"]);
+          ["Screenshots and video", "Your gallery"]);
+        assert.match(await page.locator("#detail-body").innerText(), /up to two minutes of silent video/);
         assert.deepEqual(await page.locator("h4.detail-copy-heading").allTextContents(),
           ["Standard mode - Android 12+", "Advanced modes - Android 14+", "Permissions and private storage"]);
         assert.match(await page.locator("#detail-body").innerText(), /DRM-protected streaming content is unsupported/);
@@ -349,7 +350,7 @@ const path = require("node:path");
     }
     async function checkScreenshots(app) {
       assert.ok(
-        Array.isArray(app.screenshots) && app.screenshots.length <= 2,
+        Array.isArray(app.screenshots) && app.screenshots.length <= 4,
         app.name,
       );
       const images = page.locator(".screenshot-gallery img");

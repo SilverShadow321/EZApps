@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <fdroid>
-	<repo icon="repo-icon.png" name="EZ Apps" pubkey="3082053030820318a003020102020900bd135e77c71f7bd2300d06092a864886f70d01010b0500304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a20417070733020170d3236313232323136323433375a180f32303534303530393136323433375a304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a204170707330820222300d06092a864886f70d01010105000382020f003082020a02820201009d10490c7803b27a0cfcd8dba56ee75a6d29d6cccb6f45984490b44100c0edb845bf315cf6b0a576a7d33e862e8966e9f6187fc980820e51b70e5dc3d69d0de14f9cc71be192a92e2eff364a4f5b32b5ba1e137b864c1809c5395f47a5af2df4b760573d832c6b497d8da0f27c566fc4ad8b2c659630f400b742efd7895a4c2845b80a1baf2ad150ba943dd5d8a9f1cb2e88a3c9a5d7771e764bedb30de6d03deca17df9a427017bd86da057c2558d1340d15c11373ffe68f43060cf13360be2b40727f87b2fe074ca7738655bb537beec24c80f624f1f8db205ac8f68fedc4c42c3ba689e226175c4f2aa7800cbdeb738662096e3ee14c03bd185317284080bb4e60ae316e047850eaf584f8b3ce7500cfd96dbc0e46e75ddd3ce4b8ebb5009d82929c084bf240f00c00eff15c964c27384687a4c4ffa9c2fde2366c75ccb1d29114a9ba8614230761281d46c83c767aa8da88231206fc9119980978f5c04a2023eded291f3b44d30b906820b47966e5b053be625ad27c3ffdcaf08676888a8a3ff730f27e760e29045d13c87d7abaff9ef08cc72c1aa8cc61c15c7c4f40ac28b6d1c037c0d1efd23f62f58d722974df553e0b1e95d7079ab6508278d978bdbd0a373c4a94f8307deff8204a0f80d448ab1ba2f7553f9102eba9e851718c9c10e45c99e9b11fde019cd66db3770f25e793a8fcb8ddf9777ce66f2343806360b0203010001a321301f301d0603551d0e04160414a3ce6f20731ac9632e592586955e094aebd4cbdc300d06092a864886f70d01010b05000382020100889abcc2c1b7b79dc6af4cc029eaeb34470a138d1939656b5f0dd7003aead997095ada9ba4eb72c602bc51c2a8b62f27cf81146d16281dfadb28c5ddfffd71c50426958a1e9d93bcddef6383cc87c8e9f56bafdd7811082c048027a094ea7833e9cf0b601eadf7f758a07ec2455325cd6b0032c24e3293bd9da83351602bc61b994237f00e35439576f593e671c47c0a005856963cbbcf678feffde7708fd928c6b027bc58c7e3d32ee48d54fc23be5863d2442420dbdd914c2025e578acaf71b120e6a851cf33a727a574d88d973996df555b0dec0f05a7c09ebb4ba70b5d9cb6564cab372b7f8345c927f9e24d32a2c9fbba4bfa7478c3e7bbc947a6a868e1f0a811efdb9f56b1174cde49ef647765f613ca30c98a68b3a67ceaee59fd12e95ef8f9ed5b76d8fa20b5f562a286fcecb89291de8487bab76d51a1350e5f7ca71c74509ac5454110a918dc452423a3c1d62c5db3d1bc8a415edaf37ae2fc4ed63cbe859ab50c1eb5631f913b13fc4d3e0cb5f1b3f90799401e75f6e6b677d754e83a92614e4e6defed574274f54a732d38ed1700ce75078defbc535b70c9bbd329c5cb3e450e78fff4f710b9b7eccae1be1c18a267acbb652ab34082088cb5e221d45aa6a25d5031bac978603e4a51f84cff8c8997f90404e9131f1366417ae71cb44e310f1ed3117d548d0f39687bf55707932133c8ff02e59f9a24be9897a1" timestamp="1798564782" url="https://silvershadow321.github.io/EZApps/repo" version="20002">
+	<repo icon="repo-icon.png" name="EZ Apps" pubkey="3082053030820318a003020102020900bd135e77c71f7bd2300d06092a864886f70d01010b0500304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a20417070733020170d3236313232323136323433375a180f32303534303530393136323433375a304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a204170707330820222300d06092a864886f70d01010105000382020f003082020a02820201009d10490c7803b27a0cfcd8dba56ee75a6d29d6cccb6f45984490b44100c0edb845bf315cf6b0a576a7d33e862e8966e9f6187fc980820e51b70e5dc3d69d0de14f9cc71be192a92e2eff364a4f5b32b5ba1e137b864c1809c5395f47a5af2df4b760573d832c6b497d8da0f27c566fc4ad8b2c659630f400b742efd7895a4c2845b80a1baf2ad150ba943dd5d8a9f1cb2e88a3c9a5d7771e764bedb30de6d03deca17df9a427017bd86da057c2558d1340d15c11373ffe68f43060cf13360be2b40727f87b2fe074ca7738655bb537beec24c80f624f1f8db205ac8f68fedc4c42c3ba689e226175c4f2aa7800cbdeb738662096e3ee14c03bd185317284080bb4e60ae316e047850eaf584f8b3ce7500cfd96dbc0e46e75ddd3ce4b8ebb5009d82929c084bf240f00c00eff15c964c27384687a4c4ffa9c2fde2366c75ccb1d29114a9ba8614230761281d46c83c767aa8da88231206fc9119980978f5c04a2023eded291f3b44d30b906820b47966e5b053be625ad27c3ffdcaf08676888a8a3ff730f27e760e29045d13c87d7abaff9ef08cc72c1aa8cc61c15c7c4f40ac28b6d1c037c0d1efd23f62f58d722974df553e0b1e95d7079ab6508278d978bdbd0a373c4a94f8307deff8204a0f80d448ab1ba2f7553f9102eba9e851718c9c10e45c99e9b11fde019cd66db3770f25e793a8fcb8ddf9777ce66f2343806360b0203010001a321301f301d0603551d0e04160414a3ce6f20731ac9632e592586955e094aebd4cbdc300d06092a864886f70d01010b05000382020100889abcc2c1b7b79dc6af4cc029eaeb34470a138d1939656b5f0dd7003aead997095ada9ba4eb72c602bc51c2a8b62f27cf81146d16281dfadb28c5ddfffd71c50426958a1e9d93bcddef6383cc87c8e9f56bafdd7811082c048027a094ea7833e9cf0b601eadf7f758a07ec2455325cd6b0032c24e3293bd9da83351602bc61b994237f00e35439576f593e671c47c0a005856963cbbcf678feffde7708fd928c6b027bc58c7e3d32ee48d54fc23be5863d2442420dbdd914c2025e578acaf71b120e6a851cf33a727a574d88d973996df555b0dec0f05a7c09ebb4ba70b5d9cb6564cab372b7f8345c927f9e24d32a2c9fbba4bfa7478c3e7bbc947a6a868e1f0a811efdb9f56b1174cde49ef647765f613ca30c98a68b3a67ceaee59fd12e95ef8f9ed5b76d8fa20b5f562a286fcecb89291de8487bab76d51a1350e5f7ca71c74509ac5454110a918dc452423a3c1d62c5db3d1bc8a415edaf37ae2fc4ed63cbe859ab50c1eb5631f913b13fc4d3e0cb5f1b3f90799401e75f6e6b677d754e83a92614e4e6defed574274f54a732d38ed1700ce75078defbc535b70c9bbd329c5cb3e450e78fff4f710b9b7eccae1be1c18a267acbb652ab34082088cb5e221d45aa6a25d5031bac978603e4a51f84cff8c8997f90404e9131f1366417ae71cb44e310f1ed3117d548d0f39687bf55707932133c8ff02e59f9a24be9897a1" timestamp="1798565659" url="https://silvershadow321.github.io/EZApps/repo" version="20002">
 		<description>Android apps for your phone and Wear OS watch.</description>
 	</repo>
 	<application id="com.silvershadow.devswitchwear">
@@ -8,15 +8,21 @@
 		<added>2026-12-23</added>
 		<lastupdated>2026-12-23</lastupdated>
 		<name>DevSwitch Wear</name>
-		<summary>Toggle wireless debugging and keep your watch awake for a timed session.</summary>
-		<desc>Control debugging from a Tile
-Switch wireless debugging on or off from the watch app or its Wear OS Tile. Refresh the status to check whether the change took effect.
+		<summary>Turn wireless debugging on or off from a Wear OS Tile.</summary>
+		<desc>Use the Tile
+Swipe from your watch face to DevSwitch. The large button switches wireless debugging on or off. Tap Refresh to check the status and Wi-Fi connection.
 
-Keep the screen awake
-Choose how long to keep the display on while you work. Some watch firmware limits this feature.
+Keep your connection active
+Use the smaller button beside Keep awake to help maintain the connection while your watch sleeps. Tap Open app to set the auto-off timer.
 
-Setup: Set up your watch
-Connect your watch to a computer using ADB. Run the command below to allow changes to system settings, then add the DevSwitch Wear Tile. Notification and battery access are optional.
+Setup: First-time setup
+Connect your watch to a computer using ADB. Run the command below to let DevSwitch change system settings.
+
+Add the Tile
+Swipe sideways from your watch face, touch and hold a Tile, then tap + and choose DevSwitch. Use the arrows to move it closer to your watch face.
+
+If you see “Needs setup”
+Tap Open app and scroll to Power &amp; auto-off. To use Keep awake, tap Turn on keep awake and allow notifications and background battery use when prompted.
 
 Moving from the original app
 Version 0.1.2 installs separately. Settings, permissions and Tiles do not transfer. Turn off Keep awake in the old app before removing it.
@@ -278,20 +284,11 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-29</lastupdated>
 		<name>EZ ScreenShot</name>
 		<summary>Protected screenshots on supported devices, video and a private gallery.</summary>
-		<desc>Capture protected screens
-On compatible Android 14+ devices, save screenshots from apps that block the usual shortcut. Use Wireless Debugging or Shizuku. Support varies by app and device. DRM-protected video is excluded.
+		<desc>Screenshots and video
+Tap the floating camera or set a delay. On compatible Android 14+ devices, you can also capture some restricted screens and record up to two minutes of silent video. DRM-protected video is excluded.
 
-Controls within reach
-Move the floating toolbar wherever it fits. Adjust its size, opacity and capture delay. In advanced modes, Auto Capture can also respond to your usual screenshot shortcut.
-
-Screen recording
-Record up to two minutes of silent video. A small Stop button stays on screen. The app warns you if your device might include that button in the recording.
-
-Your media, your choice
-Save to the phone gallery or keep files inside EZ ScreenShot. Select several items to share, export or delete. You can also rename files and export copies without moving the originals.
-
-Private by design
-No account, analytics or automatic cloud uploads. The app supports English, Russian and right-to-left Hebrew.
+Your gallery
+Save to your phone or keep files private in the app. Rename files or select several to share or export.
 
 Setup: Standard mode - Android 12+
 Ordinary screenshots without debugging or Shizuku. Approve Android screen-capture consent for each session. This mode does not capture protected screens, record video or provide Auto Capture.
@@ -424,14 +421,11 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-23</lastupdated>
 		<name>EZ Volume Slider</name>
 		<summary>Adjust volume over any app on a compatible QF Android car stereo.</summary>
-		<desc>Keep the volume within reach
-Tap or drag the slider without leaving your map or music player. Place it horizontally along the bottom edge or vertically beside your app.
+		<desc>Adjust volume while navigating
+Tap or drag the slider without leaving your map or music player. Place it along the bottom or side of the screen and adjust its size and transparency.
 
-Fit your dashboard
-Resize the slider, choose a theme and set the opacity of the handle and slider separately. The handle stays clear of the status bar.
-
-Check your head unit
-Volume control depends on the QF hardware and firmware. The app runs on the head unit itself. This is not Android Auto projection.
+Compatible car stereos
+The app runs directly on supported QF car stereos, not Android Auto.
 
 Setup: Overlay permission
 Allow display over other apps. On a car head unit, enable any background-app protection needed to keep the controls running.
@@ -563,14 +557,11 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-26</lastupdated>
 		<name>EZ Watch Face 3</name>
 		<summary>Stacked time beside a compact calendar, with battery and steps on the left.</summary>
-		<desc>See the date beside the time
-The clock stacks hours and minutes next to a small calendar. The weekday sits above the date, with battery level and steps on the left.
+		<desc>Time and calendar
+Hours sit above minutes beside a small calendar. Check your steps and battery on the left. In always-on mode, only the clock outline remains.
 
-Pick out today
-Keep the original palette or choose one of 78 accents for labels and today’s circle. The selected day’s text adjusts for contrast. The clock, date and readings keep their colors.
-
-Always-on display
-Dim outlines show the time and leave the lower center clear for watch status icons.
+Highlight today
+Choose from 78 colors for the labels and the circle around today’s date.
 
 Setup: Set up your watch face
 Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
@@ -656,14 +647,11 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-26</lastupdated>
 		<name>EZ Watch Face 5</name>
 		<summary>Track battery level and your step goal with two color-coded rings.</summary>
-		<desc>Two rings for daily progress
-See the battery level and progress toward your step goal beside a digital clock and date. A dash means steps are missing. Without a goal, the step ring stays neutral.
+		<desc>Battery and steps
+One ring shows your remaining charge. The other fills as you approach your daily step goal. In always-on mode, only the clock outline remains.
 
-Choose two colors
-Select from 78 presets each for the progress arcs and today’s badge, and for the other weekdays. The default pairs orange arcs with gray tracks and white weekdays. The selected day’s text adjusts for contrast.
-
-Always-on display
-Thin, dim clock outlines leave the lower center clear for status icons. The face requests no permissions and makes no network connections.
+Choose your colors
+Choose one color for the rings and today’s marker, and another for the remaining weekdays. Both palettes have 78 colors.
 
 Setup: Set up your watch face
 Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
@@ -704,14 +692,11 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-27</lastupdated>
 		<name>EZ Watch Face 6</name>
 		<summary>Compare six days of highs, lows and rain chances on your wrist.</summary>
-		<desc>Plan for the next six days
-Today appears on the left, followed by five forecast days. Orange and blue lines show highs and lows in Celsius. Blue bars show the probability of rain as a percentage, not rainfall totals.
+		<desc>Six-day forecast
+See today and the next five days alongside the time, date, battery and steps. Orange and blue lines show highs and lows in Celsius. Blue bars show rain probability.
 
-Check when the forecast changed
-The update time sits below the chart. A warning flags stale weather and dashes mark missing data. The clock, date, battery and steps share a black background. Always-on mode shows dim clock outlines.
-
-Weather from your watch
-The forecast comes from Wear OS. The Google Weather label stays the same regardless of your weather provider or city. You don’t need a separate account.
+Weather updates
+Check the update time below the chart. A warning appears if the forecast is out of date. Wear OS supplies the forecast. The “Google Weather” label stays the same even if your provider changes.
 
 Setup: Set up your watch face
 Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
@@ -752,14 +737,11 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-27</lastupdated>
 		<name>EZ Watch Face 7</name>
 		<summary>A white 24-hour clock with steps, estimated kilometers and battery level.</summary>
-		<desc>A high-contrast 24-hour clock
-White digits fill the center of the black dial. The date and full English weekday sit above the time, with steps, estimated distance and battery percentage below.
+		<desc>Large 24-hour clock
+The date and weekday in English sit above the time. Check steps, kilometers and battery below. In always-on mode, only the clock outline remains.
 
-Estimate your walking distance
-Set your step length to turn the watch’s numeric step count into kilometers. The default is 75 cm per step. This is a step-based estimate, not GPS or a distance reading from a health app.
-
-Always-on display
-Only a dim clock outline remains, with no seconds, blinking or animation. The lower center stays clear for status icons. The face has no separate network, location or health-data collector.
+Walking distance
+Distance is estimated from your steps, not GPS. Set your step length for a closer estimate. The default is 75 cm.
 
 Setup: Set up your watch face
 Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.

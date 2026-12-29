@@ -32,12 +32,21 @@ class ScreenshotsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validated_screenshots(app, self.root)
 
-    def test_reject_duplicates_and_more_than_two(self):
-        for count in [2, 3]:
-            app = copy.deepcopy(self.app)
-            app["screenshots"] *= count
-            with self.assertRaises(ValueError):
-                validated_screenshots(app, self.root)
+    def test_reject_duplicates(self):
+        self.app["screenshots"] *= 2
+        with self.assertRaises(ValueError):
+            validated_screenshots(self.app, self.root)
+
+    def test_four_distinct_views_fit_but_five_do_not(self):
+        shots = self.app["screenshots"]
+        for i in range(1, 5):
+            src = f"screenshots/EZExample/tile-{i}.png"
+            (self.root / src).write_bytes((self.root / shots[0]["src"]).read_bytes())
+            shots.append(dict(shots[0], src=src))
+            if i == 3:
+                self.assertEqual(4, len(validated_screenshots(self.app, self.root)))
+        with self.assertRaises(ValueError):
+            validated_screenshots(self.app, self.root)
 
     def test_landing_cleanup_is_idempotent(self):
         page = self.root / "repo/index.html"

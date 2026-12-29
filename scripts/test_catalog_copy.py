@@ -61,6 +61,16 @@ class CatalogCopyTest(unittest.TestCase):
                          "does not capture protected screens", "DRM-protected", "without adding extra encryption"):
             self.assertIn(required, app["setup"])
 
+    def test_devswitch_tile_guide_and_views(self):
+        app = self.by_project["DevSwitchWear"]
+        names = {Path(shot["src"]).name for shot in app["screenshots"]}
+        self.assertEqual(names, {"controls.png", "tile-edit.png", "tile-off.png", "tile-hold.png"})
+        for copy in [app, *app["translations"].values()]:
+            for label in ("Refresh", "Keep awake", "Open app"):
+                self.assertIn(label, copy["description"])
+            for label in ("DevSwitch", "Power & auto-off", "Needs setup"):
+                self.assertIn(label, copy["setup"])
+
     def test_preview_captions_are_concise_product_copy(self):
         for app in self.apps:
             for shot in app.get("screenshots", []):

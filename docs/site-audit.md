@@ -1,5 +1,22 @@
 # EZ Apps website audit
 
+## Website v1.2.1
+
+Shortened the listings for EZ ScreenShot, EZ Volume Slider and Watch Faces
+3, 5, 6 and 7 in English, Hebrew and Russian. Retained their setup guides.
+Updated DevSwitch Wear separately to cover adding the Tile, reading the two
+independent controls and setting the optional Keep awake timer.
+
+Captured the Tile editor and two operating states on the Wear OS 6 emulator
+with DevSwitch Wear 0.1.2. Confirmed the Tile opened that version before
+capturing it. Switched the temporary session off and restored the emulator's
+battery setting. The screenshots show the English watch UI and have localized
+captions and alternative text. Their controls may vary by watch.
+
+Review scope includes catalog and signature checks, four-image galleries,
+all localized listings and the Chrome layout and accessibility suites.
+The watch review did not cover physical hardware or connection endurance.
+
 ## Website v1.2.0
 
 Reviewed the product pages against Google Play examples for phone apps and

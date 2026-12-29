@@ -85,7 +85,7 @@ function validateCatalog(data) {
             entry.commands.length > 20 || entry.commands.some(command => !text(command, 1000)))))
         throw new Error("Invalid setup metadata");
     }
-    if (!Array.isArray(app.screenshots) || app.screenshots.length > 2)
+    if (!Array.isArray(app.screenshots) || app.screenshots.length > 4)
       throw new Error("Invalid screenshots");
     for (const shot of app.screenshots) {
       if (!shot || !text(shot.src, 200) ||

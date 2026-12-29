@@ -10,7 +10,7 @@
       "platform": "Phone",
       "preview": false,
       "summary": "Protected screenshots on supported devices, video and a private gallery.",
-      "description": "Capture protected screens\nOn compatible Android 14+ devices, save screenshots from apps that block the usual shortcut. Use Wireless Debugging or Shizuku. Support varies by app and device. DRM-protected video is excluded.\n\nControls within reach\nMove the floating toolbar wherever it fits. Adjust its size, opacity and capture delay. In advanced modes, Auto Capture can also respond to your usual screenshot shortcut.\n\nScreen recording\nRecord up to two minutes of silent video. A small Stop button stays on screen. The app warns you if your device might include that button in the recording.\n\nYour media, your choice\nSave to the phone gallery or keep files inside EZ ScreenShot. Select several items to share, export or delete. You can also rename files and export copies without moving the originals.\n\nPrivate by design\nNo account, analytics or automatic cloud uploads. The app supports English, Russian and right-to-left Hebrew.",
+      "description": "Screenshots and video\nTap the floating camera or set a delay. On compatible Android 14+ devices, you can also capture some restricted screens and record up to two minutes of silent video. DRM-protected video is excluded.\n\nYour gallery\nSave to your phone or keep files private in the app. Rename files or select several to share or export.",
       "setup": "Standard mode - Android 12+\nOrdinary screenshots without debugging or Shizuku. Approve Android screen-capture consent for each session. This mode does not capture protected screens, record video or provide Auto Capture.\n\nAdvanced modes - Android 14+\nPair and start the built-in helper through Wireless Debugging, or install and start Shizuku and grant EZ ScreenShot access. Protected capture and recording require compatible firmware and are not guaranteed in every app. DRM-protected streaming content is unsupported.\n\nPermissions and private storage\nAllow notifications and display over other apps for the floating controls. Android keeps private files separate from other apps without adding extra encryption. Export them before uninstalling or clearing app data.",
       "license": "GPL-3.0-only",
       "signer": "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641",
@@ -36,14 +36,14 @@
       "translations": {
         "ru": {
           "summary": "Снимки защищённых экранов, запись видео и личная галерея.",
-          "description": "Защищённые экраны\nНа совместимых устройствах с Android 14 и новее можно делать снимки в приложениях, которые блокируют обычный захват экрана. Результат зависит от приложения и прошивки. Видео с защитой DRM не поддерживается.\n\nПлавающая панель\nПеремещайте панель, меняйте её размер, прозрачность и задержку съёмки. В расширенных режимах автозахват работает и с привычной комбинацией клавиш.\n\nЗапись экрана\nЗаписывайте до двух минут видео без звука. Кнопка остановки остаётся на экране. Если устройство может включить её в запись, приложение предупредит об этом.\n\nГалерея\nХраните файлы в приложении или в галерее телефона. Переименовывайте их, выбирайте сразу несколько для отправки или удаления и экспортируйте копии, сохраняя оригиналы.\n\nКонфиденциальность\nБез регистрации, аналитики и автоматической отправки в облако. Интерфейс доступен на русском, английском и иврите.",
+          "description": "Снимки и видео\nНажмите на плавающую кнопку камеры или задайте задержку. На совместимых устройствах с Android 14 и новее можно также снимать некоторые защищённые экраны и записывать до двух минут видео без звука. Видео с защитой DRM не поддерживается.\n\nГалерея\nСохраняйте файлы в галерее телефона или в личной галерее приложения. Можно переименовать файл или выбрать несколько для отправки или экспорта.",
           "setup": "Обычный режим · Android 12 и новее\nДля обычных снимков не нужны отладка и Shizuku. Подтверждайте доступ к экрану в начале каждого сеанса. Защищённые экраны, видео и автозахват в этом режиме недоступны.\n\nРасширенные режимы · Android 14 и новее\nПодключите и запустите встроенный модуль через беспроводную отладку либо запустите Shizuku и разрешите доступ для EZ ScreenShot. Совместимость зависит от прошивки и приложения. Потоковое видео с DRM не поддерживается.\n\nРазрешения и личные файлы\nРазрешите уведомления и показ поверх других приложений для плавающей панели. Android изолирует личные файлы без дополнительного шифрования. Экспортируйте их перед удалением приложения или очисткой данных.",
           "screenshots": {},
           "notes": {}
         },
         "he": {
           "summary": "צילומי מסך מוגנים במכשירים תואמים, הקלטת וידאו וגלריה פרטית.",
-          "description": "צילום מסכים מוגנים\nבמכשירים תואמים עם Android 14 ומעלה אפשר לצלם גם ביישומים שחוסמים צילום רגיל. התמיכה תלויה ביישום ובקושחה. אין תמיכה בווידאו מוגן ב־DRM.\n\nסרגל צף\nאפשר להזיז את הסרגל ולשנות את הגודל, השקיפות וההשהיה לפני הצילום. במצבים המתקדמים אפשר להפעיל צילום אוטומטי גם דרך קיצור הדרך הרגיל.\n\nהקלטת מסך\nאפשר להקליט עד שתי דקות ללא קול. כפתור עצירה קטן נשאר על המסך. אם הוא עלול להופיע בהקלטה, תוצג אזהרה.\n\nבחירת מקום השמירה\nאפשר לשמור בגלריה של הטלפון או באחסון הפרטי של היישום, לשנות שמות, לבחור כמה קבצים לשיתוף או למחיקה ולייצא עותקים בלי להזיז את המקור.\n\nפרטיות ושפות\nאין צורך בחשבון, אין איסוף נתוני שימוש ואין העלאה אוטומטית לענן. הממשק זמין בעברית מימין לשמאל, באנגלית וברוסית.",
+          "description": "צילומי מסך והקלטת וידאו\nהקישו על סמל המצלמה הצף או הגדירו השהיה. במכשירים תואמים עם Android 14 ומעלה אפשר גם לצלם חלק מהמסכים המוגנים ולהקליט עד שתי דקות ללא קול. אין תמיכה בווידאו מוגן ב־DRM.\n\nהגלריה שלכם\nשמרו בגלריה של הטלפון או בגלריה פרטית באפליקציה. אפשר לשנות שם של קובץ או לבחור כמה קבצים לשיתוף או לייצוא.",
           "setup": "מצב רגיל · Android 12 ומעלה\nלצילום רגיל אין צורך בניפוי באגים או ב־Shizuku. יש לאשר את הגישה למסך בתחילת כל הפעלה. במצב זה אין צילום של מסכים מוגנים, הקלטת וידאו או צילום אוטומטי.\n\nמצבים מתקדמים · Android 14 ומעלה\nיש לצמד ולהפעיל את הרכיב המובנה דרך ניפוי באגים אלחוטי, או להפעיל את Shizuku ולאשר גישה ל־EZ ScreenShot. התמיכה תלויה בקושחה וביישום. אין תמיכה בתוכן מוזרם מוגן ב־DRM.\n\nהרשאות וקבצים פרטיים\nאפשרו התראות והצגה מעל יישומים אחרים כדי להשתמש בפקדים הצפים. Android מפריד את הקבצים הפרטיים מיישומים אחרים ללא הצפנה נוספת. ייצאו אותם לפני הסרה או ניקוי נתוני היישום.",
           "screenshots": {},
           "notes": {}
@@ -56,7 +56,7 @@
       "platform": "Phone",
       "preview": false,
       "summary": "Adjust volume over any app on a compatible QF Android car stereo.",
-      "description": "Keep the volume within reach\nTap or drag the slider without leaving your map or music player. Place it horizontally along the bottom edge or vertically beside your app.\n\nFit your dashboard\nResize the slider, choose a theme and set the opacity of the handle and slider separately. The handle stays clear of the status bar.\n\nCheck your head unit\nVolume control depends on the QF hardware and firmware. The app runs on the head unit itself. This is not Android Auto projection.",
+      "description": "Adjust volume while navigating\nTap or drag the slider without leaving your map or music player. Place it along the bottom or side of the screen and adjust its size and transparency.\n\nCompatible car stereos\nThe app runs directly on supported QF car stereos, not Android Auto.",
       "setup": "Overlay permission\nAllow display over other apps. On a car head unit, enable any background-app protection needed to keep the controls running.\n\nHardware compatibility\nQF audio control requires a compatible interface and firmware. An ordinary phone may show unavailable controls.",
       "license": "LicenseRef-Proprietary",
       "signer": "ba559173e6609ee3f08fd59bcfd335105ef2f82cf57ea1cad27e2eb23c619a71",
@@ -99,7 +99,7 @@
       "translations": {
         "ru": {
           "summary": "Регулируйте громкость поверх других приложений на автомагнитолах QF.",
-          "description": "Громкость под рукой\nКоснитесь ползунка или перетащите его, оставаясь в навигаторе или плеере. Разместите его внизу экрана или сбоку.\n\nНастройка панели\nМеняйте тему и размер, задавайте прозрачность ползунка и ручки по отдельности. Строка состояния не перекрывает ручку.\n\nСовместимость\nУправление звуком зависит от оборудования и прошивки QF. Приложение работает на самой магнитоле и не использует Android Auto.",
+          "description": "Громкость поверх карты или плеера\nКоснитесь ползунка или перетащите его. Разместите его внизу или сбоку экрана, настройте размер и прозрачность.\n\nСовместимость\nПриложение работает на совместимых магнитолах QF. Android Auto не поддерживается.",
           "setup": "Поверх других окон\nРазрешите показ поверх окон. Если магнитола завершает фоновые приложения, разрешите работу в фоне.\n\nОборудование\nНужны совместимый интерфейс QF и прошивка. На обычном телефоне управление звуком может быть недоступно.",
           "screenshots": {
             "horizontal.png": {
@@ -115,7 +115,7 @@
         },
         "he": {
           "summary": "שליטה בעוצמת הקול מעל יישומים אחרים במערכות רכב תואמות של QF.",
-          "description": "שליטה בזמן ניווט\nנגיעה או גרירה במחוון משנות את עוצמת הקול בלי לצאת מהמפה או מנגן המוזיקה. אפשר להציב אותו לרוחב בתחתית המסך או לאורך בצד.\n\nהתאמה ללוח המחוונים\nאפשר לבחור ערכת נושא וגודל, ולהגדיר בנפרד את שקיפות המחוון והידית. הידית נשארת נגישה מתחת לשורת המצב.\n\nתאימות לרכב\nהשליטה תלויה בחומרה ובקושחה של QF. היישום פועל על מערכת הרכב עצמה ואינו מיועד להקרנה דרך Android Auto.",
+          "description": "שליטה בעוצמת הקול בזמן ניווט או האזנה\nהקישו על המחוון או גררו אותו לשינוי עוצמת הקול. אפשר למקם אותו בתחתית המסך או בצד ולשנות את הגודל והשקיפות.\n\nמערכות רכב תואמות\nהאפליקציה פועלת ישירות במערכות רכב נתמכות של QF ואינה מיועדת ל־Android Auto.",
           "setup": "הצגה מעל יישומים\nיש לאשר הצגה מעל יישומים אחרים. במידת הצורך יש לאפשר למערכת הרכב להשאיר את היישום פעיל ברקע.\n\nחומרה\nנדרשים ממשק וקושחה תואמים של QF. בטלפון רגיל ייתכן שהפקדים לא יהיו זמינים.",
           "screenshots": {
             "horizontal.png": {
@@ -491,9 +491,9 @@
       "name": "DevSwitch Wear",
       "platform": "Watch",
       "preview": false,
-      "summary": "Toggle wireless debugging and keep your watch awake for a timed session.",
-      "description": "Control debugging from a Tile\nSwitch wireless debugging on or off from the watch app or its Wear OS Tile. Refresh the status to check whether the change took effect.\n\nKeep the screen awake\nChoose how long to keep the display on while you work. Some watch firmware limits this feature.",
-      "setup": "Set up your watch\nConnect your watch to a computer using ADB. Run the command below to allow changes to system settings, then add the DevSwitch Wear Tile. Notification and battery access are optional.\n\nMoving from the original app\nVersion 0.1.2 installs separately. Settings, permissions and Tiles do not transfer. Turn off Keep awake in the old app before removing it.",
+      "summary": "Turn wireless debugging on or off from a Wear OS Tile.",
+      "description": "Use the Tile\nSwipe from your watch face to DevSwitch. The large button switches wireless debugging on or off. Tap Refresh to check the status and Wi-Fi connection.\n\nKeep your connection active\nUse the smaller button beside Keep awake to help maintain the connection while your watch sleeps. Tap Open app to set the auto-off timer.",
+      "setup": "First-time setup\nConnect your watch to a computer using ADB. Run the command below to let DevSwitch change system settings.\n\nAdd the Tile\nSwipe sideways from your watch face, touch and hold a Tile, then tap + and choose DevSwitch. Use the arrows to move it closer to your watch face.\n\nIf you see “Needs setup”\nTap Open app and scroll to Power & auto-off. To use Keep awake, tap Turn on keep awake and allow notifications and background battery use when prompted.\n\nMoving from the original app\nVersion 0.1.2 installs separately. Settings, permissions and Tiles do not transfer. Turn off Keep awake in the old app before removing it.",
       "license": "GPL-3.0-or-later",
       "signer": "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387",
       "package": "com.silvershadow.devswitchwear",
@@ -526,17 +526,53 @@
           "version": "0.1.2",
           "alt": "DevSwitch Wear with separate wireless debugging status, Turn on action and connected Wi-Fi status",
           "caption": "Wireless debugging controls with separate status and action labels."
+        },
+        {
+          "src": "screenshots/DevSwitchWear/tile-edit.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.2",
+          "alt": "DevSwitch in the Wear OS Tile editor with arrows and a plus button",
+          "caption": "Hold a Tile and tap + to add DevSwitch. Use the arrows to move it."
+        },
+        {
+          "src": "screenshots/DevSwitchWear/tile-off.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.2",
+          "alt": "DevSwitch Tile with Wi-Fi connected and wireless debugging off",
+          "caption": "Tap the large Turn on button to enable wireless debugging."
+        },
+        {
+          "src": "screenshots/DevSwitchWear/tile-hold.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.1.2",
+          "alt": "DevSwitch Tile with wireless debugging and Power hold both on",
+          "caption": "The top button turns off debugging. The smaller one stops Keep awake."
         }
       ],
       "translations": {
         "ru": {
-          "summary": "Управляйте беспроводной отладкой и таймером экрана на часах Wear OS.",
-          "description": "Отладка с плитки\nВключайте и выключайте беспроводную отладку в приложении или на плитке Wear OS. Обновите статус, чтобы проверить результат.\n\nТаймер экрана\nЗадайте, сколько времени экран должен оставаться включённым. Прошивка часов может ограничить эту функцию.",
-          "setup": "Настройка часов\nПодключите часы к компьютеру через ADB. Выполните команду ниже, чтобы разрешить изменение системных настроек, и добавьте плитку DevSwitch Wear. Доступ к уведомлениям и данным батареи можно включить по желанию.\n\nПереход со старой версии\nВерсия 0.1.2 устанавливается отдельно. Настройки, разрешения и плитки не переносятся. Перед удалением старой версии отключите в ней функцию Keep awake.",
+          "summary": "Включайте и выключайте беспроводную отладку с плитки Wear OS.",
+          "description": "Как пользоваться плиткой\nСмахните вбок от циферблата до плитки DevSwitch. Большая кнопка включает и выключает беспроводную отладку. Нажмите Refresh, чтобы проверить состояние отладки и подключение к Wi-Fi.\n\nКак сохранить соединение\nМаленькая кнопка рядом с Keep awake помогает поддерживать связь при выключенном экране. Нажмите Open app, чтобы настроить таймер отключения.",
+          "setup": "Первая настройка\nПодключите часы к компьютеру через ADB. Выполните команду ниже, чтобы разрешить DevSwitch менять системные настройки.\n\nКак добавить плитку\nСмахните вбок от циферблата и нажмите и удерживайте любую плитку. Нажмите «+» и выберите DevSwitch. Стрелками можно изменить положение плитки.\n\nЕсли появилось сообщение Needs setup\nНажмите Open app и прокрутите до раздела Power & auto-off. Чтобы использовать Keep awake, нажмите Turn on keep awake и разрешите уведомления и работу в фоновом режиме по запросу.\n\nПереход со старой версии\nВерсия 0.1.2 устанавливается отдельно. Настройки, разрешения и плитки не переносятся. Перед удалением старой версии отключите в ней функцию Keep awake.",
           "screenshots": {
             "controls.png": {
               "alt": "Статус отладки, кнопка включения и состояние Wi-Fi",
               "caption": "Текущее состояние и действие показаны отдельно."
+            },
+            "tile-edit.png": {
+              "alt": "Плитка DevSwitch в режиме редактирования со стрелками и кнопкой «+»",
+              "caption": "Удерживайте плитку и нажмите «+», чтобы добавить DevSwitch. Перемещайте плитку стрелками."
+            },
+            "tile-off.png": {
+              "alt": "Плитка DevSwitch с подключённым Wi-Fi и выключенной беспроводной отладкой",
+              "caption": "Нажмите большую кнопку Turn on, чтобы включить беспроводную отладку."
+            },
+            "tile-hold.png": {
+              "alt": "Плитка DevSwitch с активной отладкой и статусом Power hold On",
+              "caption": "Верхняя кнопка выключает отладку, маленькая — режим Keep awake."
             }
           },
           "notes": {
@@ -544,13 +580,25 @@
           }
         },
         "he": {
-          "summary": "הפעלת ניפוי באגים אלחוטי והשארת מסך השעון דולק לזמן קצוב.",
-          "description": "שליטה מאריח בשעון\nאפשר להפעיל או לכבות ניפוי באגים אלחוטי מהיישום או מאריח ב־Wear OS. רענון המצב מציג אם השינוי נכנס לתוקף.\n\nטיימר למסך\nבוחרים כמה זמן המסך יישאר דולק בזמן העבודה. הקושחה עשויה להגביל את האפשרות.",
-          "setup": "הגדרת השעון\nחברו את השעון למחשב באמצעות ADB. הריצו את הפקודה בהמשך כדי לאפשר שינוי הגדרות מערכת, ואז הוסיפו את האריח של DevSwitch Wear. הגישה להתראות ולסוללה היא לבחירתכם.\n\nמעבר מהיישום המקורי\nגרסה 0.1.2 מותקנת בנפרד. ההגדרות, ההרשאות והאריחים אינם עוברים אוטומטית. כבו את האפשרות להשארת המסך דולק ביישום הישן לפני הסרתו.",
+          "summary": "הפעילו או כבו ניפוי באגים אלחוטי ישירות מאריח ב־Wear OS.",
+          "description": "שימוש באריח\nהחליקו הצדה מלוח השעון עד לאריח DevSwitch. הכפתור הגדול מפעיל ומכבה ניפוי באגים אלחוטי. הקישו על Refresh לבדיקת המצב והחיבור ל־Wi-Fi.\n\nשמירה על החיבור\nהכפתור הקטן לצד Keep awake עוזר לשמור על החיבור גם כשהמסך כבוי. הקישו על Open app כדי להגדיר כיבוי אוטומטי.",
+          "setup": "הגדרה ראשונית\nחברו את השעון למחשב באמצעות ADB. הריצו את הפקודה שבהמשך כדי לאפשר ל־DevSwitch לשנות את הגדרות המערכת.\n\nהוספת האריח\nהחליקו הצדה מלוח השעון, לחצו לחיצה ארוכה על אריח, הקישו על סימן הפלוס ובחרו ב־DevSwitch. השתמשו בחצים כדי לשנות את מיקום האריח.\n\nאם מופיע הכיתוב Needs setup\nהקישו על Open app וגללו אל Power & auto-off. כדי להשתמש ב־Keep awake הקישו על Turn on keep awake ואשרו התראות ושימוש בסוללה ברקע כשתתבקשו.\n\nמעבר מהיישום המקורי\nגרסה 0.1.2 מותקנת בנפרד. ההגדרות, ההרשאות והאריחים אינם עוברים אוטומטית. כבו את האפשרות להשארת המסך דולק ביישום הישן לפני הסרתו.",
           "screenshots": {
             "controls.png": {
               "alt": "מצב ניפוי הבאגים, כפתור הפעלה ומצב החיבור האלחוטי",
               "caption": "המצב הנוכחי והפעולה האפשרית מוצגים בנפרד."
+            },
+            "tile-edit.png": {
+              "alt": "אריח DevSwitch במצב עריכה עם חצים וכפתור פלוס",
+              "caption": "לחצו לחיצה ארוכה על אריח והקישו על הפלוס להוספת DevSwitch. הזיזו אותו בעזרת החצים."
+            },
+            "tile-off.png": {
+              "alt": "אריח DevSwitch עם חיבור Wi-Fi פעיל וניפוי באגים אלחוטי כבוי",
+              "caption": "הקישו על הכפתור הגדול Turn on להפעלת ניפוי באגים אלחוטי."
+            },
+            "tile-hold.png": {
+              "alt": "אריח DevSwitch כשניפוי באגים אלחוטי ו־Power hold פעילים",
+              "caption": "הכפתור העליון מכבה את ניפוי הבאגים. הכפתור הקטן מפסיק את Keep awake."
             }
           },
           "notes": {
@@ -803,7 +851,7 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Stacked time beside a compact calendar, with battery and steps on the left.",
-      "description": "See the date beside the time\nThe clock stacks hours and minutes next to a small calendar. The weekday sits above the date, with battery level and steps on the left.\n\nPick out today\nKeep the original palette or choose one of 78 accents for labels and today’s circle. The selected day’s text adjusts for contrast. The clock, date and readings keep their colors.\n\nAlways-on display\nDim outlines show the time and leave the lower center clear for watch status icons.",
+      "description": "Time and calendar\nHours sit above minutes beside a small calendar. Check your steps and battery on the left. In always-on mode, only the clock outline remains.\n\nHighlight today\nChoose from 78 colors for the labels and the circle around today’s date.",
       "setup": "Set up your watch face\nRequires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.\n\nChange the colors\nPress and hold the face, then choose Edit and Item color. Lighter colors are easier to read against black.\n\nShow your steps\nIf the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.",
       "license": "LicenseRef-Proprietary",
       "signer": "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a",
@@ -846,7 +894,7 @@
       "translations": {
         "ru": {
           "summary": "Часы над минутами, компактный календарь, заряд и шаги.",
-          "description": "Время рядом с календарём\nЧасы и минуты расположены друг над другом. Рядом с ними день недели показан над датой, а слева видны заряд и шаги.\n\nВыделите сегодняшний день\nИсходную палитру можно заменить одним из 78 вариантов для подписей и круга вокруг даты. Цвет текста в круге подстраивается для контраста. Время, дата и показания сохраняют свои цвета.\n\nПостоянное отображение\nТонкие приглушённые контуры цифр оставляют место внизу для системных значков.",
+          "description": "Время и календарь\nЧасы расположены над минутами рядом с календарём. Слева видны шаги и заряд. В режиме постоянного отображения остаются только контуры цифр.\n\nВыделите сегодняшний день\nВыберите один из 78 цветов для подписей и круга вокруг сегодняшней даты.",
           "setup": "Установка циферблата\nТребуется Wear OS 5 или новее. После установки нажмите и удерживайте текущий циферблат, затем выберите новый.\n\nВыбор цвета\nНажмите и удерживайте циферблат, затем выберите «Изменить» и Item color. Светлые оттенки лучше видны на чёрном фоне.\n\nОтображение шагов\nЕсли шаги не видны, выберите счётчик шагов в настройках циферблата и предоставьте доступ по запросу. Когда данные недоступны, виден прочерк.",
           "screenshots": {
             "face.png": {
@@ -862,7 +910,7 @@
         },
         "he": {
           "summary": "שעות מעל דקות לצד לוח שנה קטן, עם סוללה וצעדים משמאל.",
-          "description": "השעה לצד התאריך\nהשעות והדקות מוצגות זו מעל זו. בלוח השנה הסמוך מופיע היום בשבוע מעל התאריך. משמאל מופיעים הסוללה והצעדים.\n\nהדגשת היום הנוכחי\nאפשר לשמור על העיצוב המקורי או לבחור מתוך 78 צבעים לתוויות ולעיגול סביב היום. צבע הטקסט בעיגול מותאם לניגודיות. השעה, התאריך והנתונים שומרים על צבעיהם.\n\nתצוגה פעילה תמיד\nקווי מתאר דקים ומעומעמים משאירים מקום בתחתית לסמלי המערכת.",
+          "description": "שעה ולוח שנה\nהשעות מופיעות מעל הדקות לצד לוח שנה קטן. משמאל מוצגים מספר הצעדים ומצב הסוללה. בתצוגה פעילה תמיד נשארים רק קווי המתאר של השעה.\n\nהדגשת היום\nבחרו אחד מ־78 צבעים לכיתובים ולעיגול סביב התאריך של היום.",
           "setup": "הגדרת לוח השעון\nנדרשת Wear OS 5 ומעלה. אחרי ההתקנה לחצו לחיצה ארוכה על לוח השעון הנוכחי ובחרו בלוח החדש.\n\nשינוי צבעים\nלחצו לחיצה ארוכה על הלוח ובחרו בעריכה ואז ב־Item color. צבעים בהירים בולטים יותר על רקע שחור.\n\nהצגת צעדים\nאם מספר הצעדים חסר, בחרו במונה צעדים בהגדרות הלוח ואשרו גישה כשתתבקשו. כשאין נתונים מופיע מקף.",
           "screenshots": {
             "face.png": {
@@ -1104,7 +1152,7 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Track battery level and your step goal with two color-coded rings.",
-      "description": "Two rings for daily progress\nSee the battery level and progress toward your step goal beside a digital clock and date. A dash means steps are missing. Without a goal, the step ring stays neutral.\n\nChoose two colors\nSelect from 78 presets each for the progress arcs and today’s badge, and for the other weekdays. The default pairs orange arcs with gray tracks and white weekdays. The selected day’s text adjusts for contrast.\n\nAlways-on display\nThin, dim clock outlines leave the lower center clear for status icons. The face requests no permissions and makes no network connections.",
+      "description": "Battery and steps\nOne ring shows your remaining charge. The other fills as you approach your daily step goal. In always-on mode, only the clock outline remains.\n\nChoose your colors\nChoose one color for the rings and today’s marker, and another for the remaining weekdays. Both palettes have 78 colors.",
       "setup": "Set up your watch face\nRequires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.\n\nCustomize the colors\nPress and hold the face, choose Edit and swipe between Accent color and Other weekdays.\n\nShow progress toward your goal\nChoose a step counter that shares your daily goal. If it only shares your step count, you’ll see the number and the ring will stay gray.",
       "license": "LicenseRef-Proprietary",
       "signer": "0ccb2e6c17288b53ea0e076eaf36ffdfdb0a91a99ad8401aa7fd8a6ce9f2dde6",
@@ -1147,7 +1195,7 @@
       "translations": {
         "ru": {
           "summary": "Следите за зарядом и целью по шагам с помощью двух цветных колец.",
-          "description": "Два индикатора\nКольца рядом с часами и датой показывают заряд и выполнение цели по шагам. Если шаги недоступны, виден прочерк. Без цели кольцо остаётся нейтральным.\n\nДве палитры\nДля дуг и метки сегодняшнего дня, а также для остальных дней недели доступно по 78 цветов. По умолчанию дуги оранжевые, дорожки серые, а дни недели белые. Контраст текста подстраивается автоматически.\n\nПостоянное отображение\nВидны только тонкие контуры цифр. Внизу остаётся место для значков. Циферблат не запрашивает разрешений и не подключается к сети.",
+          "description": "Заряд и шаги\nОдно кольцо показывает оставшийся заряд, второе заполняется по мере приближения к дневной цели по шагам. В режиме постоянного отображения остаются только контуры цифр.\n\nВыбор цветов\nВыберите цвет колец и отметки сегодняшнего дня, а затем цвет остальных дней недели. Для каждой настройки доступно 78 оттенков.",
           "setup": "Установка циферблата\nТребуется Wear OS 5 или новее. После установки нажмите и удерживайте текущий циферблат, затем выберите новый.\n\nНастройка цветов\nНажмите и удерживайте циферблат, выберите «Изменить» и листайте между Accent color и Other weekdays.\n\nПрогресс за день\nВыберите счётчик, который передаёт дневную цель. Если он передаёт только количество шагов, число появится, а кольцо останется серым.",
           "screenshots": {
             "face.png": {
@@ -1163,7 +1211,7 @@
         },
         "he": {
           "summary": "שתי טבעות צבעוניות מציגות את מצב הסוללה ואת ההתקדמות ליעד הצעדים.",
-          "description": "שתי טבעות מעקב\nלצד השעה והתאריך מופיעות טבעות לסוללה וליעד הצעדים. כשאין נתוני צעדים מופיע מקף. ללא יעד הטבעת נשארת ניטרלית.\n\nשילוב צבעים\nלכל אחת משתי הקבוצות יש 78 גוונים לבחירה. האחת קובעת את צבע הקשתות והיום הנוכחי, והשנייה את שאר ימי השבוע. ברירת המחדל משלבת כתום, אפור ולבן. צבע הטקסט מותאם לניגודיות.\n\nתצוגה פעילה תמיד\nקווי מתאר מעומעמים משאירים מקום לסמלי המערכת. הלוח אינו מבקש הרשאות ואינו מתחבר לרשת.",
+          "description": "סוללה וצעדים\nטבעת אחת מציגה את יתרת הסוללה והשנייה מתמלאת ככל שמתקרבים ליעד הצעדים היומי. בתצוגה פעילה תמיד נשארים רק קווי המתאר של השעה.\n\nבחירת צבעים\nבחרו צבע לטבעות ולסימון היום וצבע נוסף לשאר ימי השבוע. לכל בחירה יש 78 גוונים.",
           "setup": "הגדרת לוח השעון\nנדרשת Wear OS 5 ומעלה. אחרי ההתקנה לחצו לחיצה ארוכה על לוח השעון הנוכחי ובחרו בלוח החדש.\n\nהתאמת צבעים\nלחצו לחיצה ארוכה על הלוח, בחרו בעריכה והחליקו בין Accent color לבין Other weekdays.\n\nהצגת ההתקדמות ליעד\nבחרו מונה צעדים שמשתף את היעד היומי. אם המונה משתף רק את מספר הצעדים, המספר יופיע והטבעת תישאר אפורה.",
           "screenshots": {
             "face.png": {
@@ -1185,7 +1233,7 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Compare six days of highs, lows and rain chances on your wrist.",
-      "description": "Plan for the next six days\nToday appears on the left, followed by five forecast days. Orange and blue lines show highs and lows in Celsius. Blue bars show the probability of rain as a percentage, not rainfall totals.\n\nCheck when the forecast changed\nThe update time sits below the chart. A warning flags stale weather and dashes mark missing data. The clock, date, battery and steps share a black background. Always-on mode shows dim clock outlines.\n\nWeather from your watch\nThe forecast comes from Wear OS. The Google Weather label stays the same regardless of your weather provider or city. You don’t need a separate account.",
+      "description": "Six-day forecast\nSee today and the next five days alongside the time, date, battery and steps. Orange and blue lines show highs and lows in Celsius. Blue bars show rain probability.\n\nWeather updates\nCheck the update time below the chart. A warning appears if the forecast is out of date. Wear OS supplies the forecast. The “Google Weather” label stays the same even if your provider changes.",
       "setup": "Set up your watch face\nRequires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.\n\nShow your steps\nIf the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.\n\nSet up the forecast\nCheck weather and location settings on the watch and paired phone. Your watch’s weather service determines the location and update times.",
       "license": "LicenseRef-Proprietary",
       "signer": "30eeb90c93689bc78836de34dd5ce36a6c3c9311d7f4bd82334bad404ca8c713",
@@ -1228,7 +1276,7 @@
       "translations": {
         "ru": {
           "summary": "Сравните температуру и вероятность дождя на шесть дней вперёд.",
-          "description": "Прогноз на шесть дней\nСлева показан сегодняшний день, дальше ещё пять дней. Оранжевая и голубая линии показывают максимумы и минимумы в градусах Цельсия. Синие столбики обозначают вероятность дождя в процентах.\n\nСвежесть прогноза\nПод графиком указано время обновления. Предупреждение отмечает устаревший прогноз, а прочерки заменяют недоступные данные. Время, дата, заряд и шаги видны на чёрном фоне. В режиме постоянного отображения остаётся контур часов.\n\nПогода на часах\nПрогноз поступает из Wear OS. Надпись Google Weather остаётся той же при смене города или поставщика данных. Отдельный аккаунт не нужен.",
+          "description": "Прогноз на шесть дней\nРядом со временем, датой, зарядом и шагами виден прогноз на сегодня и ещё пять дней. Оранжевая и синяя линии показывают максимум и минимум температуры в градусах Цельсия. Синие столбики показывают вероятность дождя.\n\nОбновления погоды\nВремя обновления указано под графиком. Если прогноз устарел, появится предупреждение. Данные поступают от Wear OS. Надпись Google Weather остаётся прежней при смене источника.",
           "setup": "Установка циферблата\nТребуется Wear OS 5 или новее. После установки нажмите и удерживайте текущий циферблат, затем выберите новый.\n\nОтображение шагов\nЕсли шаги не видны, выберите счётчик шагов в настройках циферблата и предоставьте доступ по запросу. Когда данные недоступны, виден прочерк.\n\nНастройка прогноза\nПроверьте настройки погоды и геолокации на часах и связанном телефоне. Место и частоту обновлений определяет служба погоды часов.",
           "screenshots": {
             "face.png": {
@@ -1244,7 +1292,7 @@
         },
         "he": {
           "summary": "תחזית לשישה ימים עם טמפרטורות מינימום ומקסימום וסיכוי לגשם.",
-          "description": "תחזית לשישה ימים\nהיום מוצג משמאל ואחריו חמשת הימים הבאים. הקווים בכתום ובתכלת מציגים את טמפרטורות המקסימום והמינימום במעלות צלזיוס. העמודות הכחולות מציגות את הסיכוי לגשם באחוזים.\n\nמתי התחזית עודכנה\nזמן העדכון מופיע מתחת לתרשים. חיווי מסמן תחזית לא עדכנית ומקפים מציינים נתונים חסרים. השעה, התאריך, הסוללה והצעדים מופיעים על רקע שחור. בתצוגה הפעילה תמיד נשארים קווי המתאר של השעה.\n\nמזג האוויר מהשעון\nהתחזית מגיעה מ־Wear OS. הכיתוב Google Weather קבוע גם כשהספק או העיר משתנים. אין צורך בחשבון נפרד.",
+          "description": "תחזית לשישה ימים\nלצד השעה, התאריך, מצב הסוללה והצעדים מוצגת תחזית להיום ולחמשת הימים הבאים. הקווים הכתומים והכחולים מציגים את טמפרטורות המקסימום והמינימום במעלות צלזיוס. העמודות הכחולות מציגות את הסיכוי לגשם.\n\nעדכוני מזג האוויר\nשעת העדכון מופיעה מתחת לתרשים. כשהתחזית אינה עדכנית מופיעה אזהרה. התחזית מגיעה מ־Wear OS. הכיתוב Google Weather נשאר קבוע גם כשספק התחזית משתנה.",
           "setup": "הגדרת לוח השעון\nנדרשת Wear OS 5 ומעלה. אחרי ההתקנה לחצו לחיצה ארוכה על לוח השעון הנוכחי ובחרו בלוח החדש.\n\nהצגת צעדים\nאם מספר הצעדים חסר, בחרו במונה צעדים בהגדרות הלוח ואשרו גישה כשתתבקשו. כשאין נתונים מופיע מקף.\n\nהגדרת התחזית\nבדקו את הגדרות מזג האוויר והמיקום בשעון ובטלפון המקושר. שירות מזג האוויר בשעון קובע את המיקום ואת זמני העדכון.",
           "screenshots": {
             "face.png": {
@@ -1266,7 +1314,7 @@
       "platform": "Watch",
       "preview": false,
       "summary": "A white 24-hour clock with steps, estimated kilometers and battery level.",
-      "description": "A high-contrast 24-hour clock\nWhite digits fill the center of the black dial. The date and full English weekday sit above the time, with steps, estimated distance and battery percentage below.\n\nEstimate your walking distance\nSet your step length to turn the watch’s numeric step count into kilometers. The default is 75 cm per step. This is a step-based estimate, not GPS or a distance reading from a health app.\n\nAlways-on display\nOnly a dim clock outline remains, with no seconds, blinking or animation. The lower center stays clear for status icons. The face has no separate network, location or health-data collector.",
+      "description": "Large 24-hour clock\nThe date and weekday in English sit above the time. Check steps, kilometers and battery below. In always-on mode, only the clock outline remains.\n\nWalking distance\nDistance is estimated from your steps, not GPS. Set your step length for a closer estimate. The default is 75 cm.",
       "setup": "Set up your watch face\nRequires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.\n\nAdjust the distance estimate\nPress and hold the face, then choose Edit and Stride length. Set your step length from 60 to 100 cm in 5 cm increments.\n\nIf kilometers show a dash\nChoose the watch’s built-in step counter. Some other counters can display steps but cannot supply the number needed to calculate distance.",
       "license": "LicenseRef-Proprietary",
       "signer": "3d1cb0c41ac112595a1927101f02ad159f690da2eee4058f9525f92a5493782a",
@@ -1309,7 +1357,7 @@
       "translations": {
         "ru": {
           "summary": "Белые цифры на чёрном фоне, шаги, расчётное расстояние и заряд.",
-          "description": "Время в формате 24 часов\nНад крупными цифрами видны дата и полное название дня недели на английском. Внизу показаны шаги, расстояние в километрах и заряд в процентах.\n\nДлина шага\nРасстояние рассчитывается по числу шагов и длине шага, по умолчанию 75 см. Измерения GPS и данные о расстоянии из приложений здоровья не используются.\n\nПостоянное отображение\nТонкий контур часов без секунд, мигания и анимации оставляет место для значков. Циферблат самостоятельно не собирает данные здоровья и геолокации и не подключается к сети.",
+          "description": "Крупные цифры в 24-часовом формате\nНад временем видны дата и день недели на английском, под ним — шаги, километры и заряд. В режиме постоянного отображения остаются только контуры цифр.\n\nРасстояние пешком\nРасстояние рассчитывается по шагам без GPS. Для более точной оценки укажите длину своего шага. По умолчанию она равна 75 см.",
           "setup": "Установка циферблата\nТребуется Wear OS 5 или новее. После установки нажмите и удерживайте текущий циферблат, затем выберите новый.\n\nНастройка расстояния\nНажмите и удерживайте циферблат, выберите «Изменить» и Stride length. Укажите длину шага от 60 до 100 см с интервалом 5 см.\n\nЕсли вместо километров виден прочерк\nВыберите встроенный шагомер часов. Некоторые счётчики отображают шаги, но не передают число для расчёта расстояния.",
           "screenshots": {
             "face.png": {
@@ -1325,7 +1373,7 @@
         },
         "he": {
           "summary": "שעון לבן על שחור בתצוגת 24 שעות, עם צעדים, אומדן מרחק וסוללה.",
-          "description": "תצוגה ברורה של 24 שעות\nהתאריך והיום בשבוע באנגלית מופיעים מעל הספרות הלבנות הגדולות. מתחתיהן מוצגים צעדים, מרחק משוער בקילומטרים ואחוז הסוללה.\n\nאומדן מרחק ההליכה\nהמרחק מחושב ממספר הצעדים ומאורך הצעד שבחרתם. ברירת המחדל היא 75 ס״מ לצעד. החישוב אינו מבוסס על GPS או על מרחק שנמדד ביישום בריאות.\n\nתצוגה פעילה תמיד\nנשאר רק קו מתאר עדין של השעה ללא שניות, הבהוב או הנפשה. בתחתית נשאר מקום לסמלי המערכת. ללוח אין מנגנון משלו לאיסוף נתוני בריאות ומיקום או לגישה לרשת.",
+          "description": "שעון גדול בתצוגת 24 שעות\nהתאריך ויום השבוע באנגלית מופיעים מעל השעה. מתחתיה מוצגים צעדים, מרחק בקילומטרים ומצב הסוללה. בתצוגה פעילה תמיד נשארים רק קווי המתאר של השעה.\n\nמרחק הליכה\nהמרחק מחושב לפי מספר הצעדים ללא GPS. התאימו את אורך הצעד לקבלת אומדן מדויק יותר. ברירת המחדל היא 75 ס״מ.",
           "setup": "הגדרת לוח השעון\nנדרשת Wear OS 5 ומעלה. אחרי ההתקנה לחצו לחיצה ארוכה על לוח השעון הנוכחי ובחרו בלוח החדש.\n\nהתאמת אומדן המרחק\nלחצו לחיצה ארוכה על הלוח ובחרו בעריכה ואז ב־Stride length. בחרו את אורך הצעד בין 60 ל־100 ס״מ במרווחים של 5 ס״מ.\n\nאם במקום המרחק מופיע מקף\nבחרו במונה הצעדים המובנה של השעון. חלק מהמונים מציגים צעדים בלי להעביר את הנתון הדרוש לחישוב המרחק.",
           "screenshots": {
             "face.png": {

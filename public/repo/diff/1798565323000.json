@@ -1,0 +1,17 @@
+{
+  "repo": {
+    "timestamp": 1798565659000
+  },
+  "packages": {
+    "com.silvershadow.devswitchwear": {
+      "metadata": {
+        "summary": {
+          "en-US": "Turn wireless debugging on or off from a Wear OS Tile."
+        },
+        "description": {
+          "en-US": "Use the Tile\nSwipe from your watch face to DevSwitch. The large button switches wireless debugging on or off. Tap Refresh to check the status and Wi-Fi connection.\n\nKeep your connection active\nUse the smaller button beside Keep awake to help maintain the connection while your watch sleeps. Tap Open app to set the auto-off timer.\n\nSetup: First-time setup\nConnect your watch to a computer using ADB. Run the command below to let DevSwitch change system settings.\n\nAdd the Tile\nSwipe sideways from your watch face, touch and hold a Tile, then tap + and choose DevSwitch. Use the arrows to move it closer to your watch face.\n\nIf you see “Needs setup”\nTap Open app and scroll to Power & auto-off. To use Keep awake, tap Turn on keep awake and allow notifications and background battery use when prompted.\n\nMoving from the original app\nVersion 0.1.2 installs separately. Settings, permissions and Tiles do not transfer. Turn off Keep awake in the old app before removing it.\n\nADB: Required. One-time setup after installation. Grants broad system-settings access so the app can control wireless debugging. Grant only if you trust the app; repeat after reinstalling. Connect ADB to the watch first.\nadb shell pm grant com.silvershadow.devswitchwear android.permission.WRITE_SECURE_SETTINGS\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.2-source.zip"
+        }
+      }
+    }
+  }
+}
