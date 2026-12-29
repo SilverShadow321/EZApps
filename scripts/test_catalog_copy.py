@@ -61,6 +61,32 @@ class CatalogCopyTest(unittest.TestCase):
                          "does not capture protected screens", "DRM-protected", "without adding extra encryption"):
             self.assertIn(required, app["setup"])
 
+    def test_distinctive_features_survive_localization(self):
+        # Each row covers a user decision that was easy to lose when trimming copy.
+        checks = {
+            "EZScreenShot": [("Auto Capture", "צילום אוטומטי", "автозахват"), ("0–10", "0–10", "от 0 до 10")],
+            "EZVolumeSlider": [("calls", "שיחות", "звонками"), ("Bluetooth",) * 3],
+            "EZTranslate": [("four versions", "ארבע גרסאות", "четыре варианта"), ("OpenRouter",) * 3],
+            "EZCallerId": [("contacts", "אנשי קשר", "контактов")],
+            "EZFloatingStocks": [("VIX",) * 3, ("chart", "גרף", "график")],
+            "EZRoute": [("50",) * 3, ("six hours", "שש שעות", "шести часов")],
+            "EZSystemMonitor": [("overnight", "בלילה", "за ночь")],
+            "EZWatchMonitor": [("temperature", "טמפרטורה", "температур")],
+            "EZWatchFace1": [("heart rate", "דופק", "пульс")],
+            "EZWatchFace5": [("step goal", "יעד הצעדים", "цели по шагам")],
+            "EZWatchFace6": [("Google Weather",) * 3],
+            "EZAppsStore": [("Bluetooth",) * 3],
+            "EZWearStore": [("Phone link",) * 3],
+        }
+        for project, features in checks.items():
+            app = self.by_project[project]
+            for i, lang in enumerate(("en", "he", "ru")):
+                with self.subTest(project=project, language=lang):
+                    entry = app if lang == "en" else app["translations"][lang]
+                    text = (entry["description"] + "\n" + entry["setup"]).casefold()
+                    for words in features:
+                        self.assertIn(words[i].casefold(), text)
+
     def test_devswitch_tile_guide_and_views(self):
         app = self.by_project["DevSwitchWear"]
         names = {Path(shot["src"]).name for shot in app["screenshots"]}

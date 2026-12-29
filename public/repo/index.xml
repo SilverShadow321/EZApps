@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <fdroid>
-	<repo icon="repo-icon.png" name="EZ Apps" pubkey="3082053030820318a003020102020900bd135e77c71f7bd2300d06092a864886f70d01010b0500304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a20417070733020170d3236313232323136323433375a180f32303534303530393136323433375a304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a204170707330820222300d06092a864886f70d01010105000382020f003082020a02820201009d10490c7803b27a0cfcd8dba56ee75a6d29d6cccb6f45984490b44100c0edb845bf315cf6b0a576a7d33e862e8966e9f6187fc980820e51b70e5dc3d69d0de14f9cc71be192a92e2eff364a4f5b32b5ba1e137b864c1809c5395f47a5af2df4b760573d832c6b497d8da0f27c566fc4ad8b2c659630f400b742efd7895a4c2845b80a1baf2ad150ba943dd5d8a9f1cb2e88a3c9a5d7771e764bedb30de6d03deca17df9a427017bd86da057c2558d1340d15c11373ffe68f43060cf13360be2b40727f87b2fe074ca7738655bb537beec24c80f624f1f8db205ac8f68fedc4c42c3ba689e226175c4f2aa7800cbdeb738662096e3ee14c03bd185317284080bb4e60ae316e047850eaf584f8b3ce7500cfd96dbc0e46e75ddd3ce4b8ebb5009d82929c084bf240f00c00eff15c964c27384687a4c4ffa9c2fde2366c75ccb1d29114a9ba8614230761281d46c83c767aa8da88231206fc9119980978f5c04a2023eded291f3b44d30b906820b47966e5b053be625ad27c3ffdcaf08676888a8a3ff730f27e760e29045d13c87d7abaff9ef08cc72c1aa8cc61c15c7c4f40ac28b6d1c037c0d1efd23f62f58d722974df553e0b1e95d7079ab6508278d978bdbd0a373c4a94f8307deff8204a0f80d448ab1ba2f7553f9102eba9e851718c9c10e45c99e9b11fde019cd66db3770f25e793a8fcb8ddf9777ce66f2343806360b0203010001a321301f301d0603551d0e04160414a3ce6f20731ac9632e592586955e094aebd4cbdc300d06092a864886f70d01010b05000382020100889abcc2c1b7b79dc6af4cc029eaeb34470a138d1939656b5f0dd7003aead997095ada9ba4eb72c602bc51c2a8b62f27cf81146d16281dfadb28c5ddfffd71c50426958a1e9d93bcddef6383cc87c8e9f56bafdd7811082c048027a094ea7833e9cf0b601eadf7f758a07ec2455325cd6b0032c24e3293bd9da83351602bc61b994237f00e35439576f593e671c47c0a005856963cbbcf678feffde7708fd928c6b027bc58c7e3d32ee48d54fc23be5863d2442420dbdd914c2025e578acaf71b120e6a851cf33a727a574d88d973996df555b0dec0f05a7c09ebb4ba70b5d9cb6564cab372b7f8345c927f9e24d32a2c9fbba4bfa7478c3e7bbc947a6a868e1f0a811efdb9f56b1174cde49ef647765f613ca30c98a68b3a67ceaee59fd12e95ef8f9ed5b76d8fa20b5f562a286fcecb89291de8487bab76d51a1350e5f7ca71c74509ac5454110a918dc452423a3c1d62c5db3d1bc8a415edaf37ae2fc4ed63cbe859ab50c1eb5631f913b13fc4d3e0cb5f1b3f90799401e75f6e6b677d754e83a92614e4e6defed574274f54a732d38ed1700ce75078defbc535b70c9bbd329c5cb3e450e78fff4f710b9b7eccae1be1c18a267acbb652ab34082088cb5e221d45aa6a25d5031bac978603e4a51f84cff8c8997f90404e9131f1366417ae71cb44e310f1ed3117d548d0f39687bf55707932133c8ff02e59f9a24be9897a1" timestamp="1798565659" url="https://silvershadow321.github.io/EZApps/repo" version="20002">
+	<repo icon="repo-icon.png" name="EZ Apps" pubkey="3082053030820318a003020102020900bd135e77c71f7bd2300d06092a864886f70d01010b0500304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a20417070733020170d3236313232323136323433375a180f32303534303530393136323433375a304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a204170707330820222300d06092a864886f70d01010105000382020f003082020a02820201009d10490c7803b27a0cfcd8dba56ee75a6d29d6cccb6f45984490b44100c0edb845bf315cf6b0a576a7d33e862e8966e9f6187fc980820e51b70e5dc3d69d0de14f9cc71be192a92e2eff364a4f5b32b5ba1e137b864c1809c5395f47a5af2df4b760573d832c6b497d8da0f27c566fc4ad8b2c659630f400b742efd7895a4c2845b80a1baf2ad150ba943dd5d8a9f1cb2e88a3c9a5d7771e764bedb30de6d03deca17df9a427017bd86da057c2558d1340d15c11373ffe68f43060cf13360be2b40727f87b2fe074ca7738655bb537beec24c80f624f1f8db205ac8f68fedc4c42c3ba689e226175c4f2aa7800cbdeb738662096e3ee14c03bd185317284080bb4e60ae316e047850eaf584f8b3ce7500cfd96dbc0e46e75ddd3ce4b8ebb5009d82929c084bf240f00c00eff15c964c27384687a4c4ffa9c2fde2366c75ccb1d29114a9ba8614230761281d46c83c767aa8da88231206fc9119980978f5c04a2023eded291f3b44d30b906820b47966e5b053be625ad27c3ffdcaf08676888a8a3ff730f27e760e29045d13c87d7abaff9ef08cc72c1aa8cc61c15c7c4f40ac28b6d1c037c0d1efd23f62f58d722974df553e0b1e95d7079ab6508278d978bdbd0a373c4a94f8307deff8204a0f80d448ab1ba2f7553f9102eba9e851718c9c10e45c99e9b11fde019cd66db3770f25e793a8fcb8ddf9777ce66f2343806360b0203010001a321301f301d0603551d0e04160414a3ce6f20731ac9632e592586955e094aebd4cbdc300d06092a864886f70d01010b05000382020100889abcc2c1b7b79dc6af4cc029eaeb34470a138d1939656b5f0dd7003aead997095ada9ba4eb72c602bc51c2a8b62f27cf81146d16281dfadb28c5ddfffd71c50426958a1e9d93bcddef6383cc87c8e9f56bafdd7811082c048027a094ea7833e9cf0b601eadf7f758a07ec2455325cd6b0032c24e3293bd9da83351602bc61b994237f00e35439576f593e671c47c0a005856963cbbcf678feffde7708fd928c6b027bc58c7e3d32ee48d54fc23be5863d2442420dbdd914c2025e578acaf71b120e6a851cf33a727a574d88d973996df555b0dec0f05a7c09ebb4ba70b5d9cb6564cab372b7f8345c927f9e24d32a2c9fbba4bfa7478c3e7bbc947a6a868e1f0a811efdb9f56b1174cde49ef647765f613ca30c98a68b3a67ceaee59fd12e95ef8f9ed5b76d8fa20b5f562a286fcecb89291de8487bab76d51a1350e5f7ca71c74509ac5454110a918dc452423a3c1d62c5db3d1bc8a415edaf37ae2fc4ed63cbe859ab50c1eb5631f913b13fc4d3e0cb5f1b3f90799401e75f6e6b677d754e83a92614e4e6defed574274f54a732d38ed1700ce75078defbc535b70c9bbd329c5cb3e450e78fff4f710b9b7eccae1be1c18a267acbb652ab34082088cb5e221d45aa6a25d5031bac978603e4a51f84cff8c8997f90404e9131f1366417ae71cb44e310f1ed3117d548d0f39687bf55707932133c8ff02e59f9a24be9897a1" timestamp="1798566443" url="https://silvershadow321.github.io/EZApps/repo" version="20002">
 		<description>Android apps for your phone and Wear OS watch.</description>
 	</repo>
 	<application id="com.silvershadow.devswitchwear">
@@ -9,11 +9,11 @@
 		<lastupdated>2026-12-23</lastupdated>
 		<name>DevSwitch Wear</name>
 		<summary>Turn wireless debugging on or off from a Wear OS Tile.</summary>
-		<desc>Use the Tile
-Swipe from your watch face to DevSwitch. The large button switches wireless debugging on or off. Tap Refresh to check the status and Wi-Fi connection.
+		<desc>Control debugging from your wrist
+Open DevSwitch Wear or swipe to its Tile. The large button switches wireless debugging on or off. Tap Refresh to check the status and Wi-Fi connection, or enable Tile live updates in the app to follow changes.
 
-Keep your connection active
-Use the smaller button beside Keep awake to help maintain the connection while your watch sleeps. Tap Open app to set the auto-off timer.
+Keep a session connected
+The smaller button beside Keep awake helps maintain the connection while the screen sleeps. Tap Open app to choose an auto-off timer from 10 minutes to 6 hours. Keep awake uses extra battery, so turn it off when you finish.
 
 Setup: First-time setup
 Connect your watch to a computer using ADB. Run the command below to let DevSwitch change system settings.
@@ -61,14 +61,14 @@ Corresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitch
 		<lastupdated>2026-12-27</lastupdated>
 		<name>EZ Apps Store</name>
 		<summary>EZ Apps Store for phones; EZ Wear Store for watches.</summary>
-		<desc>Find your apps
-Browse phone apps, watch apps and watch faces as soon as you open the store.
+		<desc>Browse by device
+Find Android phone apps, Wear OS apps and watch faces in one place. Read the description and setup guide, install an app and check for updates, including updates to the store itself.
 
-Set up your watch
-The included EZ Wear Store lets you browse on your wrist. You can also send watch apps from your phone over Bluetooth after setup.
+Set up a watch
+Use the Watch page to install the included EZ Wear Store. After setup, download apps directly on your watch or send them over Bluetooth from your phone.
 
-Keep the store current
-The catalog includes updates for the store itself. Install over your existing copy to keep your preferences.
+Manage your catalog
+The store opens with the EZ Apps collection ready to use. You can add other compatible app repositories in Settings.
 
 Setup: Phone requirements
 Requires Android 10 or newer. Allow app installations from EZ Apps Store when Android asks. Update over the existing installation to keep your settings.
@@ -82,20 +82,23 @@ Shizuku: Not required.
 
 Corresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez11-source.zip
 
-Watch edition: Choose apps on your wrist
-Browse apps and watch faces for Wear OS and download them directly to your watch.
+Watch edition: Install from your wrist
+Browse Wear OS apps and watch faces, check setup requirements and download directly on your watch. Once set up, you can install apps without a computer or a phone nearby.
 
-Check what’s changing
-Compare installed and available versions on compact cards. Expand a description or setup guide before installing.
+Find updates
+Refresh the catalog and compare your installed version with the available one. Tap Update to install a newer version, including updates to EZ Wear Store. You can still browse the last saved catalog offline.
 
-Update from the watch
-EZ Wear Store can update itself. Some updates need fewer prompts, though Android may still ask you to confirm installation.
+Receive apps from your phone
+Open Settings and choose Phone link to receive apps from EZ Apps Store over Bluetooth.
 
 Setup: Watch requirements
 Requires Wear OS 3 or newer. For first-time install access, use the phone store's Watch page or the optional ADB fallback below. Android may ask you to confirm installation.
 
 Upgrading from version 0.1.0
 Use EZ Apps Store on your phone or download the watch version here for the first update. After that, you can update the store from your watch.
+
+Choose a new watch face
+Installing a face keeps your current one active. To switch, press and hold your watch face and choose the new design. The EZ watch faces require Wear OS 5 or newer.
 
 ADB: Optional. One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.
 adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow
@@ -149,17 +152,17 @@ Corresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsSto
 		<lastupdated>2026-12-22</lastupdated>
 		<name>EZ Caller ID</name>
 		<summary>See WhatsApp profiles when supported Israeli mobile numbers call.</summary>
-		<desc>While the phone rings
-A floating card shows available WhatsApp profile details for eligible incoming Israeli mobile calls. Adjust the card to fit your screen.
+		<desc>See who’s calling
+When an Israeli mobile number calls, a floating card can show the caller’s WhatsApp photo and profile or business name. You can dismiss the card while the phone rings.
 
-Look up a number
-Once you link your account, you can also check a supported number manually. Some profiles have no visible details.
+Choose which calls to check
+By default, the card appears only for numbers outside your contacts. You can include saved contacts, check a number manually or pause automatic lookups without unlinking WhatsApp.
 
-What a profile tells you
-A profile can help you recognize a caller. It cannot verify identity or flag a scam.
+What to expect
+Profile privacy and availability determine what you see. A name or photo can help you recognize someone, but it cannot verify identity or detect scams.
 
-Setup: Account and permissions
-Link your own WhatsApp account and grant the requested caller-ID and overlay permissions.
+Setup: Link your account
+Link your main or spare WhatsApp account on the phone. Choose EZ Caller ID as your caller ID app, allow display over other apps and tap Activate. To include saved callers, allow Contacts access and turn off the non-contacts filter.
 
 Unofficial integration
 The WhatsApp integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested.
@@ -195,14 +198,14 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-22</lastupdated>
 		<name>EZ Floating Stocks</name>
 		<summary>Keep stock and crypto quotes in view while you use other apps.</summary>
-		<desc>A watchlist above your apps
-Follow prices and charts in a floating window. Drag it out of the way when you need the rest of the screen.
+		<desc>Follow your watchlist
+Keep up to 10 items in a floating window. Track stocks, crypto prices in US dollars, the VIX and the Crypto Fear &amp; Greed index. Drag, resize or collapse the window while you use other apps.
 
-Focus on your tickers
-Choose stocks and cryptocurrencies, adjust the charts and set colors and type size for your display.
+Look closer
+Tap a stock or cryptocurrency to open its chart. Show regular and extended trading prices separately or add available futures quotes. Adjust colors and text size for easier reading.
 
-Check the age of a quote
-Data comes from external providers. The window shows how recent each quote is and flags missing prices.
+Control updates
+Refresh on demand, choose an interval for each feed or set a day and night schedule for stocks. Check each quote’s timestamp to see how recent it is.
 
 Setup: Floating window permission
 Allow display over other apps to keep the window visible while using other apps.
@@ -240,18 +243,24 @@ Shizuku: Not required.</desc>
 		<added>2026-12-22</added>
 		<lastupdated>2026-12-22</lastupdated>
 		<name>EZ Route</name>
-		<summary>Draw a route and simulate travel at a speed you choose.</summary>
-		<desc>Build a repeatable test
-Plot a route on the map and save it to use again when you test location-based features.
+		<summary>Simulate a fixed location, a repeating route or a timed trip on Android.</summary>
+		<desc>Choose a point or draw a loop
+Use one point to stay in place, or connect up to 50 points to simulate movement at a constant speed. Drag points or enter exact coordinates. The route runs directly between points, even off roads.
 
-Simulate a journey
-Choose a speed and use the playback controls to send mock locations to Android as you move along the route.
+Plan a trip in stages
+Save routes and combine them into a trip of up to six hours. For example, follow a loop, wait at a fixed location and then run another route. Preview the stages on the map before starting.
+
+Test with another app
+Start the simulation to send the selected location to Android. Switch to another app to see how it responds. Pause, resume or stop a moving route from the notification.
 
 Setup: Before you start
-Your phone needs Google Play services.
+Google Play services are required. Turn on Location and allow precise location and notifications. If the simulation stops when you switch apps, allow EZ Route to run in the background.
 
 Choose EZ Route
 In Android Settings, open Developer options, tap Select mock location app and choose EZ Route.
+
+Try a route
+Choose Edit and tap the map, or open the example loop under Routes. Set your speed and stop timer, then tap Start. Stop the simulation when you finish.
 
 ADB: Not required. Choose EZ Route as the mock-location app in Developer options; no ADB command is needed.
 
@@ -284,11 +293,14 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-29</lastupdated>
 		<name>EZ ScreenShot</name>
 		<summary>Protected screenshots on supported devices, video and a private gallery.</summary>
-		<desc>Screenshots and video
-Tap the floating camera or set a delay. On compatible Android 14+ devices, you can also capture some restricted screens and record up to two minutes of silent video. DRM-protected video is excluded.
+		<desc>Capture without leaving your app
+Drag the floating toolbar out of the way, adjust its size and opacity, or take a screenshot from Quick Settings. The toolbar hides before the shot. Set separate delays of 0–10 seconds for screenshots and recordings.
 
-Your gallery
-Save to your phone or keep files private in the app. Rename files or select several to share or export.
+Restricted screens and video
+On supported Android 14+ devices, advanced modes can capture some restricted screens. Turn on Auto Capture to use your usual screenshot shortcut. Choose recording quality and record up to two minutes of silent video. DRM-protected video is excluded.
+
+Choose where to save
+Keep images and videos private in the app or save them to your phone gallery. Open Gallery from the toolbar to zoom in, rename files, share or delete several items, or export copies while keeping the private originals.
 
 Setup: Standard mode - Android 12+
 Ordinary screenshots without debugging or Shizuku. Approve Android screen-capture consent for each session. This mode does not capture protected screens, record video or provide Auto Capture.
@@ -298,6 +310,9 @@ Pair and start the built-in helper through Wireless Debugging, or install and st
 
 Permissions and private storage
 Allow notifications and display over other apps for the floating controls. Android keeps private files separate from other apps without adding extra encryption. Export them before uninstalling or clearing app data.
+
+Start the floating toolbar
+Choose a capture mode in Settings, then tap Start on the main screen. The camera and Quick Settings shortcut work even when Auto Capture is off. If you use the built-in helper, start it again after restarting your phone.
 
 ADB: Optional.
 
@@ -332,11 +347,14 @@ Corresponding source: https://silvershadow321.github.io/EZApps/sources/EZScreenS
 		<lastupdated>2026-12-22</lastupdated>
 		<name>EZ System Monitor</name>
 		<summary>Watch CPU activity over your apps and review battery use over time.</summary>
-		<desc>See what uses the CPU
-Keep a floating monitor above the app you’re testing. Customize the display and see the process details your device makes available.
+		<desc>Find busy apps
+Open the floating monitor while using your phone to see which apps are using the most CPU. Switch to the battery view or open an app’s usage details. Move, resize or collapse the window and adjust its colors and transparency.
 
-Follow battery use
-Review battery history and compare estimated usage by app. These estimates help identify patterns but cannot measure each app’s exact power draw.
+Check what happened overnight
+Choose Record only to log battery history without the window. Review graphs of charge, battery drain, CPU activity and screen use. Choose Last night to investigate a drop in charge while you slept.
+
+Compare battery use
+View estimated use by app as a percentage of a full battery or in mAh. Detailed readings depend on your phone and permissions. Live CPU checks pause when the window is hidden.
 
 Setup: Floating window
 Allow display over other apps to keep the monitor visible.
@@ -377,15 +395,18 @@ Shizuku: Optional. Alternative diagnostic access. Some devices require Shizuku f
 		<added>2026-12-23</added>
 		<lastupdated>2026-12-23</lastupdated>
 		<name>EZ Translate</name>
-		<summary>Compare translations and rewrites, then replace the text you selected.</summary>
-		<desc>Translate a selection
-Select a sentence in another app and open EZ Translate. Compare translations before choosing the wording that fits.
+		<summary>Correct, rewrite or translate selected text and compare four versions.</summary>
+		<desc>Write in the language you choose
+Select text in another app and choose EZ Translate, or type directly in the app. Choose a target language to translate your message or polish it in the same language.
 
-Put the result to work
-Review AI rewrites alongside translations. Replace the selection in an editable field or copy the result to use elsewhere.
+Compare four versions
+Check how the AI understood your meaning. Choose a correction close to your wording, a more natural rewrite, or one of two longer versions that develop the idea.
+
+Use the result
+Replace the selection in a supported editor. For read-only text, share it with EZ Translate and copy the result back. You decide what to send.
 
 Setup: AI provider and costs
-Configure your own supported AI provider and credentials in the app. Provider access and usage charges are separate. Selected text is sent to the provider you choose.
+In Settings, choose DeepSeek, Gemini, OpenAI or OpenRouter and enter your own API key. Text you submit goes to that provider. Usage charges may apply. Check the result before replacing your text, especially when a version adds new ideas.
 
 Moving from the old app
 Starting with version 1.0.18, EZ Translate installs separately from the original app. Settings and saved keys do not transfer. Set up your provider and try a translation before removing the old app.
@@ -421,11 +442,14 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-23</lastupdated>
 		<name>EZ Volume Slider</name>
 		<summary>Adjust volume over any app on a compatible QF Android car stereo.</summary>
-		<desc>Adjust volume while navigating
-Tap or drag the slider without leaving your map or music player. Place it along the bottom or side of the screen and adjust its size and transparency.
+		<desc>Adjust sound over your map or music
+Tap or drag the slider without leaving your current app. Use one slider that switches between media and calls, or show several selected controls together.
+
+Fit your dashboard
+Drag the handle to move the slider or tap it for settings. Choose a horizontal or vertical layout, adjust size and transparency, save custom colors and optionally restore the slider after a restart.
 
 Compatible car stereos
-The app runs directly on supported QF car stereos, not Android Auto.
+Runs directly on supported QF car stereos, not Android Auto. The stereo determines which source you can adjust. Media and Bluetooth may share a volume level. Call volume is available during a call.
 
 Setup: Overlay permission
 Allow display over other apps. On a car head unit, enable any background-app protection needed to keep the controls running.
@@ -464,14 +488,11 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-26</lastupdated>
 		<name>EZ Watch Face 1</name>
 		<summary>Large digital time on black, with 78 accent colors for the labels.</summary>
-		<desc>Time takes center stage
-Bold digits sit on a black background. Smaller labels separate battery, weekday, heart rate and steps from the time.
+		<desc>Large 24-hour clock
+Check the date, weekday and battery above the time. The lower fields show steps and, with a compatible health app, your heart rate. Always-on mode shows only the time.
 
 Choose your accents
-Keep the original palette or choose one of 78 presets for BAT, the weekday, HEART and STEPS. The clock and readings retain their colors.
-
-Always-on display
-Only the time stays visible. When step data is missing or hidden on a locked watch, a dash replaces the count.
+Keep the original colors or choose from 78 presets for the battery, weekday, heart and step labels. The clock and readings keep their original colors.
 
 Setup: Set up your watch face
 Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
@@ -481,6 +502,9 @@ Press and hold the face, then choose Edit and Item color. Lighter colors are eas
 
 Show your steps
 If the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.
+
+Show your heart rate
+In the watch face editor, select the Heart field and choose a compatible heart rate source. If you see “None”, check that a heart rate source is available and selected.
 
 ADB: Not required.
 
@@ -647,11 +671,11 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-26</lastupdated>
 		<name>EZ Watch Face 5</name>
 		<summary>Track battery level and your step goal with two color-coded rings.</summary>
-		<desc>Battery and steps
-One ring shows your remaining charge. The other fills as you approach your daily step goal. In always-on mode, only the clock outline remains.
+		<desc>Time and daily progress
+Check the date and highlighted weekday above the large digital clock. One ring shows remaining battery charge. The other fills as you approach your daily step goal. If your watch shares only a count, you still see your steps inside a gray ring.
 
 Choose your colors
-Choose one color for the rings and today’s marker, and another for the remaining weekdays. Both palettes have 78 colors.
+Pick one color for both rings and today’s marker, then a second for the remaining weekdays. Each palette offers 78 colors. Always-on mode shows a dim outline of the time.
 
 Setup: Set up your watch face
 Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
@@ -692,11 +716,14 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-27</lastupdated>
 		<name>EZ Watch Face 6</name>
 		<summary>Compare six days of highs, lows and rain chances on your wrist.</summary>
-		<desc>Six-day forecast
-See today and the next five days alongside the time, date, battery and steps. Orange and blue lines show highs and lows in Celsius. Blue bars show rain probability.
+		<desc>Read the six-day forecast
+Today is on the left, followed by five more days. The orange line shows daily highs and the blue line shows lows in Celsius. Blue bars show rain probability as a percentage.
 
-Weather updates
-Check the update time below the chart. A warning appears if the forecast is out of date. Wear OS supplies the forecast. The “Google Weather” label stays the same even if your provider changes.
+Check when it updated
+Look below the chart for the last update time. A warning flags old forecasts and dashes mark missing readings. Wear OS supplies the data. The Google Weather label stays fixed even if your provider changes.
+
+Time and activity
+See the time, date, battery and steps alongside the forecast. Always-on mode shows only the dim clock outline.
 
 Setup: Set up your watch face
 Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
@@ -782,11 +809,14 @@ Shizuku: Not required.</desc>
 		<lastupdated>2026-12-24</lastupdated>
 		<name>EZ Watch Monitor</name>
 		<summary>Review watch battery history, check CPU activity and add battery complications.</summary>
-		<desc>Follow your watch’s battery
-Check charge history and estimated usage on your wrist. Supported watches also show temperature or current readings.
+		<desc>Track your watch battery
+See the charge level and estimated time left. Compare today with the past week, review charging sessions and check how quickly the battery drops overnight, with the screen on or while idle.
 
-See activity as it happens
-View CPU diagnostics while the app is on screen, or add a battery complication to a compatible watch face.
+Investigate battery drain
+Review estimated use by app and open the live CPU view to see active processes. Choose how much detail to collect. On supported watches you can also check temperature and enable heat alerts.
+
+Add battery info to your watch face
+Choose battery percentage or estimated time remaining on a compatible face. Monitoring runs on the watch without a phone app.
 
 Setup: Getting started
 Grant the permissions requested in the app. Available readings depend on your watch's hardware and software.

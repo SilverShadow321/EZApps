@@ -17,24 +17,24 @@
       "platform": "Phone",
       "preview": false,
       "summary": "Protected screenshots on supported devices, video and a private gallery.",
-      "description": "Screenshots and video\nTap the floating camera or set a delay. On compatible Android 14+ devices, you can also capture some restricted screens and record up to two minutes of silent video. DRM-protected video is excluded.\n\nYour gallery\nSave to your phone or keep files private in the app. Rename files or select several to share or export.",
+      "description": "Capture without leaving your app\nDrag the floating toolbar out of the way, adjust its size and opacity, or take a screenshot from Quick Settings. The toolbar hides before the shot. Set separate delays of 0–10 seconds for screenshots and recordings.\n\nRestricted screens and video\nOn supported Android 14+ devices, advanced modes can capture some restricted screens. Turn on Auto Capture to use your usual screenshot shortcut. Choose recording quality and record up to two minutes of silent video. DRM-protected video is excluded.\n\nChoose where to save\nKeep images and videos private in the app or save them to your phone gallery. Open Gallery from the toolbar to zoom in, rename files, share or delete several items, or export copies while keeping the private originals.",
       "translations": {
         "ru": {
           "summary": "Снимки защищённых экранов, запись видео и личная галерея.",
-          "description": "Снимки и видео\nНажмите на плавающую кнопку камеры или задайте задержку. На совместимых устройствах с Android 14 и новее можно также снимать некоторые защищённые экраны и записывать до двух минут видео без звука. Видео с защитой DRM не поддерживается.\n\nГалерея\nСохраняйте файлы в галерее телефона или в личной галерее приложения. Можно переименовать файл или выбрать несколько для отправки или экспорта.",
-          "setup": "Обычный режим · Android 12 и новее\nДля обычных снимков не нужны отладка и Shizuku. Подтверждайте доступ к экрану в начале каждого сеанса. Защищённые экраны, видео и автозахват в этом режиме недоступны.\n\nРасширенные режимы · Android 14 и новее\nПодключите и запустите встроенный модуль через беспроводную отладку либо запустите Shizuku и разрешите доступ для EZ ScreenShot. Совместимость зависит от прошивки и приложения. Потоковое видео с DRM не поддерживается.\n\nРазрешения и личные файлы\nРазрешите уведомления и показ поверх других приложений для плавающей панели. Android изолирует личные файлы без дополнительного шифрования. Экспортируйте их перед удалением приложения или очисткой данных.",
+          "description": "Снимки поверх других приложений\nПереместите плавающую панель, настройте её размер и прозрачность или сделайте снимок из быстрых настроек. Перед снимком панель скрывается. Для снимков и видео можно отдельно задать задержку от 0 до 10 секунд.\n\nЗащищённые экраны и видео\nНа совместимых устройствах с Android 14 и новее расширенные режимы позволяют снимать некоторые защищённые экраны. Включите автозахват, чтобы пользоваться привычной комбинацией кнопок. Выберите качество записи и снимайте до двух минут видео без звука. Видео с защитой DRM не поддерживается.\n\nГде хранить файлы\nВыберите личное хранилище приложения или галерею телефона. Откройте галерею с панели, чтобы увеличить снимок, переименовать файл, отправить или удалить несколько файлов. При экспорте в галерею телефона оригиналы остаются в приложении.",
+          "setup": "Обычный режим · Android 12 и новее\nДля обычных снимков не нужны отладка и Shizuku. Подтверждайте доступ к экрану в начале каждого сеанса. Защищённые экраны, видео и автозахват в этом режиме недоступны.\n\nРасширенные режимы · Android 14 и новее\nПодключите и запустите встроенный модуль через беспроводную отладку либо запустите Shizuku и разрешите доступ для EZ ScreenShot. Совместимость зависит от прошивки и приложения. Потоковое видео с DRM не поддерживается.\n\nРазрешения и личные файлы\nРазрешите уведомления и показ поверх других приложений для плавающей панели. Android изолирует личные файлы без дополнительного шифрования. Экспортируйте их перед удалением приложения или очисткой данных.\n\nКак открыть панель\nВыберите режим съёмки в настройках и нажмите кнопку запуска на главном экране. Камера и плитка быстрых настроек работают и с выключенным автозахватом. После перезагрузки телефона встроенный помощник нужно запустить заново, если вы им пользуетесь.",
           "screenshots": {},
           "notes": {}
         },
         "he": {
           "summary": "צילומי מסך מוגנים במכשירים תואמים, הקלטת וידאו וגלריה פרטית.",
-          "description": "צילומי מסך והקלטת וידאו\nהקישו על סמל המצלמה הצף או הגדירו השהיה. במכשירים תואמים עם Android 14 ומעלה אפשר גם לצלם חלק מהמסכים המוגנים ולהקליט עד שתי דקות ללא קול. אין תמיכה בווידאו מוגן ב־DRM.\n\nהגלריה שלכם\nשמרו בגלריה של הטלפון או בגלריה פרטית באפליקציה. אפשר לשנות שם של קובץ או לבחור כמה קבצים לשיתוף או לייצוא.",
-          "setup": "מצב רגיל · Android 12 ומעלה\nלצילום רגיל אין צורך בניפוי באגים או ב־Shizuku. יש לאשר את הגישה למסך בתחילת כל הפעלה. במצב זה אין צילום של מסכים מוגנים, הקלטת וידאו או צילום אוטומטי.\n\nמצבים מתקדמים · Android 14 ומעלה\nיש לצמד ולהפעיל את הרכיב המובנה דרך ניפוי באגים אלחוטי, או להפעיל את Shizuku ולאשר גישה ל־EZ ScreenShot. התמיכה תלויה בקושחה וביישום. אין תמיכה בתוכן מוזרם מוגן ב־DRM.\n\nהרשאות וקבצים פרטיים\nאפשרו התראות והצגה מעל יישומים אחרים כדי להשתמש בפקדים הצפים. Android מפריד את הקבצים הפרטיים מיישומים אחרים ללא הצפנה נוספת. ייצאו אותם לפני הסרה או ניקוי נתוני היישום.",
+          "description": "צילום בלי לצאת מהאפליקציה\nגררו את סרגל הכלים הצף למקום נוח, התאימו את גודלו ושקיפותו או צלמו דרך ההגדרות המהירות. הסרגל נעלם לפני הצילום. אפשר להגדיר השהיה נפרדת של 0–10 שניות לצילומי מסך ולהקלטות.\n\nמסכים מוגנים והקלטת וידאו\nבמכשירים תואמים עם Android 14 ומעלה אפשר לצלם חלק מהמסכים המוגנים במצבים המתקדמים. הפעילו צילום אוטומטי כדי להשתמש בקיצור הדרך הרגיל לצילום מסך. בחרו איכות הקלטה והקליטו עד שתי דקות ללא קול. אין תמיכה בווידאו מוגן ב־DRM.\n\nבחירת מקום השמירה\nשמרו תמונות וסרטונים בגלריה הפרטית של האפליקציה או בגלריה של הטלפון. פתחו את הגלריה מהסרגל כדי להגדיל תמונות, לשנות שם לקובץ, לשתף או למחוק כמה פריטים ולייצא עותקים בלי למחוק את המקור הפרטי.",
+          "setup": "מצב רגיל · Android 12 ומעלה\nלצילום רגיל אין צורך בניפוי באגים או ב־Shizuku. יש לאשר את הגישה למסך בתחילת כל הפעלה. במצב זה אין צילום של מסכים מוגנים, הקלטת וידאו או צילום אוטומטי.\n\nמצבים מתקדמים · Android 14 ומעלה\nיש לצמד ולהפעיל את הרכיב המובנה דרך ניפוי באגים אלחוטי, או להפעיל את Shizuku ולאשר גישה ל־EZ ScreenShot. התמיכה תלויה בקושחה וביישום. אין תמיכה בתוכן מוזרם מוגן ב־DRM.\n\nהרשאות וקבצים פרטיים\nאפשרו התראות והצגה מעל יישומים אחרים כדי להשתמש בפקדים הצפים. Android מפריד את הקבצים הפרטיים מיישומים אחרים ללא הצפנה נוספת. ייצאו אותם לפני הסרה או ניקוי נתוני היישום.\n\nהפעלת הסרגל הצף\nבחרו מצב צילום בהגדרות והקישו על התחלה במסך הראשי. המצלמה וקיצור הדרך בהגדרות המהירות פועלים גם כשהצילום האוטומטי כבוי. אם בחרתם בעוזר המובנה, הפעילו אותו שוב אחרי הפעלה מחדש של הטלפון.",
           "screenshots": {},
           "notes": {}
         }
       },
-      "setup": "Standard mode - Android 12+\nOrdinary screenshots without debugging or Shizuku. Approve Android screen-capture consent for each session. This mode does not capture protected screens, record video or provide Auto Capture.\n\nAdvanced modes - Android 14+\nPair and start the built-in helper through Wireless Debugging, or install and start Shizuku and grant EZ ScreenShot access. Protected capture and recording require compatible firmware and are not guaranteed in every app. DRM-protected streaming content is unsupported.\n\nPermissions and private storage\nAllow notifications and display over other apps for the floating controls. Android keeps private files separate from other apps without adding extra encryption. Export them before uninstalling or clearing app data.",
+      "setup": "Standard mode - Android 12+\nOrdinary screenshots without debugging or Shizuku. Approve Android screen-capture consent for each session. This mode does not capture protected screens, record video or provide Auto Capture.\n\nAdvanced modes - Android 14+\nPair and start the built-in helper through Wireless Debugging, or install and start Shizuku and grant EZ ScreenShot access. Protected capture and recording require compatible firmware and are not guaranteed in every app. DRM-protected streaming content is unsupported.\n\nPermissions and private storage\nAllow notifications and display over other apps for the floating controls. Android keeps private files separate from other apps without adding extra encryption. Export them before uninstalling or clearing app data.\n\nStart the floating toolbar\nChoose a capture mode in Settings, then tap Start on the main screen. The camera and Quick Settings shortcut work even when Auto Capture is off. If you use the built-in helper, start it again after restarting your phone.",
       "license": "GPL-3.0-only",
       "signer": "f4240af267d88d1c20e082aa01857722eaee96e8b833515b7a7a0321ff44f641",
       "sha256": "8a77cdaf697ac1eb0fa4b9570ec1820d7bfc954a3058f21d5932ab5d092d910c",
@@ -77,11 +77,11 @@
       "platform": "Phone",
       "preview": false,
       "summary": "Adjust volume over any app on a compatible QF Android car stereo.",
-      "description": "Adjust volume while navigating\nTap or drag the slider without leaving your map or music player. Place it along the bottom or side of the screen and adjust its size and transparency.\n\nCompatible car stereos\nThe app runs directly on supported QF car stereos, not Android Auto.",
+      "description": "Adjust sound over your map or music\nTap or drag the slider without leaving your current app. Use one slider that switches between media and calls, or show several selected controls together.\n\nFit your dashboard\nDrag the handle to move the slider or tap it for settings. Choose a horizontal or vertical layout, adjust size and transparency, save custom colors and optionally restore the slider after a restart.\n\nCompatible car stereos\nRuns directly on supported QF car stereos, not Android Auto. The stereo determines which source you can adjust. Media and Bluetooth may share a volume level. Call volume is available during a call.",
       "translations": {
         "ru": {
           "summary": "Регулируйте громкость поверх других приложений на автомагнитолах QF.",
-          "description": "Громкость поверх карты или плеера\nКоснитесь ползунка или перетащите его. Разместите его внизу или сбоку экрана, настройте размер и прозрачность.\n\nСовместимость\nПриложение работает на совместимых магнитолах QF. Android Auto не поддерживается.",
+          "description": "Громкость поверх карты или плеера\nКоснитесь ползунка или перетащите его прямо поверх приложения. Один ползунок может переключаться между музыкой и звонками автоматически. При желании выведите сразу несколько регуляторов.\n\nНастройка под экран автомобиля\nПотяните за ручку, чтобы переместить ползунок, или коснитесь её для настройки. Выберите ориентацию, размер и прозрачность, сохраните свои цвета и включите автозапуск после перезагрузки.\n\nСовместимость\nПриложение работает на совместимых магнитолах QF. Android Auto не поддерживается. Доступные регулировки зависят от магнитолы. Медиа и Bluetooth могут иметь общую громкость, а громкость разговора меняется во время звонка.",
           "setup": "Поверх других окон\nРазрешите показ поверх окон. Если магнитола завершает фоновые приложения, разрешите работу в фоне.\n\nОборудование\nНужны совместимый интерфейс QF и прошивка. На обычном телефоне управление звуком может быть недоступно.",
           "screenshots": {
             "horizontal.png": {
@@ -97,7 +97,7 @@
         },
         "he": {
           "summary": "שליטה בעוצמת הקול מעל יישומים אחרים במערכות רכב תואמות של QF.",
-          "description": "שליטה בעוצמת הקול בזמן ניווט או האזנה\nהקישו על המחוון או גררו אותו לשינוי עוצמת הקול. אפשר למקם אותו בתחתית המסך או בצד ולשנות את הגודל והשקיפות.\n\nמערכות רכב תואמות\nהאפליקציה פועלת ישירות במערכות רכב נתמכות של QF ואינה מיועדת ל־Android Auto.",
+          "description": "כוונון עוצמת הקול בזמן ניווט או האזנה\nהקישו על המחוון או גררו אותו בלי לצאת מהאפליקציה. השתמשו במחוון אחד שעובר בין מדיה לשיחות או הציגו יחד כמה מחוונים לבחירתכם.\n\nהתאמה למסך הרכב\nגררו את הידית כדי להזיז את המחוון או הקישו עליה לפתיחת ההגדרות. בחרו תצוגה אופקית או אנכית, גודל ושקיפות, שמרו צבעים משלכם והפעילו את המחוון אוטומטית אחרי הפעלה מחדש אם תרצו.\n\nמערכות רכב תואמות\nהאפליקציה פועלת ישירות במערכות QF נתמכות ואינה מיועדת ל־Android Auto. המערכת קובעת איזה מקור ניתן לכוונן. ייתכן שלמדיה ול־Bluetooth תהיה עוצמה משותפת. את עוצמת השיחה אפשר לשנות בזמן שיחה.",
           "setup": "הצגה מעל יישומים\nיש לאשר הצגה מעל יישומים אחרים. במידת הצורך יש לאפשר למערכת הרכב להשאיר את היישום פעיל ברקע.\n\nחומרה\nנדרשים ממשק וקושחה תואמים של QF. בטלפון רגיל ייתכן שהפקדים לא יהיו זמינים.",
           "screenshots": {
             "horizontal.png": {
@@ -144,13 +144,13 @@
       "name": "EZ Translate",
       "platform": "Phone",
       "preview": false,
-      "summary": "Compare translations and rewrites, then replace the text you selected.",
-      "description": "Translate a selection\nSelect a sentence in another app and open EZ Translate. Compare translations before choosing the wording that fits.\n\nPut the result to work\nReview AI rewrites alongside translations. Replace the selection in an editable field or copy the result to use elsewhere.",
+      "summary": "Correct, rewrite or translate selected text and compare four versions.",
+      "description": "Write in the language you choose\nSelect text in another app and choose EZ Translate, or type directly in the app. Choose a target language to translate your message or polish it in the same language.\n\nCompare four versions\nCheck how the AI understood your meaning. Choose a correction close to your wording, a more natural rewrite, or one of two longer versions that develop the idea.\n\nUse the result\nReplace the selection in a supported editor. For read-only text, share it with EZ Translate and copy the result back. You decide what to send.",
       "translations": {
         "ru": {
-          "summary": "Сравните варианты перевода и замените выделенный текст в приложении.",
-          "description": "Перевод выделенного текста\nВыделите фразу в другом приложении и откройте EZ Translate. Сравните варианты перевода и выберите подходящий по смыслу.\n\nПравка текста\nОцените формулировки, предложенные ИИ. Замените выделенный фрагмент в поле ввода или скопируйте результат.",
-          "setup": "Сервис ИИ и оплата\nУкажите данные для доступа к поддерживаемому сервису ИИ. Выделенный текст отправляется выбранному поставщику. Доступ и использование оплачиваются отдельно по его тарифам.\n\nПереход со старой версии\nС версии 1.0.18 EZ Translate устанавливается отдельно от исходного приложения. Настройки и ключи не переносятся. Настройте сервис и проверьте перевод, прежде чем удалять старую версию.",
+          "summary": "Исправляйте или переводите выделенный текст и сравнивайте четыре варианта.",
+          "description": "Пишите на выбранном языке\nВыделите фразу в другом приложении или введите её в EZ Translate. Выберите язык результата, чтобы перевести текст или улучшить его на исходном языке.\n\nСравните четыре варианта\nПроверьте, как ИИ понял вашу мысль. Выберите исправленный текст, более естественную формулировку или один из двух развёрнутых вариантов с дополнениями.\n\nВставьте результат\nВ совместимом редакторе можно сразу заменить выделенный фрагмент. Если текст доступен только для чтения, отправьте его в EZ Translate через «Поделиться» и скопируйте результат. Вы сами решаете, что отправить.",
+          "setup": "Сервис ИИ и оплата\nВ настройках выберите DeepSeek, Gemini, OpenAI или OpenRouter и введите свой ключ API. Текст поступает выбранному сервису. За использование может взиматься плата. Проверьте текст перед заменой, особенно если выбрали вариант с дополнениями.\n\nПереход со старой версии\nС версии 1.0.18 EZ Translate устанавливается отдельно от исходного приложения. Настройки и ключи не переносятся. Настройте сервис и проверьте перевод, прежде чем удалять старую версию.",
           "screenshots": {
             "results.png": {
               "alt": "Варианты правки и кнопки замены и копирования",
@@ -160,9 +160,9 @@
           "notes": {}
         },
         "he": {
-          "summary": "השוואת תרגומים וניסוחים והחלפת הטקסט המסומן במקום.",
-          "description": "תרגום של קטע מסומן\nמסמנים משפט ביישום אחר ופותחים את EZ Translate כדי להשוות בין תרגומים ולבחור את הניסוח המתאים להקשר.\n\nשיפור הניסוח\nלצד התרגומים מוצעות חלופות ניסוח בעזרת בינה מלאכותית. אפשר להחליף את הקטע בשדה עריכה או להעתיק את התוצאה לשימוש אחר.",
-          "setup": "ספק השירות ועלויות\nיש להגדיר פרטי גישה לספק בינה מלאכותית נתמך. הטקסט המסומן נשלח לספק שבחרתם. הגישה והשימוש עשויים להיות כרוכים בתשלום נפרד.\n\nמעבר מהיישום הישן\nהחל מגרסה 1.0.18, היישום מותקן בנפרד מהיישום המקורי. ההגדרות והמפתחות השמורים אינם עוברים אוטומטית. הגדירו את הספק ונסו לתרגם לפני הסרת היישום הישן.",
+          "summary": "תקנו, נסחו מחדש או תרגמו טקסט מסומן והשוו בין ארבע גרסאות.",
+          "description": "כתיבה בשפה לבחירתכם\nסמנו טקסט באפליקציה אחרת או הקלידו ב־EZ Translate. בחרו שפת יעד לתרגום ההודעה או לשיפור הניסוח באותה שפה.\n\nהשוואה בין ארבע גרסאות\nבדקו כיצד המערכת פירשה את כוונתכם. בחרו בתיקון קרוב למקור, בניסוח טבעי יותר או באחת משתי גרסאות מורחבות שמפתחות את הרעיון.\n\nשימוש בתוצאה\nבעורך תומך אפשר להחליף את הטקסט המסומן ישירות. אם הטקסט לקריאה בלבד, שתפו אותו עם EZ Translate והעתיקו את התוצאה בחזרה. אתם מחליטים מה לשלוח.",
+          "setup": "בחירת שירות ועלויות\nבהגדרות בחרו ב־DeepSeek, ב־Gemini, ב־OpenAI או ב־OpenRouter והזינו מפתח API משלכם. הטקסט שתשלחו יועבר לספק שבחרתם. ייתכן חיוב לפי שימוש. בדקו את התוצאה לפני ההחלפה, במיוחד בגרסאות שמוסיפות רעיונות.\n\nמעבר מהיישום הישן\nהחל מגרסה 1.0.18, היישום מותקן בנפרד מהיישום המקורי. ההגדרות והמפתחות השמורים אינם עוברים אוטומטית. הגדירו את הספק ונסו לתרגם לפני הסרת היישום הישן.",
           "screenshots": {
             "results.png": {
               "alt": "חלופות ניסוח וכפתורים להחלפה ולהעתקה",
@@ -172,7 +172,7 @@
           "notes": {}
         }
       },
-      "setup": "AI provider and costs\nConfigure your own supported AI provider and credentials in the app. Provider access and usage charges are separate. Selected text is sent to the provider you choose.\n\nMoving from the old app\nStarting with version 1.0.18, EZ Translate installs separately from the original app. Settings and saved keys do not transfer. Set up your provider and try a translation before removing the old app.",
+      "setup": "AI provider and costs\nIn Settings, choose DeepSeek, Gemini, OpenAI or OpenRouter and enter your own API key. Text you submit goes to that provider. Usage charges may apply. Check the result before replacing your text, especially when a version adds new ideas.\n\nMoving from the old app\nStarting with version 1.0.18, EZ Translate installs separately from the original app. Settings and saved keys do not transfer. Set up your provider and try a translation before removing the old app.",
       "license": "LicenseRef-Proprietary",
       "signer": "ba7f9caeb84a04def0969869e99a9d76e76d00ae249b8785e8dc7980f6e44f68",
       "sha256": "f1537e25d1bcd6992c45eb3daf06c1113b3cab0355107b837b41a6b5ec7a4b7e",
@@ -217,12 +217,12 @@
       "platform": "Phone",
       "preview": false,
       "summary": "See WhatsApp profiles when supported Israeli mobile numbers call.",
-      "description": "While the phone rings\nA floating card shows available WhatsApp profile details for eligible incoming Israeli mobile calls. Adjust the card to fit your screen.\n\nLook up a number\nOnce you link your account, you can also check a supported number manually. Some profiles have no visible details.\n\nWhat a profile tells you\nA profile can help you recognize a caller. It cannot verify identity or flag a scam.",
+      "description": "See who’s calling\nWhen an Israeli mobile number calls, a floating card can show the caller’s WhatsApp photo and profile or business name. You can dismiss the card while the phone rings.\n\nChoose which calls to check\nBy default, the card appears only for numbers outside your contacts. You can include saved contacts, check a number manually or pause automatic lookups without unlinking WhatsApp.\n\nWhat to expect\nProfile privacy and availability determine what you see. A name or photo can help you recognize someone, but it cannot verify identity or detect scams.",
       "translations": {
         "ru": {
           "summary": "Профиль WhatsApp при звонках с поддерживаемых мобильных номеров Израиля.",
-          "description": "Когда звонит телефон\nПлавающая карточка показывает доступные сведения из WhatsApp при входящих звонках с поддерживаемых израильских мобильных номеров. Настройте её внешний вид.\n\nПоиск вручную\nПосле подключения аккаунта можно проверить номер вручную. Данные доступны не для каждого номера.\n\nЧто означает результат\nПрофиль может помочь узнать звонящего, но не подтверждает личность и не выявляет мошенничество.",
-          "setup": "Аккаунт и разрешения\nПодключите свой аккаунт WhatsApp. Разрешите определение номера и показ поверх окон.\n\nНеофициальное подключение\nИспользование неофициальной интеграции с WhatsApp может привести к ограничениям аккаунта. Диагностические отчёты отправляются только по вашему запросу.",
+          "description": "Кто звонит\nПри звонке с поддерживаемого израильского мобильного номера на экране может появиться карточка с фото и именем человека или компании из WhatsApp. Её можно закрыть во время звонка.\n\nКакие звонки проверять\nПо умолчанию карточка появляется только для номеров вне списка контактов. Можно включить проверку сохранённых номеров, ввести номер вручную или приостановить проверку звонков, сохранив подключение к WhatsApp.\n\nОграничения\nДоступность данных зависит от настроек приватности профиля. Имя или фото помогают узнать звонящего, но не подтверждают личность и не выявляют мошенников.",
+          "setup": "Подключение аккаунта\nПривяжите на телефоне основной или запасной аккаунт WhatsApp. Выберите EZ Caller ID для определения номера, разрешите показ поверх окон и включите проверку. Для сохранённых номеров разрешите доступ к контактам и отключите фильтр незнакомых номеров.\n\nНеофициальное подключение\nИспользование неофициальной интеграции с WhatsApp может привести к ограничениям аккаунта. Диагностические отчёты отправляются только по вашему запросу.",
           "screenshots": {
             "sample.png": {
               "alt": "Образец плавающей карточки звонящего",
@@ -237,8 +237,8 @@
         },
         "he": {
           "summary": "פרטי פרופיל WhatsApp בשיחות נכנסות ממספרים ניידים נתמכים בישראל.",
-          "description": "כשהטלפון מצלצל\nכרטיס צף מציג פרטי פרופיל זמינים מ־WhatsApp בשיחות נכנסות ממספרי נייד נתמכים בישראל. אפשר להתאים את מראה הכרטיס.\n\nחיפוש ידני\nלאחר קישור החשבון אפשר גם לחפש מספר נתמך באופן ידני. לא לכל מספר יש פרטים גלויים.\n\nמשמעות התוצאה\nהפרופיל עשוי לעזור לזהות מי מתקשר. הוא אינו מאמת זהות ואינו מזהה הונאות.",
-          "setup": "חשבון והרשאות\nיש לקשר את חשבון WhatsApp שלכם ולאשר זיהוי מתקשרים והצגה מעל יישומים אחרים.\n\nחיבור לא רשמי\nהשימוש בחיבור הלא רשמי ל־WhatsApp עלול להוביל להגבלות בחשבון. דוחות אבחון נשלחים רק לבקשתכם.",
+          "description": "מי מתקשר\nבשיחה נכנסת ממספר נייד ישראלי נתמך, כרטיס צף יכול להציג תמונה ושם של פרופיל או עסק ב־WhatsApp. אפשר לסגור את הכרטיס בזמן הצלצול.\n\nבחירת השיחות לבדיקה\nכברירת מחדל הכרטיס מופיע רק למספרים שאינם באנשי הקשר. אפשר לכלול גם אנשי קשר שמורים, לבדוק מספר ידנית או להשהות בדיקות אוטומטיות בלי לנתק את החשבון.\n\nמגבלות הזיהוי\nהפרטים תלויים בזמינות ובהגדרות הפרטיות של הפרופיל. שם או תמונה יכולים לסייע בזיהוי אך אינם מאמתים זהות או מזהים הונאות.",
+          "setup": "קישור החשבון\nקשרו בטלפון חשבון WhatsApp ראשי או נוסף. בחרו ב־EZ Caller ID כאפליקציה לזיהוי שיחות, אפשרו הצגה מעל אפליקציות אחרות והפעילו את הזיהוי. כדי לכלול מספרים שמורים, אפשרו גישה לאנשי הקשר ובטלו את הסינון למספרים לא שמורים בלבד.\n\nחיבור לא רשמי\nהשימוש בחיבור הלא רשמי ל־WhatsApp עלול להוביל להגבלות בחשבון. דוחות אבחון נשלחים רק לבקשתכם.",
           "screenshots": {
             "sample.png": {
               "alt": "כרטיס מתקשר צף לדוגמה",
@@ -252,7 +252,7 @@
           "notes": {}
         }
       },
-      "setup": "Account and permissions\nLink your own WhatsApp account and grant the requested caller-ID and overlay permissions.\n\nUnofficial integration\nThe WhatsApp integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested.",
+      "setup": "Link your account\nLink your main or spare WhatsApp account on the phone. Choose EZ Caller ID as your caller ID app, allow display over other apps and tap Activate. To include saved callers, allow Contacts access and turn off the non-contacts filter.\n\nUnofficial integration\nThe WhatsApp integration is unofficial and may carry account-restriction risk. Optional diagnostic reports are sent only when requested.",
       "license": "LicenseRef-Proprietary",
       "signer": "f9dc16aafa0de6e5bba33b10e6f9b065054f217cdff215389e4a55a546e8d574",
       "sha256": "524dc2c6c82e79c5e175ef06c07c1d25a06b80c49dd3a11e22871009031da417",
@@ -285,11 +285,11 @@
       "platform": "Phone",
       "preview": false,
       "summary": "Keep stock and crypto quotes in view while you use other apps.",
-      "description": "A watchlist above your apps\nFollow prices and charts in a floating window. Drag it out of the way when you need the rest of the screen.\n\nFocus on your tickers\nChoose stocks and cryptocurrencies, adjust the charts and set colors and type size for your display.\n\nCheck the age of a quote\nData comes from external providers. The window shows how recent each quote is and flags missing prices.",
+      "description": "Follow your watchlist\nKeep up to 10 items in a floating window. Track stocks, crypto prices in US dollars, the VIX and the Crypto Fear & Greed index. Drag, resize or collapse the window while you use other apps.\n\nLook closer\nTap a stock or cryptocurrency to open its chart. Show regular and extended trading prices separately or add available futures quotes. Adjust colors and text size for easier reading.\n\nControl updates\nRefresh on demand, choose an interval for each feed or set a day and night schedule for stocks. Check each quote’s timestamp to see how recent it is.",
       "translations": {
         "ru": {
           "summary": "Следите за акциями и криптовалютами в окне поверх других приложений.",
-          "description": "Котировки поверх окон\nСледите за ценами и графиками в плавающем окне. Перетащите его, чтобы освободить нужную часть экрана.\n\nСвоя подборка\nВыберите активы, настройте графики, цвета и размер шрифта.\n\nАктуальность цен\nВремя обновления показывает, насколько свежие данные прислал поставщик. Отсутствующие котировки отмечены отдельно.",
+          "description": "Список наблюдения\nСледите за котировками акций и криптовалют в долларах, индексом VIX и индексом страха и жадности на крипторынке. В окне помещается до 10 позиций. Его можно перемещать, сворачивать и растягивать поверх других приложений.\n\nГрафики и цены\nНажмите на акцию или криптовалюту, чтобы открыть график. Покажите отдельно цены основной и расширенной сессий или добавьте доступные котировки фьючерсов. Настройте цвета и размер текста.\n\nОбновление данных\nОбновляйте цены вручную, задайте интервалы для разных источников или выберите отдельное расписание для акций днём и ночью. У каждой цены видно время котировки.",
           "setup": "Плавающее окно\nРазрешите показ поверх других приложений.\n\nРыночные данные\nТребуется интернет. Цены могут поступать с задержкой или быть временно недоступны у поставщика.",
           "screenshots": {
             "overlay.png": {
@@ -301,7 +301,7 @@
         },
         "he": {
           "summary": "מעקב אחר מחירי מניות ומטבעות דיגיטליים בחלון צף.",
-          "description": "רשימת מעקב מעל היישומים\nהמחירים והגרפים נשארים בחלון צף שאפשר לגרור כדי לפנות מקום על המסך.\n\nבחירת נכסים\nאפשר לבחור מניות ומטבעות דיגיטליים ולהתאים את הגרפים, הצבעים וגודל הכתב.\n\nעדכניות המחירים\nזמן העדכון מראה עד כמה הנתון שהתקבל מהספק עדכני. מחירים חסרים מסומנים בנפרד.",
+          "description": "רשימת מעקב צפה\nעקבו אחרי עד 10 פריטים בחלון צף, כולל מניות, מטבעות דיגיטליים בדולרים, מדד VIX ומדד הפחד והחמדנות בשוק הקריפטו. אפשר לגרור את החלון, לשנות את גודלו או לצמצם אותו מעל אפליקציות אחרות.\n\nמבט מקרוב\nהקישו על מניה או מטבע לפתיחת גרף. הציגו בנפרד מחירים משעות המסחר הרגילות והמורחבות או הוסיפו שערי חוזים עתידיים זמינים. התאימו את הצבעים ואת גודל הטקסט.\n\nשליטה בעדכונים\nרעננו ידנית, בחרו תדירות לכל מקור נתונים או הגדירו למניות קצב רענון שונה ביום ובלילה. שעת העדכון של כל שער מראה עד כמה הוא עדכני.",
           "setup": "חלון צף\nיש לאשר הצגה מעל יישומים אחרים.\n\nנתוני שוק\nנדרש חיבור לאינטרנט. מחירים מספקים חיצוניים עלולים להתעכב או לא להיות זמינים.",
           "screenshots": {
             "overlay.png": {
@@ -345,13 +345,13 @@
       "name": "EZ Route",
       "platform": "Phone",
       "preview": false,
-      "summary": "Draw a route and simulate travel at a speed you choose.",
-      "description": "Build a repeatable test\nPlot a route on the map and save it to use again when you test location-based features.\n\nSimulate a journey\nChoose a speed and use the playback controls to send mock locations to Android as you move along the route.",
+      "summary": "Simulate a fixed location, a repeating route or a timed trip on Android.",
+      "description": "Choose a point or draw a loop\nUse one point to stay in place, or connect up to 50 points to simulate movement at a constant speed. Drag points or enter exact coordinates. The route runs directly between points, even off roads.\n\nPlan a trip in stages\nSave routes and combine them into a trip of up to six hours. For example, follow a loop, wait at a fixed location and then run another route. Preview the stages on the map before starting.\n\nTest with another app\nStart the simulation to send the selected location to Android. Switch to another app to see how it responds. Pause, resume or stop a moving route from the notification.",
       "translations": {
         "ru": {
-          "summary": "Стройте маршруты и моделируйте движение с заданной скоростью.",
-          "description": "Повторяемый маршрут\nНарисуйте маршрут на карте и сохраните его для повторных проверок функций геолокации.\n\nИмитация движения\nВыберите скорость и управляйте воспроизведением маршрута. Android будет получать тестовые координаты.",
-          "setup": "Перед началом\nНа телефоне нужны сервисы Google Play.\n\nВыбор EZ Route\nВ настройках Android откройте раздел для разработчиков, нажмите «Выбрать приложение для фиктивных местоположений» и выберите EZ Route.",
+          "summary": "Задайте точку на карте или смоделируйте поездку в несколько этапов.",
+          "description": "Точка или замкнутый маршрут\nВыберите одну точку для постоянного местоположения или соедините до 50 точек для движения с заданной скоростью. Перетаскивайте точки или вводите точные координаты. Путь проходит напрямую между точками без привязки к дорогам.\n\nПоездка по этапам\nОбъединяйте сохранённые маршруты в поездку до шести часов. Например, пройдите круг, сделайте остановку в заданной точке и продолжите по другому маршруту. Перед запуском все этапы видны на карте.\n\nПроверка в другом приложении\nЗапустите имитацию, чтобы передавать заданное местоположение в Android. Откройте другое приложение и посмотрите, как оно реагирует. Через уведомление можно приостановить, продолжить или завершить движение.",
+          "setup": "Перед запуском\nНужны сервисы Google Play. Включите геолокацию, разрешите точное местоположение и уведомления. Если при переключении приложений имитация останавливается, разрешите EZ Route работать в фоне.\n\nВыбор EZ Route\nВ настройках Android откройте раздел для разработчиков, нажмите «Выбрать приложение для фиктивных местоположений» и выберите EZ Route.\n\nПервый маршрут\nПерейдите к редактированию и отметьте точки на карте или откройте пример из списка маршрутов. Укажите скорость и длительность, затем запустите имитацию. По окончании остановите её.",
           "screenshots": {
             "map.png": {
               "alt": "Кольцевой маршрут с тремя точками и панель управления",
@@ -361,9 +361,9 @@
           "notes": {}
         },
         "he": {
-          "summary": "שרטוט מסלולים והדמיית תנועה במהירות נבחרת לבדיקת שירותי מיקום.",
-          "description": "מסלול לבדיקות חוזרות\nמשרטטים מסלול במפה ושומרים אותו כדי לחזור על בדיקות של תכונות מבוססות מיקום.\n\nהדמיית נסיעה\nבוחרים מהירות ומשתמשים בפקדי ההדמיה כדי להעביר ל־Android מיקומים מדומים לאורך המסלול.",
-          "setup": "לפני ההתחלה\nנדרשים שירותי Google Play בטלפון.\n\nבחירת EZ Route\nבהגדרות Android פתחו את אפשרויות המפתחים, לחצו על בחירת יישום להדמיית מיקום ובחרו ב־EZ Route.",
+          "summary": "דמו מיקום קבוע, מסלול חוזר או נסיעה בכמה שלבים ב־Android.",
+          "description": "בחירת נקודה או מסלול מעגלי\nבחרו נקודה אחת למיקום קבוע או חברו עד 50 נקודות להדמיית תנועה במהירות קבועה. גררו נקודות או הזינו קואורדינטות מדויקות. המסלול מחבר בין הנקודות ישירות, גם מחוץ לכבישים.\n\nתכנון נסיעה בשלבים\nשמרו מסלולים ושלבו אותם בנסיעה של עד שש שעות. למשל, אפשר לנוע במסלול מעגלי, להמתין בנקודה קבועה ואז לעבור למסלול אחר. כל השלבים מוצגים במפה לפני ההתחלה.\n\nבדיקה באפליקציה אחרת\nהפעילו את ההדמיה כדי להעביר ל־Android את המיקום שבחרתם. עברו לאפליקציה אחרת ובדקו את התגובה שלה. אפשר להשהות, להמשיך או לעצור תנועה דרך ההתראה.",
+          "setup": "לפני ההתחלה\nנדרשים שירותי Google Play. הפעילו את שירותי המיקום ואפשרו גישה למיקום מדויק ולהתראות. אם ההדמיה נעצרת במעבר לאפליקציה אחרת, אפשרו ל־EZ Route לפעול ברקע.\n\nבחירת EZ Route\nבהגדרות Android פתחו את אפשרויות המפתחים, לחצו על בחירת יישום להדמיית מיקום ובחרו ב־EZ Route.\n\nנסו מסלול\nבחרו בעריכה והקישו על המפה או פתחו את המסלול לדוגמה ברשימת המסלולים. הגדירו מהירות וזמן עצירה, הפעילו את ההדמיה ועצרו אותה בסיום.",
           "screenshots": {
             "map.png": {
               "alt": "מפה עם מסלול מעגלי בן שלוש נקודות ופקדי הדמיה",
@@ -373,7 +373,7 @@
           "notes": {}
         }
       },
-      "setup": "Before you start\nYour phone needs Google Play services.\n\nChoose EZ Route\nIn Android Settings, open Developer options, tap Select mock location app and choose EZ Route.",
+      "setup": "Before you start\nGoogle Play services are required. Turn on Location and allow precise location and notifications. If the simulation stops when you switch apps, allow EZ Route to run in the background.\n\nChoose EZ Route\nIn Android Settings, open Developer options, tap Select mock location app and choose EZ Route.\n\nTry a route\nChoose Edit and tap the map, or open the example loop under Routes. Set your speed and stop timer, then tap Start. Stop the simulation when you finish.",
       "license": "LicenseRef-Proprietary",
       "signer": "32bb7735e795b3623c13fd1dfb00d3e27bb3de63592aefb33013a82fd634ba41",
       "sha256": "410d8c4df388e5c1c0ce44227d2b867ab06422b71ddb9c67c1427359156b43e8",
@@ -413,11 +413,11 @@
       "platform": "Phone",
       "preview": false,
       "summary": "Watch CPU activity over your apps and review battery use over time.",
-      "description": "See what uses the CPU\nKeep a floating monitor above the app you’re testing. Customize the display and see the process details your device makes available.\n\nFollow battery use\nReview battery history and compare estimated usage by app. These estimates help identify patterns but cannot measure each app’s exact power draw.",
+      "description": "Find busy apps\nOpen the floating monitor while using your phone to see which apps are using the most CPU. Switch to the battery view or open an app’s usage details. Move, resize or collapse the window and adjust its colors and transparency.\n\nCheck what happened overnight\nChoose Record only to log battery history without the window. Review graphs of charge, battery drain, CPU activity and screen use. Choose Last night to investigate a drop in charge while you slept.\n\nCompare battery use\nView estimated use by app as a percentage of a full battery or in mAh. Detailed readings depend on your phone and permissions. Live CPU checks pause when the window is hidden.",
       "translations": {
         "ru": {
           "summary": "Следите за нагрузкой на процессор и расходом заряда поверх других окон.",
-          "description": "Нагрузка на процессор\nОставьте плавающее окно над открытым приложением. Настройте вид списка процессов. Состав данных зависит от устройства и разрешений.\n\nРасход заряда\nСравнивайте историю заряда и расчётный расход по приложениям. Эти значения помогают заметить тенденции, но не измеряют точное энергопотребление.",
+          "description": "Нагрузка на процессор\nОткройте плавающее окно поверх приложения, чтобы увидеть, какие программы сильнее всего нагружают процессор. Переключитесь на расход батареи или нажмите на приложение для подробностей. Окно можно перемещать, сворачивать, менять его размер, цвета и прозрачность.\n\nЧто произошло за ночь\nВключите режим записи без окна, чтобы сохранить историю расхода батареи. Смотрите графики заряда, скорости разрядки, нагрузки на процессор и активности экрана. Выберите прошлую ночь, чтобы выяснить, когда упал заряд.\n\nРасход по приложениям\nСравнивайте оценки расхода в процентах от полной ёмкости или в мА·ч. Набор данных зависит от телефона и разрешений. Когда окно скрыто, проверка загрузки процессора приостанавливается.",
           "setup": "Плавающее окно\nРазрешите показ поверх других приложений.\n\nПодробная диагностика\nДля части показателей нужны разрешения ADB или Shizuku. Доступность зависит от устройства.",
           "screenshots": {
             "operation.png": {
@@ -432,7 +432,7 @@
         },
         "he": {
           "summary": "מעקב אחר עומס המעבד בחלון צף ובדיקת צריכת הסוללה לאורך זמן.",
-          "description": "מה מעמיס על המעבד\nמשאירים את החלון הצף מעל היישום הנבדק ומתאימים את התצוגה. פרטי התהליכים הזמינים תלויים במכשיר ובהרשאות.\n\nצריכת הסוללה\nאפשר לעיין בהיסטוריית הטעינה ולהשוות אומדני צריכה בין יישומים. האומדנים מסייעים לזהות מגמות אך אינם מדידה מדויקת לכל יישום.",
+          "description": "אילו אפליקציות מעמיסות על המעבד\nפתחו את החלון הצף בזמן השימוש בטלפון כדי לראות אילו אפליקציות צורכות הכי הרבה משאבי מעבד. עברו לתצוגת סוללה או הקישו על אפליקציה לפרטים. אפשר להזיז, להגדיל או לצמצם את החלון ולהתאים את הצבעים והשקיפות.\n\nמה קרה בלילה\nבחרו בתיעוד בלבד כדי לשמור היסטוריית סוללה בלי להציג את החלון. בדקו גרפים של רמת הטעינה, קצב הפריקה, עומס המעבד ופעילות המסך. בחרו בלילה האחרון כדי לבדוק מתי הסוללה התרוקנה בזמן שישנתם.\n\nהשוואת צריכה\nהציגו אומדן צריכה לכל אפליקציה באחוזים מסוללה מלאה או ב־mAh. הנתונים הזמינים תלויים בטלפון ובהרשאות. בדיקת המעבד בזמן אמת מושהית כשהחלון מוסתר.",
           "setup": "חלון צף\nיש לאשר הצגה מעל יישומים אחרים.\n\nנתונים מפורטים\nחלק ממדדי המעבד והסוללה מצריכים הרשאות דרך ADB או Shizuku. הזמינות תלויה במכשיר.",
           "screenshots": {
             "operation.png": {
@@ -508,11 +508,11 @@
       "preview": false,
       "enabled": true,
       "summary": "Turn wireless debugging on or off from a Wear OS Tile.",
-      "description": "Use the Tile\nSwipe from your watch face to DevSwitch. The large button switches wireless debugging on or off. Tap Refresh to check the status and Wi-Fi connection.\n\nKeep your connection active\nUse the smaller button beside Keep awake to help maintain the connection while your watch sleeps. Tap Open app to set the auto-off timer.",
+      "description": "Control debugging from your wrist\nOpen DevSwitch Wear or swipe to its Tile. The large button switches wireless debugging on or off. Tap Refresh to check the status and Wi-Fi connection, or enable Tile live updates in the app to follow changes.\n\nKeep a session connected\nThe smaller button beside Keep awake helps maintain the connection while the screen sleeps. Tap Open app to choose an auto-off timer from 10 minutes to 6 hours. Keep awake uses extra battery, so turn it off when you finish.",
       "translations": {
         "ru": {
           "summary": "Включайте и выключайте беспроводную отладку с плитки Wear OS.",
-          "description": "Как пользоваться плиткой\nСмахните вбок от циферблата до плитки DevSwitch. Большая кнопка включает и выключает беспроводную отладку. Нажмите Refresh, чтобы проверить состояние отладки и подключение к Wi-Fi.\n\nКак сохранить соединение\nМаленькая кнопка рядом с Keep awake помогает поддерживать связь при выключенном экране. Нажмите Open app, чтобы настроить таймер отключения.",
+          "description": "Управление с часов\nОткройте DevSwitch Wear или смахните до его плитки. Большая кнопка включает и выключает беспроводную отладку. Нажмите Refresh, чтобы проверить состояние отладки и Wi-Fi, или включите в приложении автоматическое обновление плитки.\n\nПоддержание связи\nМаленькая кнопка рядом с Keep awake помогает сохранить соединение при выключенном экране. Нажмите Open app и выберите время автоотключения от 10 минут до 6 часов. Этот режим расходует дополнительный заряд, поэтому выключайте его после работы.",
           "setup": "Первая настройка\nПодключите часы к компьютеру через ADB. Выполните команду ниже, чтобы разрешить DevSwitch менять системные настройки.\n\nКак добавить плитку\nСмахните вбок от циферблата и нажмите и удерживайте любую плитку. Нажмите «+» и выберите DevSwitch. Стрелками можно изменить положение плитки.\n\nЕсли появилось сообщение Needs setup\nНажмите Open app и прокрутите до раздела Power & auto-off. Чтобы использовать Keep awake, нажмите Turn on keep awake и разрешите уведомления и работу в фоновом режиме по запросу.\n\nПереход со старой версии\nВерсия 0.1.2 устанавливается отдельно. Настройки, разрешения и плитки не переносятся. Перед удалением старой версии отключите в ней функцию Keep awake.",
           "screenshots": {
             "controls.png": {
@@ -538,7 +538,7 @@
         },
         "he": {
           "summary": "הפעילו או כבו ניפוי באגים אלחוטי ישירות מאריח ב־Wear OS.",
-          "description": "שימוש באריח\nהחליקו הצדה מלוח השעון עד לאריח DevSwitch. הכפתור הגדול מפעיל ומכבה ניפוי באגים אלחוטי. הקישו על Refresh לבדיקת המצב והחיבור ל־Wi-Fi.\n\nשמירה על החיבור\nהכפתור הקטן לצד Keep awake עוזר לשמור על החיבור גם כשהמסך כבוי. הקישו על Open app כדי להגדיר כיבוי אוטומטי.",
+          "description": "שליטה מהשעון\nפתחו את DevSwitch Wear או החליקו אל האריח שלו. הכפתור הגדול מפעיל ומכבה ניפוי באגים אלחוטי. הקישו על Refresh לבדיקת המצב והחיבור ל־Wi-Fi או הפעילו באפליקציה עדכונים בזמן אמת לאריח.\n\nשמירה על החיבור\nהכפתור הקטן לצד Keep awake עוזר לשמור על החיבור גם כשהמסך כבוי. הקישו על Open app ובחרו כיבוי אוטומטי אחרי 10 דקות עד 6 שעות. האפשרות צורכת יותר סוללה, לכן כדאי לכבות אותה בסיום.",
           "setup": "הגדרה ראשונית\nחברו את השעון למחשב באמצעות ADB. הריצו את הפקודה שבהמשך כדי לאפשר ל־DevSwitch לשנות את הגדרות המערכת.\n\nהוספת האריח\nהחליקו הצדה מלוח השעון, לחצו לחיצה ארוכה על אריח, הקישו על סימן הפלוס ובחרו ב־DevSwitch. השתמשו בחצים כדי לשנות את מיקום האריח.\n\nאם מופיע הכיתוב Needs setup\nהקישו על Open app וגללו אל Power & auto-off. כדי להשתמש ב־Keep awake הקישו על Turn on keep awake ואשרו התראות ושימוש בסוללה ברקע כשתתבקשו.\n\nמעבר מהיישום המקורי\nגרסה 0.1.2 מותקנת בנפרד. ההגדרות, ההרשאות והאריחים אינם עוברים אוטומטית. כבו את האפשרות להשארת המסך דולק ביישום הישן לפני הסרתו.",
           "screenshots": {
             "controls.png": {
@@ -609,11 +609,11 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Review watch battery history, check CPU activity and add battery complications.",
-      "description": "Follow your watch’s battery\nCheck charge history and estimated usage on your wrist. Supported watches also show temperature or current readings.\n\nSee activity as it happens\nView CPU diagnostics while the app is on screen, or add a battery complication to a compatible watch face.",
+      "description": "Track your watch battery\nSee the charge level and estimated time left. Compare today with the past week, review charging sessions and check how quickly the battery drops overnight, with the screen on or while idle.\n\nInvestigate battery drain\nReview estimated use by app and open the live CPU view to see active processes. Choose how much detail to collect. On supported watches you can also check temperature and enable heat alerts.\n\nAdd battery info to your watch face\nChoose battery percentage or estimated time remaining on a compatible face. Monitoring runs on the watch without a phone app.",
       "translations": {
         "ru": {
           "summary": "История заряда, нагрузка на процессор и индикаторы батареи для циферблата.",
-          "description": "Батарея часов\nПроверяйте историю заряда и примерный расход. На совместимых часах доступны температура или сила тока.\n\nНагрузка и индикаторы\nПока приложение открыто, можно следить за процессором. Добавьте индикатор батареи на совместимый циферблат.",
+          "description": "Батарея часов\nПроверьте заряд и примерное оставшееся время работы. Сравните сегодняшний расход с данными за неделю, посмотрите историю зарядок и узнайте, как быстро разряжаются часы ночью, при включённом экране и в режиме ожидания.\n\nПричины разрядки\nСравните оценки расхода по приложениям и откройте монитор процессора, чтобы увидеть активные процессы. Настройте уровень детализации. На совместимых часах можно следить за температурой и включить предупреждения о перегреве.\n\nДанные на циферблате\nДобавьте на совместимый циферблат процент заряда или оценку оставшегося времени. Монитор работает на часах без приложения на телефоне.",
           "setup": "Начало работы\nВыдайте запрошенные разрешения. Набор показателей зависит от часов и прошивки.\n\nПодробные данные\nЧтобы увидеть примерный расход заряда по приложениям и подробную загрузку процессора, выполните инструкции ADB ниже. История заряда доступна сразу.",
           "screenshots": {
             "battery.png": {
@@ -627,7 +627,7 @@
         },
         "he": {
           "summary": "היסטוריית סוללה בשעון, עומס המעבד ומחווני סוללה ללוח השעון.",
-          "description": "מצב הסוללה בשעון\nאפשר לעיין בהיסטוריית הטעינה ובאומדני השימוש. בשעונים תומכים מוצגים גם נתוני טמפרטורה או זרם.\n\nעומס ומחוונים\nנתוני המעבד מוצגים כשהיישום פתוח. אפשר להוסיף מחוון סוללה ללוח שעון תואם.",
+          "description": "מעקב אחר סוללת השעון\nבדקו את רמת הטעינה ואת אומדן הזמן שנותר. השוו את היום לשבוע האחרון, עיינו בהיסטוריית הטעינות ובדקו כמה מהר הסוללה מתרוקנת בלילה, כשהמסך דולק או במצב מנוחה.\n\nבדיקת צריכה חריגה\nהשוו אומדני צריכה לפי אפליקציה ופתחו את תצוגת המעבד בזמן אמת כדי לראות תהליכים פעילים. בחרו את רמת הפירוט של המעקב. בשעונים תומכים אפשר גם לבדוק טמפרטורה ולהפעיל התראות התחממות.\n\nמידע על הסוללה בלוח השעון\nהוסיפו ללוח שעון תומך את אחוז הסוללה או את אומדן הזמן שנותר. המעקב פועל בשעון בלי אפליקציה בטלפון.",
           "setup": "תחילת העבודה\nיש לאשר את ההרשאות המבוקשות. הנתונים הזמינים תלויים בחומרת השעון ובתוכנה.\n\nמידע נוסף\nכדי לראות אומדן צריכת סוללה לפי יישום ופרטים על המעבד, עקבו אחר הוראות ADB בהמשך. היסטוריית הסוללה הבסיסית זמינה מיד.",
           "screenshots": {
             "battery.png": {
@@ -681,12 +681,12 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Large digital time on black, with 78 accent colors for the labels.",
-      "description": "Time takes center stage\nBold digits sit on a black background. Smaller labels separate battery, weekday, heart rate and steps from the time.\n\nChoose your accents\nKeep the original palette or choose one of 78 presets for BAT, the weekday, HEART and STEPS. The clock and readings retain their colors.\n\nAlways-on display\nOnly the time stays visible. When step data is missing or hidden on a locked watch, a dash replaces the count.",
+      "description": "Large 24-hour clock\nCheck the date, weekday and battery above the time. The lower fields show steps and, with a compatible health app, your heart rate. Always-on mode shows only the time.\n\nChoose your accents\nKeep the original colors or choose from 78 presets for the battery, weekday, heart and step labels. The clock and readings keep their original colors.",
       "translations": {
         "ru": {
           "summary": "Крупные цифры на чёрном фоне и 78 вариантов цвета подписей.",
-          "description": "Время в центре\nНа чёрном фоне хорошо видны крупные цифры. Компактные подписи обозначают заряд, день недели, пульс и шаги.\n\nЦветовые акценты\nОставьте исходную палитру или выберите один из 78 цветов для BAT, дня недели, HEART и STEPS. Цвета часов и показаний сохраняются.\n\nПостоянное отображение\nНа экране остаётся только время. Если шаги недоступны или скрыты на заблокированных часах, появляется прочерк.",
-          "setup": "Установка циферблата\nТребуется Wear OS 5 или новее. После установки нажмите и удерживайте текущий циферблат, затем выберите новый.\n\nВыбор цвета\nНажмите и удерживайте циферблат, затем выберите «Изменить» и Item color. Светлые оттенки лучше видны на чёрном фоне.\n\nОтображение шагов\nЕсли шаги не видны, выберите счётчик шагов в настройках циферблата и предоставьте доступ по запросу. Когда данные недоступны, виден прочерк.",
+          "description": "Крупные часы в 24-часовом формате\nНад временем видны дата, день недели и заряд. Под ним отображаются шаги, а при наличии совместимого приложения для здоровья — пульс. В режиме постоянного отображения остаётся только время.\n\nЦвет подписей\nОставьте исходные цвета или выберите один из 78 оттенков для подписей заряда, дня недели, пульса и шагов. Цвет цифр и показаний не меняется.",
+          "setup": "Установка циферблата\nТребуется Wear OS 5 или новее. После установки нажмите и удерживайте текущий циферблат, затем выберите новый.\n\nВыбор цвета\nНажмите и удерживайте циферблат, затем выберите «Изменить» и Item color. Светлые оттенки лучше видны на чёрном фоне.\n\nОтображение шагов\nЕсли шаги не видны, выберите счётчик шагов в настройках циферблата и предоставьте доступ по запросу. Когда данные недоступны, виден прочерк.\n\nКак вывести пульс\nВ редакторе циферблата выберите поле Heart и укажите совместимый источник данных о пульсе. Если видно None, проверьте, доступен ли источник пульса и выбран ли он.",
           "screenshots": {
             "face.png": {
               "alt": "Первый циферблат в исходной палитре",
@@ -701,8 +701,8 @@
         },
         "he": {
           "summary": "שעה בספרות גדולות על רקע שחור ו־78 צבעים לבחירת גוון התוויות.",
-          "description": "השעה במרכז\nספרות גדולות בולטות על רקע שחור. תוויות קטנות מסמנות את הסוללה, היום בשבוע, הדופק והצעדים.\n\nצבעי התוויות\nאפשר לשמור על הצבעים המקוריים או לבחור אחד מ־78 גוונים עבור BAT, היום בשבוע, HEART ו־STEPS. צבעי השעה והנתונים נשארים קבועים.\n\nתצוגה פעילה תמיד\nרק השעה נשארת על המסך. כשהצעדים חסרים או מוסתרים בשעון נעול מופיע מקף במקום המספר.",
-          "setup": "הגדרת לוח השעון\nנדרשת Wear OS 5 ומעלה. אחרי ההתקנה לחצו לחיצה ארוכה על לוח השעון הנוכחי ובחרו בלוח החדש.\n\nשינוי צבעים\nלחצו לחיצה ארוכה על הלוח ובחרו בעריכה ואז ב־Item color. צבעים בהירים בולטים יותר על רקע שחור.\n\nהצגת צעדים\nאם מספר הצעדים חסר, בחרו במונה צעדים בהגדרות הלוח ואשרו גישה כשתתבקשו. כשאין נתונים מופיע מקף.",
+          "description": "שעון גדול בתצוגת 24 שעות\nמעל השעה מופיעים התאריך, יום השבוע ומצב הסוללה. למטה מוצגים הצעדים וגם הדופק אם יש אפליקציית בריאות תואמת. בתצוגה פעילה תמיד מופיעה רק השעה.\n\nבחירת צבעים\nהשאירו את הצבעים המקוריים או בחרו אחד מ־78 גוונים לכיתובי הסוללה, יום השבוע, הדופק והצעדים. צבעי השעה והערכים נשארים קבועים.",
+          "setup": "הגדרת לוח השעון\nנדרשת Wear OS 5 ומעלה. אחרי ההתקנה לחצו לחיצה ארוכה על לוח השעון הנוכחי ובחרו בלוח החדש.\n\nשינוי צבעים\nלחצו לחיצה ארוכה על הלוח ובחרו בעריכה ואז ב־Item color. צבעים בהירים בולטים יותר על רקע שחור.\n\nהצגת צעדים\nאם מספר הצעדים חסר, בחרו במונה צעדים בהגדרות הלוח ואשרו גישה כשתתבקשו. כשאין נתונים מופיע מקף.\n\nהצגת דופק\nבעריכת לוח השעון בחרו בשדה Heart ובמקור תואם לנתוני דופק. אם מופיע None, בדקו שמקור דופק תואם זמין ונבחר.",
           "screenshots": {
             "face.png": {
               "alt": "לוח 1 בצבעים המקוריים",
@@ -716,7 +716,7 @@
           "notes": {}
         }
       },
-      "setup": "Set up your watch face\nRequires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.\n\nChange the colors\nPress and hold the face, then choose Edit and Item color. Lighter colors are easier to read against black.\n\nShow your steps\nIf the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.",
+      "setup": "Set up your watch face\nRequires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.\n\nChange the colors\nPress and hold the face, then choose Edit and Item color. Lighter colors are easier to read against black.\n\nShow your steps\nIf the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.\n\nShow your heart rate\nIn the watch face editor, select the Heart field and choose a compatible heart rate source. If you see “None”, check that a heart rate source is available and selected.",
       "license": "LicenseRef-Proprietary",
       "signer": "7a00bc3d4b6f9a320f1d3e250adad9c2dcea03d4cdf69b8d6fbdd01600806239",
       "sha256": "ab120e3671209500238c16b6a8957c3b9b8a836ab7ee1fa9cf98b22dc7df72aa",
@@ -884,11 +884,11 @@
       "platform": "Phone",
       "preview": false,
       "summary": "Install and update EZ apps on your Android phone and Wear OS watch.",
-      "description": "Find your apps\nBrowse phone apps, watch apps and watch faces as soon as you open the store.\n\nSet up your watch\nThe included EZ Wear Store lets you browse on your wrist. You can also send watch apps from your phone over Bluetooth after setup.\n\nKeep the store current\nThe catalog includes updates for the store itself. Install over your existing copy to keep your preferences.",
+      "description": "Browse by device\nFind Android phone apps, Wear OS apps and watch faces in one place. Read the description and setup guide, install an app and check for updates, including updates to the store itself.\n\nSet up a watch\nUse the Watch page to install the included EZ Wear Store. After setup, download apps directly on your watch or send them over Bluetooth from your phone.\n\nManage your catalog\nThe store opens with the EZ Apps collection ready to use. You can add other compatible app repositories in Settings.",
       "translations": {
         "ru": {
           "summary": "Устанавливайте и обновляйте приложения EZ для телефона и часов Wear OS.",
-          "description": "Выбор приложений\nСразу после запуска можно выбирать приложения для телефона, часов и циферблаты.\n\nНастройте часы\nВ комплект входит EZ Wear Store для загрузок с часов. После настройки приложения также можно передавать с телефона по Bluetooth.\n\nОбновления магазина\nМагазин обновляется через тот же каталог. Устанавливайте обновления поверх текущей версии, чтобы сохранить настройки.",
+          "description": "Выбор по устройству\nНайдите приложения для телефона Android, программы и циферблаты для Wear OS. Прочитайте описание и инструкцию, установите приложение и проверьте обновления, в том числе для самого магазина.\n\nПодключение часов\nНа вкладке Watch установите входящий в комплект EZ Wear Store. После настройки загружайте приложения прямо на часы или отправляйте их с телефона по Bluetooth.\n\nУправление каталогом\nКоллекция EZ Apps доступна сразу после запуска. В настройках можно добавить другие совместимые каталоги приложений.",
           "setup": "Требования к телефону\nНужен Android 10 или новее. Если система запросит разрешение на установку из EZ Apps Store, предоставьте его.\n\nПодключение часов по желанию\nОдин раз настройте беспроводную отладку. В дальнейшем передача с телефона на часы идёт по Bluetooth.",
           "screenshots": {
             "discover.png": {
@@ -900,7 +900,7 @@
         },
         "he": {
           "summary": "התקנה ועדכון של יישומי EZ בטלפון Android ובשעון Wear OS.",
-          "description": "בחירת יישומים\nכבר בפתיחה הראשונה אפשר לעיין ביישומים לטלפון ולשעון ובלוחות שעון.\n\nהגדרת השעון\nהחבילה כוללת את EZ Wear Store לגלישה ישירות מהשעון. לאחר ההגדרה אפשר גם להעביר יישומים מהטלפון דרך Bluetooth.\n\nעדכונים לחנות\nגם עדכוני החנות זמינים בקטלוג. כדי לשמור על ההעדפות מתקינים מעל העותק הקיים.",
+          "description": "חיפוש לפי מכשיר\nמצאו במקום אחד אפליקציות לטלפון Android, אפליקציות לשעון Wear OS ולוחות שעון. קראו את התיאור והוראות ההגדרה, התקינו אפליקציות ובדקו אם יש עדכונים, כולל לחנות עצמה.\n\nחיבור שעון\nהתקינו את EZ Wear Store הכלולה בחבילה דרך עמוד השעון. לאחר ההגדרה אפשר להוריד אפליקציות ישירות בשעון או לשלוח אותן מהטלפון דרך Bluetooth.\n\nניהול הקטלוג\nהאוסף של EZ Apps זמין מיד בפתיחת החנות. בהגדרות אפשר להוסיף מאגרי אפליקציות תואמים נוספים.",
           "setup": "דרישות הטלפון\nנדרש Android 10 ומעלה. אם המערכת מבקשת, יש לאשר התקנה מ־EZ Apps Store.\n\nחיבור שעון לפי בחירה\nההגדרה הראשונית מצריכה ניפוי באגים אלחוטי פעם אחת. בהמשך ההעברה מהטלפון לשעון נעשית דרך Bluetooth.",
           "screenshots": {
             "discover.png": {
@@ -948,12 +948,12 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Browse, install and update Wear OS apps directly on your watch.",
-      "description": "Choose apps on your wrist\nBrowse apps and watch faces for Wear OS and download them directly to your watch.\n\nCheck what’s changing\nCompare installed and available versions on compact cards. Expand a description or setup guide before installing.\n\nUpdate from the watch\nEZ Wear Store can update itself. Some updates need fewer prompts, though Android may still ask you to confirm installation.",
+      "description": "Install from your wrist\nBrowse Wear OS apps and watch faces, check setup requirements and download directly on your watch. Once set up, you can install apps without a computer or a phone nearby.\n\nFind updates\nRefresh the catalog and compare your installed version with the available one. Tap Update to install a newer version, including updates to EZ Wear Store. You can still browse the last saved catalog offline.\n\nReceive apps from your phone\nOpen Settings and choose Phone link to receive apps from EZ Apps Store over Bluetooth.",
       "translations": {
         "ru": {
           "summary": "Загружайте и обновляйте приложения Wear OS прямо на часах.",
-          "description": "Выбор на часах\nПросматривайте приложения и циферблаты для Wear OS и скачивайте их прямо на часы.\n\nСравнение версий\nКарточки показывают установленную и доступную версии. Откройте описание или инструкцию перед установкой.\n\nОбновление магазина\nEZ Wear Store может обновляться сам. Для некоторых обновлений требуется меньше действий, но Android может запросить подтверждение.",
-          "setup": "Требования к часам\nНужна Wear OS 3 или новее. Настройте право установки через раздел Watch на телефоне или с помощью ADB. Android может попросить подтвердить установку.\n\nОбновление с версии 0.1.0\nПервое обновление установите через магазин на телефоне или скачайте здесь версию для часов. Дальше магазин можно обновлять на часах.",
+          "description": "Установка с часов\nВыбирайте приложения и циферблаты Wear OS, проверяйте требования и загружайте их прямо на часы. После настройки для установки не нужно держать рядом телефон или компьютер.\n\nПроверка обновлений\nОбновите каталог и сравните установленную версию с доступной. Нажмите Update, чтобы установить новую версию приложения или самого магазина. Без интернета можно открыть последний сохранённый каталог.\n\nПередача с телефона\nВ настройках выберите Phone link, чтобы получать приложения из EZ Apps Store по Bluetooth.",
+          "setup": "Требования к часам\nНужна Wear OS 3 или новее. Настройте право установки через раздел Watch на телефоне или с помощью ADB. Android может попросить подтвердить установку.\n\nОбновление с версии 0.1.0\nПервое обновление установите через магазин на телефоне или скачайте здесь версию для часов. Дальше магазин можно обновлять на часах.\n\nВыбор циферблата\nПосле установки текущий циферблат остаётся активным. Удерживайте его и выберите новый вариант. Для циферблатов EZ требуется Wear OS 5 или новее.",
           "screenshots": {
             "catalog.png": {
               "alt": "Каталог с двумя карточками и установленными версиями",
@@ -970,8 +970,8 @@
         },
         "he": {
           "summary": "עיון, התקנה ועדכון של יישומי Wear OS ישירות מהשעון.",
-          "description": "בחירה מהשעון\nעיינו ביישומים ובלוחות שעון ל־Wear OS והורידו אותם ישירות לשעון.\n\nהשוואת גרסאות\nהכרטיסים מציגים את הגרסה המותקנת ואת הגרסה הזמינה. אפשר לפתוח את התיאור או את הוראות ההגדרה לפני ההתקנה.\n\nעדכון מהשעון\nגם EZ Wear Store עצמו מתעדכן מהשעון. בחלק מהעדכונים יש פחות שלבי אישור, אך Android עדיין עשוי לבקש אישור התקנה.",
-          "setup": "דרישות השעון\nנדרשת Wear OS 3 ומעלה. יש להגדיר גישת התקנה דרך מסך Watch בטלפון או בעזרת ADB. ייתכן שיידרש אישור התקנה.\n\nעדכון מגרסה 0.1.0\nלעדכון הראשון השתמשו בחנות בטלפון או הורידו מכאן את הגרסה לשעון. אחר כך תוכלו לעדכן את החנות ישירות בשעון.",
+          "description": "התקנה ישירות מהשעון\nעיינו באפליקציות ובלוחות שעון ל־Wear OS, בדקו מה נדרש להתקנה והורידו אותם ישירות לשעון. אחרי ההגדרה אפשר להתקין בלי מחשב ובלי טלפון בקרבת מקום.\n\nבדיקת עדכונים\nרעננו את הקטלוג והשוו את הגרסה המותקנת לגרסה הזמינה. הקישו על עדכון כדי להתקין גרסה חדשה, גם לחנות עצמה. גם בלי אינטרנט אפשר לעיין בקטלוג האחרון שנשמר.\n\nקבלת אפליקציות מהטלפון\nבהגדרות בחרו ב־Phone link כדי לקבל אפליקציות מ־EZ Apps Store דרך Bluetooth.",
+          "setup": "דרישות השעון\nנדרשת Wear OS 3 ומעלה. יש להגדיר גישת התקנה דרך מסך Watch בטלפון או בעזרת ADB. ייתכן שיידרש אישור התקנה.\n\nעדכון מגרסה 0.1.0\nלעדכון הראשון השתמשו בחנות בטלפון או הורידו מכאן את הגרסה לשעון. אחר כך תוכלו לעדכן את החנות ישירות בשעון.\n\nבחירת לוח שעון חדש\nלאחר ההתקנה לוח השעון הנוכחי נשאר פעיל. לחצו עליו לחיצה ארוכה ובחרו בלוח החדש. לוחות השעון של EZ דורשים Wear OS 5 ומעלה.",
           "screenshots": {
             "catalog.png": {
               "alt": "שתי כרטיסיות עם הגרסאות המותקנות",
@@ -987,7 +987,7 @@
           }
         }
       },
-      "setup": "Watch requirements\nRequires Wear OS 3 or newer. For first-time install access, use the phone store's Watch page or the optional ADB fallback below. Android may ask you to confirm installation.\n\nUpgrading from version 0.1.0\nUse EZ Apps Store on your phone or download the watch version here for the first update. After that, you can update the store from your watch.",
+      "setup": "Watch requirements\nRequires Wear OS 3 or newer. For first-time install access, use the phone store's Watch page or the optional ADB fallback below. Android may ask you to confirm installation.\n\nUpgrading from version 0.1.0\nUse EZ Apps Store on your phone or download the watch version here for the first update. After that, you can update the store from your watch.\n\nChoose a new watch face\nInstalling a face keeps your current one active. To switch, press and hold your watch face and choose the new design. The EZ watch faces require Wear OS 5 or newer.",
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
@@ -1093,11 +1093,11 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Track battery level and your step goal with two color-coded rings.",
-      "description": "Battery and steps\nOne ring shows your remaining charge. The other fills as you approach your daily step goal. In always-on mode, only the clock outline remains.\n\nChoose your colors\nChoose one color for the rings and today’s marker, and another for the remaining weekdays. Both palettes have 78 colors.",
+      "description": "Time and daily progress\nCheck the date and highlighted weekday above the large digital clock. One ring shows remaining battery charge. The other fills as you approach your daily step goal. If your watch shares only a count, you still see your steps inside a gray ring.\n\nChoose your colors\nPick one color for both rings and today’s marker, then a second for the remaining weekdays. Each palette offers 78 colors. Always-on mode shows a dim outline of the time.",
       "translations": {
         "ru": {
           "summary": "Следите за зарядом и целью по шагам с помощью двух цветных колец.",
-          "description": "Заряд и шаги\nОдно кольцо показывает оставшийся заряд, второе заполняется по мере приближения к дневной цели по шагам. В режиме постоянного отображения остаются только контуры цифр.\n\nВыбор цветов\nВыберите цвет колец и отметки сегодняшнего дня, а затем цвет остальных дней недели. Для каждой настройки доступно 78 оттенков.",
+          "description": "Время и прогресс за день\nНад крупными цифрами видны дата и выделенный день недели. Одно кольцо показывает оставшийся заряд, второе заполняется по мере приближения к дневной цели по шагам. Если часы передают только число шагов, вы увидите его с серым кольцом.\n\nВыбор цветов\nВыберите цвет колец и отметки сегодняшнего дня, затем цвет остальных дней недели. В каждой палитре 78 оттенков. В режиме постоянного отображения остаются приглушённые контуры цифр.",
           "setup": "Установка циферблата\nТребуется Wear OS 5 или новее. После установки нажмите и удерживайте текущий циферблат, затем выберите новый.\n\nНастройка цветов\nНажмите и удерживайте циферблат, выберите «Изменить» и листайте между Accent color и Other weekdays.\n\nПрогресс за день\nВыберите счётчик, который передаёт дневную цель. Если он передаёт только количество шагов, число появится, а кольцо останется серым.",
           "screenshots": {
             "face.png": {
@@ -1113,7 +1113,7 @@
         },
         "he": {
           "summary": "שתי טבעות צבעוניות מציגות את מצב הסוללה ואת ההתקדמות ליעד הצעדים.",
-          "description": "סוללה וצעדים\nטבעת אחת מציגה את יתרת הסוללה והשנייה מתמלאת ככל שמתקרבים ליעד הצעדים היומי. בתצוגה פעילה תמיד נשארים רק קווי המתאר של השעה.\n\nבחירת צבעים\nבחרו צבע לטבעות ולסימון היום וצבע נוסף לשאר ימי השבוע. לכל בחירה יש 78 גוונים.",
+          "description": "שעה והתקדמות יומית\nמעל השעה מוצגים התאריך וימי השבוע עם הדגשה של היום הנוכחי. טבעת אחת מציגה את יתרת הסוללה והשנייה מתמלאת ככל שמתקרבים ליעד הצעדים היומי. אם השעון מספק רק את מספר הצעדים, המספר עדיין מוצג והטבעת נשארת אפורה.\n\nבחירת צבעים\nבחרו צבע לטבעות ולסימון היום וצבע נוסף לשאר ימי השבוע. בכל בחירה זמינים 78 גוונים. בתצוגה פעילה תמיד נשארים קווי מתאר מעומעמים של השעה.",
           "setup": "הגדרת לוח השעון\nנדרשת Wear OS 5 ומעלה. אחרי ההתקנה לחצו לחיצה ארוכה על לוח השעון הנוכחי ובחרו בלוח החדש.\n\nהתאמת צבעים\nלחצו לחיצה ארוכה על הלוח, בחרו בעריכה והחליקו בין Accent color לבין Other weekdays.\n\nהצגת ההתקדמות ליעד\nבחרו מונה צעדים שמשתף את היעד היומי. אם המונה משתף רק את מספר הצעדים, המספר יופיע והטבעת תישאר אפורה.",
           "screenshots": {
             "face.png": {
@@ -1169,11 +1169,11 @@
       "platform": "Watch",
       "preview": false,
       "summary": "Compare six days of highs, lows and rain chances on your wrist.",
-      "description": "Six-day forecast\nSee today and the next five days alongside the time, date, battery and steps. Orange and blue lines show highs and lows in Celsius. Blue bars show rain probability.\n\nWeather updates\nCheck the update time below the chart. A warning appears if the forecast is out of date. Wear OS supplies the forecast. The “Google Weather” label stays the same even if your provider changes.",
+      "description": "Read the six-day forecast\nToday is on the left, followed by five more days. The orange line shows daily highs and the blue line shows lows in Celsius. Blue bars show rain probability as a percentage.\n\nCheck when it updated\nLook below the chart for the last update time. A warning flags old forecasts and dashes mark missing readings. Wear OS supplies the data. The Google Weather label stays fixed even if your provider changes.\n\nTime and activity\nSee the time, date, battery and steps alongside the forecast. Always-on mode shows only the dim clock outline.",
       "translations": {
         "ru": {
           "summary": "Сравните температуру и вероятность дождя на шесть дней вперёд.",
-          "description": "Прогноз на шесть дней\nРядом со временем, датой, зарядом и шагами виден прогноз на сегодня и ещё пять дней. Оранжевая и синяя линии показывают максимум и минимум температуры в градусах Цельсия. Синие столбики показывают вероятность дождя.\n\nОбновления погоды\nВремя обновления указано под графиком. Если прогноз устарел, появится предупреждение. Данные поступают от Wear OS. Надпись Google Weather остаётся прежней при смене источника.",
+          "description": "Прогноз на шесть дней\nСлева показан сегодняшний день, за ним ещё пять дней. Оранжевая линия показывает дневной максимум, синяя — минимум температуры в градусах Цельсия. Синие столбики показывают вероятность дождя в процентах.\n\nВремя обновления\nПод графиком видно время последнего обновления. Если прогноз устарел, появится предупреждение. Прочерки означают, что данных нет. Прогноз поступает от Wear OS. Надпись Google Weather остаётся прежней при смене источника.\n\nВремя и активность\nРядом с прогнозом видны время, дата, заряд и шаги. В режиме постоянного отображения остаются только приглушённые контуры цифр.",
           "setup": "Установка циферблата\nТребуется Wear OS 5 или новее. После установки нажмите и удерживайте текущий циферблат, затем выберите новый.\n\nОтображение шагов\nЕсли шаги не видны, выберите счётчик шагов в настройках циферблата и предоставьте доступ по запросу. Когда данные недоступны, виден прочерк.\n\nНастройка прогноза\nПроверьте настройки погоды и геолокации на часах и связанном телефоне. Место и частоту обновлений определяет служба погоды часов.",
           "screenshots": {
             "face.png": {
@@ -1189,7 +1189,7 @@
         },
         "he": {
           "summary": "תחזית לשישה ימים עם טמפרטורות מינימום ומקסימום וסיכוי לגשם.",
-          "description": "תחזית לשישה ימים\nלצד השעה, התאריך, מצב הסוללה והצעדים מוצגת תחזית להיום ולחמשת הימים הבאים. הקווים הכתומים והכחולים מציגים את טמפרטורות המקסימום והמינימום במעלות צלזיוס. העמודות הכחולות מציגות את הסיכוי לגשם.\n\nעדכוני מזג האוויר\nשעת העדכון מופיעה מתחת לתרשים. כשהתחזית אינה עדכנית מופיעה אזהרה. התחזית מגיעה מ־Wear OS. הכיתוב Google Weather נשאר קבוע גם כשספק התחזית משתנה.",
+          "description": "קריאת התחזית לשישה ימים\nהיום מופיע משמאל ואחריו חמשת הימים הבאים. הקו הכתום מציג את טמפרטורות המקסימום והכחול את טמפרטורות המינימום במעלות צלזיוס. העמודות הכחולות מציגות באחוזים את הסיכוי לגשם.\n\nמועד העדכון\nשעת העדכון מופיעה מתחת לתרשים. אזהרה מציינת שהתחזית אינה עדכנית ומקפים מסמנים נתונים חסרים. הנתונים מגיעים מ־Wear OS. הכיתוב Google Weather נשאר קבוע גם כשספק התחזית משתנה.\n\nשעה ופעילות\nלצד התחזית מוצגים השעה, התאריך, מצב הסוללה והצעדים. בתצוגה פעילה תמיד נשארים רק קווי מתאר מעומעמים של השעה.",
           "setup": "הגדרת לוח השעון\nנדרשת Wear OS 5 ומעלה. אחרי ההתקנה לחצו לחיצה ארוכה על לוח השעון הנוכחי ובחרו בלוח החדש.\n\nהצגת צעדים\nאם מספר הצעדים חסר, בחרו במונה צעדים בהגדרות הלוח ואשרו גישה כשתתבקשו. כשאין נתונים מופיע מקף.\n\nהגדרת התחזית\nבדקו את הגדרות מזג האוויר והמיקום בשעון ובטלפון המקושר. שירות מזג האוויר בשעון קובע את המיקום ואת זמני העדכון.",
           "screenshots": {
             "face.png": {

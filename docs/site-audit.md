@@ -1,5 +1,23 @@
 # EZ Apps website audit
 
+## Website v1.2.2
+
+Reviewed all 18 listings against the app guides, settings, watch face
+layouts and available release screenshots. Updated 14 listings in English,
+Hebrew and Russian. Watch Faces 2, 3, 4 and 7 already covered their controls,
+appearance and always-on behavior.
+
+The review covered the capture shortcuts and private gallery, QF audio source
+limits, four writing options, caller lookup filters, market data and refresh
+choices, fixed locations and timed routes, battery history on both devices,
+the DevSwitch Tile and timer, both stores and watch face settings. Feature
+checks in the catalog tests cover translated descriptions and setup steps.
+
+Validation covers localized dialog text, narrow layouts, zoom, keyboard and
+touch interaction, accessibility and the signed download catalog. This was
+a content review with Chrome viewport tests. It did not retest Android
+hardware, third-party services or vendor-specific behavior.
+
 ## Website v1.2.1
 
 Shortened the listings for EZ ScreenShot, EZ Volume Slider and Watch Faces

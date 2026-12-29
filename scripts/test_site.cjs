@@ -296,10 +296,12 @@ const path = require("node:path");
       if (app.project === "EZScreenShot") {
         assert.match(await page.locator(`#${app.project} .summary`).innerText(), /Protected screenshots/);
         assert.deepEqual(await page.locator("h3.detail-copy-heading").allTextContents(),
-          ["Screenshots and video", "Your gallery"]);
+          ["Capture without leaving your app", "Restricted screens and video", "Choose where to save"]);
+        assert.match(await page.locator("#detail-body").innerText(), /Auto Capture/);
         assert.match(await page.locator("#detail-body").innerText(), /up to two minutes of silent video/);
         assert.deepEqual(await page.locator("h4.detail-copy-heading").allTextContents(),
-          ["Standard mode - Android 12+", "Advanced modes - Android 14+", "Permissions and private storage"]);
+          ["Standard mode - Android 12+", "Advanced modes - Android 14+", "Permissions and private storage",
+           "Start the floating toolbar"]);
         assert.match(await page.locator("#detail-body").innerText(), /DRM-protected streaming content is unsupported/);
         await page.locator("#app-details").screenshot({
           path: path.join(__dirname, "../.private/structured-details-desktop.png"),
