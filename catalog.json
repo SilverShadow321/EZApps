@@ -973,7 +973,7 @@
           "src": "screenshots/EZAppsStore/discover.png",
           "width": 720,
           "height": 1280,
-          "version": "0.24.3-ez6",
+          "version": "0.24.6",
           "alt": "EZ Apps Store Discover screen with the EZ catalog and device categories",
           "caption": "Browse apps by device and check for updates."
         }

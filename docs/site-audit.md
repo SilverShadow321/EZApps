@@ -1,6 +1,9 @@
 # EZ Apps website audit
 
-## EZ Apps Store 0.24.6
+## Website v1.2.4 and EZ Apps Store 0.24.6
+
+Captured the home preview and listing on Android 10 with the new app grid.
+Verified the Apps Store header in English, Hebrew and Russian.
 
 The site header, footer, favicon and phone store listing use the same
 rounded-square artwork. The four white tiles distinguish the phone store
