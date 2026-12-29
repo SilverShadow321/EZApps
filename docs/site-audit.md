@@ -1,5 +1,19 @@
 # EZ Apps website audit
 
+## 2026-12-29 — Website v1.1.1 store artwork
+
+The homepage now shows the phone and watch stores together using the original
+Discover and Catalog screenshots. The device labels follow the site language.
+The screenshots retain their original English text. The gallery and header
+share the same files. The audit requires both images to decode and checks that
+no other gallery images load initially. The 750,000-byte limit still applies.
+
+Chrome checks covered the catalog at 12 widths, eight widths per language,
+light and dark layouts and 36 zoomed dialogs. The artwork was also checked
+at 320, 390, 600 and 1440 px. All 41 Python tests and the signed repository
+verifier passed. The checks used desktop browsers with simulated viewports,
+without physical phones or watches. No app or download changed.
+
 ## 2026-12-29 — Website v1.1.0 visit counter
 
 The English, Hebrew and Russian catalog footer shows a shared page-load

@@ -21,14 +21,20 @@ const path = require("node:path");
       const resources = performance.getEntriesByType("resource");
       return {transferBytes:resources.reduce((sum,item)=>sum+item.transferSize,0),
         external:resources.filter(item=>new URL(item.name).origin!==location.origin).map(item=>item.name),
-        screenshots:resources.filter(item=>item.name.includes("/screenshots/")).length};
+        screenshots:resources.filter(item=>item.name.includes("/screenshots/")).map(item=>item.name).sort()};
     });
     const published = ["https://ezapp.store/", "https://silvershadow321.github.io/EZApps/"].includes(base);
     const counter = "https://hits.sh/ezapp.store/catalog.svg?style=flat-square&label=%20&color=193451&labelColor=193451";
     assert.ok(budget.external.length === 0 ||
       (published && budget.external.length === 1 && budget.external[0] === counter),
       "Only the production counter image may load from another origin");
-    assert.equal(budget.screenshots,0,"App screenshots must not load until details are opened");
+    const hero = ["screenshots/EZAppsStore/discover.png", "screenshots/EZWearStore/catalog.png"]
+      .map(file => new URL(file,base).href);
+    assert.deepEqual(budget.screenshots,hero,"Only the two store previews should load before opening details");
+    assert.deepEqual(await page.locator(".device-art img").evaluateAll(async images => {
+      await Promise.all(images.map(img => img.decode()));
+      return images.map(img => img.currentSrc);
+    }),hero);
     assert.ok(budget.transferBytes<750000,`Initial resource budget exceeded: ${budget.transferBytes}`);
     assert.deepEqual(await context.cookies(),[],"Browsing should not set cookies");
     await page.locator("#search").fill("Shizuku");
