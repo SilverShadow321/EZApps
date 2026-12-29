@@ -23,7 +23,11 @@ const path = require("node:path");
         external:resources.filter(item=>new URL(item.name).origin!==location.origin).map(item=>item.name),
         screenshots:resources.filter(item=>item.name.includes("/screenshots/")).length};
     });
-    assert.deepEqual(budget.external, [], "Initial browsing should not contact third-party services");
+    const published = ["https://ezapp.store/", "https://silvershadow321.github.io/EZApps/"].includes(base);
+    const counter = "https://hits.sh/ezapp.store/catalog.svg?style=flat-square&label=%20&color=193451&labelColor=193451";
+    assert.ok(budget.external.length === 0 ||
+      (published && budget.external.length === 1 && budget.external[0] === counter),
+      "Only the production counter image may load from another origin");
     assert.equal(budget.screenshots,0,"App screenshots must not load until details are opened");
     assert.ok(budget.transferBytes<750000,`Initial resource budget exceeded: ${budget.transferBytes}`);
     assert.deepEqual(await context.cookies(),[],"Browsing should not set cookies");
@@ -77,6 +81,7 @@ const path = require("node:path");
     await page.goto(new URL("privacy.html",base).href);
     await page.locator(".skip-link").focus();
     await page.keyboard.press("Enter");
+    await page.waitForURL(url => url.hash === "#main", {timeout:3000});
     assert.equal(new URL(page.url()).hash,"#main","Privacy needs a working skip link");
     assert.ok((await page.locator("main").innerText()).includes("EZ ScreenShot"));
     for (const link of await page.locator("[data-app-source]").all()) {

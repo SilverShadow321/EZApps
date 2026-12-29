@@ -1,5 +1,24 @@
 # EZ Apps website audit
 
+## 2026-12-29 — Website v1.1.0 visit counter
+
+The English, Hebrew and Russian catalog footer shows a shared page-load
+total for the two production addresses. One low-priority Hits image loads
+when the page becomes visible after load. It has a fixed URL and sends no
+referrer. Reloads and automated visits can increase this public count.
+Blocked requests and visits without JavaScript may go uncounted. No
+additional storage, scripts from other sites or app changes are involved.
+All three privacy pages describe the external image.
+
+Chrome passed the main site, language, accessibility and audit suites.
+The privacy skip-link test now waits for fragment navigation to complete.
+The new counter test simulates both production addresses with a stub badge
+and checks 320, 390 and 1440 px layouts, translated labels, reloads,
+local preview exclusion, request headers and blocked images. Chrome also
+decoded a real badge on a separate test URL. All 41 Python tests and the
+signed public repository verifier passed. Physical devices and long-term
+third-party service availability were outside this review.
+
 ## 2026-12-29 — Website v1.0.0 and multilingual catalog
 
 All 18 entries have revised English summaries and descriptions. The site also

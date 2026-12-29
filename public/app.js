@@ -454,3 +454,23 @@ fetch("catalog.json", { cache: "no-cache", signal: catalogController.signal })
     document.querySelector("#count").textContent = unavailable();
   })
   .finally(() => clearTimeout(catalogTimeout));
+
+// One shared badge per visible catalog load. Keep local previews and builds
+// out of the count. A failed badge must never delay the catalog or downloads.
+function showVisitCount() {
+  const page = location.origin + location.pathname;
+  if (!/^https:\/\/(?:ezapp\.store\/|silvershadow321\.github\.io\/EZApps\/)(?:index\.html)?$/.test(page)) return;
+  const counter = document.querySelector("#visit-counter");
+  const badge = counter?.querySelector("img");
+  if (!badge) return;
+  function loadBadge() {
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", loadBadge);
+    badge.addEventListener("load", () => { counter.hidden = false; }, {once: true});
+    // The localized label lives in the page so language changes never reload the image.
+    badge.src = "https://hits.sh/ezapp.store/catalog.svg?style=flat-square&label=%20&color=193451&labelColor=193451";
+  }
+  document.addEventListener("visibilitychange", loadBadge);
+  loadBadge();
+}
+window.addEventListener("load", showVisitCount, {once: true});

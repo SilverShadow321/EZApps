@@ -1081,6 +1081,21 @@ footer p {
   margin: 0;
   margin-inline-end: auto;
 }
+#visit-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-weight: 550;
+}
+#visit-counter img {
+  height: 24px;
+  width: auto;
+  max-width: 12rem;
+  padding-inline: 4px;
+  background: #193451;
+  border-radius: 12px;
+}
 footer > a:not(.brand) {
   display: inline-flex;
   align-items: center;
