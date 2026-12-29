@@ -1,5 +1,19 @@
 # EZ Apps website audit
 
+## EZ Wear Store 0.1.9
+
+Updated the watch icon and both watch store screenshots from the signed
+release on a round 466 × 466 Wear OS emulator. Checked that the watch app
+uses the same artwork in its launcher and its own store listing. The
+phone and watch editions share one package in the signed repository,
+which has one package icon. The site can show a different icon for each
+edition. No physical watch was used for this release.
+
+Verified the watch icon, screenshot decoding and localized captions in
+Chrome for English, Hebrew and Russian. All 54 localized dialogs, the
+12-width layout suite, accessibility, offline fallback, installer and
+counter checks passed. Physical browser devices were not tested.
+
 ## Website v1.2.3
 
 Captured the ten-app catalog and Store settings on EZ Wear Store 0.1.8.

@@ -69,8 +69,8 @@ def prepare():
     phone_gradle = (WORK / "app/myzel.gradle").read_text(encoding="utf-8")
     phone_properties = (WORK / "myzel/version.properties").read_text(encoding="utf-8")
     wear_gradle = (WORK / "myzel/wear/build.gradle.kts").read_text(encoding="utf-8")
-    suffix = CONFIG["version"].rsplit("-", 1)[-1]
-    if (f'versionName "${{myzelVersionName}}-{suffix}"' not in phone_gradle or
+    if ("versionName myzelVersionName" not in phone_gradle or
+            f'versionName={CONFIG["version"]}' not in phone_properties.splitlines() or
             f'versionCode={CONFIG["versionCode"]}' not in phone_properties.splitlines() or
             f'versionCode = testCode ?: {CONFIG["wearVersionCode"]}' not in wear_gradle or
             f'versionName = if (testCode == null) "{CONFIG["wearVersion"]}"' not in wear_gradle):

@@ -76,7 +76,13 @@ def vector_svg(path):
 
 def icon_for(app, home, target):
     project = home / app["project"]
-    if app["project"] in {"EZAppsStore", "EZWearStore"}:
+    if app["project"] == "EZWearStore":
+        import cairosvg
+        artwork = ROOT / "store/wear/src/main/res/drawable/ic_ez_wear.xml"
+        cairosvg.svg2png(bytestring=vector_svg(artwork).encode(), write_to=str(target),
+                        output_width=256, output_height=256)
+        return
+    if app["project"] == "EZAppsStore":
         import cairosvg
         cairosvg.svg2png(url=str(ROOT / "public/logo.svg"), write_to=str(target),
                         output_width=256, output_height=256)
@@ -190,7 +196,10 @@ def main():
         icon_for(app, home, icon)
         localized = WORK / "metadata" / pkg / "en-US" / "images"
         localized.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(icon, localized / "icon.png")
+        # Both stores share a package-level icon in F-Droid. Keep the phone
+        # artwork there. Wear uses its own launcher vector and website image.
+        if app["project"] != "EZWearStore":
+            shutil.copy2(icon, localized / "icon.png")
         description = app["description"] + "\n\nSetup: " + app["setup"]
         access = validated_access(app)
         for kind, label in [("adb", "ADB"), ("shizuku", "Shizuku")]:

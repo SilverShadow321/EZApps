@@ -1,4 +1,4 @@
-"""Regression checks for all phone-store brand entry points (prepared source)."""
+"""Regression checks for phone and watch store branding (prepared source)."""
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -9,6 +9,18 @@ ANDROID = "{http://schemas.android.com/apk/res/android}"
 
 
 class BrandingTests(unittest.TestCase):
+    def test_watch_launcher_and_own_listing_use_watch_artwork(self):
+        wear = WORK / "myzel/wear/src/main"
+        app = ET.parse(wear / "AndroidManifest.xml").find("application")
+        self.assertEqual(app.get(ANDROID + "icon"), "@drawable/ic_ez_wear")
+        icon = ET.parse(wear / "res/drawable/ic_ez_wear.xml").getroot()
+        paths = icon.findall("path")
+        self.assertEqual([node.get(ANDROID + "fillColor") for node in paths],
+                         ["#02152F", "#FFFFFF", "#00CFFA", "#00CFFA", "@android:color/transparent"])
+        self.assertEqual(paths[-1].get(ANDROID + "strokeColor"), "#FFFFFF")
+        screen = (wear / "kotlin/de/needanapp/myzel/wear/store/StoreScreen.kt").read_text(encoding="utf-8")
+        self.assertIn("R.drawable.ic_ez_wear", screen)
+
     def test_all_user_facing_product_strings(self):
         for folder in ["values", "values-de"]:
             for base, name in [("app/src/main/res", "myzel_strings.xml"),

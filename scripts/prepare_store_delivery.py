@@ -129,10 +129,11 @@ def main():
         "version": config["version"], "versionCode": config["versionCode"], "sha256": digest(apk),
         "sourceArchive": source.name, "sourceSha256": digest(source),
     }
-    if previous and "screenshots" in previous:
-        record["screenshots"] = previous["screenshots"]
-    if previous and "access" in previous:
-        record["access"] = previous["access"]
+    # A binary update must preserve the edited listing for each device.
+    listing_fields = ("summary", "description", "translations", "setup", "screenshots", "access")
+    for field in listing_fields:
+        if previous and field in previous:
+            record[field] = previous[field]
     catalog["apps"] = [record if app["project"] == "EZAppsStore" else app for app in catalog["apps"]]
     if previous is None:
         catalog["apps"].append(record)
@@ -144,15 +145,12 @@ def main():
         "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Compact app cards and expandable descriptions/help reduce scrolling while keeping versions and installation controls up front. Eligible user-requested updates avoid an extra approval screen; required Android approval opens directly, without a second store confirmation. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
         "setup": "Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.",
     }
-    # Store screenshots describe each device variant; do not inherit the phone
-    # gallery or silently drop existing screenshot metadata on a routine update.
-    wear_record.pop("screenshots", None)
-    wear_record.pop("access", None)
     previous_wear = next((app for app in catalog["apps"] if app["project"] == "EZWearStore"), None)
-    if previous_wear and "screenshots" in previous_wear:
-        wear_record["screenshots"] = previous_wear["screenshots"]
-    if previous_wear and "access" in previous_wear:
-        wear_record["access"] = previous_wear["access"]
+    for field in listing_fields:
+        if previous_wear and field in previous_wear:
+            wear_record[field] = previous_wear[field]
+        elif field in ("screenshots", "access", "translations"):
+            wear_record.pop(field, None)
     validate_update(previous_wear, config["package"], config["wearVersionCode"], config["signer"], digest(wear))
     catalog["apps"] = [wear_record if app["project"] == "EZWearStore" else app for app in catalog["apps"]]
     if previous_wear is None:

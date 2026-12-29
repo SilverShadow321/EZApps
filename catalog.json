@@ -926,13 +926,22 @@
     },
     {
       "project": "EZAppsStore",
-      "apk": "EZAppsStore-0.24.3-ez11.apk",
+      "apk": "EZAppsStore-0.24.4.apk",
       "name": "EZ Apps Store",
       "showInCollection": false,
       "platform": "Phone",
       "preview": false,
       "summary": "Install and update EZ apps on your Android phone and Wear OS watch.",
       "description": "Browse by device\nFind Android phone apps, Wear OS apps and watch faces in one place. Read the description and setup guide, install an app and check for updates, including updates to the store itself.\n\nSet up a watch\nUse the Watch page to install the included EZ Wear Store. After setup, download apps directly on your watch or send them over Bluetooth from your phone.\n\nManage your catalog\nThe store opens with the EZ Apps collection ready to use. You can add other compatible app repositories in Settings.",
+      "setup": "Phone requirements\nRequires Android 10 or newer. Allow app installations from EZ Apps Store when Android asks. Update over the existing installation to keep your settings.\n\nOptional watch setup\nWatch setup includes a one-time wireless-debugging step. Later phone-to-watch transfers use Bluetooth.",
+      "license": "GPL-3.0-or-later",
+      "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
+      "package": "com.silvershadow.ezappsstore",
+      "version": "0.24.4",
+      "versionCode": 1059,
+      "sha256": "9cd0846f798790f7647bc0fc6431d64f2f0831c953498ca1da356638c3e03466",
+      "sourceArchive": "EZAppsStore-0.24.4-source.zip",
+      "sourceSha256": "80cc4f508f7469a7934164465033fb277b1169cfefa61bec45bdee0fc39dba34",
       "translations": {
         "ru": {
           "summary": "Устанавливайте и обновляйте приложения EZ для телефона и часов Wear OS.",
@@ -959,15 +968,6 @@
           "notes": {}
         }
       },
-      "setup": "Phone requirements\nRequires Android 10 or newer. Allow app installations from EZ Apps Store when Android asks. Update over the existing installation to keep your settings.\n\nOptional watch setup\nWatch setup includes a one-time wireless-debugging step. Later phone-to-watch transfers use Bluetooth.",
-      "license": "GPL-3.0-or-later",
-      "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
-      "package": "com.silvershadow.ezappsstore",
-      "version": "0.24.3-ez11",
-      "versionCode": 1058,
-      "sha256": "24b3e3bfa609940cca48c469651d4def6e7fff667ef4712a3f9845d161ff770d",
-      "sourceArchive": "EZAppsStore-0.24.3-ez11-source.zip",
-      "sourceSha256": "96920c849438037388b8b13306eecf95d626a2a4d06fccf0791b79d0dab795d9",
       "screenshots": [
         {
           "src": "screenshots/EZAppsStore/discover.png",
@@ -990,13 +990,22 @@
     },
     {
       "project": "EZWearStore",
-      "apk": "EZWearStore-0.1.8.apk",
+      "apk": "EZWearStore-0.1.9.apk",
       "name": "EZ Wear Store",
       "showInCollection": false,
       "platform": "Watch",
       "preview": false,
       "summary": "Browse, install and update Wear OS apps directly on your watch.",
       "description": "Install from your wrist\nBrowse Wear OS apps and watch faces, check setup requirements and download directly on your watch. Once set up, you can install apps without a computer or a phone nearby.\n\nFind updates\nRefresh the catalog and compare your installed version with the available one. Tap Update to install a newer version, including updates to EZ Wear Store. You can still browse the last saved catalog offline.\n\nReceive apps from your phone\nOpen Settings and choose Phone link to receive apps from EZ Apps Store over Bluetooth.",
+      "setup": "Watch requirements\nRequires Wear OS 3 or newer. For first-time install access, use the phone store's Watch page or the optional ADB fallback below. Android may ask you to confirm installation.\n\nUpgrading from version 0.1.0\nUse EZ Apps Store on your phone or download the watch version here for the first update. After that, you can update the store from your watch.\n\nChoose a new watch face\nInstalling a face keeps your current one active. To switch, press and hold your watch face and choose the new design. The EZ watch faces require Wear OS 5 or newer.",
+      "license": "GPL-3.0-or-later",
+      "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
+      "package": "com.silvershadow.ezappsstore",
+      "version": "0.1.9",
+      "versionCode": 58,
+      "sha256": "151dda9f4c41de773e6080f10146bf7085c38c110125e4c1c067e77c5a6b0e39",
+      "sourceArchive": "EZAppsStore-0.24.4-source.zip",
+      "sourceSha256": "80cc4f508f7469a7934164465033fb277b1169cfefa61bec45bdee0fc39dba34",
       "translations": {
         "ru": {
           "summary": "Загружайте и обновляйте приложения Wear OS прямо на часах.",
@@ -1035,21 +1044,12 @@
           }
         }
       },
-      "setup": "Watch requirements\nRequires Wear OS 3 or newer. For first-time install access, use the phone store's Watch page or the optional ADB fallback below. Android may ask you to confirm installation.\n\nUpgrading from version 0.1.0\nUse EZ Apps Store on your phone or download the watch version here for the first update. After that, you can update the store from your watch.\n\nChoose a new watch face\nInstalling a face keeps your current one active. To switch, press and hold your watch face and choose the new design. The EZ watch faces require Wear OS 5 or newer.",
-      "license": "GPL-3.0-or-later",
-      "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
-      "package": "com.silvershadow.ezappsstore",
-      "version": "0.1.8",
-      "versionCode": 57,
-      "sha256": "bc10fea5055a1b1d73239ea9b72ba9b3b914d807b5f3008931287a34a270cc3a",
-      "sourceArchive": "EZAppsStore-0.24.3-ez11-source.zip",
-      "sourceSha256": "96920c849438037388b8b13306eecf95d626a2a4d06fccf0791b79d0dab795d9",
       "screenshots": [
         {
           "src": "screenshots/EZWearStore/watch-apps.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.8",
+          "version": "0.1.9",
           "alt": "EZ Wear Store catalog with installed versions below the app names",
           "caption": "Browse watch apps and check which versions are installed."
         },
@@ -1057,7 +1057,7 @@
           "src": "screenshots/EZWearStore/store-settings.png",
           "width": 466,
           "height": 466,
-          "version": "0.1.8",
+          "version": "0.1.9",
           "alt": "EZ Wear Store settings with installation permission and Phone link",
           "caption": "Check installation access or connect your phone for Bluetooth transfers."
         }

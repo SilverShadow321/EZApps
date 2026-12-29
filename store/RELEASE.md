@@ -1,8 +1,26 @@
-# EZ Apps Store 0.24.3-ez8 / EZ Wear Store 0.1.5
+# EZ Wear Store 0.1.9 / EZ Apps Store 0.24.4
+
+EZ Wear Store now uses a round navy and cyan EZ icon in the watch launcher,
+its own app listing and the website. The phone store keeps its original
+artwork and includes the same signed watch APK for first-time setup.
+Both editions retain their package ID and signing certificate.
+
+Checked the launcher and installed app card on a round Wear OS emulator.
+All 33 watch and 264 phone unit tests passed. Watch checks covered all ten
+listings, offline access, install confirmation and recovery, an actual
+update, permission handling and phone-link cleanup. The physical watch
+launcher and OEM-specific icon masks were not tested.
+
+The Android 10 fresh install and Android 12 upgrade each retained the
+single signed catalog after a cold restart. Both passed all 15 navigation
+cases (179 and 178 actions). The compact 1280 × 400 layout passed six
+additional cases with 21 actions.
+
+## Earlier release 0.24.3-ez8 / 0.1.5
 
 Fixes the generic EZ icon shown for newly enrolled apps such as Watch Face 3. Icons now follow authenticated live catalog metadata, with bounded downloads, content-hash caching, dimension limits, off-main-thread decoding and offline bundled fallback. The phone edition includes the updated signed watch companion.
 
-## Current release verification
+### Verification of 0.24.3-ez8 / 0.1.5
 
 The exact signed APKs passed 264 phone JVM tests, 30 watch tests (including seven
 icon integrity/cache regressions), 14 HTTP tests with one existing upstream skip,

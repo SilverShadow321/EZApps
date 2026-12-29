@@ -151,6 +151,14 @@ def main():
         assert f"package: name='{PACKAGE}' versionCode='{metadata['wearVersionCode']}'" in wear_info
         assert "android.hardware.type.watch" in wear_info and "application-debuggable" not in wear_info
         assert signer(companion) == metadata["signer"], "Phone/companion signing mismatch"
+        if metadata["wearVersionCode"] >= 58:
+            resources = subprocess.run([android_tool("aapt"), "dump", "resources", str(companion)],
+                                       capture_output=True, text=True, check=True).stdout
+            icon = re.search(r"spec resource (0x[0-9a-f]+) [^\n]*:drawable/ic_ez_wear:", resources)
+            assert icon, "Missing watch launcher drawable"
+            manifest = subprocess.run([android_tool("aapt"), "dump", "xmltree", str(companion), "AndroidManifest.xml"],
+                                      capture_output=True, text=True, check=True).stdout
+            assert re.search(r"android:icon\([^)]*\)=@" + icon.group(1), manifest), "Unexpected watch launcher icon"
         if metadata.get("wearStandalone"):
             published_wear = SITE / metadata["wearDownload"]
             assert published_wear.read_bytes() == wear_bytes, "Standalone download differs from bundled watch app"
