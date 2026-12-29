@@ -101,30 +101,41 @@ function validateCatalog(data) {
 }
 
 function accessNotes(app, detailed = false) {
-  const section = el("div", detailed ? "access-notes access-details" : "access-notes");
-  const relevant = [["adb", "ADB"], ["shizuku", "Shizuku"]].filter(
-    ([kind]) => app.access?.[kind] && app.access[kind].status !== "none",
-  );
-  section.hidden = relevant.length === 0;
-  if (detailed && relevant.length)
-    section.append(el("h3", "", t(`${relevant.map(([, label]) => label).join(" & ")} setup`, "הגדרת " + relevant.map(([, label]) => label).join(" / "), "Настройка " + relevant.map(([, label]) => label).join(" и "))));
-  for (const [kind, label] of relevant) {
-    const entry = app.access?.[kind];
-    const status = { optional: t("Optional", "רשות", "По желанию"), required: t("Required", "חובה", "Обязательно") }[entry.status] || "Check setup";
+  const entries = [["adb", "ADB"], ["shizuku", "Shizuku"]].filter(([kind]) => {
+    const entry = app.access[kind];
+    if (!detailed) return entry.status === "required";
+    return entry.status !== "none" && (entry.note || entry.commands?.length);
+  });
+  const section = el(detailed ? "details" : "div", detailed ? "access-notes access-details" : "access-notes");
+  section.hidden = !entries.length;
+  if (detailed && entries.length) {
+    section.open = entries.some(([kind]) => app.access[kind].status === "required");
+    const methods = entries.map(([, label]) => label).join(" / ");
+    section.append(el("summary", "", t(methods + " setup", "הגדרת " + methods, "Настройка " + methods)));
+  }
+  for (const [kind, label] of entries) {
+    const entry = app.access[kind];
+    const status = entry.status === "required"
+      ? t("Required", "חובה", "Обязательно")
+      : t("Optional", "רשות", "По желанию");
     const line = el("p");
-    line.append(el("strong", "", `${label}: ${status}${!detailed && kind === "adb" && entry.commands?.length ? t(" · Commands in Details"," · פקודות בפרטים"," · Команды в описании") : ""}`));
+    line.append(el("strong", "", label + ": " + status));
     section.append(line);
-    if (detailed && entry?.note) section.append(el("p", "access-help", entry.note));
-    if (detailed) {
-      for (const command of entry?.commands || []) {
+    if (!detailed) continue;
+    if (entry.note) section.append(el("p", "access-help", entry.note));
+    if (entry.commands?.length) {
+      section.append(el("p", "access-help", t(
+        "Connect only the device you want to set up. Run each command on your computer, then disconnect.",
+        "חברו רק את המכשיר שברצונכם להגדיר. הריצו כל פקודה במחשב ובסיום נתקו את המכשיר.",
+        "Подключите только нужное устройство. Выполните команды на компьютере по очереди, затем отключите устройство."
+      )));
+      for (const command of entry.commands) {
         const block = el("pre", "command-block");
         block.append(el("code", "", command));
         section.append(block);
       }
     }
   }
-  if (detailed && app.access?.adb?.commands?.length)
-    section.append(el("p", "access-help", t("Run these commands from a computer with ADB connected to the intended device. If several devices are connected, use adb -s DEVICE_SERIAL shell ... instead of adb shell ... . No continuous ADB connection is needed afterward.", "יש להריץ את הפקודות ממחשב המחובר למכשיר הנכון דרך ADB. אם מחוברים כמה מכשירים, השתמשו ב־adb -s DEVICE_SERIAL shell במקום adb shell. לאחר מכן אין צורך בחיבור קבוע.", "Выполните команды на компьютере с подключением ADB к нужному устройству. Если устройств несколько, используйте adb -s DEVICE_SERIAL shell вместо adb shell. Затем соединение можно закрыть.")));
   return section;
 }
 
@@ -159,17 +170,14 @@ function openDetails(original) {
   const body = document.querySelector("#detail-body");
   const summary = el("p", "detail-summary", app.summary);
   summary.id = "detail-summary";
-  const metadata = el("dl", "detail-metadata");
-  for (const [label, value] of [
-    [t("Version", "גרסה", "Версия"), `${showVersion(app.version)} · ${size(app)}`],
-    [t("Minimum Android API", "רמת API מינימלית של Android", "Минимальный API Android"), `${app.minSdk}`],
-    [t("Package", "מזהה חבילה", "Пакет"), app.package],
-    [t("License", "רישיון", "Лицензия"), app.license],
-  ])
-    metadata.append(el("dt", "", label), el("dd", "", value));
+  const minimum = {24: 7, 26: 8, 29: 10, 31: 12}[app.minSdk];
+  const release = ["v" + showVersion(app.version), size(app)];
+  if (app.platform === "Phone" && minimum) release.push("Android " + minimum + "+");
+  const version = el("p", "release-line", release.join(" · "));
   const installHeading = el("h3", "", t("Before you install", "לפני ההתקנה", "Перед установкой"));
   body.replaceChildren(
     summary,
+    version,
     formattedCopy(app.description),
     installHeading,
     formattedCopy(app.setup, "h4"),
@@ -181,14 +189,7 @@ function openDetails(original) {
     section.setAttribute("aria-labelledby", "screenshots-title");
     const title = el("h3", "", t("Screenshots", "צילומי מסך", "Снимки экрана"));
     title.id = "screenshots-title";
-    section.append(
-      title,
-      el(
-        "p",
-        "screenshot-help",
-        t("Captured in Android emulators. Tap an image to open the original in a new tab.", "התמונות צולמו בהדמיית Android. לחיצה על תמונה תפתח אותה בגודל מלא בכרטיסייה חדשה.", "Снимки сделаны в эмуляторах Android. Нажмите на изображение, чтобы открыть оригинал в новой вкладке."),
-      ),
-    );
+    section.append(title);
     const gallery = el("div", "screenshot-gallery");
     for (const shot of screenshots) {
       const figure = el("figure", shot.width > shot.height ? "landscape" : "");
@@ -213,28 +214,13 @@ function openDetails(original) {
       link.append(image, el("span", "screenshot-expand", t("View full size", "לגודל מלא", "В полном размере")));
       figure.append(
         link,
-        el("figcaption", "", `${shot.caption} · v${showVersion(shot.version)}`),
+        el("figcaption", "", shot.caption),
       );
       gallery.append(figure);
     }
     section.append(gallery);
-    installHeading.before(section);
+    version.after(section);
   }
-  if (app.source) {
-    const source = el("a", "source-link", t("Download corresponding source", "הורדת קוד המקור התואם", "Скачать исходный код этой версии"));
-    // Keep downloads on this website, rather than linking to a maintainer profile.
-    source.href = "sources/" + app.source.split("/").at(-1);
-    source.setAttribute("download", "");
-    body.append(source);
-  }
-  const hashes = el("details", "technical");
-  hashes.append(
-    el("summary", "", t("Technical details and verification", "פרטים טכניים ואימות", "Технические данные и проверка")),
-    metadata,
-    el("p", "", `APK SHA-256: ${app.sha256}`),
-    el("p", "", t("Signing certificate", "תעודת חתימה", "Сертификат подписи") + ` SHA-256: ${app.signer}`),
-  );
-  body.append(hashes);
   const download = document.querySelector("#detail-download");
   download.href = app.download;
   download.setAttribute(
@@ -389,6 +375,7 @@ document.querySelector("#copy-repo").addEventListener("click", async () => {
       t("Copied. Paste it into your client’s Add repository screen.", "הקישור הועתק. הדביקו אותו במסך הוספת המאגר ביישום.", "Ссылка скопирована. Вставьте её в поле добавления репозитория в клиенте.");
   } catch {
     const input = document.querySelector("#repo-url");
+    document.querySelector("#manual-copy")?.removeAttribute("hidden");
     input.closest("details").open = true;
     input.focus();
     input.select();
@@ -417,7 +404,7 @@ fetch("catalog.json", { cache: "no-cache", signal: catalogController.signal })
     repositoryLink = `https://ezapp.store/repo?fingerprint=${data.fingerprint}`;
     render();
     document.querySelector("#repo-url").value = repositoryLink;
-    document.querySelector("#fingerprint").textContent = data.fingerprint;
+
     document.querySelector("#copy-repo").disabled = false;
     const link = document.querySelector("#open-repo");
     link.href = repositoryLink.replace(/^https:\/\//, "fdroidrepos://");

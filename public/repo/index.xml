@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <fdroid>
-	<repo icon="repo-icon.png" name="EZ Apps" pubkey="3082053030820318a003020102020900bd135e77c71f7bd2300d06092a864886f70d01010b0500304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a20417070733020170d3236313232323136323433375a180f32303534303530393136323433375a304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a204170707330820222300d06092a864886f70d01010105000382020f003082020a02820201009d10490c7803b27a0cfcd8dba56ee75a6d29d6cccb6f45984490b44100c0edb845bf315cf6b0a576a7d33e862e8966e9f6187fc980820e51b70e5dc3d69d0de14f9cc71be192a92e2eff364a4f5b32b5ba1e137b864c1809c5395f47a5af2df4b760573d832c6b497d8da0f27c566fc4ad8b2c659630f400b742efd7895a4c2845b80a1baf2ad150ba943dd5d8a9f1cb2e88a3c9a5d7771e764bedb30de6d03deca17df9a427017bd86da057c2558d1340d15c11373ffe68f43060cf13360be2b40727f87b2fe074ca7738655bb537beec24c80f624f1f8db205ac8f68fedc4c42c3ba689e226175c4f2aa7800cbdeb738662096e3ee14c03bd185317284080bb4e60ae316e047850eaf584f8b3ce7500cfd96dbc0e46e75ddd3ce4b8ebb5009d82929c084bf240f00c00eff15c964c27384687a4c4ffa9c2fde2366c75ccb1d29114a9ba8614230761281d46c83c767aa8da88231206fc9119980978f5c04a2023eded291f3b44d30b906820b47966e5b053be625ad27c3ffdcaf08676888a8a3ff730f27e760e29045d13c87d7abaff9ef08cc72c1aa8cc61c15c7c4f40ac28b6d1c037c0d1efd23f62f58d722974df553e0b1e95d7079ab6508278d978bdbd0a373c4a94f8307deff8204a0f80d448ab1ba2f7553f9102eba9e851718c9c10e45c99e9b11fde019cd66db3770f25e793a8fcb8ddf9777ce66f2343806360b0203010001a321301f301d0603551d0e04160414a3ce6f20731ac9632e592586955e094aebd4cbdc300d06092a864886f70d01010b05000382020100889abcc2c1b7b79dc6af4cc029eaeb34470a138d1939656b5f0dd7003aead997095ada9ba4eb72c602bc51c2a8b62f27cf81146d16281dfadb28c5ddfffd71c50426958a1e9d93bcddef6383cc87c8e9f56bafdd7811082c048027a094ea7833e9cf0b601eadf7f758a07ec2455325cd6b0032c24e3293bd9da83351602bc61b994237f00e35439576f593e671c47c0a005856963cbbcf678feffde7708fd928c6b027bc58c7e3d32ee48d54fc23be5863d2442420dbdd914c2025e578acaf71b120e6a851cf33a727a574d88d973996df555b0dec0f05a7c09ebb4ba70b5d9cb6564cab372b7f8345c927f9e24d32a2c9fbba4bfa7478c3e7bbc947a6a868e1f0a811efdb9f56b1174cde49ef647765f613ca30c98a68b3a67ceaee59fd12e95ef8f9ed5b76d8fa20b5f562a286fcecb89291de8487bab76d51a1350e5f7ca71c74509ac5454110a918dc452423a3c1d62c5db3d1bc8a415edaf37ae2fc4ed63cbe859ab50c1eb5631f913b13fc4d3e0cb5f1b3f90799401e75f6e6b677d754e83a92614e4e6defed574274f54a732d38ed1700ce75078defbc535b70c9bbd329c5cb3e450e78fff4f710b9b7eccae1be1c18a267acbb652ab34082088cb5e221d45aa6a25d5031bac978603e4a51f84cff8c8997f90404e9131f1366417ae71cb44e310f1ed3117d548d0f39687bf55707932133c8ff02e59f9a24be9897a1" timestamp="1798548031" url="https://silvershadow321.github.io/EZApps/repo" version="20002">
+	<repo icon="repo-icon.png" name="EZ Apps" pubkey="3082053030820318a003020102020900bd135e77c71f7bd2300d06092a864886f70d01010b0500304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a20417070733020170d3236313232323136323433375a180f32303534303530393136323433375a304531163014060355040a130d53696c76657220536861646f7731193017060355040b131041707020446973747269627574696f6e3110300e06035504031307455a204170707330820222300d06092a864886f70d01010105000382020f003082020a02820201009d10490c7803b27a0cfcd8dba56ee75a6d29d6cccb6f45984490b44100c0edb845bf315cf6b0a576a7d33e862e8966e9f6187fc980820e51b70e5dc3d69d0de14f9cc71be192a92e2eff364a4f5b32b5ba1e137b864c1809c5395f47a5af2df4b760573d832c6b497d8da0f27c566fc4ad8b2c659630f400b742efd7895a4c2845b80a1baf2ad150ba943dd5d8a9f1cb2e88a3c9a5d7771e764bedb30de6d03deca17df9a427017bd86da057c2558d1340d15c11373ffe68f43060cf13360be2b40727f87b2fe074ca7738655bb537beec24c80f624f1f8db205ac8f68fedc4c42c3ba689e226175c4f2aa7800cbdeb738662096e3ee14c03bd185317284080bb4e60ae316e047850eaf584f8b3ce7500cfd96dbc0e46e75ddd3ce4b8ebb5009d82929c084bf240f00c00eff15c964c27384687a4c4ffa9c2fde2366c75ccb1d29114a9ba8614230761281d46c83c767aa8da88231206fc9119980978f5c04a2023eded291f3b44d30b906820b47966e5b053be625ad27c3ffdcaf08676888a8a3ff730f27e760e29045d13c87d7abaff9ef08cc72c1aa8cc61c15c7c4f40ac28b6d1c037c0d1efd23f62f58d722974df553e0b1e95d7079ab6508278d978bdbd0a373c4a94f8307deff8204a0f80d448ab1ba2f7553f9102eba9e851718c9c10e45c99e9b11fde019cd66db3770f25e793a8fcb8ddf9777ce66f2343806360b0203010001a321301f301d0603551d0e04160414a3ce6f20731ac9632e592586955e094aebd4cbdc300d06092a864886f70d01010b05000382020100889abcc2c1b7b79dc6af4cc029eaeb34470a138d1939656b5f0dd7003aead997095ada9ba4eb72c602bc51c2a8b62f27cf81146d16281dfadb28c5ddfffd71c50426958a1e9d93bcddef6383cc87c8e9f56bafdd7811082c048027a094ea7833e9cf0b601eadf7f758a07ec2455325cd6b0032c24e3293bd9da83351602bc61b994237f00e35439576f593e671c47c0a005856963cbbcf678feffde7708fd928c6b027bc58c7e3d32ee48d54fc23be5863d2442420dbdd914c2025e578acaf71b120e6a851cf33a727a574d88d973996df555b0dec0f05a7c09ebb4ba70b5d9cb6564cab372b7f8345c927f9e24d32a2c9fbba4bfa7478c3e7bbc947a6a868e1f0a811efdb9f56b1174cde49ef647765f613ca30c98a68b3a67ceaee59fd12e95ef8f9ed5b76d8fa20b5f562a286fcecb89291de8487bab76d51a1350e5f7ca71c74509ac5454110a918dc452423a3c1d62c5db3d1bc8a415edaf37ae2fc4ed63cbe859ab50c1eb5631f913b13fc4d3e0cb5f1b3f90799401e75f6e6b677d754e83a92614e4e6defed574274f54a732d38ed1700ce75078defbc535b70c9bbd329c5cb3e450e78fff4f710b9b7eccae1be1c18a267acbb652ab34082088cb5e221d45aa6a25d5031bac978603e4a51f84cff8c8997f90404e9131f1366417ae71cb44e310f1ed3117d548d0f39687bf55707932133c8ff02e59f9a24be9897a1" timestamp="1798564782" url="https://silvershadow321.github.io/EZApps/repo" version="20002">
 		<description>Android apps for your phone and Wear OS watch.</description>
 	</repo>
 	<application id="com.silvershadow.devswitchwear">
@@ -15,14 +15,11 @@ Switch wireless debugging on or off from the watch app or its Wear OS Tile. Refr
 Keep the screen awake
 Choose how long to keep the display on while you work. Some watch firmware limits this feature.
 
-Open source
-Based on retransmit/DevSwitch and distributed under the GPL. Download the matching source below.
+Setup: Set up your watch
+Connect your watch to a computer using ADB. Run the command below to allow changes to system settings, then add the DevSwitch Wear Tile. Notification and battery access are optional.
 
-Setup: Required ADB permission
-Connect ADB to the watch and grant WRITE_SECURE_SETTINGS using the command below. Installation alone grants no permissions. Configure optional notification and battery access, then add the Tile.
-
-Replacing the old app
-Version 0.1.2 uses the new package com.silvershadow.devswitchwear and installs separately. Stop Keep awake in the old app before removing it. Repeat the ADB grant and Tile setup: existing settings, grants and Tile configuration do not transfer automatically.
+Moving from the original app
+Version 0.1.2 installs separately. Settings, permissions and Tiles do not transfer. Turn off Keep awake in the old app before removing it.
 
 ADB: Required. One-time setup after installation. Grants broad system-settings access so the app can control wireless debugging. Grant only if you trust the app; repeat after reinstalling. Connect ADB to the watch first.
 adb shell pm grant com.silvershadow.devswitchwear android.permission.WRITE_SECURE_SETTINGS
@@ -58,8 +55,8 @@ Corresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitch
 		<lastupdated>2026-12-27</lastupdated>
 		<name>EZ Apps Store</name>
 		<summary>EZ Apps Store for phones; EZ Wear Store for watches.</summary>
-		<desc>Start with the EZ catalog
-Open the store to browse signed EZ releases. This edition of Myzel comes with the EZ Apps catalog already configured.
+		<desc>Find your apps
+Browse phone apps, watch apps and watch faces as soon as you open the store.
 
 Set up your watch
 The included EZ Wear Store lets you browse on your wrist. You can also send watch apps from your phone over Bluetooth after setup.
@@ -80,7 +77,7 @@ Shizuku: Not required.
 Corresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.3-ez11-source.zip
 
 Watch edition: Choose apps on your wrist
-See the watch apps in the signed EZ catalog. After setup you can download them directly from your watch.
+Browse apps and watch faces for Wear OS and download them directly to your watch.
 
 Check what’s changing
 Compare installed and available versions on compact cards. Expand a description or setup guide before installing.
@@ -92,7 +89,7 @@ Setup: Watch requirements
 Requires Wear OS 3 or newer. For first-time install access, use the phone store's Watch page or the optional ADB fallback below. Android may ask you to confirm installation.
 
 Upgrading from version 0.1.0
-Update once through the phone store or a direct watch download to enable on-watch self-updates. Phone and watch editions share their existing package and signing identity, but use device-specific APKs.
+Use EZ Apps Store on your phone or download the watch version here for the first update. After that, you can update the store from your watch.
 
 ADB: Optional. One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.
 adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow
@@ -244,11 +241,11 @@ Plot a route on the map and save it to use again when you test location-based fe
 Simulate a journey
 Choose a speed and use the playback controls to send mock locations to Android as you move along the route.
 
-Setup: Device requirements
-Google Play services are required. Select EZ Route as the mock-location app in Android Developer options.
+Setup: Before you start
+Your phone needs Google Play services.
 
-Intended use
-Designed for location testing. No ADB command or Shizuku setup is needed.
+Choose EZ Route
+In Android Settings, open Developer options, tap Select mock location app and choose EZ Route.
 
 ADB: Not required. Choose EZ Route as the mock-location app in Developer options; no ADB command is needed.
 
@@ -303,7 +300,7 @@ Advanced modes - Android 14+
 Pair and start the built-in helper through Wireless Debugging, or install and start Shizuku and grant EZ ScreenShot access. Protected capture and recording require compatible firmware and are not guaranteed in every app. DRM-protected streaming content is unsupported.
 
 Permissions and private storage
-Allow display over other apps and notifications for floating controls. App-private files use Android's app sandbox, not additional encryption. Export files before uninstalling or clearing app data.
+Allow notifications and display over other apps for the floating controls. Android keeps private files separate from other apps without adding extra encryption. Export them before uninstalling or clearing app data.
 
 ADB: Optional.
 
@@ -350,9 +347,6 @@ Allow display over other apps to keep the monitor visible.
 Detailed readings
 Detailed CPU and battery diagnostics may require optional ADB permissions or Shizuku. Follow the instructions below. Available readings depend on device support.
 
-Battery estimates
-Treat battery attribution as an estimate. Overnight accuracy and the monitor's own battery impact have not been independently measured.
-
 ADB: Optional. For detailed CPU and battery diagnostics, not the basic battery display. Run only for the device you intend to authorize. Availability still depends on firmware.
 adb shell pm grant com.silvershadow.ezsystemmonitor android.permission.DUMP
 adb shell pm grant com.silvershadow.ezsystemmonitor android.permission.BATTERY_STATS
@@ -396,8 +390,8 @@ Review AI rewrites alongside translations. Replace the selection in an editable 
 Setup: AI provider and costs
 Configure your own supported AI provider and credentials in the app. Provider access and usage charges are separate. Selected text is sent to the provider you choose.
 
-Upgrading from the legacy app
-Version 1.0.18 replaces the legacy package and installs as a new app. Reconfigure providers and preferences: settings and encrypted keys do not transfer automatically. Verify the new setup before removing the old copy.
+Moving from the old app
+Starting with version 1.0.18, EZ Translate installs separately from the original app. Settings and saved keys do not transfer. Set up your provider and try a translation before removing the old app.
 
 ADB: Not required.
 
@@ -485,11 +479,14 @@ Keep the original palette or choose one of 78 presets for BAT, the weekday, HEAR
 Always-on display
 Only the time stays visible. When step data is missing or hidden on a locked watch, a dash replaces the count.
 
-Setup: Watch requirements
-Requires Wear OS 5 or newer with Watch Face Format 2 support. Install it, then select it in the watch-face picker. Choose a compatible steps complication if needed.
+Setup: Set up your watch face
+Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
 
-Color customization
-Long-press the face, choose Edit, then Item color. These are named presets, not an arbitrary RGB picker. Dark presets have lower contrast against black.
+Change the colors
+Press and hold the face, then choose Edit and Item color. Lighter colors are easier to read against black.
+
+Show your steps
+If the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.
 
 ADB: Not required.
 
@@ -527,11 +524,14 @@ Solid hour digits sit beside outlined minutes. In always-on mode, only the time 
 Highlight the weekday and steps
 Keep the original colors or choose one of 78 presets. The clock, date and battery retain their colors. A dash indicates hidden or unavailable steps.
 
-Setup: Watch requirements
-Requires Wear OS 5 or newer with Watch Face Format 2 support. Install it, then select it in the watch-face picker. Choose a compatible steps complication if needed.
+Setup: Set up your watch face
+Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
 
-Color customization
-Long-press the face, choose Edit, then Item color. These are named presets, not an arbitrary RGB picker. Dark presets have lower contrast against black.
+Change the colors
+Press and hold the face, then choose Edit and Item color. Lighter colors are easier to read against black.
+
+Show your steps
+If the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.
 
 ADB: Not required.
 
@@ -572,14 +572,14 @@ Keep the original palette or choose one of 78 accents for labels and today’s c
 Always-on display
 Dim outlines show the time and leave the lower center clear for watch status icons.
 
-Setup: Watch requirements
-Requires Wear OS 5 or newer with Watch Face Format 2 support. Install it, then select it in the watch-face picker.
+Setup: Set up your watch face
+Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
 
-Steps and colors
-Choose a compatible steps complication if needed; availability depends on the provider and permissions. Missing steps show a dash. Long-press, choose Edit, then Item color. Choose from preset colors; dark choices have lower contrast on black. This design does not include heart-rate or calorie complications.
+Change the colors
+Press and hold the face, then choose Edit and Item color. Lighter colors are easier to read against black.
 
-Compatibility
-Separate watch health and sleep tracking are not disabled. Compatibility across physical watch models and battery performance have not been independently verified.
+Show your steps
+If the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.
 
 ADB: Not required.
 
@@ -620,14 +620,11 @@ Solid hours and outlined minutes stand out against black. Battery and step count
 Always-on display
 Dim clock outlines leave room for the watch’s status icons.
 
-Setup: Watch requirements
-Requires Wear OS 5 or newer with Watch Face Format 2 support. Install it, then select it in the watch-face picker.
+Setup: Set up your watch face
+Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
 
-Steps data
-Choose a compatible steps complication if needed. Availability depends on the provider and permissions; missing steps show a dash. Separate watch health and sleep tracking are not disabled.
-
-Compatibility
-Compatibility across physical watch models and battery performance have not been independently verified.
+Show your steps
+If the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.
 
 ADB: Not required.
 
@@ -668,14 +665,14 @@ Select from 78 presets each for the progress arcs and today’s badge, and for t
 Always-on display
 Thin, dim clock outlines leave the lower center clear for status icons. The face requests no permissions and makes no network connections.
 
-Setup: Watch requirements
-Requires Wear OS 5 or newer with Watch Face Format 2 support. Install it, then select it in the watch-face picker.
+Setup: Set up your watch face
+Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
 
-Colors and step goals
-Long-press, choose Edit, then swipe between Accent color and Other weekdays. Choose from preset palettes; dark weekday colors have lower contrast on black. For the colored step-goal ring, select a steps provider with GOAL_PROGRESS support. Text-only providers can show counts but cannot supply a goal. Clock, date, icons and reading colors stay unchanged.
+Customize the colors
+Press and hold the face, choose Edit and swipe between Accent color and Other weekdays.
 
-Compatibility
-Provider availability and permissions vary. Separate watch health and sleep tracking are not disabled. Compatibility across physical watch models and battery performance have not been independently verified.
+Show progress toward your goal
+Choose a step counter that shares your daily goal. If it only shares your step count, you’ll see the number and the ring will stay gray.
 
 ADB: Not required.
 
@@ -714,16 +711,16 @@ Check when the forecast changed
 The update time sits below the chart. A warning flags stale weather and dashes mark missing data. The clock, date, battery and steps share a black background. Always-on mode shows dim clock outlines.
 
 Weather from your watch
-The face uses the Wear OS feed. The Google Weather label is fixed and cannot identify the actual provider or city. No separate weather account is needed. The face has no executable code, network access or location permission of its own.
+The forecast comes from Wear OS. The Google Weather label stays the same regardless of your weather provider or city. You don’t need a separate account.
 
-Setup: Watch and weather requirements
-Requires Wear OS 5 or newer with Watch Face Format 2 and working native weather support. Install it, select it in the watch-face picker, and enable normal watch/paired-phone weather and location setup. Temperatures use Celsius even when the feed supplies Fahrenheit, without changing watch settings.
+Setup: Set up your watch face
+Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
 
-Steps and compatibility
-Choose a compatible steps complication if needed. Separate watch health and sleep tracking are not disabled. Weather availability, location updates and refresh timing depend on the device and its weather service. Location-following and battery performance have not been independently verified.
+Show your steps
+If the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.
 
-Illustrative screenshots
-Labeled weather and step examples in store screenshots are illustrative, not live readings. The downloadable face uses your watch's data.
+Set up the forecast
+Check weather and location settings on the watch and paired phone. Your watch’s weather service determines the location and update times.
 
 ADB: Not required.
 
@@ -764,14 +761,14 @@ Set your step length to turn the watch’s numeric step count into kilometers. T
 Always-on display
 Only a dim clock outline remains, with no seconds, blinking or animation. The lower center stays clear for status icons. The face has no separate network, location or health-data collector.
 
-Setup: Watch requirements
-Requires Wear OS 5 or newer with Watch Face Format 2. Install it, then select it in the watch-face picker.
+Setup: Set up your watch face
+Requires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.
 
-Stride length and steps
-Long-press, choose Edit, then Stride length: select 60-100 cm in 5-cm steps. The Steps / estimated distance complication defaults to the system STEP_COUNT GOAL_PROGRESS provider. Choose a compatible numeric steps provider if needed. Text-only providers can show steps but leave KM as a dash. Missing or hidden readings show dashes.
+Adjust the distance estimate
+Press and hold the face, then choose Edit and Stride length. Set your step length from 60 to 100 cm in 5 cm increments.
 
-Compatibility
-Provider availability and permissions depend on the watch. Compatibility across physical watch models and battery endurance have not been independently measured. No specific battery-life improvement is guaranteed.
+If kilometers show a dash
+Choose the watch’s built-in step counter. Some other counters can display steps but cannot supply the number needed to calculate distance.
 
 ADB: Not required.
 
@@ -812,11 +809,8 @@ View CPU diagnostics while the app is on screen, or add a battery complication t
 Setup: Getting started
 Grant the permissions requested in the app. Available readings depend on your watch's hardware and software.
 
-Detailed readings
-Per-app battery attribution and detailed CPU readings need optional ADB access. Follow the commands below; this watch app does not use Shizuku.
-
-Battery estimates
-Overnight accuracy and the monitor's own battery impact have not been independently measured.
+More detailed readings
+For estimated battery use by app and more CPU details, follow the optional ADB instructions below. Basic battery history works immediately.
 
 ADB: Optional. Required for detailed process CPU readings and per-app battery diagnostics, not basic battery history. These commands grant diagnostic and app-usage access; they do not reset battery statistics. Connect ADB to the watch first. Firmware may restrict these grants.
 adb shell pm grant com.silvershadow.ezwatchmonitor android.permission.DUMP

@@ -103,11 +103,11 @@ const path = require("node:path");
     const names = await page.locator(".app-card h3").allTextContents();
     for (const app of visibleApps) {
       const notes = page.locator(`#${app.project} .access-notes`);
-      const relevant = Object.values(app.access).some(entry => entry.status !== "none");
+      const relevant = Object.values(app.access).some(entry => entry.status === "required");
       assert.equal(await notes.isVisible(), relevant, app.name);
       for (const [kind, label] of [["adb", "ADB"], ["shizuku", "Shizuku"]]) {
         const status = { optional: "Optional", required: "Required" }[app.access[kind].status];
-        if (app.access[kind].status === "none") {
+        if (app.access[kind].status !== "required") {
           assert.ok(!(await notes.textContent()).includes(label + ":"), app.name);
         } else {
           assert.ok((await notes.innerText()).includes(`${label}: ${status}`), app.name);
@@ -184,10 +184,7 @@ const path = require("node:path");
       await page.locator("#download-store").getAttribute("href"),
       store.download,
     );
-    assert.equal(
-      await page.locator("#store-source").getAttribute("href"),
-      store.source,
-    );
+    assert.equal(await page.locator("#store-source, #fingerprint, .hero-foot").count(), 0);
     assert.equal(
       await page.locator("#download-wear-store").getAttribute("href"),
       store.wearDownload,
@@ -295,8 +292,7 @@ const path = require("node:path");
         assert.deepEqual(await page.locator(`${tag}.detail-copy-heading`).allTextContents(),
           headings, `${app.name}: ${field} headings`);
       }
-      assert.equal(await page.locator(".detail-metadata").isVisible(), false,
-        "Package and API details should not interrupt the product description");
+      assert.equal(await page.locator(".detail-metadata, .technical, .source-link").count(), 0);
       if (app.project === "EZScreenShot") {
         assert.match(await page.locator(`#${app.project} .summary`).innerText(), /Protected screenshots/);
         assert.deepEqual(await page.locator("h3.detail-copy-heading").allTextContents(),
@@ -312,7 +308,14 @@ const path = require("node:path");
         [...(app.access.adb.commands || []), ...(app.access.shizuku.commands || [])], app.name);
       assert.ok(!(await page.locator(".access-details").textContent()).includes("Not required"));
       assert.equal(await page.locator(".access-details").isVisible(),
-        Object.values(app.access).some(entry => entry.status !== "none"), app.name);
+        Object.values(app.access).some(entry => entry.status !== "none" &&
+          Boolean(entry.note || entry.commands?.length)), app.name);
+      const extra = page.locator(".access-details");
+      if (await extra.isVisible()) {
+        const required = Object.values(app.access).some(entry => entry.status === "required");
+        assert.equal(await extra.evaluate(el => el.open), required);
+        if (!required) await extra.locator("summary").click();
+      }
       for (const block of await page.locator(".command-block").all()) {
         assert.equal(await block.evaluate(n => getComputedStyle(n).backgroundColor), "rgb(16, 16, 16)");
         assert.equal(await block.locator("code").evaluate(n => getComputedStyle(n).color), "rgb(255, 255, 255)");
@@ -326,10 +329,8 @@ const path = require("node:path");
         app.download,
       );
       await checkScreenshots(app);
-      await page.locator("#detail-body .technical > summary").click();
-      assert.ok(
-        (await page.locator("#detail-body").textContent()).includes(app.sha256),
-      );
+      const copy = await page.locator("#detail-body").textContent();
+      assert.ok(!copy.includes(app.sha256) && !copy.includes(app.signer));
       assert.deepEqual(
         await cardRects(),
         before,
@@ -358,9 +359,9 @@ const path = require("node:path");
       );
       if (app.screenshots.length) {
         assert.ok(await page.locator("#detail-body").evaluate(body =>
-          [...body.children].findIndex(node => node.matches(".detail-copy-heading")) <
+          [...body.children].findIndex(node => node.matches(".detail-copy-heading")) >
           [...body.children].findIndex(node => node.matches(".screenshots"))),
-        "Product features should appear before preview images");
+        "Preview images should follow the summary and precede the full description");
       }
       for (const [index, shot] of app.screenshots.entries()) {
         assert.equal(await images.nth(index).getAttribute("src"), shot.src);

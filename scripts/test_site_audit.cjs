@@ -70,7 +70,8 @@ const path = require("node:path");
           ? page.locator(`[data-store-details="${app.project}"]`)
           : page.locator(`#${app.project} .details-button`);
         await trigger.click();
-        await page.locator(".technical > summary").click();
+        const setup = page.locator(".access-details:not([hidden]):not([open]) > summary");
+        if (await setup.count()) await setup.click();
         const layout = await page.locator("#app-details").evaluate(dialog => {
           const body=dialog.querySelector(".dialog-body"), footer=dialog.querySelector(".dialog-footer");
           return {width:dialog.scrollWidth<=dialog.clientWidth,body:body.scrollWidth<=body.clientWidth,

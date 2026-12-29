@@ -1,5 +1,21 @@
 # EZ Apps website audit
 
+## Website v1.2.0
+
+Reviewed the product pages against Google Play examples for phone apps and
+watch faces. Each listing leads with a short summary, download information
+and screenshots. Installation guides retain permissions, compatibility,
+upgrade warnings and commands needed for setup. The privacy and licenses
+page provides the corresponding source downloads.
+
+Checked all 18 listings in English, Hebrew and Russian, including the order
+of the content, required and optional setup steps, and the Hebrew layout.
+Chrome tests covered responsive widths, zoomed dialogs, keyboard and touch
+controls, accessibility, counter behavior and network failures. Verified the
+signed catalog and checked that the APKs and source archives were unchanged.
+Browser checks used simulated viewports. Physical phones and watches, other
+browser engines and on-device installation were outside this review.
+
 ## Website v1.1.4
 
 Restored the illustration's sizing container for the phone and watch borders

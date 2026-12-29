@@ -268,7 +268,7 @@ const path = require("node:path");
     );
     const release = await (await page.request.get(new URL("installers/store.json", base).href)).json();
     for (const [selector, field] of [["#download-store", "download"],
-      ["#download-wear-store", "wearDownload"], ["#store-source", "source"]]) {
+      ["#download-wear-store", "wearDownload"]]) {
       assert.equal(await staticPage.locator(selector).getAttribute("href"), release[field],
         "JavaScript-disabled downloads must point to the current release");
     }

@@ -41,7 +41,7 @@ const base = process.env.CATALOG_URL || "http://127.0.0.1:8765/";
         const translated = app.translations[lang] || app;
         const trigger = page.locator(app.showInCollection === false ? '[data-store-details="'+app.project+'"]' : "#"+app.project+" .details-button");
         await trigger.click();
-        await page.locator(".technical summary").click();
+        assert.equal(await page.locator(".technical, .detail-metadata").count(),0);
         await noOverflow(lang+" "+app.project);
         const text = await page.locator("#detail-body").textContent();
         for (const k of ["summary","description","setup"]) assert.ok(text.includes(translated[k]),app.project+" "+lang+" "+k);
@@ -67,7 +67,7 @@ const base = process.env.CATALOG_URL || "http://127.0.0.1:8765/";
       await page.goto(base+"repo/index.html");
       assert.equal(await page.locator("html").getAttribute("lang"),lang);
       await noOverflow(lang+" repo");
-      assert.equal(await page.locator("blockcode").evaluate(el => getComputedStyle(el).direction), "ltr");
+      assert.equal(await page.locator("blockcode").count(), 0);
       assert.ok((await page.locator("#intro a").getAttribute("href")).includes("fingerprint="));
     }
     await page.goto(base+"?lang=he&source=test#apps");

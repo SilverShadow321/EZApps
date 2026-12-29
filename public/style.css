@@ -181,7 +181,7 @@ h2 {
   padding: 0 1.2rem;
   overflow-wrap: anywhere;
 }
-.repository-page :is(code, blockcode) {
+.repository-page code {
   display: block;
   direction: ltr;
   color: var(--accent) !important;
@@ -190,12 +190,12 @@ h2 {
 }
 html[lang="he"] :is(h1,h2,h3,.eyebrow) { letter-spacing: normal; }
 html[lang="he"] :is(.intro, .summary, .dialog-body p, .legal p) { line-height: 1.7; }
-:is(.release-line, #repo-url, #fingerprint, .command-block, .detail-metadata dd) {
+:is(.release-line, #repo-url, .command-block) {
   direction: ltr;
   unicode-bidi: isolate;
 }
-:is(.release-line:not(.store-release), .detail-metadata dd):dir(rtl),
-[dir="rtl"] :is(.release-line:not(.store-release), .detail-metadata dd) { text-align: right; }
+:is(.release-line:not(.store-release)):dir(rtl),
+[dir="rtl"] :is(.release-line:not(.store-release)) { text-align: right; }
 .app-card h3, #detail-title { unicode-bidi: isolate; }
 .dialog-footer > *, .filters, .search, .install-heading, nav { min-width: 0; }
 .filters { flex-wrap: wrap; }
@@ -279,11 +279,6 @@ nav a:hover {
   color: var(--muted);
   font-size: 1.125rem;
   line-height: 1.7;
-}
-.hero-foot {
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-size: 0.8125rem;
 }
 .button {
   display: inline-flex;
@@ -514,12 +509,6 @@ code {
 .copy-status {
   min-height: 24px;
 }
-#fingerprint {
-  display: block;
-  padding-bottom: 12px;
-  font-size: 0.8125rem;
-  overflow-wrap: anywhere;
-}
 
 /* Compact cards; details live outside the grid, so no expansion-driven resizing. */
 .collection {
@@ -703,9 +692,10 @@ code {
   margin: 18px 0;
 }
 .dialog-body .access-details p,
-.dialog-body .access-details h3 {
+.dialog-body .access-details summary {
   color: var(--accent);
 }
+.access-details summary + p,
 .access-details p + p,
 .access-details pre + p {
   margin-top: 8px;
@@ -877,11 +867,8 @@ dialog::backdrop {
 .dialog-body .screenshots h3 {
   margin-top: 18px;
 }
-.dialog-body .screenshot-help {
-  margin: 6px 0 14px;
-  font-size: 0.875rem;
-}
 .screenshot-gallery {
+  margin-top: 12px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 14px;
@@ -946,33 +933,6 @@ dialog::backdrop {
 }
 .dialog-body .detail-copy-heading + p {
   margin-top: 6px;
-}
-.detail-metadata {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 8px 20px;
-  margin: 22px 0;
-  font-size: 0.875rem;
-}
-.detail-metadata dt {
-  color: var(--muted);
-}
-.detail-metadata dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-.technical {
-  overflow-wrap: anywhere;
-  font-size: 0.8125rem;
-}
-.technical summary {
-  font-size: 0.875rem;
-}
-.source-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 0.875rem;
 }
 .dialog-footer {
   display: flex;
@@ -1161,10 +1121,6 @@ footer > a:not(.brand) {
     font-size: 1rem;
     line-height: 1.6;
   }
-  .hero-foot {
-    margin-top: 12px;
-    font-size: 0.75rem;
-  }
   .device-art {
     max-width: 390px;
     margin-top: 4px;
@@ -1271,13 +1227,6 @@ footer > a:not(.brand) {
   }
   .dialog-footer {
     padding-inline: 16px;
-  }
-  .detail-metadata {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-  .detail-metadata dd {
-    margin-bottom: 10px;
   }
   .legal {
     padding-top: 24px;

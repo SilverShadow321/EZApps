@@ -10,10 +10,10 @@
       content="Privacy, source licenses and installation information for EZ Apps."
     />
     <meta name="theme-color" content="#173b68" />
-    <script src="language.js?v=1.1.4" defer></script>
-    <script src="store-links.js?v=1.1.4" defer></script>
+    <script src="language.js?v=1.2.0" defer></script>
+    <script src="store-links.js?v=1.2.0" defer></script>
     <title>Privacy &amp; licenses · EZ Apps</title>
-    <link rel="stylesheet" href="style.css?v=1.1.4" />
+    <link rel="stylesheet" href="style.css?v=1.2.0" />
     <link rel="icon" href="logo.svg?v=20261222-blue" />
   </head>
   <body>
@@ -25,7 +25,7 @@
           width="38"
           height="38"
           alt=""
-        /><span class="brand-label" dir="ltr">EZ Apps<small class="site-version">v1.1.4</small></span></a
+        /><span class="brand-label" dir="ltr">EZ Apps<small class="site-version">v1.2.0</small></span></a
       ><a href="./">Back to the collection</a>
       <div class="languages" role="group" aria-label="Language" dir="ltr" hidden>
         <button type="button" data-lang="en" lang="en">English</button>
@@ -71,9 +71,9 @@
         Never include passwords or verification codes in a report.
       </p>
       <p>
-        The watch faces contain resources only. EZ Watch Monitor stores
-        diagnostics locally. DevSwitch Wear checks the watch’s own debugging
-        service; it is not an Internet analytics service. Open Details &amp; setup for device and permission requirements.
+        EZ Watch Monitor keeps readings on your watch. DevSwitch Wear checks
+        your watch’s Wireless Debugging setting locally. See each app’s setup
+        guide for the permissions it needs.
       </p>
       <h2>Licenses &amp; source</h2>
       <p>
@@ -86,52 +86,40 @@
       <p>
         DevSwitch Wear is an adaptation of
         <a href="https://github.com/retransmit/DevSwitch">DevSwitch</a>,
-        licensed under GPL-3.0-or-later. When included in this catalog, its app
-        card links to the matching source archive, including its license and
-        build files. <a href="sources/DevSwitchWear-0.1.2-source.zip"
+        licensed under GPL-3.0-or-later. <a href="sources/DevSwitchWear-0.1.2-source.zip"
           data-app-source="DevSwitchWear" download>Download DevSwitch Wear source</a>.
       </p>
       <h2>EZ ScreenShot</h2>
       <p>
         EZ ScreenShot stores images and videos in app-private storage or your
-        phone gallery, as you choose. App-private storage uses Android's app
-        sandbox, not additional file encryption. Export private files before
+        phone gallery, as you choose. Android isolates private files from other apps without adding extra encryption. Export private files before
         uninstalling the app or clearing its data. The app does not require an
         account, use analytics or automatically upload your media.
       </p>
       <p>
         Based on Secure Snap by Sazen Labs and licensed under GPL-3.0-only.
         <a href="sources/EZScreenShot-0.2.5-source.zip"
-          data-app-source="EZScreenShot" download>Download EZ ScreenShot source</a>,
-        including its license and build instructions.
+          data-app-source="EZScreenShot" download>Download EZ ScreenShot source</a>.
       </p>
       <h2>EZ Apps Store</h2>
       <p>
         EZ Apps Store is our modified edition of
         <a href="https://github.com/needanapp-de/myzel">Myzel by needanapp.de</a
-        >, based on F-Droid and licensed under GPL-3.0-or-later. It starts with
-        only the public EZ Apps catalog and includes EZ Wear Store, its signed
-        standalone watch edition. The watch edition reads the signed catalog,
-        downloads apps directly, stores its cache locally and retains optional
-        phone-to-watch installation. It does not upload an installed-app
-        inventory or analytics.
+        >, licensed under GPL-3.0-or-later. It includes EZ Wear Store.
+        The watch store downloads apps directly and keeps its catalog on your
+        watch. It does not upload your list of installed apps or usage statistics.
         <a
           href="sources/EZAppsStore-0.24.3-ez11-source.zip"
           data-store-field="source"
-          >Download the complete corresponding source and build instructions</a
+          >Download the source for both stores</a
         >
-        or <a href="installers/COPYING.txt">read the license</a>. It installs
-        alongside upstream Myzel and has a separate signing identity. Both store
-        editions and catalog apps can update through the catalog; direct
-        downloads remain available here.
+        or <a href="installers/COPYING.txt">read the license</a>.
       </p>
       <h2>Updates &amp; compatibility</h2>
       <p>
-        The repository contains existing signed APKs. Updating an installed copy
-        with the same package and signature normally preserves app data.
-        Uninstalling or clearing storage may erase it. App behavior can vary
-        across devices. Check the compatibility notes; a release may not have been tested on your device. This catalog is independent of
-        Google Play and the upstream Myzel project.
+        To keep your data, install updates over the existing app. Check the
+        setup guide for exceptions. Removing an app or clearing its storage can
+        erase saved data. EZ Apps is independent of Google Play and Myzel.
       </p>
     </main>
     <footer>

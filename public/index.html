@@ -12,10 +12,10 @@
     <meta name="theme-color" content="#173b68" />
     <title>EZ Apps · Small tools. Everyday freedom.</title>
     <link rel="icon" href="logo.svg?v=20261222-blue" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=1.1.4" />
-    <script src="language.js?v=1.1.4" defer></script>
-    <script src="store-links.js?v=1.1.4" defer></script>
-    <script src="app.js?v=1.1.4" defer></script>
+    <link rel="stylesheet" href="style.css?v=1.2.0" />
+    <script src="language.js?v=1.2.0" defer></script>
+    <script src="store-links.js?v=1.2.0" defer></script>
+    <script src="app.js?v=1.2.0" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#apps">Skip to apps</a>
@@ -26,7 +26,7 @@
           width="38"
           height="38"
           alt=""
-        /><span class="brand-label" dir="ltr">EZ Apps<small class="site-version">v1.1.4</small></span></a
+        /><span class="brand-label" dir="ltr">EZ Apps<small class="site-version">v1.2.0</small></span></a
       >
       <nav aria-label="Main">
         <a href="#apps">Apps</a><a href="#install">Get the stores</a>
@@ -49,9 +49,6 @@
           <p class="intro">
             Download an app for your Android phone or Wear OS watch, or install the store to keep your apps up to date.
           </p>
-          <p class="hero-foot">
-            Direct APK downloads · Original app signatures
-          </p>
         </div>
         <div class="device-art" aria-hidden="true">
           <img class="store-phone" src="store-phone-blue.png"
@@ -67,7 +64,7 @@
           <div class="install-heading">
             <h2 id="install-title">Get EZ Apps Store.</h2>
             <p class="store-intro">
-              Choose the store for your device. Both editions open with the EZ Apps catalog ready to browse.
+              The phone store includes the watch app. Choose EZ Wear Store to install directly on your watch.
             </p>
           </div>
           <div class="store-downloads">
@@ -121,64 +118,23 @@
           <div class="store-details">
             <details id="wear-setup">
               <summary>First-time watch setup</summary>
-              <p>
-                Install the watch APK on a Wear OS watch. Install EZ Apps
-                Store on your phone, open its Watch page and follow the one-time wireless debugging setup. It installs EZ Wear Store and enables app installation.
-                Alternatively, sideload the watch APK with ADB and grant its
-                installation access.
-              </p>
-              <p>
-                Then open EZ Wear Store on the watch, refresh the catalog and
-                select Install or Update. Downloads work directly from the
-                watch; no PC or ongoing wireless-debugging connection is needed.
-                Android may ask you to confirm installation. Installing a face
-                does not select it automatically.
-              </p>
-              <p>
-                Some watches hide the installation-permission screen. For
-                one-time ADB setup:
-              </p>
-              <pre class="command-block"><code>adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow</code></pre>
-              <p>
-                Individual apps can need additional permissions; see their
-                setup notes. The watch faces in this catalog require Wear OS 5+
-                and Watch Face Format 2. Installation behavior can vary by watch;
-                compatibility across physical watch models has not been verified.
-              </p>
+              <p>Open EZ Apps Store on your phone, tap Watch and follow the Wireless Debugging instructions once. This installs EZ Wear Store on your watch.</p>
+              <p>On your watch, open EZ Wear Store, refresh the list and tap Install or Update. Confirm if asked. You can now download directly on the watch.</p>
+              <p>Watch faces require Wear OS 5 or newer. After installation, press and hold your current face to select the new one.</p>
+              <details class="setup-help">
+                <summary>If the installation permission screen is missing</summary>
+                <p>Try the Watch setup on your phone first. If you use ADB, connect your watch to your computer and run this command once.</p>
+                <pre class="command-block"><code>adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow</code></pre>
+              </details>
             </details>
             <details id="store-help">
-              <summary>Installation, compatibility &amp; source</summary>
+              <summary>Install and update apps on your phone</summary>
               <ol>
-                <li>
-                  Download and install EZ Apps Store on your phone.
-                </li>
-                <li>Open it and let the EZ Apps catalog load.</li>
-                <li>
-                  Choose an app. Android may ask you to allow installations from
-                  EZ Apps Store.
-                </li>
+                <li>Download EZ Apps Store or an individual app, then open the downloaded file.</li>
+                <li>If Android asks, allow installation from your browser or file manager. Return to the installer and tap Install.</li>
+                <li>In EZ Apps Store, choose an app and tap Install. Allow installations from the store when prompted.</li>
               </ol>
-              <p>
-                Our edition of Myzel starts with only the EZ Apps catalog and
-                installs alongside regular Myzel. Your existing EZ apps normally
-                keep their settings when updated over the same package and
-                signing identity; fresh-install exceptions are listed in each
-                app’s setup notes. For a watch, open the phone store’s Watch
-                page once; EZ Wear Store is included.
-              </p>
-              <p>
-                Based on open-source Myzel by needanapp.de.
-                <a
-                  id="store-source"
-                  href="sources/EZAppsStore-0.24.3-ez11-source.zip"
-                  data-store-field="source"
-                  download
-                  >Corresponding source &amp; build instructions</a
-                >
-                · <a href="installers/COPYING.txt">GPL-3.0-or-later</a>. Both
-                stores and catalog apps can update through the store; direct
-                downloads remain available here.
-              </p>
+              <p>To keep your settings, tap Update in the store or install the new version over the existing one. Check the app’s instructions before removing an older version.</p>
             </details>
             <details id="existing-store">
               <summary>Already using Myzel or another F-Droid client?</summary>
@@ -199,12 +155,10 @@
                 >
               </div>
               <p id="copy-status" role="status" class="copy-status"></p>
-              <label class="repo-label" for="repo-url">Repository link</label
-              ><input id="repo-url" readonly aria-label="Repository link" />
-              <p class="muted">
-                The fingerprint identifies this catalog’s signing key.
-              </p>
-              <code id="fingerprint"></code>
+              <div id="manual-copy" hidden>
+                <label class="repo-label" for="repo-url">Repository link</label>
+                <input id="repo-url" readonly aria-label="Repository link" />
+              </div>
             </details>
           </div>
         </div>

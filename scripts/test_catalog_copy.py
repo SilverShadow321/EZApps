@@ -58,7 +58,7 @@ class CatalogCopyTest(unittest.TestCase):
         app = self.by_project["EZScreenShot"]
         self.assertIn("Protected screenshots", app["summary"])
         for required in ("Android 12+", "Android 14+", "Wireless Debugging", "Shizuku",
-                         "does not capture protected screens", "DRM-protected", "not additional encryption"):
+                         "does not capture protected screens", "DRM-protected", "without adding extra encryption"):
             self.assertIn(required, app["setup"])
 
     def test_preview_captions_are_concise_product_copy(self):
@@ -72,7 +72,9 @@ class CatalogCopyTest(unittest.TestCase):
         for number in range(1, 8):
             app = self.by_project[f"EZWatchFace{number}"]
             self.assertIn("Wear OS 5", app["setup"])
-            self.assertIn("Watch Face Format 2", app["setup"])
+            self.assertIn("select this one", app["setup"])
+            for entry in [app, *app["translations"].values()]:
+                self.assertNotRegex(entry["setup"], r"STEP_COUNT|GOAL_PROGRESS|Watch Face Format")
         self.assertIn("Celsius", self.by_project["EZWatchFace6"]["description"])
         self.assertIn("probability", self.by_project["EZWatchFace6"]["description"])
         self.assertIn("not GPS", self.by_project["EZWatchFace7"]["description"])
