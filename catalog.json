@@ -596,12 +596,36 @@
       },
       "screenshots": [
         {
-          "src": "screenshots/EZWatchMonitor/battery.png",
+          "src": "screenshots/EZWatchMonitor/overview.png",
           "width": 466,
           "height": 466,
-          "version": "0.5.5",
-          "alt": "EZ Watch Monitor battery overview showing charge and data-collection status",
-          "caption": "Battery overview and collection status. This preview has no recorded drain history."
+          "version": "0.5.7",
+          "alt": "EZ Watch Monitor 0.5.7 showing battery level, recording status and temperature",
+          "caption": "The overview shows your charge and temperature while the app collects enough history to estimate time remaining."
+        },
+        {
+          "src": "screenshots/EZWatchMonitor/battery-history.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.5.7",
+          "alt": "Battery history graph showing discharge, a recharge and a second decline",
+          "caption": "Follow changes in charge throughout the day. Accelerated sample data."
+        },
+        {
+          "src": "screenshots/EZWatchMonitor/screen-on.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.5.7",
+          "alt": "Screen-on graph with a selected reading and a gap when the display was off",
+          "caption": "See readings from screen-on periods. Gaps show when the display was off. Accelerated sample data."
+        },
+        {
+          "src": "screenshots/EZWatchMonitor/idle.png",
+          "width": 466,
+          "height": 466,
+          "version": "0.5.7",
+          "alt": "Idle graph isolating battery readings while the display was off",
+          "caption": "Switch to Idle to isolate screen-off battery use. Accelerated sample data."
         }
       ],
       "apk": "EZWatchMonitor-0.5.7.apk",
@@ -616,9 +640,21 @@
           "description": "Батарея часов\nПроверьте заряд и примерное оставшееся время работы. Сравните сегодняшний расход с данными за неделю, посмотрите историю зарядок и узнайте, как быстро разряжаются часы ночью, при включённом экране и в режиме ожидания.\n\nПричины разрядки\nСравните оценки расхода по приложениям и откройте монитор процессора, чтобы увидеть активные процессы. Настройте уровень детализации. На совместимых часах можно следить за температурой и включить предупреждения о перегреве.\n\nДанные на циферблате\nДобавьте на совместимый циферблат процент заряда или оценку оставшегося времени. Монитор работает на часах без приложения на телефоне.",
           "setup": "Начало работы\nВыдайте запрошенные разрешения. Набор показателей зависит от часов и прошивки.\n\nПодробные данные\nЧтобы увидеть примерный расход заряда по приложениям и подробную загрузку процессора, выполните инструкции ADB ниже. История заряда доступна сразу.",
           "screenshots": {
-            "battery.png": {
-              "alt": "Уровень заряда часов и статус сбора данных",
-              "caption": "В этом примере история разряда ещё не накоплена."
+            "overview.png": {
+              "alt": "Главный экран EZ Watch Monitor с уровнем заряда, состоянием записи и температурой",
+              "caption": "На главном экране видны заряд и температура. Для оценки оставшегося времени нужна история расхода."
+            },
+            "battery-history.png": {
+              "alt": "График разрядки, подзарядки и повторного снижения заряда",
+              "caption": "Следите за изменением заряда в течение дня. Данные для примера показаны в ускоренном режиме."
+            },
+            "screen-on.png": {
+              "alt": "График с выбранной точкой и перерывом на время выключения экрана",
+              "caption": "Сравнивайте заряд при включённом экране. Разрыв показывает, когда экран был выключен. Пример с ускоренной разрядкой."
+            },
+            "idle.png": {
+              "alt": "График расхода заряда в режиме ожидания с выключенным экраном",
+              "caption": "Выберите Idle, чтобы увидеть расход при выключенном экране. Пример с ускоренной разрядкой."
             }
           },
           "notes": {
@@ -630,9 +666,21 @@
           "description": "מעקב אחר סוללת השעון\nבדקו את רמת הטעינה ואת אומדן הזמן שנותר. השוו את היום לשבוע האחרון, עיינו בהיסטוריית הטעינות ובדקו כמה מהר הסוללה מתרוקנת בלילה, כשהמסך דולק או במצב מנוחה.\n\nבדיקת צריכה חריגה\nהשוו אומדני צריכה לפי אפליקציה ופתחו את תצוגת המעבד בזמן אמת כדי לראות תהליכים פעילים. בחרו את רמת הפירוט של המעקב. בשעונים תומכים אפשר גם לבדוק טמפרטורה ולהפעיל התראות התחממות.\n\nמידע על הסוללה בלוח השעון\nהוסיפו ללוח שעון תומך את אחוז הסוללה או את אומדן הזמן שנותר. המעקב פועל בשעון בלי אפליקציה בטלפון.",
           "setup": "תחילת העבודה\nיש לאשר את ההרשאות המבוקשות. הנתונים הזמינים תלויים בחומרת השעון ובתוכנה.\n\nמידע נוסף\nכדי לראות אומדן צריכת סוללה לפי יישום ופרטים על המעבד, עקבו אחר הוראות ADB בהמשך. היסטוריית הסוללה הבסיסית זמינה מיד.",
           "screenshots": {
-            "battery.png": {
-              "alt": "רמת הטעינה ומצב איסוף הנתונים בשעון",
-              "caption": "בדוגמה זו עדיין לא נאספה היסטוריית פריקה."
+            "overview.png": {
+              "alt": "מסך הסקירה של EZ Watch Monitor עם אחוז הסוללה, מצב התיעוד והטמפרטורה",
+              "caption": "בדקו את מצב הסוללה והטמפרטורה בזמן שהאפליקציה אוספת נתונים לאומדן זמן העבודה שנותר."
+            },
+            "battery-history.png": {
+              "alt": "גרף של ירידה ברמת הסוללה, טעינה וירידה נוספת",
+              "caption": "עקבו אחר השינויים ברמת הסוללה לאורך היום. הנתונים מדגימים תהליך מואץ."
+            },
+            "screen-on.png": {
+              "alt": "גרף בזמן מסך פעיל עם נקודה שנבחרה ורווח בזמן שהמסך היה כבוי",
+              "caption": "צפו במדידות כשהמסך דולק. הרווח מציין מתי המסך היה כבוי. הנתונים מדגימים תהליך מואץ."
+            },
+            "idle.png": {
+              "alt": "גרף סוללה במצב מנוחה בזמן שהמסך היה כבוי",
+              "caption": "עברו למצב מנוחה כדי לבדוק את הצריכה כשהמסך כבוי. הנתונים מדגימים תהליך מואץ."
             }
           },
           "notes": {
@@ -955,13 +1003,13 @@
           "description": "Установка с часов\nВыбирайте приложения и циферблаты Wear OS, проверяйте требования и загружайте их прямо на часы. После настройки для установки не нужно держать рядом телефон или компьютер.\n\nПроверка обновлений\nОбновите каталог и сравните установленную версию с доступной. Нажмите Update, чтобы установить новую версию приложения или самого магазина. Без интернета можно открыть последний сохранённый каталог.\n\nПередача с телефона\nВ настройках выберите Phone link, чтобы получать приложения из EZ Apps Store по Bluetooth.",
           "setup": "Требования к часам\nНужна Wear OS 3 или новее. Настройте право установки через раздел Watch на телефоне или с помощью ADB. Android может попросить подтвердить установку.\n\nОбновление с версии 0.1.0\nПервое обновление установите через магазин на телефоне или скачайте здесь версию для часов. Дальше магазин можно обновлять на часах.\n\nВыбор циферблата\nПосле установки текущий циферблат остаётся активным. Удерживайте его и выберите новый вариант. Для циферблатов EZ требуется Wear OS 5 или новее.",
           "screenshots": {
-            "catalog.png": {
-              "alt": "Каталог с двумя карточками и установленными версиями",
-              "caption": "Список приложений для часов и их версии."
+            "watch-apps.png": {
+              "alt": "Каталог EZ Wear Store с номерами установленных версий под названиями приложений",
+              "caption": "Просматривайте приложения для часов и проверяйте установленные версии."
             },
-            "details.png": {
-              "alt": "Две версии над кнопкой обновления",
-              "caption": "Сравните текущую и доступную версии."
+            "store-settings.png": {
+              "alt": "Настройки EZ Wear Store с разрешением на установку и подключением телефона",
+              "caption": "Проверьте разрешение на установку или подключите телефон для передачи приложений по Bluetooth."
             }
           },
           "notes": {
@@ -973,13 +1021,13 @@
           "description": "התקנה ישירות מהשעון\nעיינו באפליקציות ובלוחות שעון ל־Wear OS, בדקו מה נדרש להתקנה והורידו אותם ישירות לשעון. אחרי ההגדרה אפשר להתקין בלי מחשב ובלי טלפון בקרבת מקום.\n\nבדיקת עדכונים\nרעננו את הקטלוג והשוו את הגרסה המותקנת לגרסה הזמינה. הקישו על עדכון כדי להתקין גרסה חדשה, גם לחנות עצמה. גם בלי אינטרנט אפשר לעיין בקטלוג האחרון שנשמר.\n\nקבלת אפליקציות מהטלפון\nבהגדרות בחרו ב־Phone link כדי לקבל אפליקציות מ־EZ Apps Store דרך Bluetooth.",
           "setup": "דרישות השעון\nנדרשת Wear OS 3 ומעלה. יש להגדיר גישת התקנה דרך מסך Watch בטלפון או בעזרת ADB. ייתכן שיידרש אישור התקנה.\n\nעדכון מגרסה 0.1.0\nלעדכון הראשון השתמשו בחנות בטלפון או הורידו מכאן את הגרסה לשעון. אחר כך תוכלו לעדכן את החנות ישירות בשעון.\n\nבחירת לוח שעון חדש\nלאחר ההתקנה לוח השעון הנוכחי נשאר פעיל. לחצו עליו לחיצה ארוכה ובחרו בלוח החדש. לוחות השעון של EZ דורשים Wear OS 5 ומעלה.",
           "screenshots": {
-            "catalog.png": {
-              "alt": "שתי כרטיסיות עם הגרסאות המותקנות",
-              "caption": "עיון ביישומי שעון ובגרסאות המותקנות."
+            "watch-apps.png": {
+              "alt": "קטלוג EZ Wear Store עם גרסה מותקנת מתחת לשם כל אפליקציה",
+              "caption": "עיינו באפליקציות לשעון ובדקו אילו גרסאות מותקנות."
             },
-            "details.png": {
-              "alt": "הגרסה המותקנת והגרסה הזמינה מעל כפתור העדכון",
-              "caption": "השוואת גרסאות לפני עדכון."
+            "store-settings.png": {
+              "alt": "הגדרות EZ Wear Store עם הרשאת התקנה וקישור לטלפון",
+              "caption": "בדקו את הרשאת ההתקנה או חברו את הטלפון להעברה דרך Bluetooth."
             }
           },
           "notes": {
@@ -998,20 +1046,20 @@
       "sourceSha256": "96920c849438037388b8b13306eecf95d626a2a4d06fccf0791b79d0dab795d9",
       "screenshots": [
         {
-          "src": "screenshots/EZWearStore/catalog.png",
+          "src": "screenshots/EZWearStore/watch-apps.png",
           "width": 466,
           "height": 466,
           "version": "0.1.8",
-          "alt": "Compact EZ Wear Store catalog showing two complete app cards and installed versions",
-          "caption": "Browse watch apps and see installed versions at a glance."
+          "alt": "EZ Wear Store catalog with installed versions below the app names",
+          "caption": "Browse watch apps and check which versions are installed."
         },
         {
-          "src": "screenshots/EZWearStore/details.png",
+          "src": "screenshots/EZWearStore/store-settings.png",
           "width": 466,
           "height": 466,
           "version": "0.1.8",
-          "alt": "Compact watch update page showing installed and available versions above the Update button",
-          "caption": "Compare installed and available versions before updating."
+          "alt": "EZ Wear Store settings with installation permission and Phone link",
+          "caption": "Check installation access or connect your phone for Bluetooth transfers."
         }
       ],
       "access": {

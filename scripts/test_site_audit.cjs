@@ -28,7 +28,7 @@ const path = require("node:path");
     assert.ok(budget.external.length === 0 ||
       (published && budget.external.length === 1 && budget.external[0] === counter),
       "Only the production counter image may load from another origin");
-    const hero = ["store-phone-blue.png", "screenshots/EZWearStore/catalog.png"]
+    const hero = ["store-phone-blue.png", "screenshots/EZWearStore/watch-apps.png"]
       .map(file => new URL(file,base).href).sort();
     assert.deepEqual(budget.screenshots,hero,"Only the two store previews should load before opening details");
     assert.deepEqual(await page.locator(".device-art img").evaluateAll(async images => {

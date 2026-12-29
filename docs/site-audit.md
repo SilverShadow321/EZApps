@@ -1,5 +1,23 @@
 # EZ Apps website audit
 
+## Website v1.2.3
+
+Captured the ten-app catalog and Store settings on EZ Wear Store 0.1.8.
+Replaced the previous example that opened another app's update page.
+The homepage uses the current catalog image within the existing watch frame.
+
+Captured EZ Watch Monitor 0.5.7 on a separate Wear OS emulator using the
+published APK. The overview and the three battery graphs show accelerated
+emulator readings. The captions distinguish total history, screen-on samples
+and idle samples. No battery endurance claim follows from these readings.
+The graph's point selection sometimes landed earlier than the tap in this
+short simulated history. The website update leaves app behavior unchanged.
+
+Reviewed captions and image loading in English, Hebrew and Russian. Checks
+include the Chrome layout and accessibility suites, original PNG dimensions
+and the signed catalog. The images show the English app interfaces. Physical
+watches and real power consumption were outside this review.
+
 ## Website v1.2.2
 
 Reviewed all 18 listings against the app guides, settings, watch face
