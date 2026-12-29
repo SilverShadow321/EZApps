@@ -1,5 +1,11 @@
 # EZ Apps website audit
 
+## EZ Apps Store 0.24.6
+
+The site header, footer, favicon and phone store listing use the same
+rounded-square artwork. The four white tiles distinguish the phone store
+from the watch store's chevron.
+
 ## EZ Wear Store 0.1.9
 
 Updated the watch icon and both watch store screenshots from the signed

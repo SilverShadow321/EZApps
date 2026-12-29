@@ -83,9 +83,12 @@ def verify_source(path):
             strings = archive.read("upstream/app/src/main/res/values/myzel_strings.xml").decode()
             assert '>EZ Apps Store</string>' in strings and '>myzel</string>' not in strings
             logo = archive.read("upstream/app/src/main/res/drawable/myzel_logo.xml").decode()
-            assert '#173B68' in logo and 'M28,37h30' in logo
+            if config["versionCode"] >= 1061:
+                assert '#02152F' in logo and 'M83,84H207' in logo and 'M157,268' in logo
+            else:
+                assert '#173B68' in logo and 'M28,37h30' in logo
             renderer = archive.read("upstream/app/src/main/kotlin/de/needanapp/myzel/ui/MyzelLogo.kt").decode()
-            assert "R.drawable.ez_symbol" in renderer and "MyzelGeometry" not in renderer
+            assert ("R.drawable.myzel_logo" if config["versionCode"] >= 1061 else "R.drawable.ez_symbol") in renderer and "MyzelGeometry" not in renderer
             manifest = archive.read("upstream/app/src/myzel/AndroidManifest.xml").decode()
             assert 'android:roundIcon="@mipmap/ic_ez_apps"' in manifest
         if config["versionCode"] >= 1052:

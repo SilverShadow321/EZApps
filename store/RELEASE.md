@@ -1,4 +1,11 @@
-# EZ Wear Store 0.1.10 / EZ Apps Store 0.24.5
+# EZ Apps Store 0.24.6 / EZ Wear Store 0.1.11
+
+The phone store uses the outlined EZ mark with four white tiles on cyan.
+Android supplies the launcher mask. The legacy launcher and About page use
+the rounded square, and themed launchers use the EZ silhouette. The watch
+companion includes the refreshed signed catalog snapshot.
+
+## EZ Wear Store 0.1.10 / EZ Apps Store 0.24.5
 
 Added a sky-blue rim for dark watch launchers and shortened the middle
 bar of the E. Checked the installed icon in the Wear OS emulator and

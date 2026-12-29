@@ -47,7 +47,7 @@
     document.body.prepend(panel);
     bind("#intro p:first-child", "יישומי Android לטלפון ולשעון Wear OS.||מספר היישומים בקטלוג הוא |. לצירוף הקטלוג ליישום F-Droid השתמשו בקישור הבא.", "Приложения для телефона Android и часов Wear OS.||Количество приложений в каталоге — |. Чтобы добавить каталог в F-Droid, используйте ссылку ниже.");
   } else if (legal) {
-    bind("title", "פרטיות ורישיונות · EZ Apps", "Конфиденциальность и лицензии · EZ Apps");
+    bind("title", "פרטיות ורישיונות · Apps Store", "Конфиденциальность и лицензии · Apps Store");
     bind('meta[name="description"]', "מידע על פרטיות, רישיונות והתקנת יישומי EZ Apps.", "Конфиденциальность, лицензии и установка приложений EZ Apps.", "content");
     bind(".skip-link", "דילוג לתוכן", "Перейти к содержанию");
     bind("header > a:not(.brand)", "חזרה לקטלוג", "К каталогу");
@@ -80,10 +80,10 @@
     bind("footer a:first-child", "עיון ביישומים", "Каталог приложений");
     bind("footer a:last-child", "הורדת החנויות", "Скачать магазины");
   } else {
-    bind("title", "EZ Apps · יישומים לטלפון ולשעון", "EZ Apps · Приложения для телефона и часов");
+    bind("title", "Apps Store · יישומים לטלפון ולשעון", "Apps Store · Приложения для телефона и часов");
     bind('meta[name="description"]', "יישומים לטלפון Android ולשעון Wear OS. אפשר להוריד APK ישירות או להתקין את EZ Apps Store.", "Приложения для Android и Wear OS. Скачайте APK напрямую или установите EZ Apps Store.", "content");
     bind(".skip-link", "דילוג ליישומים", "К приложениям");
-    bind("header .brand", "דף הבית של EZ Apps", "Главная EZ Apps", "aria-label");
+    bind("header .brand", "דף הבית של Apps Store", "Главная Apps Store", "aria-label");
     bind("nav", "ניווט ראשי", "Основное меню", "aria-label");
     bind("nav a:first-child", "יישומים", "Каталог");
     bind("nav a:last-child", "הורדת החנויות", "Магазины");

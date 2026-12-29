@@ -985,9 +985,9 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "versionCode": 1060,
-      "version": "0.24.5",
-      "sha256": "5a7307549162850b2d616743828bcb347ed61d2237850680ba9641a0aef606ad",
+      "versionCode": 1061,
+      "version": "0.24.6",
+      "sha256": "edfa7f75903813a05851f465b654d96429bb4d4b130180914c25d68ef154339f",
       "showInCollection": false,
       "access": {
         "adb": {
@@ -998,11 +998,11 @@
           "status": "none"
         }
       },
-      "download": "repo/EZAppsStore-0.24.5.apk",
-      "bytes": 36873171,
+      "download": "repo/EZAppsStore-0.24.6.apk",
+      "bytes": 36880203,
       "minSdk": 29,
       "icon": "icons/EZAppsStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.5-source.zip",
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.6-source.zip",
       "screenshots": [
         {
           "src": "screenshots/EZAppsStore/discover.png",
@@ -1051,9 +1051,9 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "versionCode": 59,
-      "version": "0.1.10",
-      "sha256": "69d9a666bbb57542c8f0f1c71f13676ba683cb66ac503aa390548cead7ccb909",
+      "versionCode": 60,
+      "version": "0.1.11",
+      "sha256": "ae3557a4da38ccbafbba48a535041dc7c237252b967cc1634c30a3612b1b444a",
       "showInCollection": false,
       "access": {
         "adb": {
@@ -1067,11 +1067,11 @@
           "status": "none"
         }
       },
-      "download": "repo/EZWearStore-0.1.10.apk",
-      "bytes": 3466981,
+      "download": "repo/EZWearStore-0.1.11.apk",
+      "bytes": 3473617,
       "minSdk": 30,
       "icon": "icons/EZWearStore.png",
-      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.5-source.zip",
+      "source": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.6-source.zip",
       "screenshots": [
         {
           "src": "screenshots/EZWearStore/watch-apps.png",

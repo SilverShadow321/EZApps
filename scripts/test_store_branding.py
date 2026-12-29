@@ -37,9 +37,9 @@ class BrandingTests(unittest.TestCase):
 
     def test_internal_logo_renderers_use_ez(self):
         logo = ET.parse(WORK / "app/src/main/res/drawable/myzel_logo.xml").getroot()
-        self.assertIn("M28,37h30", "".join(n.get(ANDROID + "pathData", "") for n in logo))
+        self.assertIn("M83,84H207", "".join(n.get(ANDROID + "pathData", "") for n in logo.iter("path")))
         kotlin = (WORK / "app/src/main/kotlin/de/needanapp/myzel/ui/MyzelLogo.kt").read_text(encoding="utf-8")
-        self.assertIn("R.drawable.ez_symbol", kotlin)
+        self.assertIn("R.drawable.myzel_logo", kotlin)
         symbol = ET.parse(WORK / "app/src/ez/res/drawable/ez_symbol.xml").getroot()
         self.assertEqual(1, len(symbol.findall("group/path")), "Tinted symbol must have letters only")
         for relative in ["ui/nav/BottomBar.kt", "favorites/FavoritesScreen.kt"]:
@@ -58,13 +58,17 @@ class BrandingTests(unittest.TestCase):
         self.assertEqual("@drawable/ic_launcher_monochrome", adaptive.find("monochrome").get(ANDROID + "drawable"))
         for name in ["ic_launcher_foreground", "ic_launcher_monochrome", "ic_notification"]:
             icon = ET.parse(WORK / ("app/src/myzel/res/drawable/" + name + ".xml")).getroot()
-            path = icon.find("group/path")
-            self.assertIn("M28,37h30", path.get(ANDROID + "pathData"))
+            path = icon.find(".//path")
+            self.assertIn("M83,84H207", path.get(ANDROID + "pathData"))
         fallback = ET.parse(WORK / "app/src/ez/res/mipmap-anydpi/ic_ez_apps.xml").getroot()
         self.assertEqual("vector", fallback.tag)
+        for artwork in [fallback, ET.parse(WORK / "app/src/myzel/res/drawable/ic_launcher_foreground.xml").getroot()]:
+            tiles = next(node for node in artwork.iter("path") if "M157,268" in node.get(ANDROID + "pathData", ""))
+            self.assertEqual("#FFFFFF", tiles.get(ANDROID + "fillColor"))
+            self.assertEqual(4, tiles.get(ANDROID + "pathData").count("M"))
         for folder in ["values", "values-night"]:
             color = ET.parse(WORK / ("app/src/myzel/res/" + folder + "/ic_launcher_background.xml")).getroot()
-            self.assertEqual("#173B68", color.find("color").text)
+            self.assertEqual("#02152F", color.find("color").text)
 
     def test_upstream_credits_remain(self):
         about = (WORK / "app/src/myzel/res/values/strings.xml").read_text(encoding="utf-8")

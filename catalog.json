@@ -926,7 +926,7 @@
     },
     {
       "project": "EZAppsStore",
-      "apk": "EZAppsStore-0.24.5.apk",
+      "apk": "EZAppsStore-0.24.6.apk",
       "name": "EZ Apps Store",
       "showInCollection": false,
       "platform": "Phone",
@@ -937,11 +937,11 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "version": "0.24.5",
-      "versionCode": 1060,
-      "sha256": "5a7307549162850b2d616743828bcb347ed61d2237850680ba9641a0aef606ad",
-      "sourceArchive": "EZAppsStore-0.24.5-source.zip",
-      "sourceSha256": "bdb7cb16a9a501c17a57e55235cd3f75103334a25a0576bbd65f85cfaa98799b",
+      "version": "0.24.6",
+      "versionCode": 1061,
+      "sha256": "edfa7f75903813a05851f465b654d96429bb4d4b130180914c25d68ef154339f",
+      "sourceArchive": "EZAppsStore-0.24.6-source.zip",
+      "sourceSha256": "a90cb9ebc6022fff2850e7ca2d75d4256c14c7b10c0788939885a9f87f5c2773",
       "translations": {
         "ru": {
           "summary": "Устанавливайте и обновляйте приложения EZ для телефона и часов Wear OS.",
@@ -990,7 +990,7 @@
     },
     {
       "project": "EZWearStore",
-      "apk": "EZWearStore-0.1.10.apk",
+      "apk": "EZWearStore-0.1.11.apk",
       "name": "EZ Wear Store",
       "showInCollection": false,
       "platform": "Watch",
@@ -1001,11 +1001,11 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "version": "0.1.10",
-      "versionCode": 59,
-      "sha256": "69d9a666bbb57542c8f0f1c71f13676ba683cb66ac503aa390548cead7ccb909",
-      "sourceArchive": "EZAppsStore-0.24.5-source.zip",
-      "sourceSha256": "bdb7cb16a9a501c17a57e55235cd3f75103334a25a0576bbd65f85cfaa98799b",
+      "version": "0.1.11",
+      "versionCode": 60,
+      "sha256": "ae3557a4da38ccbafbba48a535041dc7c237252b967cc1634c30a3612b1b444a",
+      "sourceArchive": "EZAppsStore-0.24.6-source.zip",
+      "sourceSha256": "a90cb9ebc6022fff2850e7ca2d75d4256c14c7b10c0788939885a9f87f5c2773",
       "translations": {
         "ru": {
           "summary": "Загружайте и обновляйте приложения Wear OS прямо на часах.",
