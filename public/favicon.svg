@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
   <style>@media (prefers-color-scheme: dark) { #e { fill: white } #z { fill: #91bce8 } }</style>
-  <path id="e" fill="#000" d="M2.5 2H8.55L7.25 5H4.55L4.15 7H7.9L6.55 9H3.75L3.35 11H7L5.65 14H.1Z"/>
+  <path id="e" fill="#193451" d="M2.5 2H8.55L7.25 5H4.55L4.15 7H7.9L6.55 9H3.75L3.35 11H7L5.65 14H.1Z"/>
   <path id="z" fill="#4779AD" d="M9.35 2H15.95L11.25 11H15.7L15.1 14H6.5L11.15 5H8Z"/>
 </svg>
