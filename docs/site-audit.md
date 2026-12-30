@@ -1,5 +1,11 @@
 # EZ Apps website audit
 
+## App Store download wording
+
+The phone download keeps its platform and minimum Android version. The
+English, Russian and Hebrew labels use the singular App Store name. The
+separate watch download and setup instructions are available below.
+
 ## Browser tab theme switching
 
 Checked both initial themes and live switches in both directions on the

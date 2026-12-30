@@ -445,7 +445,7 @@ const path = require("node:path");
         "bytes",
       ])
         assert.equal(self[field], store[field]);
-      await page.locator("#search").fill("EZ Apps Store");
+      await page.locator("#search").fill("EZ App Store");
       assert.equal(await page.locator("#EZAppsStore").count(), 0);
       await page.locator("#search").fill("");
     }
