@@ -417,6 +417,17 @@ nav a:hover {
   border-radius: 14px;
   background: var(--surface);
 }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 600px) {
+    .store-download {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      justify-items: center;
+      align-items: start;
+    }
+  }
+}
 .store-download > .button {
   width: 100%;
   max-width: 270px;
