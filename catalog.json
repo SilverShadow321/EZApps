@@ -926,27 +926,27 @@
     },
     {
       "project": "EZAppsStore",
-      "apk": "EZAppsStore-0.24.10.apk",
+      "apk": "EZAppsStore-0.24.11.apk",
       "name": "EZ App Store",
       "showInCollection": false,
       "platform": "Phone",
       "preview": false,
       "summary": "Install and update EZ apps on your Android phone.",
-      "description": "Phone apps\nBrowse Android phone apps, read setup instructions and check for updates to your apps and the store itself.\n\nWatch apps and faces\nUse EZ Wear Store on your Wear OS watch to browse, install and update watch apps and faces.\n\nManage your catalog\nThe store opens with the EZ Apps collection ready to use. You can add other compatible app repositories in Settings.",
-      "setup": "Phone requirements\nRequires Android 10 or newer. Allow app installations from EZ App Store when Android asks. Update over the existing installation to keep your settings.\n\nOptional watch setup\nThe Watch page helps you install EZ Wear Store using wireless debugging. For Bluetooth transfers, open Settings → Phone link in EZ Wear Store.",
+      "description": "Phone apps\nBrowse Android phone apps, read setup instructions and check for updates to your apps and the store itself.\n\nManage your catalog\nThe store opens with the EZ Apps collection ready to use. You can add other compatible app repositories in Settings.",
+      "setup": "Phone requirements\nRequires Android 10 or newer. Allow app installations from EZ App Store when Android asks.\n\nUpdates\nInstall new versions over your existing apps to keep your settings. Android may ask you to confirm each update.",
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "version": "0.24.10",
-      "versionCode": 1065,
-      "sha256": "8948ef0f4ddb9cd6ef02bcd2c3d904c833090ee0043f9ba791b57cd04bcedcef",
-      "sourceArchive": "EZAppsStore-0.24.10-source.zip",
-      "sourceSha256": "eb364dafa5ca55fea8cd84a4260e87b9862644bc36d9e1d6f9130a44a700f92c",
+      "version": "0.24.11",
+      "versionCode": 1066,
+      "sha256": "6787d81f9b3d8fa86d92e0bd21b6ce53510a764a1dc2369b26bf7e8a22ba540c",
+      "sourceArchive": "EZAppsStore-0.24.11-source.zip",
+      "sourceSha256": "5e2416915c7786a6f507e44a85d34d24618aad1671eaa14d937349ed15b18a5a",
       "translations": {
         "ru": {
           "summary": "Устанавливайте и обновляйте приложения EZ на телефоне Android.",
-          "description": "Приложения для телефона\nВыбирайте приложения для Android, читайте инструкции и проверяйте обновления приложений и самого магазина.\n\nПриложения и циферблаты для часов\nОткройте EZ Wear Store на часах Wear OS, чтобы выбрать, установить или обновить приложения и циферблаты.\n\nУправление каталогом\nКоллекция EZ Apps доступна сразу после запуска. В настройках можно добавить другие совместимые каталоги приложений.",
-          "setup": "Требования к телефону\nНужен Android 10 или новее. Если система запросит разрешение на установку из EZ App Store, предоставьте его.\n\nНастройка часов по желанию\nВкладка Watch поможет установить EZ Wear Store с помощью беспроводной отладки. Для передачи по Bluetooth откройте Settings → Phone link в EZ Wear Store.",
+          "description": "Приложения для телефона\nВыбирайте приложения для Android, читайте инструкции и проверяйте обновления приложений и самого магазина.\n\nУправление каталогом\nКоллекция EZ Apps доступна сразу после запуска. В настройках можно добавить другие совместимые каталоги приложений.",
+          "setup": "Требования к телефону\nНужен Android 10 или новее. Если система запросит разрешение на установку из EZ App Store, предоставьте его.\n\nОбновления\nУстанавливайте новые версии поверх старых, чтобы сохранить настройки. Android может попросить подтвердить обновление.",
           "screenshots": {
             "discover.png": {
               "alt": "Каталог приложений для телефона",
@@ -957,8 +957,8 @@
         },
         "he": {
           "summary": "התקנה ועדכון של אפליקציות EZ בטלפון Android.",
-          "description": "אפליקציות לטלפון\nבחרו אפליקציות לטלפון Android, קראו הוראות התקנה ובדקו אם יש עדכונים לאפליקציות ולחנות עצמה.\n\nאפליקציות ולוחות שעון\nפתחו את EZ Wear Store בשעון Wear OS כדי לבחור, להתקין ולעדכן אפליקציות ולוחות שעון.\n\nניהול הקטלוג\nהאוסף של EZ Apps זמין מיד בפתיחת החנות. בהגדרות אפשר להוסיף מאגרי אפליקציות תואמים נוספים.",
-          "setup": "דרישות הטלפון\nנדרש Android 10 ומעלה. אם המערכת מבקשת, יש לאשר התקנה מ־EZ App Store.\n\nהגדרת שעון לפי בחירה\nעמוד השעון מסייע בהתקנת EZ Wear Store באמצעות ניפוי באגים אלחוטי. להעברה דרך Bluetooth פתחו את Settings ← Phone link ב־EZ Wear Store.",
+          "description": "אפליקציות לטלפון\nבחרו אפליקציות לטלפון Android, קראו הוראות התקנה ובדקו אם יש עדכונים לאפליקציות ולחנות עצמה.\n\nניהול הקטלוג\nהאוסף של EZ Apps זמין מיד בפתיחת החנות. בהגדרות אפשר להוסיף מאגרי אפליקציות תואמים נוספים.",
+          "setup": "דרישות הטלפון\nנדרש Android 10 ומעלה. אם המערכת מבקשת, יש לאשר התקנה מ־EZ App Store.\n\nעדכונים\nהתקינו גרסאות חדשות על גבי האפליקציות הקיימות כדי לשמור על ההגדרות. ייתכן שתידרשו לאשר כל עדכון.",
           "screenshots": {
             "discover.png": {
               "alt": "קטלוג האפליקציות לטלפון",
@@ -973,7 +973,7 @@
           "src": "screenshots/EZAppsStore/discover.png",
           "width": 720,
           "height": 1280,
-          "version": "0.24.6",
+          "version": "0.24.11",
           "alt": "EZ App Store phone catalog",
           "caption": "Browse phone apps and check for updates."
         }
@@ -981,7 +981,7 @@
       "access": {
         "adb": {
           "status": "none",
-          "note": "No ADB permission command for phone use. The Watch page can guide one-time wireless-debugging setup for a watch."
+          "note": "No ADB permission command is needed."
         },
         "shizuku": {
           "status": "none"
@@ -997,20 +997,20 @@
       "preview": false,
       "summary": "Browse, install and update Wear OS apps directly on your watch.",
       "description": "Install from your wrist\nBrowse Wear OS apps and watch faces, check setup requirements and download directly on your watch. Once set up, you can install apps without a computer or a phone nearby.\n\nFind updates\nRefresh the catalog and compare your installed version with the available one. Tap Update to install a newer version, including updates to EZ Wear Store. You can still browse the last saved catalog offline.\n\nReceive apps from your phone\nOpen Settings and choose Phone link to receive apps from EZ App Store over Bluetooth.",
-      "setup": "Watch requirements\nRequires Wear OS 3 or newer. For first-time install access, use the phone store's Watch page or the optional ADB fallback below. Android may ask you to confirm installation.\n\nUpgrading from version 0.1.0\nUse EZ App Store on your phone or download the watch version here for the first update. After that, you can update the store from your watch.\n\nChoose a new watch face\nInstalling a face keeps your current one active. To switch, press and hold your watch face and choose the new design. The EZ watch faces require Wear OS 5 or newer.",
+      "setup": "Watch requirements\nRequires Wear OS 3 or newer. Install the watch APK with ADB. Allow installations in the watch settings or use the command below. Android may ask you to confirm each installation.\n\nChoose a new watch face\nInstalling a face keeps your current one active. To switch, press and hold your watch face and choose the new design. The EZ watch faces require Wear OS 5 or newer.",
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
       "version": "0.1.13",
       "versionCode": 62,
       "sha256": "0d166343f14a5b7f863278a599fd94e8dc6ba5eb28e40c3cda9c53cba9d84bae",
-      "sourceArchive": "EZAppsStore-0.24.10-source.zip",
-      "sourceSha256": "eb364dafa5ca55fea8cd84a4260e87b9862644bc36d9e1d6f9130a44a700f92c",
+      "sourceArchive": "EZAppsStore-0.24.11-source.zip",
+      "sourceSha256": "5e2416915c7786a6f507e44a85d34d24618aad1671eaa14d937349ed15b18a5a",
       "translations": {
         "ru": {
           "summary": "Загружайте и обновляйте приложения Wear OS прямо на часах.",
           "description": "Установка с часов\nВыбирайте приложения и циферблаты Wear OS, проверяйте требования и загружайте их прямо на часы. После настройки для установки не нужно держать рядом телефон или компьютер.\n\nПроверка обновлений\nОбновите каталог и сравните установленную версию с доступной. Нажмите Update, чтобы установить новую версию приложения или самого магазина. Без интернета можно открыть последний сохранённый каталог.\n\nПередача с телефона\nВ настройках выберите Phone link, чтобы получать приложения из EZ App Store по Bluetooth.",
-          "setup": "Требования к часам\nНужна Wear OS 3 или новее. Настройте право установки через раздел Watch на телефоне или с помощью ADB. Android может попросить подтвердить установку.\n\nОбновление с версии 0.1.0\nПервое обновление установите через магазин на телефоне или скачайте здесь версию для часов. Дальше магазин можно обновлять на часах.\n\nВыбор циферблата\nПосле установки текущий циферблат остаётся активным. Удерживайте его и выберите новый вариант. Для циферблатов EZ требуется Wear OS 5 или новее.",
+          "setup": "Требования к часам\nНужна Wear OS 3 или новее. Установите APK на часы через ADB. Разрешите установку приложений в настройках часов или выполните команду ниже. Android может запросить подтверждение установки.\n\nВыбор циферблата\nПосле установки текущий циферблат остаётся активным. Удерживайте его и выберите новый вариант. Для циферблатов EZ требуется Wear OS 5 или новее.",
           "screenshots": {
             "watch-apps.png": {
               "alt": "Каталог EZ Wear Store с номерами установленных версий под названиями приложений",
@@ -1028,7 +1028,7 @@
         "he": {
           "summary": "עיון, התקנה ועדכון של יישומי Wear OS ישירות מהשעון.",
           "description": "התקנה ישירות מהשעון\nעיינו באפליקציות ובלוחות שעון ל־Wear OS, בדקו מה נדרש להתקנה והורידו אותם ישירות לשעון. אחרי ההגדרה אפשר להתקין בלי מחשב ובלי טלפון בקרבת מקום.\n\nבדיקת עדכונים\nרעננו את הקטלוג והשוו את הגרסה המותקנת לגרסה הזמינה. הקישו על עדכון כדי להתקין גרסה חדשה, גם לחנות עצמה. גם בלי אינטרנט אפשר לעיין בקטלוג האחרון שנשמר.\n\nקבלת אפליקציות מהטלפון\nבהגדרות בחרו ב־Phone link כדי לקבל אפליקציות מ־EZ App Store דרך Bluetooth.",
-          "setup": "דרישות השעון\nנדרשת Wear OS 3 ומעלה. יש להגדיר גישת התקנה דרך מסך Watch בטלפון או בעזרת ADB. ייתכן שיידרש אישור התקנה.\n\nעדכון מגרסה 0.1.0\nלעדכון הראשון השתמשו בחנות בטלפון או הורידו מכאן את הגרסה לשעון. אחר כך תוכלו לעדכן את החנות ישירות בשעון.\n\nבחירת לוח שעון חדש\nלאחר ההתקנה לוח השעון הנוכחי נשאר פעיל. לחצו עליו לחיצה ארוכה ובחרו בלוח החדש. לוחות השעון של EZ דורשים Wear OS 5 ומעלה.",
+          "setup": "דרישות השעון\nנדרשת Wear OS 3 ומעלה. התקינו את קובץ ה־APK בשעון בעזרת ADB. אשרו התקנת יישומים בהגדרות השעון או השתמשו בפקודה שלמטה. ייתכן שיידרש אישור לכל התקנה.\n\nבחירת לוח שעון חדש\nלאחר ההתקנה לוח השעון הנוכחי נשאר פעיל. לחצו עליו לחיצה ארוכה ובחרו בלוח החדש. לוחות השעון של EZ דורשים Wear OS 5 ומעלה.",
           "screenshots": {
             "watch-apps.png": {
               "alt": "קטלוג EZ Wear Store עם גרסה מותקנת מתחת לשם כל אפליקציה",
@@ -1065,7 +1065,7 @@
       "access": {
         "adb": {
           "status": "optional",
-          "note": "One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.",
+          "note": "If the installation permission screen is unavailable, connect ADB to the watch and run this command once. Android may ask you to confirm each installation.",
           "commands": [
             "adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow"
           ]

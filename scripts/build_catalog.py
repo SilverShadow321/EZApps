@@ -232,12 +232,10 @@ def main():
             meta["Description"] = description
         if pkg in metadata:
             # F-Droid has one metadata record per package, with phone/watch APK
-            # versions below it. Keep the phone's canonical name and both setups.
+            # versions below it. Keep phone metadata in the shared feed. The website supplies per-device setup.
             other = metadata[pkg]
             primary, secondary = (meta, other) if meta["CurrentVersionCode"] > other["CurrentVersionCode"] else (other, meta)
             primary["Categories"] = sorted(set(primary["Categories"] + secondary["Categories"]))
-            primary["Summary"] = "EZ App Store for phones; EZ Wear Store for watches."
-            primary["Description"] += "\n\nWatch edition: " + secondary["Description"]
             metadata[pkg] = primary
         else:
             metadata[pkg] = meta

@@ -20,6 +20,10 @@ class Audit:
         self.output.mkdir(parents=True, exist_ok=True)
         (self.output / "tests.json").unlink(missing_ok=True)
         self.cases, self.actions, self.inventory = [], [], set()
+        self.snapshot = None
+        self.snapshot_time = 0
+        self.dumps = 0
+        self.reused = 0
         self.width, self.height = map(int, re.findall(r"(\d+)x(\d+)", self.shell("wm", "size"))[-1])
 
     def adb(self, *args, check=True):
@@ -27,6 +31,8 @@ class Audit:
                               capture_output=True, check=check, timeout=70)
 
     def shell(self, *args, check=True):
+        # An input, activity launch or device change invalidates all coordinates.
+        self.snapshot = None
         return self.adb("shell", *args, check=check).stdout.decode(errors="replace")
 
     def clear_logs(self):
@@ -44,8 +50,13 @@ class Audit:
             raise AssertionError("Store runtime crash/ANR; see private runtime.log")
 
     def tree(self):
+        # Reuse only consecutive read-only observations within one settled frame.
+        if self.snapshot is not None and time.monotonic() - self.snapshot_time < .8:
+            self.reused += 1
+            return self.snapshot
         self.healthy()
-        for _ in range(4):
+        for _ in range(9):
+            self.dumps += 1
             result = self.shell("uiautomator", "dump", "/sdcard/ez-store-navigation.xml", check=False)
             if "dumped to:" in result:
                 raw = self.adb("exec-out", "cat", "/sdcard/ez-store-navigation.xml").stdout
@@ -55,6 +66,7 @@ class Audit:
                     for node in root.iter("node"):
                         if self.bounds(node):
                             self.inventory.update(v for v in [node.get("text"), node.get("content-desc")] if v)
+                    self.snapshot, self.snapshot_time = root, time.monotonic()
                     return root
                 except ET.ParseError:
                     pass
@@ -190,15 +202,7 @@ class Audit:
 
     def phone_catalog(self):
         self.home()
-        # On wide screens the Watch setup shortcut lives in the navigation rail.
-        # Check the category row itself, including the empty third slot.
-        root = self.tree()
-        device = self.bounds(self.find("Device", root)[-1])
-        other = self.bounds(self.find("Other", root)[-1])
-        assert device[1] == other[1], "Device categories are not aligned"
-        for node in self.find("Watch", root):
-            x, y, _, _ = self.bounds(node)
-            assert x < device[0] or y != device[1], "Wear category visible on phone"
+        self.check_phone_ui()
         self.destination("All apps")
         self.tap("Got it", optional=True)
         self.expect("Filter", "Filters")
@@ -209,12 +213,35 @@ class Audit:
         assert not any(label.startswith(("EZ Watch Face", "EZ Watch Monitor", "DevSwitch Wear", "EZ Wear Store"))
                        for label in labels), "Wear-only result in phone catalog"
 
-    def category(self, group, child=None):
+    def check_phone_ui(self):
+        labels = self.labels()
+        for label in ("Watch", "On watch", "EZ Wear Store", "Set up watch", "Categories", "Device", "Other"):
+            assert label not in labels, f"Unexpected phone control: {label}"
+
+    def recent_apps(self):
         self.home()
-        self.tap(group, last=True)
-        if child:
-            self.tap(child, scroll=True)
-        self.list_check()
+        self.tap("New and updated")
+        self.assert_phone_results()
+        self.check_phone_ui()
+
+    def phone_menu(self):
+        self.home()
+        self.tap("More")
+        self.expect("Favorites" if self.height <= 480 else "About")
+        self.check_phone_ui()
+        self.back()
+
+    def phone_updates(self):
+        self.home()
+        self.tap("EZ Apps Store", optional=True) or self.tap("EZ App Store")
+        self.check_phone_ui()
+        self.back()
+
+    def phone_home(self):
+        self.home()
+        self.expect("App Store")
+        self.check_phone_ui()
+        self.assert_phone_results()
 
     def show_all(self):
         self.home()
@@ -271,7 +298,7 @@ class Audit:
         if self.tap("App icon", optional=True):
             self.tree()
             self.back()
-        for label in ["Install and update", "Network", "Privacy", "Watch", "Backup"]:
+        for label in ["Install and update", "Network", "Privacy", "Backup"]:
             self.tap(label, scroll=True, body=True)
             self.tree()
             children = {
@@ -366,30 +393,38 @@ class Audit:
         else:
             self.tree()
 
-    def run(self, routes_only=False, compact_only=False):
+    def run(self, routes_only=False, compact_only=False, selected=()):
         # This synthetic head-unit fixture also contains the slider project.
         # Its boot-restored overlay must not intercept unrelated store buttons.
         self.shell("am", "force-stop", "com.silvershadow.ezvolumeslider", check=False)
         self.clear_logs()
-        cases = [("Other Utilities", lambda: self.category("Other", "Utilities")),
-                 ("Other All", lambda: self.category("Other", "All →")),
+        cases = [("Phone home", self.phone_home),
+                 ("Phone menu", self.phone_menu),
+                 ("Phone settings", lambda: (self.destination("Settings"), self.check_phone_ui())),
                  ("More All apps", lambda: (self.destination("All apps"), self.list_check())),
                  ("New apps Show all", self.show_all),
-                 ("Device System", lambda: self.category("Device", "System")),
-                 ("Device All", lambda: self.category("Device", "All →")),
+                 ("New and updated", self.recent_apps),
                  ("Phone catalog only", self.phone_catalog)]
         if not routes_only:
             cases += [("Search", self.search), ("My apps", self.my_apps),
                       ("Favorites", lambda: (self.destination("Favorites"), self.tree())),
-                      ("Watch setup page", lambda: (self.destination("Watch"), self.tree())),
+                      ("Phone store details", self.phone_updates),
                       ("Repositories", self.repository), ("Settings", self.settings),
                       ("About", lambda: (self.destination("About"), self.expect("Version " + json.loads((ROOT / "store/source.json").read_text())["version"]))),
                       ("App details", self.detail)]
         if compact_only:
             assert self.width > self.height and self.height <= 480, "Compact audit needs a short landscape viewport (for example 1280x400)"
             cases = [("Compact " + label, lambda label=label: self.compact_destination(label))
-                     for label in ["Favorites", "Watch", "Repositories", "Settings", "All apps", "About"]]
+                     for label in ["Favorites", "Repositories", "Settings", "All apps", "About"]]
+            cases.append(("Compact phone menu", self.phone_menu))
+        if selected:
+            missing = set(selected) - {name for name, _ in cases}
+            if missing:
+                raise ValueError("Unknown navigation checks: " + ", ".join(sorted(missing)))
+            cases = [(name, fn) for name, fn in cases if name in selected]
         for name, function in cases:
+            self.snapshot = None
+            began = time.monotonic()
             self.clear_logs()
             try:
                 function()
@@ -400,10 +435,12 @@ class Audit:
                 self.cases.append({"name": name, "result": "failed", "error": str(error)})
                 (self.output / (re.sub(r"\W+", "-", name) + ".png")).write_bytes(self.adb("exec-out", "screencap", "-p", check=False).stdout)
                 print("FAIL " + name + ": " + str(error)[:160], flush=True)
+            self.cases[-1]["seconds"] = round(time.monotonic() - began, 2)
         installed = self.shell("pm", "path", PACKAGE).strip().removeprefix("package:")
         info = self.shell("dumpsys", "package", PACKAGE)
         apk = self.adb("exec-out", "su", "0", "cat", installed, check=False)
         result = {"result": "passed" if all(c["result"] == "passed" for c in self.cases) else "failed",
+                  "uiDumps": self.dumps, "reusedReads": self.reused,
                   "serial": self.serial, "api": int(self.shell("getprop", "ro.build.version.sdk")),
                   "viewport": [self.width, self.height],
                   "cases": self.cases, "actions": self.actions, "inventory": sorted(self.inventory),
@@ -422,7 +459,10 @@ if __name__ == "__main__":
     parser.add_argument("--name", default="release")
     parser.add_argument("--routes-only", action="store_true")
     parser.add_argument("--compact-only", action="store_true")
+    parser.add_argument("--case", action="append", default=[], help="Run one named case. Repeat for more checks.")
     options = parser.parse_args()
+    if (options.case or options.routes_only) and options.name in ("release", "compact"):
+        options.name = "focused"
     audit = Audit(options.serial, options.adb, options.name)
     # Standard functional-test fixture: avoid transition-idle waits. Restore
     # the emulator's own values even if a button assertion fails.
@@ -431,7 +471,7 @@ if __name__ == "__main__":
     try:
         for key in scales:
             audit.shell("settings", "put", "global", key, "0")
-        audit.run(options.routes_only, options.compact_only)
+        audit.run(options.routes_only, options.compact_only, options.case)
     finally:
         for key, value in scales.items():
             if value == "null":

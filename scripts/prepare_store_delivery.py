@@ -123,8 +123,8 @@ def main():
         "showInCollection": False,
         "platform": "Phone", "preview": False,
         "summary": "Browse, install and update EZ apps on your phone.",
-        "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.",
-        "setup": "Requires Android 10+. Allow app installations from EZ App Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.",
+        "description": "Browse and update Android phone apps in the signed EZ Apps catalog. Open an app to review installation instructions and available updates.",
+        "setup": "Requires Android 10+. Allow app installations from EZ App Store when Android asks. Update over your existing installation to keep settings.",
         "license": "GPL-3.0-or-later", "signer": config["signer"], "package": config["package"],
         "version": config["version"], "versionCode": config["versionCode"], "sha256": digest(apk),
         "sourceArchive": source.name, "sourceSha256": digest(source),
@@ -143,7 +143,7 @@ def main():
         "sha256": digest(wear),
         "summary": "Browse, install and update EZ watch apps directly on your wrist.",
         "description": "A standalone Wear OS store using the same signed EZ catalog as the website and phone store. Compact app cards and expandable descriptions/help reduce scrolling while keeping versions and installation controls up front. Eligible user-requested updates avoid an extra approval screen; required Android approval opens directly, without a second store confirmation. Includes its own entry for future on-watch updates. The phone and watch editions keep their existing shared package and signing identity; the watch selects only watch APKs.",
-        "setup": "Requires Wear OS 3+. Update version 0.1.0 once through the phone store or direct watch download to enable on-watch self-updates. First-time setup uses the phone store Watch page or ADB to grant install access. Android may ask you to confirm installation.",
+        "setup": "Requires Wear OS 3+. Install the watch APK with ADB and allow installation in the watch settings. Android may ask you to confirm each installation.",
     }
     previous_wear = next((app for app in catalog["apps"] if app["project"] == "EZWearStore"), None)
     for field in listing_fields:

@@ -60,8 +60,13 @@ def main():
         assert (SITE / app["icon"]).is_file()
         package = index["packages"][app["package"]]
         description = package["metadata"]["description"]["en-US"]
-        assert app["description"] in description and app["setup"] in description, "Signed repository product copy diverged"
-        if app["project"] not in {"EZAppsStore", "EZWearStore"}:
+        # Both variants share a single package listing. The signed index shows the
+        # phone listing, while the website checks both device listings above.
+        if app["project"] == "EZWearStore":
+            assert app["package"] == sources["EZAppsStore"]["package"]
+            assert "EZ Wear Store" not in description and "Watch page" not in description
+        else:
+            assert app["description"] in description and app["setup"] in description, "Signed repository product copy diverged"
             assert package["metadata"]["summary"]["en-US"] == app["summary"], "Signed repository summary diverged"
         versions = list(package["versions"].values())
         expected = {a["sha256"] for a in catalog["apps"] if a["package"] == app["package"]}

@@ -1,3 +1,14 @@
+# EZ App Store 0.24.11
+
+The default accent is sapphire blue. Existing custom colors are preserved.
+The new-app badge counts the same phone apps as the catalog. About links to
+the current site, source code and license, with the original author credits.
+
+Discover now shows phone apps and recent updates without a category grid.
+The phone edition removes watch setup, watch badges, installation controls for
+watches and watch settings. Install the separate EZ Wear Store APK on Wear OS
+with ADB. The phone update preserves the existing package and signing identity.
+
 # EZ App Store 0.24.10
 
 The phone app and website now show **App Store** beside the EZ icon.

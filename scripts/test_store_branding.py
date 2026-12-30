@@ -9,6 +9,23 @@ ANDROID = "{http://schemas.android.com/apk/res/android}"
 
 
 class BrandingTests(unittest.TestCase):
+    def test_phone_edition_defaults_and_controls(self):
+        ui = WORK / "app/src/main/kotlin/de/needanapp/myzel/ui"
+        theme = (ui / "MyzelTheme.kt").read_text(encoding="utf-8")
+        self.assertIn("val MyzelAccent = AccentPreset.SAPPHIRE.color", theme)
+        self.assertIn("preset = AccentPreset.SAPPHIRE,", theme)
+        self.assertIn("watchCatalog.withoutWatchOnly(db.getAppDao().getNewAppsFlow())",
+                      (ui / "apps/AppBadges.kt").read_text(encoding="utf-8"))
+        for path in ui.rglob("*.kt"):
+            if "categories" in path.parts:
+                continue
+            source = path.read_text(encoding="utf-8")
+            for control in ("WatchPage", "WatchGroup(", "Icons.Rounded.Watch,",
+                            "Icons.Outlined.Watch,", "OnWatchAction(", "WatchCard(",
+                            "CategoryList(", "R.string.main_menu__categories"):
+                self.assertNotIn(control, source, str(path.relative_to(ui)))
+
+
     def test_watch_launcher_and_own_listing_use_watch_artwork(self):
         wear = WORK / "myzel/wear/src/main"
         app = ET.parse(wear / "AndroidManifest.xml").find("application")

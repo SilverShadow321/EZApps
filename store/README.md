@@ -10,7 +10,7 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.10`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.11`. It installs beside
 regular Myzel. Phone/head unit requires Android 10+. The bundled watch app is now
 **EZ Wear Store 0.1.13**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
@@ -36,10 +36,9 @@ cached data offline. See the root README for enrollment and publication steps.
 
 ## First watch installation
 
-Install the phone edition and use its Watch page once, or sideload the watch APK
-with Android's normal ADB installation tools. The phone setup installs EZ Wear Store
-and grants installation access. Some watches do not expose an on-watch
-"Allow unknown apps" settings page; in that case the one-time ADB app-op is:
+Install the standalone watch APK with ADB on the watch. The Android phone
+edition has no Watch page or Bluetooth setup controls. Some watches lack an
+installation permission screen. In that case grant installation access once:
 
 ```
 adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow
@@ -47,8 +46,7 @@ adb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow
 
 After setup, open EZ Wear Store on the watch, refresh, select an app and tap Install
 or Update. Normal downloads do not require a PC or wireless debugging. Android may
-ask for confirmation. Phone-to-watch Bluetooth installation remains available
-under Settings -> Phone link. OnePlus-specific permission and installation behavior
+ask for confirmation. OnePlus-specific permission and installation behavior
 still needs physical-device testing; emulator results are not a OnePlus guarantee.
 
 ## Integrity and recovery
@@ -63,16 +61,19 @@ is available on first launch, even offline. User-started downloads use a tempora
 foreground service; confirmation and installation results survive process recreation.
 No user data, installed-app inventory or analytics are uploaded by the store.
 
-The release includes the signed watch companion, so no additional repository is
-needed for watch setup. The companion uses the same package and signing identity
-as the phone edition. This edition uses its own Bluetooth service identifier to
-avoid selecting the regular Myzel companion when both are installed.
-Metadata HEAD requests negotiate uncompressed responses to avoid Ktor 3.5's
-bodyless-gzip bug (KTOR-9934) on GitHub Pages. Normal GET downloads keep compression.
-EZ App Store is listed in its own signed catalog, so new EZ editions can update
-from inside the store, with Android confirmation when required. Its package and
-signing identity remain separate from upstream Myzel. Settings are preserved by
-installing updates over the existing app, without uninstalling.
+The separately downloadable watch build shares the phone package and signing
+identity. The embedded signed watch APK is retained for distribution compatibility.
+The phone UI does not offer pairing, permissions or watch installation.
+
+Legacy Bluetooth permissions are declared only through API 30; modern Bluetooth
+permission prompts are used only on API 31+. The watch minimum stays API 30.
+
+An emulator-only predecessor can be built with -Pez.wear.testVersionCode=49; it is
+not a delivery and is rejected by release identity/version verification.
+The shared corresponding-source archive includes both editions, the complete
+watch overlay, bundled signed catalog and test fixtures. The watch APK is also
+published separately as `EZWearStore-0.1.13.apk`. Existing GPL source archives are
+retained when delivery APKs are replaced.
 
 ## Build
 

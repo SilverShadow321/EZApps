@@ -75,7 +75,7 @@ class CatalogCopyTest(unittest.TestCase):
             "EZWatchFace1": [("heart rate", "דופק", "пульс")],
             "EZWatchFace5": [("step goal", "יעד הצעדים", "цели по шагам")],
             "EZWatchFace6": [("Google Weather",) * 3],
-            "EZAppsStore": [("Bluetooth",) * 3],
+            "EZAppsStore": [("Android 10",) * 3],
             "EZWearStore": [("Phone link",) * 3],
         }
         for project, features in checks.items():

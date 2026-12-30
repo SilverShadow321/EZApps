@@ -104,21 +104,60 @@ index 6ed5472..c2679b1 100644
        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = FAVORITE_OFF_ALPHA),
        modifier = Modifier.size(64.dp),
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/About.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/About.kt
-index 2bbb738..39af392 100644
+index 2bbb738..602b739 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/About.kt
 +++ b/app/src/main/kotlin/de/needanapp/myzel/ui/About.kt
-@@ -46,8 +46,8 @@ import org.fdroid.R
+@@ -13,10 +13,8 @@ import androidx.compose.foundation.lazy.LazyColumn
+ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.automirrored.outlined.Article
+ import androidx.compose.material.icons.outlined.Code
+-import androidx.compose.material.icons.outlined.Forum
+ import androidx.compose.material.icons.outlined.Language
+ import androidx.compose.material.icons.outlined.Storefront
+-import androidx.compose.material.icons.outlined.VolunteerActivism
+ import androidx.compose.material3.ExperimentalMaterial3Api
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+@@ -46,11 +44,9 @@ import org.fdroid.R
  import org.fdroid.ui.FDroidContent
  import org.fdroid.ui.utils.openUriSafe
  
 -private const val WEBSITE_URL = "https://needanapp.de"
 -private const val SOURCE_URL = "https://github.com/needanapp-de/myzel"
-+private const val WEBSITE_URL = "https://silvershadow321.github.io/EZApps/"
-+private const val SOURCE_URL = "https://silvershadow321.github.io/EZApps/#install"
++private const val WEBSITE_URL = "https://ezapp.store/"
++private const val SOURCE_URL = "https://ezapp.store/#install"
  private const val FDROID_URL = "https://f-droid.org"
- private const val FDROID_FORUM_URL = "https://forum.f-droid.org"
- private const val FDROID_DONATE_URL = "https://f-droid.org/donate/"
-@@ -189,11 +189,11 @@ private fun Header(version: String, logo: AboutLogoState) {
+-private const val FDROID_FORUM_URL = "https://forum.f-droid.org"
+-private const val FDROID_DONATE_URL = "https://f-droid.org/donate/"
+ private const val LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
+ private const val HEADER_ICON_SIZE = 96
+ 
+@@ -133,24 +129,6 @@ private fun AboutList(
+             onClick = { uriHandler.openUriSafe(FDROID_URL) },
+           )
+         }
+-        row {
+-          ListRow(
+-            it,
+-            stringResource(R.string.about_forum),
+-            summary = FDROID_FORUM_URL.removePrefix("https://"),
+-            icon = Icons.Outlined.Forum,
+-            onClick = { uriHandler.openUriSafe(FDROID_FORUM_URL) },
+-          )
+-        }
+-        row {
+-          ListRow(
+-            it,
+-            stringResource(R.string.donate_title),
+-            summary = stringResource(R.string.myzel_fdroid_donate_summary),
+-            icon = Icons.Outlined.VolunteerActivism,
+-            onClick = { uriHandler.openUriSafe(FDROID_DONATE_URL) },
+-          )
+-        }
+       }
+     }
+     item {
+@@ -189,11 +167,11 @@ private fun Header(version: String, logo: AboutLogoState) {
            horizontalAlignment = Alignment.CenterHorizontally,
          ) {
            AboutLogo(logo, HEADER_ICON_SIZE.dp) {
@@ -504,19 +543,62 @@ index 6bd2c95..776af7c 100644
 -private const val HEAD_ALPHA = 0.85f
 -private const val SAMPLES = 200
 -private const val IDLE = -1f
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/MyzelTheme.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/MyzelTheme.kt
+index ddbe9ea..087fa29 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/MyzelTheme.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/MyzelTheme.kt
+@@ -32,15 +32,12 @@ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.launch
+ 
+-/**
+- * Signalfarbe von Myzel, solange in der Darstellung keine andere gewählt ist: Orange, in beiden
+- * Stilen.
+- */
+-val MyzelAccent = Color(0xFFFF5A1F)
++/** The app default follows the blue EZ brand; explicit user choices take precedence. */
++val MyzelAccent = AccentPreset.SAPPHIRE.color
+ 
+ /**
+  * Die Darstellung von Myzel, solange nichts gespeichert ist: der Stil NeedAnApp in „Wolke“ und
+- * „Nordnacht“ (die Standard-Farbwelten des Stils) mit Myzels Orange, auch als Vorlage und als erste
++ * „Nordnacht“ (die Standard-Farbwelten des Stils) mit Saphirblau, auch als Vorlage und als erste
+  * eigene Farbe. Bis 0.22.1 war es der Stil Myzel in Alu und Graphit; wer Myzel schon nutzt, behält
+  * seinen Stil, denn [prepareMyzelAppearance] hat beim ersten Start die ganze Darstellung
+  * gespeichert.
+@@ -48,7 +45,7 @@ val MyzelAccent = Color(0xFFFF5A1F)
+ val MyzelThemeDefaults =
+   ThemeSettings(
+     design = DesignStyle.NEEDANAPP,
+-    preset = AccentPreset.ORANGE,
++    preset = AccentPreset.SAPPHIRE,
+     customAccent = MyzelAccent,
+   )
+ 
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppBadges.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppBadges.kt
-index 6aafd90..e6d4276 100644
+index 6aafd90..c8c9a7b 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppBadges.kt
 +++ b/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppBadges.kt
-@@ -3,6 +3,7 @@ package de.needanapp.myzel.ui.apps
+@@ -1,8 +1,12 @@
+ package de.needanapp.myzel.ui.apps
+ 
++import androidx.compose.runtime.getValue
++import java.util.Locale
  import android.graphics.ColorMatrix
  import android.graphics.ColorMatrixColorFilter
++import de.needanapp.myzel.watch.WatchCatalog
  import android.graphics.RenderEffect
 +import android.os.Build
  import android.text.format.DateFormat
  import androidx.compose.foundation.layout.Arrangement.spacedBy
  import androidx.compose.foundation.layout.Row
-@@ -16,6 +17,7 @@ import androidx.compose.ui.Alignment
+@@ -10,12 +14,12 @@ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.compositionLocalOf
+-import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.remember
+ import androidx.compose.ui.Alignment
  import androidx.compose.ui.Modifier
  import androidx.compose.ui.graphics.asComposeRenderEffect
  import androidx.compose.ui.graphics.graphicsLayer
@@ -524,7 +606,61 @@ index 6aafd90..e6d4276 100644
  import androidx.compose.ui.platform.LocalContext
  import androidx.compose.ui.platform.LocalInspectionMode
  import androidx.compose.ui.res.pluralStringResource
-@@ -227,7 +229,7 @@ fun dayTitle(millis: Long): String =
+@@ -27,14 +31,11 @@ import dagger.hilt.android.EntryPointAccessors
+ import dagger.hilt.components.SingletonComponent
+ import de.needanapp.design.components.TagPill
+ import de.needanapp.design.theme.LocalDesignColors
+-import de.needanapp.myzel.watch.WatchCatalog
+-import de.needanapp.myzel.watch.rememberWatchApp
+ import java.time.Instant
+ import java.time.LocalDate
+ import java.time.ZoneId
+ import java.time.format.DateTimeFormatter
+ import java.time.temporal.ChronoUnit
+-import java.util.Locale
+ import javax.inject.Inject
+ import javax.inject.Singleton
+ import kotlinx.coroutines.CoroutineScope
+@@ -56,9 +57,14 @@ import org.fdroid.utils.IoDispatcher
+  * ab dem aktuellen Zeitpunkt. Entdecken und die Pillen „Neu“ teilen sich diese eine Abfrage.
+  */
+ @Singleton
+-class NewApps @Inject constructor(db: FDroidDatabase, @IoDispatcher scope: CoroutineScope) {
++class NewApps @Inject constructor(
++  db: FDroidDatabase,
++  watchCatalog: WatchCatalog,
++  @IoDispatcher scope: CoroutineScope,
++) {
+   val apps: SharedFlow<List<AppOverviewItem>> =
+-    db.getAppDao().getNewAppsFlow().shareIn(scope, SharingStarted.WhileSubscribed(5_000), 1)
++    watchCatalog.withoutWatchOnly(db.getAppDao().getNewAppsFlow())
++      .shareIn(scope, SharingStarted.WhileSubscribed(5_000), 1)
+ 
+   val packageNames: StateFlow<Set<String>> =
+     apps
+@@ -168,8 +174,6 @@ data class AppBadgeState(
+   val isInstalled: Boolean,
+   val hasUpdate: Boolean,
+   val isNew: Boolean,
+-  /** Es gibt eine Uhr-Version, oder die App ist nur für die Uhr (siehe [WatchCatalog]). */
+-  val isWatch: Boolean = false,
+   /**
+    * Vor wie vielen Tagen die App in ihrer Paketquelle zuletzt aktualisiert wurde, höchstens
+    * [RECENT_DAYS]; null bei neuen Apps, bei einem Update fürs Gerät und wo es nicht gefragt ist.
+@@ -193,11 +197,10 @@ fun rememberAppBadgeState(
+ ): AppBadgeState {
+   val hasUpdate = isInstalled && rememberHasUpdate(packageName)
+   val isNew = rememberIsNew(packageName)
+-  val isWatch = rememberWatchApp(packageName) != null
+   val updatedDays =
+     if (updatedAt == null || updatedAt <= 0 || isNew || hasUpdate) null
+     else daysSince(updatedAt).takeIf { it <= RECENT_DAYS }
+-  return AppBadgeState(isInstalled, hasUpdate, isNew, isWatch, updatedDays)
++  return AppBadgeState(isInstalled, hasUpdate, isNew, updatedDays)
+ }
+ 
+ /** So viele Tage gelten Apps als neu oder kürzlich aktualisiert, wie „Neu“ bei F-Droid. */
+@@ -227,7 +230,7 @@ fun dayTitle(millis: Long): String =
      0 -> stringResource(R.string.myzel_day_today)
      1 -> stringResource(R.string.myzel_day_yesterday)
      else -> {
@@ -533,7 +669,22 @@ index 6aafd90..e6d4276 100644
        val pattern = DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM")
        LocalDate.now().minusDays(days.toLong()).format(DateTimeFormatter.ofPattern(pattern, locale))
      }
-@@ -298,11 +300,12 @@ fun AppBadgeRow(state: AppBadgeState, modifier: Modifier = Modifier) {
+@@ -273,14 +276,6 @@ fun AppBadgePills(state: AppBadgeState) {
+       compact = true,
+     )
+   }
+-  if (state.isWatch) {
+-    TagPill(
+-      text = stringResource(R.string.myzel_tag_watch),
+-      containerColor = MaterialTheme.colorScheme.secondaryContainer,
+-      contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+-      compact = true,
+-    )
+-  }
+ }
+ 
+ /** [AppBadgePills] in einer eigenen Zeile. */
+@@ -298,11 +293,12 @@ fun AppBadgeRow(state: AppBadgeState, modifier: Modifier = Modifier) {
  /** Deckkraft ausgegrauter Inhalte. */
  private const val FADED_ALPHA = 0.5f
  
@@ -547,6 +698,165 @@ index 6aafd90..e6d4276 100644
  
  /** Ausgegrauter Text: blasser, wenn [faded]. */
  fun Modifier.faded(faded: Boolean): Modifier =
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppPanel.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppPanel.kt
+index 9c5ff71..7b82daa 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppPanel.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/apps/AppPanel.kt
+@@ -1,5 +1,12 @@
+ package de.needanapp.myzel.ui.apps
+ 
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.setValue
++import androidx.lifecycle.Lifecycle
++import androidx.lifecycle.compose.LocalLifecycleOwner
++import androidx.lifecycle.repeatOnLifecycle
++import org.fdroid.database.AppVersion
+ import android.app.Activity
+ import android.content.Context
+ import android.content.Intent
+@@ -36,17 +43,13 @@ import androidx.compose.material.icons.rounded.Share
+ import androidx.compose.material.icons.rounded.SkipNext
+ import androidx.compose.material.icons.rounded.Update
+ import androidx.compose.material.icons.rounded.VisibilityOff
+-import androidx.compose.material.icons.rounded.Watch
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.collectAsState
+-import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.produceState
+ import androidx.compose.runtime.remember
+-import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.alpha
+@@ -69,11 +72,8 @@ import androidx.compose.ui.unit.Dp
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import androidx.core.net.toUri
+-import androidx.lifecycle.Lifecycle
+ import androidx.lifecycle.asFlow
+-import androidx.lifecycle.compose.LocalLifecycleOwner
+ import androidx.lifecycle.compose.collectAsStateWithLifecycle
+-import androidx.lifecycle.repeatOnLifecycle
+ import dagger.hilt.EntryPoint
+ import dagger.hilt.InstallIn
+ import dagger.hilt.android.EntryPointAccessors
+@@ -90,12 +90,6 @@ import de.needanapp.myzel.ui.MyzelLogoColor
+ import de.needanapp.myzel.ui.compat.IgnoreIssueDialog
+ import de.needanapp.myzel.ui.compat.MeteredConnectionDialog
+ import de.needanapp.myzel.ui.nav.displayName
+-import de.needanapp.myzel.watch.WatchReach
+-import de.needanapp.myzel.watch.fitsWatch
+-import de.needanapp.myzel.watch.isForWatch
+-import de.needanapp.myzel.watch.isRunning
+-import de.needanapp.myzel.watch.rememberWatchApp
+-import de.needanapp.myzel.watch.rememberWatchInstall
+ import kotlinx.coroutines.CoroutineScope
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.flow.first
+@@ -103,7 +97,6 @@ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.withContext
+ import org.fdroid.R
+ import org.fdroid.database.AppPrefs
+-import org.fdroid.database.AppVersion
+ import org.fdroid.database.DbUpdateChecker
+ import org.fdroid.database.FDroidDatabase
+ import org.fdroid.database.Repository
+@@ -454,7 +447,6 @@ fun AppPanel(
+           selected = ignoringAll,
+         )
+     }
+-  val watchKey = rememberWatchAction(packageName, name, host)
+   val infoKey =
+     PanelAction(
+       stringResource(R.string.myzel_panel_app_info),
+@@ -472,7 +464,7 @@ fun AppPanel(
+   val keys =
+     listOf(
+       listOf(updateKey, openKey, favoriteKey, shareKey),
+-      listOf(ignoreKey, watchKey, infoKey, uninstallKey),
++      listOf(ignoreKey, infoKey, uninstallKey),
+     )
+   val design = LocalDesignColors.current
+   val line = design.divider
+@@ -627,73 +619,6 @@ private fun PanelKeyCell(action: PanelAction, modifier: Modifier = Modifier) {
+   }
+ }
+ 
+-/**
+- * Die Taste „Auf der Uhr“: gedimmt ohne Uhr-Version (und bei Myzel selbst, das Myzel Wear
+- * mitbringt). Ist die Uhr erreichbar und fehlt die App dort oder ist sie älter, bringt ein Tipp die
+- * neueste zur Uhr passende Version hin; sonst öffnet er die App-Seite, deren Karte „Uhr“ den Grund
+- * nennt. Die LED blinkt, solange etwas läuft, leuchtet bei einem Update in der Signalfarbe und
+- * grün, wenn die App auf der Uhr aktuell ist.
+- */
+-@Composable
+-private fun rememberWatchAction(
+-  packageName: String,
+-  name: String,
+-  host: AppPanelHost,
+-): PanelAction {
+-  val label = stringResource(R.string.myzel_panel_watch)
+-  val icon = Icons.Rounded.Watch
+-  val watch = rememberWatchApp(packageName)
+-  if (watch == null || watch.own) return PanelAction(label, icon, onClick = null)
+-  val handle = rememberWatchInstall(packageName) ?: return PanelAction(label, icon, onClick = null)
+-  val context = LocalContext.current
+-  val tools = remember(context) { appPanelTools(context) }
+-  val paired = handle.watch
+-  // die Uhr-Versionen aus dem Katalog mit Datei, höchste zuerst
+-  val versions by
+-    produceState<List<AppVersion>?>(null, watch) {
+-      val codes = watch.watchVersions.map { it.versionCode }.toSet()
+-      tools.db().getVersionDao().getAppVersions(watch.repoId, packageName).asFlow().collect { list
+-        ->
+-        value =
+-          list
+-            .filter { it.isForWatch && it.versionCode in codes }
+-            .sortedByDescending { it.versionCode }
+-      }
+-    }
+-  val target = versions?.firstOrNull { paired == null || it.fitsWatch(paired.sdk) }
+-  if (paired != null) {
+-    val lifecycle = LocalLifecycleOwner.current.lifecycle
+-    val keepChecking = handle.keepChecking
+-    // die Verbindung prüfen, solange das Bedienfeld offen ist
+-    LaunchedEffect(paired.keyId) {
+-      lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { keepChecking() }
+-    }
+-  }
+-  val signal = LocalDesignColors.current.signal
+-  val positive = LocalDesignColors.current.positive
+-  val started = stringResource(R.string.myzel_panel_watch_started, name)
+-  val openPage = { host.onOpenPage(packageName) }
+-  val onWatch = handle.app
+-  if (handle.state.isRunning) {
+-    return PanelAction(label, icon, openPage, led = signal, blinking = true)
+-  }
+-  if (paired == null || target == null || onWatch == null || handle.reach !is WatchReach.Ok) {
+-    return PanelAction(label, icon, openPage)
+-  }
+-  val install = {
+-    handle.install(target)
+-    context.toast(started)
+-  }
+-  if (!onWatch.installed) return PanelAction(label, icon, install)
+-  val expected = target.signer?.sha256.orEmpty()
+-  val otherSigner =
+-    expected.isNotEmpty() && onWatch.signers.isNotEmpty() && onWatch.signers.none { it in expected }
+-  return when {
+-    otherSigner -> PanelAction(label, icon, openPage)
+-    target.versionCode > onWatch.versionCode -> PanelAction(label, icon, install, led = signal)
+-    else -> PanelAction(label, icon, openPage, led = positive)
+-  }
+-}
+ 
+ /** Die Intents des Bedienfelds; Deinstallieren nicht bei System-Apps, Teilen nur mit Webadresse. */
+ private class PanelIntents(
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/apps/MyAppsList.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/apps/MyAppsList.kt
 index c5a87d1..7fb4af1 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/apps/MyAppsList.kt
@@ -705,6 +1015,527 @@ index 63c2668..bed5061 100644
      val pagerState = rememberPagerState(initialPage = start, pageCount = { screenshots.size })
      Box(Modifier.fillMaxSize().background(Color.Black)) {
        // ohne Nachfedern: es ließ die Bilder bei jedem Wischen hüpfen (wie bei F-Droid)
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/details/AppDetailsPage.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/details/AppDetailsPage.kt
+index 20dd3c1..5aa54fb 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/details/AppDetailsPage.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/details/AppDetailsPage.kt
+@@ -1,5 +1,12 @@
+ package de.needanapp.myzel.ui.details
+ 
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.setValue
++import androidx.lifecycle.repeatOnLifecycle
++import de.needanapp.design.components.ContentDialog
++import de.needanapp.design.components.PillButton
++import de.needanapp.design.components.SignalCircularProgressIndicator
++import de.needanapp.design.components.SignalLinearProgressIndicator
+ import android.content.ClipData
+ import android.content.Intent
+ import android.provider.Settings
+@@ -75,7 +82,6 @@ import androidx.compose.material.icons.rounded.SwapHoriz
+ import androidx.compose.material.icons.rounded.Update
+ import androidx.compose.material.icons.rounded.Verified
+ import androidx.compose.material.icons.rounded.VisibilityOff
+-import androidx.compose.material.icons.rounded.Watch
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+@@ -86,7 +92,6 @@ import androidx.compose.runtime.DisposableEffect
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.ReadOnlyComposable
+ import androidx.compose.runtime.State
+-import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableFloatStateOf
+ import androidx.compose.runtime.mutableIntStateOf
+ import androidx.compose.runtime.mutableStateOf
+@@ -94,7 +99,6 @@ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.runtime.rememberUpdatedState
+ import androidx.compose.runtime.saveable.rememberSaveable
+-import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
+@@ -136,10 +140,8 @@ import androidx.core.os.LocaleListCompat
+ import androidx.lifecycle.Lifecycle
+ import androidx.lifecycle.LifecycleEventObserver
+ import androidx.lifecycle.compose.LocalLifecycleOwner
+-import androidx.lifecycle.repeatOnLifecycle
+ import androidx.navigation3.runtime.NavKey
+ import de.needanapp.design.components.CardStatus
+-import de.needanapp.design.components.ContentDialog
+ import de.needanapp.design.components.DeviceDisplay
+ import de.needanapp.design.components.DeviceKey
+ import de.needanapp.design.components.FloatingKnob
+@@ -151,11 +153,8 @@ import de.needanapp.design.components.KeyStyle
+ import de.needanapp.design.components.LabeledRow
+ import de.needanapp.design.components.MonoLabel
+ import de.needanapp.design.components.PillAction
+-import de.needanapp.design.components.PillButton
+ import de.needanapp.design.components.RoundKey
+ import de.needanapp.design.components.SectionCard
+-import de.needanapp.design.components.SignalCircularProgressIndicator
+-import de.needanapp.design.components.SignalLinearProgressIndicator
+ import de.needanapp.design.components.StatusTone
+ import de.needanapp.design.components.TagPill
+ import de.needanapp.design.components.designCard
+@@ -178,23 +177,9 @@ import de.needanapp.myzel.ui.apps.IconCircle
+ import de.needanapp.myzel.ui.apps.rememberIsNew
+ import de.needanapp.myzel.ui.compat.MeteredConnectionDialog
+ import de.needanapp.myzel.watch.WatchApp
+-import de.needanapp.myzel.watch.WatchException
+-import de.needanapp.myzel.watch.WatchInstallHandle
+-import de.needanapp.myzel.watch.WatchInstallState
+-import de.needanapp.myzel.watch.WatchPackage
+-import de.needanapp.myzel.watch.WatchReach
+-import de.needanapp.myzel.watch.WearUpdateState
+-import de.needanapp.myzel.watch.fitsWatch
+ import de.needanapp.myzel.watch.isForWatch
+-import de.needanapp.myzel.watch.isRunning
+-import de.needanapp.myzel.watch.rememberReposSignedLike
+ import de.needanapp.myzel.watch.rememberWatchApp
+-import de.needanapp.myzel.watch.rememberWatchInstall
+-import de.needanapp.myzel.watch.ui.WatchPage
+-import de.needanapp.myzel.watch.ui.WearUpdateNote
+ import de.needanapp.myzel.watch.ui.text
+-import de.needanapp.myzel.watch.ui.watchInstallerLabel
+-import de.needanapp.myzel.watch.ui.watchStateText
+ import dev.chrisbanes.haze.HazeState
+ import dev.chrisbanes.haze.hazeSource
+ import dev.chrisbanes.haze.rememberHazeState
+@@ -390,9 +375,6 @@ private fun AppDetailsPage(
+         }
+       }
+       DescriptionCard(item)
+-      watch?.let {
+-        if (it.own) MyzelWearCard(item, it, onSetUp = { onNav(WatchPage) }) else WatchCard(item, it)
+-      }
+       LinksCard(item)
+       DetailsCard(item)
+       SecurityCard(item)
+@@ -594,12 +576,6 @@ private fun status(
+ ): CardStatus {
+   val state = item.installState
+   return when {
+-    watch?.watchOnly == true ->
+-      CardStatus(
+-        stringResource(R.string.myzel_details_status_watch),
+-        Icons.Rounded.Watch,
+-        StatusTone.NEUTRAL,
+-      )
+     // beim Herunterladen füllt sich das Band als Fortschrittsbalken, der Text steht in der Mitte
+     item.mainButtonState == MainButtonState.PROGRESS && state is InstallState.Downloading ->
+       CardStatus(
+@@ -909,400 +885,6 @@ private fun GridValue(text: String, strong: Boolean = false) {
+   )
+ }
+ 
+-/**
+- * Die Uhr-Version der App (siehe [de.needanapp.myzel.watch.WatchCatalog]): bei einer Handy-App nur
+- * eine mit derselben Signatur, bei einer reinen Uhr-App die neueste. Ist eine Uhr eingerichtet,
+- * fragt Myzel, was auf ihr installiert ist; die Knöpfe bringen die neueste zur Uhr passende Version
+- * über Myzel Wear auf die Uhr oder entfernen die App dort.
+- */
+-@Composable
+-private fun WatchCard(item: LoadedAppDetailsItem, watch: WatchApp) {
+-  val installedSigner = item.installedSigner
+-  // gleiche Signatur heißt hier: dieselbe wie die installierte Handy-App
+-  val otherSigner =
+-    !watch.watchOnly &&
+-      installedSigner != null &&
+-      watch.watchVersions.none { installedSigner in it.signer.orEmpty() }
+-  val handle = rememberWatchInstall(item.app.packageName)
+-  val paired = handle?.watch
+-  // die Versionen aus dem Katalog mit Datei, höchste zuerst
+-  val versions =
+-    remember(item.versions, watch) {
+-      watch.watchVersions.mapNotNull { watchVersion ->
+-        item.versions
+-          ?.firstOrNull {
+-            it.version.isForWatch && it.version.versionCode == watchVersion.versionCode
+-          }
+-          ?.version as? AppVersion
+-      }
+-    }
+-  val target = versions.firstOrNull { paired == null || it.fitsWatch(paired.sdk) }
+-  SectionCard(title = stringResource(R.string.myzel_details_watch), modifier = CardSpacing) {
+-    InfoRow(stringResource(R.string.myzel_details_watch_version)) {
+-      ValueText(target?.versionName ?: watch.watchVersions.first().versionName, mono = true)
+-    }
+-    WatchNote(
+-      stringResource(
+-        when {
+-          watch.watchOnly -> R.string.myzel_details_watch_only_text
+-          otherSigner -> R.string.myzel_details_watch_other_signer
+-          else -> R.string.myzel_details_watch_text
+-        }
+-      )
+-    )
+-    if (handle != null && item.versions != null) {
+-      Column(Modifier.padding(top = 12.dp), verticalArrangement = spacedBy(10.dp)) {
+-        when {
+-          paired == null -> WatchNote(stringResource(R.string.myzel_details_watch_set_up_first))
+-          target == null ->
+-            WatchNote(stringResource(R.string.myzel_details_watch_no_version, paired.sdk))
+-          else -> {
+-            val lifecycle = LocalLifecycleOwner.current.lifecycle
+-            val keepChecking = handle.keepChecking
+-            // die Verbindung prüfen, solange die Seite zu sehen ist
+-            LaunchedEffect(paired.keyId) {
+-              lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { keepChecking() }
+-            }
+-            WatchActions(handle, target)
+-            AskAfterPhoneInstall(item, handle, target)
+-          }
+-        }
+-      }
+-    }
+-  }
+-}
+-
+-/**
+- * Die Karte „Uhr“ auf der Seite von Myzel selbst. Seine Uhr-Version ist Myzel Wear: Die Einrichtung
+- * bringt sie auf die Uhr, danach bringt Myzel jede neuere aus den Paketquellen von selbst hin
+- * ([de.needanapp.myzel.watch.WatchBridge.wearUpdate]). Statt der Knöpfe zum Installieren zeigt die
+- * Karte deshalb, welche Myzel Wear auf der Uhr ist, oder ohne Uhr den Weg zur Einrichtung.
+- */
+-@Composable
+-private fun MyzelWearCard(item: LoadedAppDetailsItem, watch: WatchApp, onSetUp: () -> Unit) {
+-  val handle = rememberWatchInstall(item.app.packageName)
+-  val paired = handle?.watch
+-  val wearVersions =
+-    remember(item.versions) {
+-      item.versions.orEmpty().mapNotNull {
+-        (it.version as? AppVersion)?.takeIf { v -> v.isForWatch }
+-      }
+-    }
+-  // die neueste, die auf die Uhr passt, wie bei MyzelWearSource.latest
+-  val target =
+-    watch.watchVersions
+-      .mapNotNull { watchVersion ->
+-        wearVersions.firstOrNull { it.versionCode == watchVersion.versionCode }
+-      }
+-      .firstOrNull { paired == null || it.fitsWatch(paired.sdk) }
+-  SectionCard(title = stringResource(R.string.myzel_details_watch), modifier = CardSpacing) {
+-    InfoRow(stringResource(R.string.myzel_details_watch_version)) {
+-      ValueText(target?.versionName ?: watch.watchVersions.first().versionName, mono = true)
+-    }
+-    if (paired != null && paired.wearVersionCode > 0) {
+-      InfoRow(stringResource(R.string.myzel_details_wear_on_watch)) {
+-        // Myzel Wear trägt den Versionsnamen von Myzel; ältere fehlen in der Paketquelle
+-        val installed =
+-          wearVersions.firstOrNull { it.versionCode == paired.wearVersionCode }?.versionName
+-            ?: stringResource(R.string.myzel_details_wear_code, paired.wearVersionCode)
+-        ValueText(installed, mono = true)
+-      }
+-    }
+-    WatchNote(stringResource(R.string.myzel_details_wear_text))
+-    if (handle == null) return@SectionCard
+-    Column(Modifier.padding(top = 12.dp), verticalArrangement = spacedBy(10.dp)) {
+-      val wearUpdate = handle.wearUpdate
+-      when {
+-        paired == null -> {
+-          WatchNote(stringResource(R.string.myzel_details_wear_set_up))
+-          PillButton(stringResource(R.string.myzel_details_wear_set_up_button), onClick = onSetUp)
+-        }
+-        wearUpdate != null -> WearUpdateNote(wearUpdate)
+-        // gleich nach der Einrichtung, bis Myzel Wear sich meldet
+-        paired.wearVersionCode <= 0 ->
+-          WatchNote(stringResource(R.string.myzel_details_wear_unknown))
+-        target != null && target.versionCode > paired.wearVersionCode ->
+-          WatchNote(stringResource(R.string.myzel_details_wear_update_due, target.versionName))
+-        else ->
+-          WatchNote(
+-            stringResource(R.string.myzel_details_wear_current, paired.name),
+-            MaterialTheme.colorScheme.primary,
+-          )
+-      }
+-    }
+-  }
+-}
+-
+-/**
+- * Nach einer Installation oder einem Update auf dem Handy, während die Seite offen ist: Soll die
+- * App auch auf die Uhr? Nicht, wenn dort schon dieselbe oder eine neuere Version ist, wenn sie dort
+- * anders signiert ist oder wenn der Nutzer „Nie fragen“ gewählt hat.
+- */
+-@Composable
+-private fun AskAfterPhoneInstall(
+-  item: LoadedAppDetailsItem,
+-  handle: WatchInstallHandle,
+-  target: AppVersion,
+-) {
+-  var ask by rememberSaveable { mutableStateOf(false) }
+-  var previous by remember { mutableStateOf<InstallState?>(null) }
+-  val current by rememberUpdatedState(handle)
+-  LaunchedEffect(item.installState) {
+-    val state = item.installState
+-    // nur ein Wechsel von „läuft“ zu „installiert“; nicht beim Öffnen der Seite
+-    val justInstalled = state is InstallState.Installed && previous?.showProgress == true
+-    previous = state
+-    if (
+-      justInstalled &&
+-        current.askAfterInstall &&
+-        !current.state.isRunning &&
+-        wantsWatch(current.app, target)
+-    ) {
+-      ask = true
+-    }
+-  }
+-  if (!ask) return
+-  val update = handle.app?.installed == true
+-  ContentDialog(
+-    title =
+-      stringResource(
+-        if (update) R.string.myzel_watch_ask_update_title else R.string.myzel_watch_ask_title
+-      ),
+-    confirmLabel =
+-      stringResource(
+-        if (update) R.string.myzel_details_watch_update else R.string.myzel_watch_ask_confirm
+-      ),
+-    onConfirm = {
+-      ask = false
+-      handle.install(target)
+-    },
+-    onDismiss = { ask = false },
+-    dismissLabel = stringResource(R.string.myzel_watch_ask_later),
+-    extraLabel = stringResource(R.string.myzel_watch_ask_never),
+-    onExtra = {
+-      ask = false
+-      handle.setAskAfterInstall(false)
+-    },
+-    icon = Icons.Rounded.Watch,
+-  ) {
+-    Text(
+-      stringResource(
+-        R.string.myzel_watch_ask_text,
+-        item.name,
+-        target.versionName,
+-        handle.watch?.name.orEmpty(),
+-      )
+-    )
+-    if (handle.reach !is WatchReach.Ok) {
+-      Text(
+-        stringResource(R.string.myzel_watch_ask_open),
+-        modifier = Modifier.padding(top = 8.dp),
+-      )
+-    }
+-  }
+-}
+-
+-/** Ob [target] auf die Uhr soll: Dort fehlt die App, oder dort ist eine ältere, gleich signiert. */
+-private fun wantsWatch(app: WatchPackage?, target: AppVersion): Boolean {
+-  if (app == null || !app.installed) return true
+-  val expected = target.signer?.sha256.orEmpty()
+-  val sameSigner = expected.isEmpty() || app.signers.isEmpty() || app.signers.any { it in expected }
+-  return sameSigner && target.versionCode > app.versionCode
+-}
+-
+-/**
+- * Was gerade auf der Uhr geschieht und, wenn nichts läuft, was dort installiert ist, mit den
+- * passenden Knöpfen: installieren, wenn die App fehlt; aktualisieren, wenn eine ältere Version da
+- * ist; entfernen, wenn sie da ist. Frei sind sie erst, wenn Myzel Wear antwortet und den Stand der
+- * App genannt hat.
+- */
+-@Composable
+-private fun WatchActions(handle: WatchInstallHandle, target: AppVersion) {
+-  val scheme = MaterialTheme.colorScheme
+-  val state = handle.state
+-  val wearUpdate = handle.wearUpdate
+-  // ein laufendes Update von Myzel Wear, oder ein gescheitertes, wenn die Uhr deshalb nicht
+-  // antwortet
+-  if (
+-    wearUpdate != null &&
+-      (wearUpdate !is WearUpdateState.Failed || handle.reach is WatchReach.Unreachable)
+-  ) {
+-    WearUpdateNote(wearUpdate)
+-  }
+-  WatchTaskNote(state)
+-  if (state.isRunning) return
+-  val reach = handle.reach
+-  // bis die Uhr antwortet, bleiben die Knöpfe vom letzten bekannten Stand stehen, aber gesperrt
+-  val app = handle.app
+-  val ready = reach is WatchReach.Ok && app != null
+-  if (!ready) WatchReachNote(reach)
+-  if (app == null || !app.installed) {
+-    if (ready && reach is WatchReach.Ok) {
+-      WatchNote(stringResource(R.string.myzel_details_watch_ready, reach.info.name), scheme.primary)
+-    }
+-    PillButton(
+-      stringResource(R.string.myzel_details_watch_install),
+-      onClick = { handle.install(target) },
+-      enabled = ready,
+-    )
+-    return
+-  }
+-  val expected = target.signer?.sha256.orEmpty()
+-  val otherSigner =
+-    expected.isNotEmpty() && app.signers.isNotEmpty() && app.signers.none { it in expected }
+-  val canUpdate = !otherSigner && target.versionCode > app.versionCode
+-  if (ready) {
+-    when {
+-      otherSigner -> {
+-        WatchNote(
+-          stringResource(R.string.myzel_details_watch_other_signer_installed, app.versionName),
+-          scheme.error,
+-        )
+-        OtherSignerInfo(app)
+-      }
+-      canUpdate ->
+-        WatchNote(
+-          stringResource(
+-            R.string.myzel_details_watch_update_available,
+-            app.versionName,
+-            target.versionName,
+-          )
+-        )
+-      else ->
+-        WatchNote(
+-          stringResource(R.string.myzel_details_watch_installed, app.versionName),
+-          scheme.primary,
+-        )
+-    }
+-  }
+-  if (canUpdate) {
+-    Row(horizontalArrangement = spacedBy(10.dp)) {
+-      DeviceKey(
+-        stringResource(R.string.myzel_details_watch_update),
+-        onClick = { handle.install(target) },
+-        modifier = Modifier.weight(3f),
+-        enabled = ready,
+-      )
+-      DeviceKey(
+-        stringResource(R.string.myzel_details_watch_remove_short),
+-        onClick = handle.uninstall,
+-        modifier = Modifier.weight(2f),
+-        style = KeyStyle.GRAPHITE,
+-        enabled = ready,
+-      )
+-    }
+-  } else {
+-    DeviceKey(
+-      stringResource(R.string.myzel_details_watch_remove),
+-      onClick = handle.uninstall,
+-      modifier = Modifier.fillMaxWidth(),
+-      style = KeyStyle.GRAPHITE,
+-      enabled = ready,
+-    )
+-  }
+-}
+-
+-/**
+- * Woher die anders signierte App auf der Uhr kommt: wer sie installiert hat, ihre Signatur und
+- * welche Paketquellen sie so signiert anbieten.
+- */
+-@Composable
+-private fun OtherSignerInfo(app: WatchPackage) {
+-  WatchNote(
+-    stringResource(R.string.myzel_details_watch_installer, watchInstallerLabel(app.installer))
+-  )
+-  app.signers.firstOrNull()?.let {
+-    WatchNote(stringResource(R.string.myzel_details_watch_signer, it.shortHash()))
+-  }
+-  val repos = rememberReposSignedLike(app) ?: return
+-  WatchNote(
+-    if (repos.isEmpty()) stringResource(R.string.myzel_details_watch_signer_no_repo)
+-    else stringResource(R.string.myzel_details_watch_signer_repos, repos.joinToString(", "))
+-  )
+-}
+-
+-/** Was auf der Uhr gerade geschieht, oder woran es zuletzt scheiterte. */
+-@Composable
+-private fun WatchTaskNote(state: WatchInstallState?) {
+-  when (state) {
+-    null,
+-    // den Grund nennt der Stand der Verbindung darunter
+-    is WatchInstallState.Unreachable -> {}
+-    is WatchInstallState.Failed -> WatchNote(watchStateText(state), MaterialTheme.colorScheme.error)
+-    is WatchInstallState.Unconfirmed -> WatchNote(watchStateText(state))
+-    is WatchInstallState.Downloading -> WatchProgress(watchStateText(state), state.fraction)
+-    is WatchInstallState.Sending -> WatchProgress(watchStateText(state), state.fraction)
+-    else -> WatchProgress(watchStateText(state), null)
+-  }
+-}
+-
+-/** Ob Myzel Wear antwortet. */
+-@Composable
+-private fun WatchReachNote(reach: WatchReach) {
+-  val scheme = MaterialTheme.colorScheme
+-  when (reach) {
+-    // bei Ok fehlt noch der Stand der App
+-    WatchReach.Unknown,
+-    WatchReach.Checking,
+-    is WatchReach.Ok ->
+-      Row(
+-        verticalAlignment = Alignment.CenterVertically,
+-        horizontalArrangement = spacedBy(8.dp),
+-        modifier = Modifier.padding(top = 6.dp),
+-      ) {
+-        SignalCircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
+-        Text(
+-          stringResource(R.string.myzel_details_watch_checking),
+-          style = MaterialTheme.typography.small(13.sp),
+-          color = scheme.onSurfaceVariant,
+-        )
+-      }
+-    is WatchReach.Unreachable -> {
+-      WatchNote(stringResource(reach.reason.text()), scheme.error)
+-      // muss die Uhr neu eingerichtet werden, wartet Myzel nicht
+-      if (reach.reason !in NEEDS_SET_UP) {
+-        WatchNote(stringResource(R.string.myzel_details_watch_waiting))
+-      }
+-    }
+-  }
+-}
+-
+-private val NEEDS_SET_UP =
+-  setOf(
+-    WatchException.Reason.NOT_SET_UP,
+-    WatchException.Reason.REFUSED,
+-    WatchException.Reason.VERSION,
+-  )
+-
+-@Composable
+-private fun WatchProgress(text: String, fraction: Float?) {
+-  val scheme = MaterialTheme.colorScheme
+-  Column(verticalArrangement = spacedBy(6.dp)) {
+-    Text(text, style = MaterialTheme.typography.small(13.sp, FontWeight.Medium))
+-    if (fraction != null) {
+-      SignalLinearProgressIndicator(
+-        progress = { fraction },
+-        trackColor = scheme.outlineVariant,
+-        modifier = Modifier.fillMaxWidth(),
+-      )
+-    } else {
+-      SignalLinearProgressIndicator(
+-        trackColor = scheme.outlineVariant,
+-        modifier = Modifier.fillMaxWidth(),
+-      )
+-    }
+-  }
+-}
+-
+-@Composable
+-private fun WatchNote(text: String, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
+-  Text(
+-    text = text,
+-    style = MaterialTheme.typography.small(13.sp),
+-    color = color,
+-    modifier = Modifier.padding(top = 6.dp),
+-  )
+-}
+ 
+ @Composable
+ private fun SecurityCard(item: LoadedAppDetailsItem) {
+@@ -1533,7 +1115,7 @@ private fun MainPill(
+               }
+           } else if (watchOnly) {
+             // aufs Handy gibt es nichts zu installieren
+-            stringResource(R.string.myzel_details_status_watch) to null
++            stringResource(R.string.myzel_details_status_loading) to null
+           } else stringResource(R.string.myzel_details_status_up_to_date) to null
+         else -> stringResource(R.string.myzel_details_status_loading) to null
+       }
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/details/UpdateDiagnosisCard.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/details/UpdateDiagnosisCard.kt
 index ac46649..2173ce7 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/details/UpdateDiagnosisCard.kt
@@ -718,6 +1549,70 @@ index ac46649..2173ce7 100644
  }
  
  // PackageInstaller.PACKAGE_SOURCE_* (API 33), hier ohne Versionsprüfung nutzbar
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/discover/AppCards.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/discover/AppCards.kt
+index b165952..43cd1d0 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/discover/AppCards.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/discover/AppCards.kt
+@@ -1,5 +1,7 @@
+ package de.needanapp.myzel.ui.discover
+ 
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.setValue
+ import androidx.compose.foundation.MarqueeSpacing
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.basicMarquee
+@@ -19,10 +21,8 @@ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableIntStateOf
+ import androidx.compose.runtime.remember
+-import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
+@@ -103,7 +103,7 @@ internal fun AppCard(
+       }
+     }
+     // höchstens drei Pillen, die passen auch bei größerer Schrift in die Höhe der Karte
+-    if (badges.isInstalled || badges.isNew || badges.isWatch || badges.updatedDays != null) {
++    if (badges.isInstalled || badges.isNew || badges.updatedDays != null) {
+       PillStack { AppBadgePills(badges) }
+     }
+   }
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverContent.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverContent.kt
+index 1488e81..5759d15 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverContent.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverContent.kt
+@@ -75,7 +75,6 @@ import de.needanapp.myzel.recent.RecentApps
+ import de.needanapp.myzel.recent.rememberRecentAppsCount
+ import de.needanapp.myzel.ui.apps.rememberNewAndUpdateCounts
+ import de.needanapp.myzel.ui.apps.rememberNewAndUpdateCountsByRepo
+-import de.needanapp.myzel.ui.categories.CategoryList
+ import de.needanapp.myzel.ui.nav.RepoBoardSwitch
+ import de.needanapp.myzel.ui.nav.RepoState
+ import de.needanapp.myzel.ui.nav.rememberRepoState
+@@ -200,7 +199,6 @@ fun DiscoverContent(
+         recentApps = recentApps,
+         recentCount = recentCount,
+         onShowAllRecent = onShowAllRecent,
+-        categories = discoverModel.categories,
+         onNav = onNav,
+         modifier = modifier,
+       )
+@@ -256,11 +254,6 @@ fun DiscoverContent(
+           modifier = Modifier.padding(horizontal = 16.dp),
+         )
+       }
+-      CategoryList(
+-        categoryMap = discoverModel.categories,
+-        onNav = onNav,
+-        modifier = Modifier.fillMaxWidth(),
+-      )
+     }
+   }
+ }
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverSnapshot.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverSnapshot.kt
 index 8e136ac..9533142 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/discover/DiscoverSnapshot.kt
@@ -731,11 +1626,190 @@ index 8e136ac..9533142 100644
    }
  }
  
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/discover/NeedanappDiscover.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/discover/NeedanappDiscover.kt
+index 1a4ff1a..b4f4720 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/discover/NeedanappDiscover.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/discover/NeedanappDiscover.kt
+@@ -1,5 +1,8 @@
+ package de.needanapp.myzel.ui.discover
+ 
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.setValue
+ import androidx.compose.animation.Crossfade
+ import androidx.compose.animation.core.animateFloatAsState
+ import androidx.compose.foundation.background
+@@ -11,7 +14,6 @@ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.PaddingValues
+ import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.Spacer
+ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.height
+ import androidx.compose.foundation.layout.heightIn
+@@ -27,7 +29,6 @@ import androidx.compose.foundation.shape.CircleShape
+ import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.filled.Apps
+-import androidx.compose.material.icons.rounded.Watch
+ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.LoadingIndicator
+@@ -35,10 +36,8 @@ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+-import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+-import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
+@@ -60,10 +59,7 @@ import de.needanapp.myzel.ui.apps.faded
+ import de.needanapp.myzel.ui.apps.fadedIcon
+ import de.needanapp.myzel.ui.apps.rememberAppBadgeState
+ import de.needanapp.myzel.ui.apps.updatedAgoText
+-import de.needanapp.myzel.ui.categories.CategoryList
+ import org.fdroid.R
+-import org.fdroid.ui.categories.CategoryGroup
+-import org.fdroid.ui.categories.CategoryItem
+ import org.fdroid.ui.discover.AppDiscoverItem
+ import org.fdroid.ui.lists.AppListType
+ 
+@@ -84,7 +80,6 @@ internal fun NeedanappDiscoverColumn(
+   recentApps: List<AppDiscoverItem>,
+   recentCount: Int,
+   onShowAllRecent: () -> Unit,
+-  categories: Map<CategoryGroup, List<CategoryItem>>?,
+   onNav: (NavKey) -> Unit,
+   modifier: Modifier = Modifier,
+ ) {
+@@ -115,13 +110,6 @@ internal fun NeedanappDiscoverColumn(
+         modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+       )
+     }
+-    CategoryList(
+-      categoryMap = categories,
+-      onNav = onNav,
+-      // unter dem Karussell reicht dessen Platz für den Schatten als Abstand
+-      modifier =
+-        Modifier.fillMaxWidth().padding(top = if (waiting || open != null) 0.dp else 12.dp),
+-    )
+   }
+ }
+ 
+@@ -230,15 +218,6 @@ private fun SmallAppCard(
+       Box(Modifier.fadedIcon(badges.isFaded)) {
+         IconCircle(app.imageModel, SmallIconSize, shape = SmallIconShape)
+       }
+-      if (badges.isWatch) {
+-        Spacer(Modifier.weight(1f))
+-        Icon(
+-          Icons.Rounded.Watch,
+-          contentDescription = stringResource(R.string.myzel_tag_watch),
+-          tint = MaterialTheme.colorScheme.primary,
+-          modifier = Modifier.size(WatchIconSize).faded(badges.isFaded),
+-        )
+-      }
+     }
+     Column(Modifier.faded(badges.isFaded)) {
+       Text(
+@@ -322,6 +301,5 @@ private val SmallCardHeight = 118.dp
+ private val SmallCardGap = 10.dp
+ private val SmallIconSize = 48.dp
+ private val SmallIconShape = RoundedCornerShape(14.dp)
+-private val WatchIconSize = 18.dp
+ private const val PLACEHOLDER_CARDS = 4
+ private const val SHOW_ALL_KEY = "myzel_show_all"
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/lists/AppsFilter.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/lists/AppsFilter.kt
+index d1093e4..19f5d09 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/lists/AppsFilter.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/lists/AppsFilter.kt
+@@ -10,7 +10,6 @@ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.filled.Check
+ import androidx.compose.material.icons.filled.CrisisAlert
+ import androidx.compose.material.icons.filled.Remove
+-import androidx.compose.material.icons.outlined.Category
+ import androidx.compose.material.icons.outlined.Clear
+ import androidx.compose.material.icons.outlined.Save
+ import androidx.compose.material.icons.outlined.WarningAmber
+@@ -36,7 +35,6 @@ import de.needanapp.design.components.SwitchRow
+ import de.needanapp.design.components.rememberSectionState
+ import org.fdroid.R
+ import org.fdroid.database.AppListSortOrder
+-import org.fdroid.ui.categories.CategoryChip
+ import org.fdroid.ui.categories.ChipFlowRow
+ import org.fdroid.ui.categories.chipHeight
+ import org.fdroid.ui.icons.PackageVariant
+@@ -56,12 +54,11 @@ import org.fdroid.ui.utils.AsyncShimmerImage
+ fun AppsFilter(info: AppListInfo, modifier: Modifier = Modifier) {
+   val model = info.model
+   val actions = info.actions
+-  val sections = rememberSectionState(listOf(CATEGORIES, REPOSITORIES, ANTI_FEATURES))
++  val sections = rememberSectionState(listOf(REPOSITORIES, ANTI_FEATURES))
+   // Gruppen mit gesetzten Filtern stehen beim Öffnen offen
+   LaunchedEffect(Unit) {
+     sections.expandAll(
+       buildList {
+-        if (model.filteredCategoryIds.isNotEmpty()) add(CATEGORIES)
+         if (model.filteredRepositoryIds.isNotEmpty()) add(REPOSITORIES)
+         if (model.filteredAntiFeatureIds.isNotEmpty()) add(ANTI_FEATURES)
+       }
+@@ -93,37 +90,6 @@ fun AppsFilter(info: AppListInfo, modifier: Modifier = Modifier) {
+         )
+       }
+     }
+-    val categories = model.categories
+-    if (!categories.isNullOrEmpty()) {
+-      SettingsGroup(
+-        title =
+-          withCount(
+-            stringResource(R.string.main_menu__categories),
+-            model.filteredCategoryIds.size,
+-          ),
+-        id = CATEGORIES,
+-        sectionState = sections,
+-        icon = Icons.Outlined.Category,
+-      ) {
+-        row { position ->
+-          ContentRow(position, title = null) {
+-            ChipFlowRow {
+-              categories.forEach { item ->
+-                val isSelected = item.id in model.filteredCategoryIds
+-                CategoryChip(
+-                  categoryItem = item,
+-                  selected = isSelected,
+-                  onSelected = {
+-                    if (isSelected) actions.removeCategory(item.id)
+-                    else actions.addCategory(item.id)
+-                  },
+-                )
+-              }
+-            }
+-          }
+-        }
+-      }
+-    }
+     if (model.repositories.isNotEmpty()) {
+       SettingsGroup(
+         title =
+@@ -243,6 +209,5 @@ fun AppsFilter(info: AppListInfo, modifier: Modifier = Modifier) {
+ /** „Kategorien · 2“, wenn Filter gesetzt sind. */
+ private fun withCount(title: String, count: Int) = if (count > 0) "$title · $count" else title
+ 
+-private const val CATEGORIES = "filter-categories"
+ private const val REPOSITORIES = "filter-repositories"
+ private const val ANTI_FEATURES = "filter-anti-features"
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
-index 928e090..3519e34 100644
+index 928e090..38d2933 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
 +++ b/app/src/main/kotlin/de/needanapp/myzel/ui/nav/BottomBar.kt
-@@ -3,9 +3,16 @@ package de.needanapp.myzel.ui.nav
+@@ -1,16 +1,24 @@
+ package de.needanapp.myzel.ui.nav
+ 
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.setValue
  import android.text.format.DateFormat
  import android.text.format.DateUtils
  import androidx.compose.foundation.layout.Column
@@ -752,15 +1826,59 @@ index 928e090..3519e34 100644
  import androidx.compose.material.icons.Icons
  import androidx.compose.material.icons.filled.Menu
  import androidx.compose.material.icons.filled.MoreHoriz
-@@ -30,6 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
- import androidx.compose.runtime.setValue
+ import androidx.compose.material.icons.outlined.SyncProblem
+-import androidx.compose.material.icons.outlined.Watch
+ import androidx.compose.material3.Badge
+ import androidx.compose.material3.BadgedBox
+ import androidx.compose.material3.Icon
+@@ -22,14 +30,13 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.DisposableEffect
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.collectAsState
+-import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableIntStateOf
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.saveable.rememberSaveable
+-import androidx.compose.runtime.setValue
  import androidx.compose.ui.Modifier
  import androidx.compose.ui.graphics.vector.ImageVector
 +import androidx.compose.ui.platform.LocalConfiguration
  import androidx.compose.ui.platform.LocalContext
  import androidx.compose.ui.platform.LocalInspectionMode
  import androidx.compose.ui.res.pluralStringResource
-@@ -199,7 +207,10 @@ fun NavigationRail(
+@@ -56,7 +63,6 @@ import de.needanapp.myzel.favorites.FavoritesEntryPoint
+ import de.needanapp.myzel.repo.RepoUpdateRun
+ import de.needanapp.myzel.repo.RepoUpdateStep
+ import de.needanapp.myzel.ui.MyzelLogo
+-import de.needanapp.myzel.watch.ui.WatchPage
+ import java.util.Date
+ import org.fdroid.BuildConfig.VERSION_NAME
+ import org.fdroid.R
+@@ -72,7 +78,7 @@ import org.fdroid.ui.navigation.topLevelRoutes
+ /**
+  * Ersatz für org.fdroid.ui.navigation.BottomBar mit derselben Signatur: in der Mitte die
+  * Navigationspille (Entdecken, Suche, Meine Apps), rechts ein kleiner runder Knopf, der nach oben
+- * ein Menü mit Favoriten, Uhr, Paketquellen, Einstellungen, Alle Apps und Über aufklappt. Die
++ * ein Menü mit Favoriten, Paketquellen, Einstellungen, Alle Apps und Über aufklappt. Die
+  * Knöpfe standen bei F-Droid oben in der Kopfzeile von Entdecken.
+  */
+ @Composable
+@@ -105,12 +111,11 @@ fun BottomBar(model: MainModel, currentNavKey: NavKey, onNav: (NavKey) -> Unit)
+       TopLevelSwipe.clear()
+       onNav(topLevelRoutes[index])
+     },
+-    // Favoriten, Uhr, Paketquellen und Einstellungen, dann was bei F-Droid im Menü oben rechts
++    // Favoriten, Paketquellen und Einstellungen, dann was bei F-Droid im Menü oben rechts
+     // stand
+     menuActions =
+       listOf(
+         favoritesAction(onNav, rememberFavoriteCount()),
+-        watchAction(onNav),
+         reposAction(repoIssues, onNav, repos.active),
+       ) +
+         (listOf(NavDestinations.Settings) + getMoreMenuItems(context)).map { dest ->
+@@ -199,7 +204,10 @@ fun NavigationRail(
  ) {
    var showMore by rememberSaveable { mutableStateOf(false) }
    val repoIssues = rememberRepoIssues()
@@ -772,7 +1890,7 @@ index 928e090..3519e34 100644
      Column {
        org.fdroid.ui.navigation.NavigationRail(
          numUpdates = numUpdates,
-@@ -209,7 +220,7 @@ fun NavigationRail(
+@@ -209,7 +217,7 @@ fun NavigationRail(
          modifier = Modifier.weight(1f),
        )
        Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 16.dp)) {
@@ -781,7 +1899,7 @@ index 928e090..3519e34 100644
            .forEach { action ->
              IconButton(onClick = action.onClick) {
                val count = action.badgeCount ?: 0
-@@ -221,7 +232,8 @@ fun NavigationRail(
+@@ -221,7 +229,8 @@ fun NavigationRail(
        }
      }
    }
@@ -791,7 +1909,15 @@ index 928e090..3519e34 100644
  }
  
  @Composable
-@@ -247,7 +259,7 @@ private fun toolbarActions(
+@@ -232,7 +241,6 @@ private fun toolbarActions(
+ ): List<PillAction> =
+   listOf(
+     favoritesAction(onNav),
+-    watchAction(onNav),
+     reposAction(repoIssues, onNav),
+     PillAction(NavDestinations.Settings.icon, stringResource(NavDestinations.Settings.label)) {
+       onNav(NavigationKey.Settings)
+@@ -247,18 +255,13 @@ private fun toolbarActions(
  @Composable
  private fun favoritesAction(onNav: (NavKey) -> Unit, count: Int? = null): PillAction =
    PillAction(
@@ -800,7 +1926,18 @@ index 928e090..3519e34 100644
      stringResource(R.string.myzel_favorites),
      value = count?.takeIf { it > 0 }?.toString(),
    ) {
-@@ -455,8 +467,13 @@ private val NEEDANAPP_MENU_LOGO_PRESSED = 30.dp
+     onNav(Favorites)
+   }
+ 
+-/** Die Seite „Uhr“: Einrichten und Stand der Wear-OS-Uhr. */
+-@Composable
+-private fun watchAction(onNav: (NavKey) -> Unit): PillAction =
+-  PillAction(Icons.Outlined.Watch, stringResource(R.string.myzel_watch)) { onNav(WatchPage) }
+-
+ /**
+  * Die Paketquellen. Lassen sich welche wiederholt nicht aktualisieren, zählt das Abzeichen am
+  * Menüknopf sie, und der Eintrag sagt es (das Design-Paket zeigt Abzeichen nur am Knopf).
+@@ -455,8 +458,13 @@ private val NEEDANAPP_MENU_LOGO_PRESSED = 30.dp
  
  /** Was bei F-Droid im Menü oben rechts stand: Alle Apps und Über (je nach Variante mehr). */
  @Composable
@@ -815,13 +1952,44 @@ index 928e090..3519e34 100644
      getMoreMenuItems(LocalContext.current).forEach { dest ->
        SheetAction(
          icon = dest.icon,
-@@ -467,5 +484,6 @@ private fun MoreSheet(onDismiss: () -> Unit, onNav: (NavKey) -> Unit) {
+@@ -467,5 +475,6 @@ private fun MoreSheet(onDismiss: () -> Unit, onNav: (NavKey) -> Unit) {
          },
        )
      }
 +    }
    }
  }
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/nav/ExtraNavigationEntries.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/nav/ExtraNavigationEntries.kt
+index 1eb0e30..d952bd8 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/nav/ExtraNavigationEntries.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/nav/ExtraNavigationEntries.kt
+@@ -1,5 +1,6 @@
+ package de.needanapp.myzel.ui.nav
+ 
++import org.fdroid.ui.navigation.extraNavigationEntries as fdroidExtraNavigationEntries
+ import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+ import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
+@@ -15,11 +16,8 @@ import de.needanapp.myzel.favorites.FavoritesViewModel
+ import de.needanapp.myzel.recent.RecentApps
+ import de.needanapp.myzel.recent.RecentAppsScreen
+ import de.needanapp.myzel.recent.RecentAppsViewModel
+-import de.needanapp.myzel.watch.ui.WatchPage
+-import de.needanapp.myzel.watch.ui.WatchScreen
+ import org.fdroid.ui.navigation.NavigationKey
+ import org.fdroid.ui.navigation.Navigator
+-import org.fdroid.ui.navigation.extraNavigationEntries as fdroidExtraNavigationEntries
+ 
+ /**
+  * Ersatz für org.fdroid.ui.navigation.extraNavigationEntries in Main.kt, über den Import
+@@ -58,7 +56,6 @@ fun EntryProviderScope<NavKey>.extraNavigationEntries(navigator: Navigator) {
+       onItemClick = openDetails,
+     )
+   }
+-  entry(key = WatchPage) { WatchScreen(hiltViewModel(), onBackClicked = { navigator.goBack() }) }
+ }
+ 
+ /** Auf großen Bildschirmen die App, deren Details neben der Liste offen sind. */
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/repositories/RepoDetailsContent.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/repositories/RepoDetailsContent.kt
 index bb64f50..f556ca1 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/repositories/RepoDetailsContent.kt
@@ -835,6 +2003,66 @@ index bb64f50..f556ca1 100644
            )
          }
        },
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/search/Search.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/search/Search.kt
+index fd875fa..6307230 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/search/Search.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/search/Search.kt
+@@ -79,10 +79,6 @@ import kotlinx.coroutines.launch
+ import org.fdroid.R
+ import org.fdroid.search.SavedSearch
+ import org.fdroid.search.SearchHelper.isSearchable
+-import org.fdroid.ui.categories.CategoryChip
+-import org.fdroid.ui.categories.CategoryItem
+-import org.fdroid.ui.categories.ChipFlowRow
+-import org.fdroid.ui.lists.AppListType
+ import org.fdroid.ui.navigation.NavigationKey
+ import org.fdroid.ui.search.SearchInfo
+ import org.fdroid.ui.search.SearchResults
+@@ -118,7 +114,7 @@ fun GlobalSearch(
+       (info.showKeyboard ||
+         (info.autoShowKeyboard &&
+           (searchResults == null ||
+-            searchResults.apps.isEmpty() && searchResults.categories.isEmpty())))
++            searchResults.apps.isEmpty())))
+   Scaffold(
+     topBar = {
+       TopSearchBar(
+@@ -302,7 +298,6 @@ private fun SearchContent(
+         )
+       }
+     } else {
+-      if (searchResults.categories.isNotEmpty()) categories(searchResults.categories, onNav)
+       if (searchResults.apps.isEmpty() && textFieldState.text.isSearchable()) {
+         item(key = "empty", contentType = "empty") {
+           EmptyState(
+@@ -365,27 +360,5 @@ private fun LazyListScope.pastSearches(
+   }
+ }
+ 
+-/** Kategorien als Chips unter einem Abschnittstitel. */
+-private fun LazyListScope.categories(
+-  categories: List<CategoryItem>,
+-  onNav: (NavigationKey) -> Unit,
+-) {
+-  item(key = "categoriesHeader", contentType = "header") {
+-    SectionTitle(stringResource(R.string.main_menu__categories))
+-  }
+-  item(key = "categories", contentType = "categories") {
+-    ChipFlowRow(Modifier.padding(horizontal = 16.dp)) {
+-      categories.forEach { category ->
+-        CategoryChip(
+-          categoryItem = category,
+-          onClick = {
+-            onNav(NavigationKey.AppList(AppListType.Category(category.name, category.id)))
+-          },
+-        )
+-      }
+-    }
+-  }
+-}
+-
+ /** So lange nach dem letzten Tastendruck sucht das Suchfeld los (F-Droid: 500 ms). */
+ private const val SEARCH_DELAY_MILLIS = 150L
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/settings/BackupDialogs.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/settings/BackupDialogs.kt
 index 49bf61c..ba8bc91 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/ui/settings/BackupDialogs.kt
@@ -882,6 +2110,108 @@ index f2c1373..998cace 100644
                  }
                  is InstallAccess.Denied -> denied = method to access
                }
+diff --git a/app/src/main/kotlin/de/needanapp/myzel/ui/settings/Settings.kt b/app/src/main/kotlin/de/needanapp/myzel/ui/settings/Settings.kt
+index 8e335bc..50b71f8 100644
+--- a/app/src/main/kotlin/de/needanapp/myzel/ui/settings/Settings.kt
++++ b/app/src/main/kotlin/de/needanapp/myzel/ui/settings/Settings.kt
+@@ -1,5 +1,8 @@
+ package de.needanapp.myzel.ui.settings
+ 
++import androidx.compose.material.icons.outlined.VisibilityOff
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.setValue
+ import android.content.Intent
+ import android.net.Uri
+ import android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS
+@@ -30,9 +33,7 @@ import androidx.compose.material.icons.outlined.SystemSecurityUpdateWarning
+ import androidx.compose.material.icons.outlined.Update
+ import androidx.compose.material.icons.outlined.UpdateDisabled
+ import androidx.compose.material.icons.outlined.Upload
+-import androidx.compose.material.icons.outlined.VisibilityOff
+ import androidx.compose.material.icons.outlined.VpnLock
+-import androidx.compose.material.icons.outlined.Watch
+ import androidx.compose.material3.ExperimentalMaterial3Api
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+@@ -40,10 +41,8 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.MutableState
+ import androidx.compose.runtime.collectAsState
+-import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.saveable.rememberSaveable
+-import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.res.stringResource
+@@ -66,8 +65,6 @@ import de.needanapp.myzel.ui.compat.AppIconDialog
+ import de.needanapp.myzel.ui.compat.BackButton
+ import de.needanapp.myzel.ui.compat.Scaffold
+ import de.needanapp.myzel.ui.compat.TopAppBar
+-import de.needanapp.myzel.watch.ui.HiddenDevicesSheet
+-import de.needanapp.myzel.watch.ui.rememberHiddenDevices
+ import java.lang.System.currentTimeMillis
+ import java.util.concurrent.TimeUnit.HOURS
+ import kotlinx.coroutines.flow.Flow
+@@ -106,7 +103,7 @@ import org.fdroid.ui.utils.launchSafe
+ import org.fdroid.ui.utils.startActivitySafe
+ import org.fdroid.utils.getLogName
+ 
+-private val SECTION_IDS = listOf("updates", "network", "privacy", "watch", "backup")
++private val SECTION_IDS = listOf("updates", "network", "privacy", "backup")
+ 
+ /**
+  * Ersatz für org.fdroid.ui.settings.Settings mit derselben Signatur; Main.kt bindet ihn über den
+@@ -160,7 +157,6 @@ fun Settings(
+           item { UpdatesGroup(model, sections) }
+           item { NetworkGroup(sections) }
+           item { PrivacyGroup(sections) }
+-          item { WatchGroup(sections) }
+           item { BackupGroup(sections) }
+           item { DebugGroup(onSaveLogcat) }
+         }
+@@ -445,41 +441,6 @@ private fun PrivacyGroup(sections: SectionState) {
+   }
+ }
+ 
+-/**
+- * Die Uhr: Geräte mit Debugging über WLAN, die sich bei der Einrichtung als keine Uhr zeigten,
+- * blendet die Einrichtung aus; hier kommen sie zurück.
+- */
+-@Composable
+-private fun WatchGroup(sections: SectionState) {
+-  val hidden = rememberHiddenDevices()
+-  var showHidden by rememberSaveable { mutableStateOf(false) }
+-  SettingsGroup(
+-    stringResource(R.string.myzel_watch),
+-    id = "watch",
+-    sectionState = sections,
+-    icon = Icons.Outlined.Watch,
+-    block = RowPosition.MIDDLE,
+-  ) {
+-    row {
+-      ListRow(
+-        it,
+-        stringResource(R.string.myzel_settings_watch_hidden),
+-        summary =
+-          if (hidden.devices.isEmpty()) stringResource(R.string.myzel_settings_watch_hidden_none)
+-          else
+-            hidden.devices.joinToString { device ->
+-              if (device.name.isEmpty()) device.serial else "${device.name} (${device.serial})"
+-            },
+-        icon = Icons.Outlined.VisibilityOff,
+-        enabled = hidden.devices.isNotEmpty(),
+-        onClick = { showHidden = true },
+-      )
+-    }
+-  }
+-  if (showHidden && hidden.devices.isNotEmpty()) {
+-    HiddenDevicesSheet(hidden, onDismiss = { showHidden = false })
+-  }
+-}
+ 
+ /** Sichern und Wiederherstellen von Paketquellen, Favoriten, Einstellungen und Darstellung. */
+ @Composable
 diff --git a/app/src/main/kotlin/de/needanapp/myzel/watch/WatchBridge.kt b/app/src/main/kotlin/de/needanapp/myzel/watch/WatchBridge.kt
 index 4ce44b6..693e327 100644
 --- a/app/src/main/kotlin/de/needanapp/myzel/watch/WatchBridge.kt
@@ -2025,7 +3355,7 @@ index bb254c5..a7228df 100644
      </group>
  </vector>
 diff --git a/app/src/myzel/res/values-de/strings.xml b/app/src/myzel/res/values-de/strings.xml
-index e6c4539..ff0c11a 100644
+index e6c4539..43eaacf 100644
 --- a/app/src/myzel/res/values-de/strings.xml
 +++ b/app/src/myzel/res/values-de/strings.xml
 @@ -1,9 +1,9 @@
@@ -2037,7 +3367,7 @@ index e6c4539..ff0c11a 100644
 -    <string name="app_details_anti_features_text">Manche Apps weisen Funktionen auf, um die du nicht gebeten hast – und die du vielleicht gar nicht willst. Dazu gehören beispielsweise Werbung, Tracking oder die Abhängigkeit von proprietären Diensten. Diese werden als „unerwünschte Merkmale“ bezeichnet.\n\nApps in Myzel sind deutlich gekennzeichnet, wenn sie unerwünschte Merkmale enthalten, damit du eine fundierte Entscheidung treffen kannst.</string>
 +    <string name="about_title_full">Über EZ App Store</string>
 +    <string name="about_title_basic">Über EZ App Store</string>
-+    <string name="about_text">EZ App Store ist eine angepasste Ausgabe von Myzel mit dem vorkonfigurierten EZ-Apps-Katalog. Der Katalog enthält proprietäre EZ-Apps und DevSwitch Wear unter der GPL.\n\nMyzel stammt von needanapp.de und basiert auf dem F-Droid-Client. Silver Shadow veröffentlicht diese geänderte Ausgabe unter der GNU General Public License, Version 3 oder neuer. Quellcode und Bauanleitung: https://silvershadow321.github.io/EZApps/#install</string>
++    <string name="about_text">EZ App Store ist eine angepasste Ausgabe von Myzel mit dem vorkonfigurierten EZ-Apps-Katalog. \n\nMyzel stammt von needanapp.de und basiert auf dem F-Droid-Client. Silver Shadow veröffentlicht diese geänderte Ausgabe unter der GNU General Public License, Version 3 oder neuer. Quellcode und Bauanleitung: https://ezapp.store/#install</string>
 +    <string name="app_details_anti_features_text">Manche Apps weisen Funktionen auf, um die du nicht gebeten hast – und die du vielleicht gar nicht willst. Dazu gehören beispielsweise Werbung, Tracking oder die Abhängigkeit von proprietären Diensten. Diese werden als „unerwünschte Merkmale“ bezeichnet.\n\nApps in EZ App Store sind deutlich gekennzeichnet, wenn sie unerwünschte Merkmale enthalten, damit du eine fundierte Entscheidung treffen kannst.</string>
      <!-- Texte von F-Droid in der Wortwahl von Myzel: „Paketquelle“ statt „Repository“ -->
      <string name="app_issue_not_available_text">Die App wurde vielleicht entfernt oder stammte aus einer Paketquelle, die du entfernt oder ausgeschaltet hast.</string>
@@ -2078,7 +3408,7 @@ index bd6bd1c..de55d03 100644
 +    <color name="ic_launcher_background">#FFFFFF</color>
  </resources>
 diff --git a/app/src/myzel/res/values/strings.xml b/app/src/myzel/res/values/strings.xml
-index 614e731..1a9a257 100644
+index 614e731..1dcbb47 100644
 --- a/app/src/myzel/res/values/strings.xml
 +++ b/app/src/myzel/res/values/strings.xml
 @@ -2,11 +2,11 @@
@@ -2093,7 +3423,7 @@ index 614e731..1a9a257 100644
 +    <string name="app_name" translatable="false">EZ App Store</string>
 +    <string name="about_title_full">About EZ App Store</string>
 +    <string name="about_title_basic">About EZ App Store</string>
-+    <string name="about_text">EZ App Store is a customized edition of Myzel, preconfigured with the EZ Apps catalog. The catalog includes proprietary EZ apps and GPL-licensed DevSwitch Wear.\n\nMyzel is made by needanapp.de and based on the F-Droid client. This modified store is published by Silver Shadow under the GNU General Public License, version 3 or later. Corresponding source and build instructions: https://silvershadow321.github.io/EZApps/#install</string>
++    <string name="about_text">Browse, install and update Android phone apps from the EZ Apps catalog. EZ App Store is a customized edition of Myzel.\n\nMyzel is made by needanapp.de and based on the F-Droid client. This modified store is published by Silver Shadow under the GNU General Public License, version 3 or later. Corresponding source and build instructions: https://ezapp.store/#install</string>
 +    <string name="app_details_anti_features_text">Some apps come with behaviors you didn’t ask for — and might not want. Things like ads, tracking, or dependence on proprietary services. These are called Anti-Features. \n\nApps in EZ App Store are clearly labeled when they contain Anti-Features, so you can make an informed choice.</string>
      <!-- Texte von F-Droid in der Wortwahl von Myzel: „repository“ statt „repo“, Myzel statt F-Droid -->
      <string name="app_issue_not_available_text">The app may have been removed or came from a repository you removed or turned off.</string>
@@ -2243,7 +3573,7 @@ index d643686..d0636b0 100644
  /** Die Rechte, die Myzel Link zur Laufzeit braucht. */
  val linkPermissions: Array<String> = if (SDK_INT >= 31) arrayOf(BLUETOOTH_CONNECT) else emptyArray()
 diff --git a/myzel/version.properties b/myzel/version.properties
-index 91124cf..9482f02 100644
+index 91124cf..abc386c 100644
 --- a/myzel/version.properties
 +++ b/myzel/version.properties
 @@ -2,5 +2,5 @@
@@ -2252,8 +3582,8 @@ index 91124cf..9482f02 100644
  # der Paketquelle unter denen von Myzel liegen (bis 0.10.0 hatten beide 1 … 22).
 -versionName=0.24.3
 -versionCode=1048
-+versionName=0.24.10
-+versionCode=1065
++versionName=0.24.11
++versionCode=1066
 diff --git a/myzel/wear/build.gradle.kts b/myzel/wear/build.gradle.kts
 index a688ef0..3e24db2 100644
 --- a/myzel/wear/build.gradle.kts

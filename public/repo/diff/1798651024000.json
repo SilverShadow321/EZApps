@@ -1,0 +1,126 @@
+{
+  "repo": {
+    "timestamp": 1798659380000
+  },
+  "packages": {
+    "com.silvershadow.ezappsstore": {
+      "metadata": {
+        "added": 1798650748000,
+        "lastUpdated": 1798659377000,
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.11-source.zip",
+        "summary": {
+          "en-US": "Install and update EZ apps on your Android phone."
+        },
+        "description": {
+          "en-US": "Phone apps\nBrowse Android phone apps, read setup instructions and check for updates to your apps and the store itself.\n\nManage your catalog\nThe store opens with the EZ Apps collection ready to use. You can add other compatible app repositories in Settings.\n\nSetup: Phone requirements\nRequires Android 10 or newer. Allow app installations from EZ App Store when Android asks.\n\nUpdates\nInstall new versions over your existing apps to keep your settings. Android may ask you to confirm each update.\n\nADB: Not required. No ADB permission command is needed.\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.11-source.zip"
+        }
+      },
+      "versions": {
+        "8948ef0f4ddb9cd6ef02bcd2c3d904c833090ee0043f9ba791b57cd04bcedcef": null,
+        "6787d81f9b3d8fa86d92e0bd21b6ce53510a764a1dc2369b26bf7e8a22ba540c": {
+          "added": 1798659377000,
+          "file": {
+            "name": "/EZAppsStore-0.24.11.apk",
+            "sha256": "6787d81f9b3d8fa86d92e0bd21b6ce53510a764a1dc2369b26bf7e8a22ba540c",
+            "size": 36401324
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.24.11",
+            "versionCode": 1066,
+            "usesSdk": {
+              "minSdkVersion": 29,
+              "targetSdkVersion": 37
+            },
+            "signer": {
+              "sha256": [
+                "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.BLUETOOTH",
+                "maxSdkVersion": 30
+              },
+              {
+                "name": "android.permission.BLUETOOTH_ADMIN",
+                "maxSdkVersion": 30
+              },
+              {
+                "name": "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_LOCAL_NETWORK"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.REQUEST_INSTALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "android.permission.ENFORCE_UPDATE_OWNERSHIP"
+              },
+              {
+                "name": "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+              },
+              {
+                "name": "com.silvershadow.ezappsstore.permission.UPDATE_REPOS"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "com.silvershadow.ezappsstore.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "moe.shizuku.manager.permission.API_V23"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.READ_PHONE_STATE"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
