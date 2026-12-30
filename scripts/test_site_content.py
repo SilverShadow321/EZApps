@@ -1,6 +1,8 @@
 """Release updates must not leave stale installer or GPL-source fallbacks."""
 from pathlib import Path
 import tempfile
+import json
+from site_version import sync_version
 import unittest
 from site_content import updated_links, validate_static_links
 
@@ -42,6 +44,28 @@ class SiteContentTest(unittest.TestCase):
     def test_requires_static_href(self):
         with self.assertRaises(ValueError):
             updated_links('<a data-store-field="download">Install</a>', self.store, self.apps, self.root)
+
+    def test_website_follows_design_and_not_package_updates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "public"
+            (site / "repo").mkdir(parents=True)
+            (site.parent / "store").mkdir()
+            (site.parent / "store/website.json").write_text(json.dumps({"version": "1.2.4", "siteSha256": ""}))
+            (site / "repo/index.html").write_text('<link href="../style.css?v=1.2.4">')
+            for page in ("index.html", "privacy.html"):
+                (site / page).write_text('<small class="site-version" dir="ltr">v1.2.4</small>'
+                                        '<a href="installers/a.apk" data-store-field="download">Install</a>')
+            self.assertEqual(sync_version(site, write=True), "1.2.5")
+            for page in ("index.html", "privacy.html"):
+                f = site / page
+                f.write_text(f.read_text().replace("a.apk", "b.apk"))
+            (site / "catalog.json").write_text('{"version":"2.0"}')
+            self.assertEqual(sync_version(site, write=True), "1.2.5")
+            (site / "style.css").write_text("body { color: blue }")
+            with self.assertRaises(ValueError):
+                sync_version(site)
+            self.assertEqual(sync_version(site, write=True), "1.2.6")
+            self.assertEqual(sync_version(site), "1.2.6")
 
     def test_published_fallbacks_match_release_metadata(self):
         validate_static_links()

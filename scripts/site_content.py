@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import re
+from site_version import sync_version
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 
@@ -45,7 +46,9 @@ def process_static_links(public=PUBLIC, *, write=False):
 
 def sync_static_links(public=PUBLIC):
     process_static_links(public, write=True)
+    sync_version(public, write=True)
 
 
 def validate_static_links(public=PUBLIC):
     process_static_links(public)
+    sync_version(public)
