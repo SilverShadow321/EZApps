@@ -21,14 +21,14 @@ const path = require("node:path");
       const resources = performance.getEntriesByType("resource");
       return {transferBytes:resources.reduce((sum,item)=>sum+item.transferSize,0),
         external:resources.filter(item=>new URL(item.name).origin!==location.origin).map(item=>item.name),
-        screenshots:resources.filter(item=>item.name.includes("/screenshots/") || item.name.endsWith("/store-phone-blue.png")).map(item=>item.name).sort()};
+        screenshots:resources.filter(item=>item.name.includes("/screenshots/") || item.name.endsWith("/store-phone-blue.png?v=blue2")).map(item=>item.name).sort()};
     });
     const published = ["https://ezapp.store/", "https://silvershadow321.github.io/EZApps/"].includes(base);
     const counter = "https://hits.sh/ezapp.store/catalog.svg?style=flat-square&label=%20&color=193451&labelColor=193451";
     assert.ok(budget.external.length === 0 ||
       (published && budget.external.length === 1 && budget.external[0] === counter),
       "Only the production counter image may load from another origin");
-    const hero = ["store-phone-blue.png", "screenshots/EZWearStore/watch-apps.png"]
+    const hero = ["store-phone-blue.png?v=blue2", "screenshots/EZWearStore/watch-apps.png"]
       .map(file => new URL(file,base).href).sort();
     assert.deepEqual(budget.screenshots,hero,"Only the two store previews should load before opening details");
     assert.deepEqual(await page.locator(".device-art img").evaluateAll(async images => {
