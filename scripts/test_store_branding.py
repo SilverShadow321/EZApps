@@ -14,11 +14,11 @@ class BrandingTests(unittest.TestCase):
         app = ET.parse(wear / "AndroidManifest.xml").find("application")
         self.assertEqual(app.get(ANDROID + "icon"), "@drawable/ic_ez_wear")
         icon = ET.parse(wear / "res/drawable/ic_ez_wear.xml").getroot()
-        paths = icon.findall("path")
+        paths = list(icon.iter("path"))
         self.assertEqual([node.get(ANDROID + "fillColor") for node in paths],
-                         ["#02152F", "#FFFFFF", "#00CFFA", "#00CFFA", "@android:color/transparent", "@android:color/transparent"])
-        self.assertEqual(paths[4].get(ANDROID + "strokeColor"), "#FFFFFF")
-        self.assertEqual(paths[-1].get(ANDROID + "strokeColor"), "#65CAFF")
+                         ["#FFFFFF", "#000000", "#4779AD", "#4779AD", "#FFFFFF", "@android:color/transparent"])
+        self.assertEqual(paths[-1].get(ANDROID + "strokeColor"), "#4779AD")
+        self.assertEqual(icon.find("group/clip-path").get(ANDROID + "pathData"), paths[-1].get(ANDROID + "pathData"))
         screen = (wear / "kotlin/de/needanapp/myzel/wear/store/StoreScreen.kt").read_text(encoding="utf-8")
         self.assertIn("R.drawable.ic_ez_wear", screen)
 
@@ -63,12 +63,20 @@ class BrandingTests(unittest.TestCase):
         fallback = ET.parse(WORK / "app/src/ez/res/mipmap-anydpi/ic_ez_apps.xml").getroot()
         self.assertEqual("vector", fallback.tag)
         for artwork in [fallback, ET.parse(WORK / "app/src/myzel/res/drawable/ic_launcher_foreground.xml").getroot()]:
-            tiles = next(node for node in artwork.iter("path") if "M157,268" in node.get(ANDROID + "pathData", ""))
+            row = 262
+            tiles = next(node for node in artwork.iter('path') if f'M151,{row}' in node.get(ANDROID + 'pathData', ''))
+            if artwork is fallback:
+                self.assertIn("A63,63", artwork.find("group/clip-path").get(ANDROID + "pathData"))
+            else:
+                group = next(g for g in artwork.iter('group') if tiles in g)
+                center = float(group.get(ANDROID + 'translateY')) + 303 * float(group.get(ANDROID + 'scaleY'))
+                self.assertAlmostEqual(center, (220 + 308) / 2)
             self.assertEqual("#FFFFFF", tiles.get(ANDROID + "fillColor"))
             self.assertEqual(4, tiles.get(ANDROID + "pathData").count("M"))
+        self.assertFalse(any(ANDROID + "strokeColor" in path.attrib for path in artwork.iter("path")), "Let Android mask the adaptive icon")
         for folder in ["values", "values-night"]:
             color = ET.parse(WORK / ("app/src/myzel/res/" + folder + "/ic_launcher_background.xml")).getroot()
-            self.assertEqual("#02152F", color.find("color").text)
+            self.assertEqual("#FFFFFF", color.find("color").text)
 
     def test_upstream_credits_remain(self):
         about = (WORK / "app/src/myzel/res/values/strings.xml").read_text(encoding="utf-8")

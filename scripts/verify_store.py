@@ -83,7 +83,11 @@ def verify_source(path):
             strings = archive.read("upstream/app/src/main/res/values/myzel_strings.xml").decode()
             assert '>EZ Apps Store</string>' in strings and '>myzel</string>' not in strings
             logo = archive.read("upstream/app/src/main/res/drawable/myzel_logo.xml").decode()
-            if config["versionCode"] >= 1061:
+            if config["versionCode"] >= 1062:
+                assert '#FFFFFF' in logo and '#4779AD' in logo and 'M151,262' in logo
+                foreground = archive.read("upstream/app/src/myzel/res/drawable/ic_launcher_foreground.xml")
+                assert b"strokeColor" not in foreground and b"M151,262" in foreground
+            elif config["versionCode"] >= 1061:
                 assert '#02152F' in logo and 'M83,84H207' in logo and 'M157,268' in logo
             else:
                 assert '#173B68' in logo and 'M28,37h30' in logo

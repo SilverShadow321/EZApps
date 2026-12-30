@@ -76,16 +76,10 @@ def vector_svg(path):
 
 def icon_for(app, home, target):
     project = home / app["project"]
-    if app["project"] == "EZWearStore":
+    if app["project"] in {"EZAppsStore", "EZWearStore"}:
         import cairosvg
-        artwork = ROOT / "store/wear/src/main/res/drawable/ic_ez_wear.xml"
-        cairosvg.svg2png(bytestring=vector_svg(artwork).encode(), write_to=str(target),
-                        output_width=256, output_height=256)
-        return
-    if app["project"] == "EZAppsStore":
-        import cairosvg
-        cairosvg.svg2png(url=str(ROOT / "public/logo.svg"), write_to=str(target),
-                        output_width=256, output_height=256)
+        artwork = ROOT / "store" / (app["project"] + ".svg")
+        cairosvg.svg2png(url=str(artwork), write_to=str(target), output_width=256, output_height=256)
         return
     if app["project"] == "EZTranslate":
         import cairosvg

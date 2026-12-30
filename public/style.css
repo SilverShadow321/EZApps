@@ -810,8 +810,8 @@ dialog::backdrop {
 }
 .dialog-heading img {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   border-radius: 10px;
   object-fit: contain;
 }

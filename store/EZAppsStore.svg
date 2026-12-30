@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 62 246 246">
+<defs>
+<clipPath id="c">
+<rect x="62" y="62" width="246" height="246" rx="63"/>
+</clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="370" height="370" fill="#FFFFFF"/>
+<g transform="translate(74,70) scale(0.6)">
+<g transform="translate(14,-3) scale(0.92)">
+<path d="M83,84H207L187,115H114L107,142H192L170,173H100L93,201H183L161,234H46Z" fill="#000000"/>
+<path d="M222,85H326L245,201H320L311,234H176L260,115H201Z" fill="#4779AD"/>
+</g>
+</g>
+<path d="M0,238Q185,202 370,238V370H0Z" fill="#4779AD"/>
+<g transform="translate(74,82.2) scale(0.6)">
+<path d="M151,262h19q7,0 7,7v19q0,7 -7,7h-19q-7,0 -7,-7v-19q0,-7 7,-7ZM151,311h19q7,0 7,7v19q0,7 -7,7h-19q-7,0 -7,-7v-19q0,-7 7,-7ZM200,262h19q7,0 7,7v19q0,7 -7,7h-19q-7,0 -7,-7v-19q0,-7 7,-7ZM200,311h19q7,0 7,7v19q0,7 -7,7h-19q-7,0 -7,-7v-19q0,-7 7,-7Z" fill="#FFFFFF"/>
+</g>
+</g>
+<rect x="64.5" y="64.5" width="241" height="241" rx="60.5" stroke="#4779AD" stroke-width="5" fill="none"/>
+</svg>

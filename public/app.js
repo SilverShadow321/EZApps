@@ -42,7 +42,7 @@ if (!dialog) {
   dialog.setAttribute("aria-describedby", "detail-summary");
   dialog.innerHTML = `
     <div class="dialog-header">
-      <div class="dialog-heading"><img id="detail-icon" width="44" height="44" alt="">
+      <div class="dialog-heading"><img id="detail-icon" width="56" height="56" alt="">
         <div><p id="detail-platform" class="eyebrow"></p><h2 id="detail-title"></h2></div>
       </div>
       <button class="close-icon" type="button" data-close-dialog aria-label="Close app details" autofocus><span aria-hidden="true">×</span></button>
