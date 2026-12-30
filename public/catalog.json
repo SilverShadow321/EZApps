@@ -981,7 +981,7 @@
       "preview": false,
       "summary": "Install and update EZ apps on your Android phone.",
       "description": "Phone apps\nBrowse Android phone apps, read setup instructions and check for updates to your apps and the store itself.\n\nWatch apps and faces\nUse EZ Wear Store on your Wear OS watch to browse, install and update watch apps and faces.\n\nManage your catalog\nThe store opens with the EZ Apps collection ready to use. You can add other compatible app repositories in Settings.",
-      "setup": "Phone requirements\nRequires Android 10 or newer. Allow app installations from EZ App Store when Android asks. Update over the existing installation to keep your settings.\n\nOptional watch setup\nThe Watch page helps you install EZ Wear Store using wireless debugging.",
+      "setup": "Phone requirements\nRequires Android 10 or newer. Allow app installations from EZ App Store when Android asks. Update over the existing installation to keep your settings.\n\nOptional watch setup\nThe Watch page helps you install EZ Wear Store using wireless debugging. For Bluetooth transfers, open Settings → Phone link in EZ Wear Store.",
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
@@ -1017,7 +1017,7 @@
         "ru": {
           "summary": "Устанавливайте и обновляйте приложения EZ на телефоне Android.",
           "description": "Приложения для телефона\nВыбирайте приложения для Android, читайте инструкции и проверяйте обновления приложений и самого магазина.\n\nПриложения и циферблаты для часов\nОткройте EZ Wear Store на часах Wear OS, чтобы выбрать, установить или обновить приложения и циферблаты.\n\nУправление каталогом\nКоллекция EZ Apps доступна сразу после запуска. В настройках можно добавить другие совместимые каталоги приложений.",
-          "setup": "Требования к телефону\nНужен Android 10 или новее. Если система запросит разрешение на установку из EZ App Store, предоставьте его.\n\nНастройка часов по желанию\nВкладка Watch поможет установить EZ Wear Store с помощью беспроводной отладки.",
+          "setup": "Требования к телефону\nНужен Android 10 или новее. Если система запросит разрешение на установку из EZ App Store, предоставьте его.\n\nНастройка часов по желанию\nВкладка Watch поможет установить EZ Wear Store с помощью беспроводной отладки. Для передачи по Bluetooth откройте Settings → Phone link в EZ Wear Store.",
           "screenshots": {
             "discover.png": {
               "alt": "Каталог приложений для телефона",
@@ -1029,7 +1029,7 @@
         "he": {
           "summary": "התקנה ועדכון של אפליקציות EZ בטלפון Android.",
           "description": "אפליקציות לטלפון\nבחרו אפליקציות לטלפון Android, קראו הוראות התקנה ובדקו אם יש עדכונים לאפליקציות ולחנות עצמה.\n\nאפליקציות ולוחות שעון\nפתחו את EZ Wear Store בשעון Wear OS כדי לבחור, להתקין ולעדכן אפליקציות ולוחות שעון.\n\nניהול הקטלוג\nהאוסף של EZ Apps זמין מיד בפתיחת החנות. בהגדרות אפשר להוסיף מאגרי אפליקציות תואמים נוספים.",
-          "setup": "דרישות הטלפון\nנדרש Android 10 ומעלה. אם המערכת מבקשת, יש לאשר התקנה מ־EZ App Store.\n\nהגדרת שעון לפי בחירה\nעמוד השעון מסייע בהתקנת EZ Wear Store באמצעות ניפוי באגים אלחוטי.",
+          "setup": "דרישות הטלפון\nנדרש Android 10 ומעלה. אם המערכת מבקשת, יש לאשר התקנה מ־EZ App Store.\n\nהגדרת שעון לפי בחירה\nעמוד השעון מסייע בהתקנת EZ Wear Store באמצעות ניפוי באגים אלחוטי. להעברה דרך Bluetooth פתחו את Settings ← Phone link ב־EZ Wear Store.",
           "screenshots": {
             "discover.png": {
               "alt": "קטלוג האפליקציות לטלפון",
