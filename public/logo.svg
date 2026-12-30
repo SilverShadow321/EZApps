@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 370">
 <defs><clipPath id="shape"><rect x="4" y="4" width="362" height="362" rx="86"/></clipPath></defs>
 <g clip-path="url(#shape)">
-<rect width="370" height="370" fill="#02152F"/>
+<rect width="370" height="370" fill="#193451"/>
 <g transform="translate(14,-3) scale(.92)">
 <path fill="white" d="M83,84H207L187,115H114L107,142H192L170,173H100L93,201H183L161,234H46Z"/>
-<path fill="#00CFFA" d="M222,85H326L245,201H320L311,234H176L260,115H201Z"/>
+<path fill="#91BCE8" d="M222,85H326L245,201H320L311,234H176L260,115H201Z"/>
 </g>
-<path fill="#00CFFA" d="M0 273 Q185 221 370 273 V370 H0Z"/>
+<path fill="#4779AD" d="M0 273 Q185 221 370 273 V370 H0Z"/>
 <g fill="#FFFFFF">
 <rect x="151" y="268" width="29" height="29" rx="6"/>
 <rect x="190" y="268" width="29" height="29" rx="6"/>
 <rect x="151" y="307" width="29" height="29" rx="6"/>
 <rect x="190" y="307" width="29" height="29" rx="6"/>
 </g></g>
-<rect x="4" y="4" width="362" height="362" rx="86" stroke="#65CAFF" stroke-width="7" fill="none"/>
+<rect x="4" y="4" width="362" height="362" rx="86" stroke="#7698BA" stroke-width="7" fill="none"/>
 </svg>

@@ -159,6 +159,10 @@ function formattedCopy(text, headingTag = "h3") {
   return content;
 }
 
+function websiteIcon(app) {
+  return app.project === "EZAppsStore" ? document.querySelector("header .brand img").src : app.icon;
+}
+
 function openDetails(original) {
   const app = localized(original);
   dialog.querySelector(".close-icon").setAttribute("aria-label", t("Close app details","סגירת פרטי היישום","Закрыть описание"));
@@ -166,7 +170,7 @@ function openDetails(original) {
   dialog.querySelector("#detail-download").textContent = apkLabel();
   document.querySelector("#detail-title").textContent = app.name;
   document.querySelector("#detail-platform").textContent = platformLabel(app.platform);
-  document.querySelector("#detail-icon").src = app.icon;
+  document.querySelector("#detail-icon").src = websiteIcon(app);
   const body = document.querySelector("#detail-body");
   const summary = el("p", "detail-summary", app.summary);
   summary.id = "detail-summary";
@@ -298,7 +302,7 @@ function render() {
     card.id = app.project;
     const top = el("div", "app-card-top");
     const icon = el("img", "app-icon");
-    icon.src = app.icon;
+    icon.src = websiteIcon(app);
     icon.alt = "";
     icon.width = 44;
     icon.height = 44;
