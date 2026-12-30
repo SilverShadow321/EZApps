@@ -2,10 +2,10 @@
   <defs><clipPath id="mask"><rect width="16" height="16" rx="4"/></clipPath></defs>
   <g clip-path="url(#mask)">
     <path fill="#FFFFFF" d="M0 0H16V16H0Z"/>
-    <path fill="#000000" d="M3 2H9L8 3.5H4.8L4.5 4.6H8L7 6H4.2L3.9 7.3H7.3L6.3 8.8H1.5Z"/>
-    <path fill="#4779AD" d="M9.7 2H15L10.6 7.3H14L13.6 8.8H7L11.4 3.5H8.7Z"/>
-    <path fill="#4779AD" d="M0 11Q8 7.5 16 11V16H0Z"/>
-    <path fill="#fff" d="M5 10H7V12H5ZM9 10H11V12H9ZM5 13H7V15H5ZM9 13H11V15H9Z"/>
+    <path fill="#000000" d="M3.35 3H9L8 4.35H5L4.75 5.3H8L7 6.65H4.45L4.2 7.65H7.15L6.15 9H2Z"/>
+    <path fill="#4779AD" d="M10 3H14.5L10.9 7.65H13.5L13.2 9H7.5L11.35 4.35H9Z"/>
+    <path fill="#4779AD" d="M0 11.5Q8 9 16 11.5V16H0Z"/>
+    <path fill="#fff" d="M5 11H7V12.5H5ZM9 11H11V12.5H9ZM5 13.5H7V15H5ZM9 13.5H11V15H9Z"/>
   </g>
   <rect x=".5" y=".5" width="15" height="15" rx="3.5" fill="none" stroke="#4779AD"/>
 </svg>
