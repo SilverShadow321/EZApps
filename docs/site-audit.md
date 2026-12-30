@@ -1,5 +1,12 @@
 # EZ Apps website audit
 
+## Browser tab theme switching
+
+Checked both initial themes and live switches in both directions on the
+catalog and privacy pages in Chrome. Sampled the E in each selected PNG.
+The standard layout, accessibility and degraded network checks passed.
+Browser-specific theme overrides and physical devices were untested.
+
 ## Website v1.2.4 and EZ Apps Store 0.24.6
 
 Captured the home preview and listing on Android 10 with the new app grid.
