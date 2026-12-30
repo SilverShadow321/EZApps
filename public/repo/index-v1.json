@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798604802000,
+    "timestamp": 1798614437000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -45,18 +45,18 @@
         "System",
         "Utilities"
       ],
-      "suggestedVersionName": "0.24.7",
-      "suggestedVersionCode": "1062",
-      "description": "Browse by device\nFind Android phone apps, Wear OS apps and watch faces in one place. Read the description and setup guide, install an app and check for updates, including updates to the store itself.\n\nSet up a watch\nUse the Watch page to install the included EZ Wear Store. After setup, download apps directly on your watch or send them over Bluetooth from your phone.\n\nManage your catalog\nThe store opens with the EZ Apps collection ready to use. You can add other compatible app repositories in Settings.\n\nSetup: Phone requirements\nRequires Android 10 or newer. Allow app installations from EZ Apps Store when Android asks. Update over the existing installation to keep your settings.\n\nOptional watch setup\nWatch setup includes a one-time wireless-debugging step. Later phone-to-watch transfers use Bluetooth.\n\nADB: Not required. No ADB permission command for phone use. The Watch page can guide one-time wireless-debugging setup for a watch.\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.7-source.zip\n\nWatch edition: Install from your wrist\nBrowse Wear OS apps and watch faces, check setup requirements and download directly on your watch. Once set up, you can install apps without a computer or a phone nearby.\n\nFind updates\nRefresh the catalog and compare your installed version with the available one. Tap Update to install a newer version, including updates to EZ Wear Store. You can still browse the last saved catalog offline.\n\nReceive apps from your phone\nOpen Settings and choose Phone link to receive apps from EZ Apps Store over Bluetooth.\n\nSetup: Watch requirements\nRequires Wear OS 3 or newer. For first-time install access, use the phone store's Watch page or the optional ADB fallback below. Android may ask you to confirm installation.\n\nUpgrading from version 0.1.0\nUse EZ Apps Store on your phone or download the watch version here for the first update. After that, you can update the store from your watch.\n\nChoose a new watch face\nInstalling a face keeps your current one active. To switch, press and hold your watch face and choose the new design. The EZ watch faces require Wear OS 5 or newer.\n\nADB: Optional. One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.\nadb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.7-source.zip",
+      "suggestedVersionName": "0.24.8",
+      "suggestedVersionCode": "1063",
+      "description": "Browse by device\nFind Android phone apps, Wear OS apps and watch faces in one place. Read the description and setup guide, install an app and check for updates, including updates to the store itself.\n\nSet up a watch\nUse the Watch page to install the included EZ Wear Store. After setup, download apps directly on your watch or send them over Bluetooth from your phone.\n\nManage your catalog\nThe store opens with the EZ Apps collection ready to use. You can add other compatible app repositories in Settings.\n\nSetup: Phone requirements\nRequires Android 10 or newer. Allow app installations from EZ Apps Store when Android asks. Update over the existing installation to keep your settings.\n\nOptional watch setup\nWatch setup includes a one-time wireless-debugging step. Later phone-to-watch transfers use Bluetooth.\n\nADB: Not required. No ADB permission command for phone use. The Watch page can guide one-time wireless-debugging setup for a watch.\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.8-source.zip\n\nWatch edition: Install from your wrist\nBrowse Wear OS apps and watch faces, check setup requirements and download directly on your watch. Once set up, you can install apps without a computer or a phone nearby.\n\nFind updates\nRefresh the catalog and compare your installed version with the available one. Tap Update to install a newer version, including updates to EZ Wear Store. You can still browse the last saved catalog offline.\n\nReceive apps from your phone\nOpen Settings and choose Phone link to receive apps from EZ Apps Store over Bluetooth.\n\nSetup: Watch requirements\nRequires Wear OS 3 or newer. For first-time install access, use the phone store's Watch page or the optional ADB fallback below. Android may ask you to confirm installation.\n\nUpgrading from version 0.1.0\nUse EZ Apps Store on your phone or download the watch version here for the first update. After that, you can update the store from your watch.\n\nChoose a new watch face\nInstalling a face keeps your current one active. To switch, press and hold your watch face and choose the new design. The EZ watch faces require Wear OS 5 or newer.\n\nADB: Optional. One-time install-access fallback if the watch cannot open Android's installation permission screen. The phone store's Watch setup can handle this instead. Android can still ask you to confirm each installation. Connect ADB to the watch first.\nadb shell appops set com.silvershadow.ezappsstore REQUEST_INSTALL_PACKAGES allow\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.8-source.zip",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "GPL-3.0-or-later",
       "name": "EZ Apps Store",
-      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.7-source.zip",
+      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.8-source.zip",
       "summary": "EZ Apps Store for phones; EZ Wear Store for watches.",
       "webSite": "https://silvershadow321.github.io/EZApps/#install",
-      "added": 1798604798000,
+      "added": 1798614433000,
       "packageName": "com.silvershadow.ezappsstore",
-      "lastUpdated": 1798604798000,
+      "lastUpdated": 1798614433000,
       "localized": {
         "en-US": {
           "icon": "icon_G88kodvJVVkcQdvN4O_QTAHvrN2WqVcTCIj7tAKbV-I=.png"
@@ -493,9 +493,9 @@
     ],
     "com.silvershadow.ezappsstore": [
       {
-        "added": 1798604798000,
-        "apkName": "EZAppsStore-0.24.7.apk",
-        "hash": "9b3a133f14f9d855c0d322f9688bb1215584691e17f07f46e6a0f4ad0bfeca56",
+        "added": 1798614433000,
+        "apkName": "EZAppsStore-0.24.8.apk",
+        "hash": "229b11b123678140282af6cd91169a8bb003425aaac4feb1ace3deaaa7ba0e66",
         "hashType": "sha256",
         "minSdkVersion": 29,
         "nativecode": [
@@ -507,7 +507,7 @@
         "packageName": "com.silvershadow.ezappsstore",
         "sig": "cbfd437bff4ab4dbc1c6dec393858f9e",
         "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
-        "size": 36880503,
+        "size": 36880519,
         "targetSdkVersion": 37,
         "uses-permission": [
           [
@@ -607,11 +607,11 @@
             null
           ]
         ],
-        "versionCode": 1062,
-        "versionName": "0.24.7"
+        "versionCode": 1063,
+        "versionName": "0.24.8"
       },
       {
-        "added": 1798604798000,
+        "added": 1798614433000,
         "apkName": "EZWearStore-0.1.12.apk",
         "features": [
           "android.hardware.type.watch"

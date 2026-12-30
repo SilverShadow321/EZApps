@@ -926,7 +926,7 @@
     },
     {
       "project": "EZAppsStore",
-      "apk": "EZAppsStore-0.24.7.apk",
+      "apk": "EZAppsStore-0.24.8.apk",
       "name": "EZ Apps Store",
       "showInCollection": false,
       "platform": "Phone",
@@ -937,11 +937,11 @@
       "license": "GPL-3.0-or-later",
       "signer": "91f5a4e44021b989f916a65bc51aec59979dd9fa161124480dbdac19a9933d51",
       "package": "com.silvershadow.ezappsstore",
-      "version": "0.24.7",
-      "versionCode": 1062,
-      "sha256": "9b3a133f14f9d855c0d322f9688bb1215584691e17f07f46e6a0f4ad0bfeca56",
-      "sourceArchive": "EZAppsStore-0.24.7-source.zip",
-      "sourceSha256": "a5577741a84d3e6aa0e6f76027eb8d4a7d420b3ae7b872bb0f202f492f129857",
+      "version": "0.24.8",
+      "versionCode": 1063,
+      "sha256": "229b11b123678140282af6cd91169a8bb003425aaac4feb1ace3deaaa7ba0e66",
+      "sourceArchive": "EZAppsStore-0.24.8-source.zip",
+      "sourceSha256": "5b0e06afd34ee3c10de0adfdbf70d9e66dd1cf8be30fea27712f6437e61906fa",
       "translations": {
         "ru": {
           "summary": "Устанавливайте и обновляйте приложения EZ для телефона и часов Wear OS.",
@@ -1004,8 +1004,8 @@
       "version": "0.1.12",
       "versionCode": 61,
       "sha256": "93140cd95242aa05f8b8832dacc02691b7ac7919de8bd9754e5168d6c934c1b5",
-      "sourceArchive": "EZAppsStore-0.24.7-source.zip",
-      "sourceSha256": "a5577741a84d3e6aa0e6f76027eb8d4a7d420b3ae7b872bb0f202f492f129857",
+      "sourceArchive": "EZAppsStore-0.24.8-source.zip",
+      "sourceSha256": "5b0e06afd34ee3c10de0adfdbf70d9e66dd1cf8be30fea27712f6437e61906fa",
       "translations": {
         "ru": {
           "summary": "Загружайте и обновляйте приложения Wear OS прямо на часах.",

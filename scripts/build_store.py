@@ -128,6 +128,33 @@ def prepare():
         shutil.copy2(ROOT / "public" / app["icon"], icon)
 
 
+def reuse_published_wear():
+    """Keep the signed watch release and its source assets together on phone-only updates."""
+    site = ROOT / "public"
+    previous = json.loads((site / "installers/store.json").read_text(encoding="utf-8"))
+    assert (previous["package"], previous["signer"], previous["wearVersion"], previous["wearVersionCode"]) == (
+        CONFIG["package"], CONFIG["signer"], CONFIG["wearVersion"], CONFIG["wearVersionCode"])
+    apk = site / previous["wearDownload"]
+    source = site / previous["source"]
+    assert sha(apk) == previous["wearSha256"] and sha(source) == previous["sourceSha256"]
+    with zipfile.ZipFile(source) as archive:
+        wear = WORK / "myzel/wear"
+        for path in (wear / "src/main").rglob("*"):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(wear).as_posix()
+            original = archive.read("upstream/myzel/wear/" + relative)
+            if relative.startswith(("src/main/assets/catalog/", "src/main/assets/watch-icons/")):
+                path.write_bytes(original)
+            elif original != path.read_bytes():
+                raise RuntimeError(f"Wear source changed: {relative}. Build a new companion version.")
+        for name in ["entry.jar", "index-v2.json"]:
+            shutil.copy2(wear / "src/main/assets/catalog" / name, wear / "src/test/resources/catalog" / name)
+    output_dir = WORK / "myzel/wear/build/outputs/apk/release"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(apk, output_dir / "myzel-wear-release.apk")
+
+
 def signing(java):
     directory = PRIVATE / "store-signing"
     directory.mkdir(exist_ok=True)
@@ -228,6 +255,11 @@ def main():
     if "--clean-app" in sys.argv:
         tasks.insert(0, ":app:clean")
         platform_args += ["-Pkotlin.incremental=false", "-Pkotlin.compiler.execution.strategy=in-process"]
+    if "--reuse-published-wear" in sys.argv:
+        if "--check-wear" in sys.argv:
+            raise ValueError("Watch builds require a new watch release")
+        reuse_published_wear()
+        tasks += ["-x", ":myzel-wear:assembleRelease"]
     with log.open("w", encoding="utf-8") as stream:
         run([gradle, *tasks, "--console=plain", "--max-workers=4",
              "-Pneedanapp.signingDir=" + str(directory), *platform_args], WORK, stdout=stream, stderr=subprocess.STDOUT)
@@ -253,6 +285,10 @@ def main():
     destination.mkdir(exist_ok=True)
     phone = WORK / "app/build/outputs/apk/basicDefault/release/app-basic-default-release.apk"
     wear = WORK / "myzel/wear/build/outputs/apk/release/myzel-wear-release.apk"
+    if "--reuse-published-wear" in sys.argv:
+        with zipfile.ZipFile(phone) as archive:
+            if archive.read("assets/myzel-wear.apk") != wear.read_bytes():
+                raise RuntimeError("Phone installer did not embed the published companion")
     for source, name in [(phone, "EZAppsStore-" + CONFIG["version"] + ".apk"),
                          (wear, "EZWearStore-" + CONFIG["wearVersion"] + ".apk")]:
         if not source.is_file():

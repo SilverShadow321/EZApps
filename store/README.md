@@ -10,7 +10,7 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.7`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.8`. It installs beside
 regular Myzel. Phone/head unit requires Android 10+. The bundled watch app is now
 **EZ Wear Store 0.1.12**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations

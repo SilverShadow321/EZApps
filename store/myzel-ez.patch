@@ -1427,7 +1427,7 @@ index 8960630..59cb3e7 100644
      <string name="myzel_diag_error_downgrade">Die Version ist älter als die installierte.</string>
      <string name="myzel_diag_error_abis">Die APK hat keinen Code für den Prozessor dieses Geräts.</string>
 diff --git a/app/src/main/res/values/myzel_strings.xml b/app/src/main/res/values/myzel_strings.xml
-index 5352a69..62bb629 100644
+index 5352a69..30d3a9a 100644
 --- a/app/src/main/res/values/myzel_strings.xml
 +++ b/app/src/main/res/values/myzel_strings.xml
 @@ -2,22 +2,22 @@
@@ -1447,7 +1447,7 @@ index 5352a69..62bb629 100644
      <string name="myzel_show_all">Show all</string>
      <!-- Schriftzug in der Kopfzeile von Entdecken, klein geschrieben -->
 -    <string name="myzel_wordmark" translatable="false">myzel</string>
-+    <string name="myzel_wordmark" translatable="false">EZ Apps Store</string>
++    <string name="myzel_wordmark" translatable="false">Apps Store</string>
      <string name="myzel_favorites">Favorites</string>
      <string name="myzel_favorite">Favorite</string>
      <string name="myzel_favorite_added">Added to favorites</string>
@@ -2052,7 +2052,7 @@ index d643686..221e2b3 100644
  /** Die Rechte, die Myzel Link zur Laufzeit braucht. */
  val linkPermissions: Array<String> = if (SDK_INT >= 31) arrayOf(BLUETOOTH_CONNECT) else emptyArray()
 diff --git a/myzel/version.properties b/myzel/version.properties
-index 91124cf..c39b45f 100644
+index 91124cf..081ca37 100644
 --- a/myzel/version.properties
 +++ b/myzel/version.properties
 @@ -2,5 +2,5 @@
@@ -2061,8 +2061,8 @@ index 91124cf..c39b45f 100644
  # der Paketquelle unter denen von Myzel liegen (bis 0.10.0 hatten beide 1 … 22).
 -versionName=0.24.3
 -versionCode=1048
-+versionName=0.24.7
-+versionCode=1062
++versionName=0.24.8
++versionCode=1063
 diff --git a/myzel/wear/build.gradle.kts b/myzel/wear/build.gradle.kts
 index a688ef0..e89f579 100644
 --- a/myzel/wear/build.gradle.kts

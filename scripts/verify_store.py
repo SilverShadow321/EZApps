@@ -81,7 +81,8 @@ def verify_source(path):
                     compiled = "upstream/app/src/ez/" + item.removeprefix("store/phone/")
                     assert archive.read(item) == archive.read(compiled), "Phone overlay differs from compiled source"
             strings = archive.read("upstream/app/src/main/res/values/myzel_strings.xml").decode()
-            assert '>EZ Apps Store</string>' in strings and '>myzel</string>' not in strings
+            wordmark = "Apps Store" if config["versionCode"] >= 1063 else "EZ Apps Store"
+            assert f'name="myzel_wordmark" translatable="false">{wordmark}</string>' in strings and '>myzel</string>' not in strings
             logo = archive.read("upstream/app/src/main/res/drawable/myzel_logo.xml").decode()
             if config["versionCode"] >= 1062:
                 assert '#FFFFFF' in logo and '#4779AD' in logo and 'M151,262' in logo
