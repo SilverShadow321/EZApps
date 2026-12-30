@@ -667,6 +667,14 @@ code {
   line-height: 1.5;
   font-weight: 600;
 }
+.badge.phone {
+  background: #dcecff;
+  color: #204f82;
+}
+.badge.watch {
+  background: #d8f3e2;
+  color: #155b3a;
+}
 .badge.preview {
   background: #f6edd8;
   color: #7c5a18;
@@ -1031,6 +1039,14 @@ footer > a:not(.brand) {
   .device-art::after { background: #284668; }
   .hero-title span {
     color: #97c5ff;
+  }
+  .badge.phone {
+    background: #253f60;
+    color: #c0dfff;
+  }
+  .badge.watch {
+    background: #1f4539;
+    color: #b4efd0;
   }
   .badge.preview {
     background: #493b20;

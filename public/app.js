@@ -311,7 +311,7 @@ function render() {
     const heading = el("div", "app-heading");
     heading.append(el("h3", "", app.name));
     const badges = el("div", "badges");
-    badges.append(el("span", "badge", platformLabel(app.platform)));
+    badges.append(el("span", "badge " + app.platform.toLowerCase(), platformLabel(app.platform)));
     if (app.preview) badges.append(el("span", "badge preview", t("Preview", "תצוגה מקדימה", "Предварительная версия")));
     heading.append(badges);
     top.append(icon, heading);
