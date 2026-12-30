@@ -668,8 +668,8 @@ code {
   font-weight: 600;
 }
 .badge.phone {
-  background: #ffdfdf;
-  color: #8e3037;
+  background: #dcebff;
+  color: #204f82;
 }
 .badge.watch {
   background: #d8f3e2;
@@ -1041,8 +1041,8 @@ footer > a:not(.brand) {
     color: #97c5ff;
   }
   .badge.phone {
-    background: #572e36;
-    color: #ffc7cc;
+    background: #253f60;
+    color: #c0dfff;
   }
   .badge.watch {
     background: #1f4539;
