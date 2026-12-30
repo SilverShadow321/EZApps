@@ -126,11 +126,6 @@ h2 {
 .brand img {
   flex: none;
 }
-.brand-label {
-  display: grid;
-  gap: 3px;
-  text-align: start;
-}
 .site-version {
   font-size: .75rem;
   line-height: 1.15;

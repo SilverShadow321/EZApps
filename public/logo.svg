@@ -8,10 +8,10 @@
 </g>
 <path fill="#4779AD" d="M0 273 Q185 221 370 273 V370 H0Z"/>
 <g fill="#FFFFFF">
-<rect x="151" y="268" width="29" height="29" rx="6"/>
-<rect x="190" y="268" width="29" height="29" rx="6"/>
-<rect x="151" y="307" width="29" height="29" rx="6"/>
-<rect x="190" y="307" width="29" height="29" rx="6"/>
+<rect x="144" y="262" width="33" height="33" rx="7"/>
+<rect x="193" y="262" width="33" height="33" rx="7"/>
+<rect x="144" y="311" width="33" height="33" rx="7"/>
+<rect x="193" y="311" width="33" height="33" rx="7"/>
 </g></g>
 <rect x="4" y="4" width="362" height="362" rx="86" stroke="#7698BA" stroke-width="7" fill="none"/>
 </svg>
