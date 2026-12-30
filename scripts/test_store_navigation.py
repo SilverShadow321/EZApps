@@ -188,6 +188,27 @@ class Audit:
         self.back()
         self.healthy()
 
+    def phone_catalog(self):
+        self.home()
+        # On wide screens the Watch setup shortcut lives in the navigation rail.
+        # Check the category row itself, including the empty third slot.
+        root = self.tree()
+        device = self.bounds(self.find("Device", root)[-1])
+        other = self.bounds(self.find("Other", root)[-1])
+        assert device[1] == other[1], "Device categories are not aligned"
+        for node in self.find("Watch", root):
+            x, y, _, _ = self.bounds(node)
+            assert x < device[0] or y != device[1], "Wear category visible on phone"
+        self.destination("All apps")
+        self.tap("Got it", optional=True)
+        self.expect("Filter", "Filters")
+        self.assert_phone_results()
+
+    def assert_phone_results(self):
+        labels = self.labels()
+        assert not any(label.startswith(("EZ Watch Face", "EZ Watch Monitor", "DevSwitch Wear", "EZ Wear Store"))
+                       for label in labels), "Wear-only result in phone catalog"
+
     def category(self, group, child=None):
         self.home()
         self.tap(group, last=True)
@@ -217,7 +238,16 @@ class Audit:
         b = self.bounds(fields[0])
         self.shell("input", "tap", (b[0]+b[2])//2, (b[1]+b[3])//2)
         self.shell("input", "text", "EZ")
-        time.sleep(1)
+        # A reused device can show old watch queries until search results replace history.
+        deadline = time.monotonic() + 90
+        while time.monotonic() < deadline:
+            labels = self.labels()
+            if "Recent searches" not in labels and any(label in labels for label in ("EZ Caller ID", "EZ Floating Stocks", "EZ System Monitor")):
+                break
+            time.sleep(.5)
+        else:
+            raise AssertionError("Phone search results did not load")
+        self.assert_phone_results()
         self.tap("Clear search", optional=True)
         self.back()
 
@@ -347,7 +377,7 @@ class Audit:
                  ("New apps Show all", self.show_all),
                  ("Device System", lambda: self.category("Device", "System")),
                  ("Device All", lambda: self.category("Device", "All →")),
-                 ("Watch category", lambda: self.category("Watch"))]
+                 ("Phone catalog only", self.phone_catalog)]
         if not routes_only:
             cases += [("Search", self.search), ("My apps", self.my_apps),
                       ("Favorites", lambda: (self.destination("Favorites"), self.tree())),

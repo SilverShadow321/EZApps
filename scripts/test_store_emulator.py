@@ -94,7 +94,7 @@ def main():
     assert loaded, "Catalog did not load on a fresh install; inspect private screenshot/XML and logcat"
     texts = [node.get("text", "") for node in ET.fromstring(xml).iter("node")]
     # The catalog card still uses the full product name. Only the wordmark is shortened.
-    assert "Apps Store" in texts and "myzel" not in texts, "Old product wordmark"
+    assert "App Store" in texts and "myzel" not in texts, "Old product wordmark"
     installed = adb("shell", "dumpsys", "package", PACKAGE).stdout.decode()
     assert "versionCode=" + str(config["versionCode"]) + " " in installed
     if config["versionCode"] >= 1051:

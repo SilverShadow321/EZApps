@@ -33,7 +33,7 @@ class BrandingTests(unittest.TestCase):
                     self.assertNotIn("Myzel", node.text or "", node.get("name"))
                     self.assertNotEqual("myzel", node.text, node.get("name"))
         text = (WORK / "app/src/main/res/values/myzel_strings.xml").read_text(encoding="utf-8")
-        self.assertIn('name="myzel_wordmark" translatable="false">Apps Store<', text)
+        self.assertIn('name="myzel_wordmark" translatable="false">App Store<', text)
 
     def test_internal_logo_renderers_use_ez(self):
         logo = ET.parse(WORK / "app/src/main/res/drawable/myzel_logo.xml").getroot()

@@ -63,7 +63,7 @@ def main():
     if config["versionCode"] >= 1054:
         assert compact["viewport"][0] > compact["viewport"][1] and compact["viewport"][1] <= 480
     info = badging(apk)
-    assert "application-debuggable" not in info and "application-label:'EZ Apps Store'" in info
+    assert "application-debuggable" not in info and "application-label:'EZ App Store'" in info
     assert signer(apk) == config["signer"], "Release signing identity changed"
     previous_release = json.loads((SITE / "installers/store.json").read_text(encoding="utf-8")) if (SITE / "installers/store.json").exists() else None
     validate_update(previous_release, config["package"], config["versionCode"], config["signer"], digest(apk))
@@ -99,7 +99,7 @@ def main():
         assert any("without Android dialog or redundant store confirmation" in check for check in wear_receipt["checks"])
     shutil.copy2(wear, installers / wear.name)
     metadata = {
-        "name": "EZ Apps Store", "version": config["version"], "package": config["package"],
+        "name": "EZ App Store", "version": config["version"], "package": config["package"],
         "versionCode": config["versionCode"], "minSdk": config["minSdk"],
         "download": "installers/" + apk.name, "sha256": digest(apk), "bytes": apk.stat().st_size,
         "signer": signer(apk), "source": "sources/" + source.name,
@@ -119,12 +119,12 @@ def main():
     previous = next((app for app in catalog["apps"] if app["project"] == "EZAppsStore"), None)
     validate_update(previous, config["package"], config["versionCode"], config["signer"], digest(apk))
     record = {
-        "project": "EZAppsStore", "apk": apk.name, "name": "EZ Apps Store",
+        "project": "EZAppsStore", "apk": apk.name, "name": "EZ App Store",
         "showInCollection": False,
         "platform": "Phone", "preview": False,
         "summary": "Browse, install and update EZ apps on your phone.",
         "description": "The EZ edition of the open-source Myzel client, preconfigured with only the signed EZ Apps catalog. Includes phone-to-watch setup and installation. The store itself is listed here for compatible in-place updates. EZ Wear Store is available separately for watch browsing.",
-        "setup": "Requires Android 10+. Allow app installations from EZ Apps Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.",
+        "setup": "Requires Android 10+. Allow app installations from EZ App Store when Android asks. Update over your existing installation to keep settings. Watch setup has a one-time wireless-debugging step; later phone-to-watch transfers use Bluetooth.",
         "license": "GPL-3.0-or-later", "signer": config["signer"], "package": config["package"],
         "version": config["version"], "versionCode": config["versionCode"], "sha256": digest(apk),
         "sourceArchive": source.name, "sourceSha256": digest(source),

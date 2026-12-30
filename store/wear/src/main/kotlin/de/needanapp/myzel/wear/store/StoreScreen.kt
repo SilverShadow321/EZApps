@@ -309,6 +309,6 @@ private fun openInstallPermission(context: Context) {
   try {
     context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")))
   } catch (e: Exception) {
-    StoreModel.notice("This watch hides install permission. Use EZ Apps Store on your phone for one-time watch setup, or the setup instructions on our website.", true)
+    StoreModel.notice("This watch hides install permission. Use EZ App Store on your phone for one-time watch setup, or the setup instructions on our website.", true)
   }
 }

@@ -81,7 +81,11 @@ def verify_source(path):
                     compiled = "upstream/app/src/ez/" + item.removeprefix("store/phone/")
                     assert archive.read(item) == archive.read(compiled), "Phone overlay differs from compiled source"
             strings = archive.read("upstream/app/src/main/res/values/myzel_strings.xml").decode()
-            wordmark = "Apps Store" if config["versionCode"] >= 1063 else "EZ Apps Store"
+            wordmark = "EZ Apps Store"
+            if config["versionCode"] == 1063:
+                wordmark = "Apps Store"
+            elif config["versionCode"] > 1063:
+                wordmark = "App Store"
             assert f'name="myzel_wordmark" translatable="false">{wordmark}</string>' in strings and '>myzel</string>' not in strings
             logo = archive.read("upstream/app/src/main/res/drawable/myzel_logo.xml").decode()
             if config["versionCode"] >= 1062:
@@ -135,7 +139,8 @@ def main():
     info = badging(apk)
     assert f"package: name='{PACKAGE}' versionCode='{metadata['versionCode']}' versionName='{metadata['version']}'" in info
     assert f"sdkVersion:'{config['minSdk']}'" in info and "application-debuggable" not in info
-    assert "application-label:'EZ Apps Store'" in info
+    label = "EZ App Store" if config["versionCode"] >= 1064 else "EZ Apps Store"
+    assert f"application-label:'{label}'" in info
     assert signer(apk) == metadata["signer"]
     if config["versionCode"] >= 1050:
         resources = subprocess.run([android_tool("aapt"), "dump", "resources", str(apk)],

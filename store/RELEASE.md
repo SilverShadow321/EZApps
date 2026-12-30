@@ -1,4 +1,10 @@
-# EZ Apps Store 0.24.8
+# EZ App Store 0.24.10
+
+The phone app and website now show **App Store** beside the EZ icon.
+Android labels the installer and launcher **EZ App Store**. The package ID,
+signing identity and update path stay the same. The phone catalog and search show only apps with a phone build. EZ Wear Store 0.1.13 lists watch apps and faces.
+
+## EZ Apps Store 0.24.8
 
 The Android home screen reads **Apps Store** beside the EZ mark. The
 launcher, installation dialogs and catalog retain **EZ Apps Store**.

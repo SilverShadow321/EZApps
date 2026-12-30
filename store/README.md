@@ -1,4 +1,4 @@
-# EZ Apps Store — Myzel edition
+# EZ App Store — Myzel edition
 
 This is a modified Myzel 0.24.3, published by Silver Shadow. It starts with only
 the public EZ Apps repository, pinned to the existing repository certificate.
@@ -10,9 +10,9 @@ are licensed under GPL-3.0-or-later; the F-Droid libraries retain their Apache-2
 license. All upstream copyright and license notices are retained in the source.
 The EZ apps offered by the repository retain their individual licenses.
 
-Phone package: `com.silvershadow.ezappsstore`, version `0.24.8`. It installs beside
+Phone package: `com.silvershadow.ezappsstore`, version `0.24.10`. It installs beside
 regular Myzel. Phone/head unit requires Android 10+. The bundled watch app is now
-**EZ Wear Store 0.1.12**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
+**EZ Wear Store 0.1.13**, requiring Wear OS 3+ (watch faces require Wear OS 5+).
 It keeps the companion's package and signing identity, so existing installations
 can update without uninstalling or losing their phone pairing.
 
@@ -69,7 +69,7 @@ as the phone edition. This edition uses its own Bluetooth service identifier to
 avoid selecting the regular Myzel companion when both are installed.
 Metadata HEAD requests negotiate uncompressed responses to avoid Ktor 3.5's
 bodyless-gzip bug (KTOR-9934) on GitHub Pages. Normal GET downloads keep compression.
-EZ Apps Store is listed in its own signed catalog, so new EZ editions can update
+EZ App Store is listed in its own signed catalog, so new EZ editions can update
 from inside the store, with Android confirmation when required. Its package and
 signing identity remain separate from upstream Myzel. Settings are preserved by
 installing updates over the existing app, without uninstalling.
@@ -114,7 +114,7 @@ An emulator-only predecessor can be built with -Pez.wear.testVersionCode=49; it 
 not a delivery and is rejected by release identity/version verification.
 The shared corresponding-source archive includes both editions, the complete
 watch overlay, bundled signed catalog and test fixtures. The watch APK is also
-published separately as `EZWearStore-0.1.12.apk`. Existing GPL source archives are
+published separately as `EZWearStore-0.1.13.apk`. Existing GPL source archives are
 retained when delivery APKs are replaced.
 
 ## Navigation regression gates

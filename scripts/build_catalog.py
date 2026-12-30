@@ -236,7 +236,7 @@ def main():
             other = metadata[pkg]
             primary, secondary = (meta, other) if meta["CurrentVersionCode"] > other["CurrentVersionCode"] else (other, meta)
             primary["Categories"] = sorted(set(primary["Categories"] + secondary["Categories"]))
-            primary["Summary"] = "EZ Apps Store for phones; EZ Wear Store for watches."
+            primary["Summary"] = "EZ App Store for phones; EZ Wear Store for watches."
             primary["Description"] += "\n\nWatch edition: " + secondary["Description"]
             metadata[pkg] = primary
         else:

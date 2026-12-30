@@ -133,7 +133,7 @@ fun decodeCatalog(files: CatalogBytes, work: File, ownPackage: String): Catalog 
     }.getOrNull() }
     WatchApp(pkg, if (self) "EZ Wear Store" else text(item.metadata.name, pkg),
       if (self) "Browse, install and update apps on this watch." else text(item.metadata.summary),
-      if (self) "The watch edition of EZ Apps Store. Updates preserve settings. Android may ask for confirmation. The store may close while it updates; reopen it afterward."
+      if (self) "The watch edition of EZ App Store. Updates preserve settings. Android may ask for confirmation. The store may close while it updates; reopen it afterward."
       else text(item.metadata.description), version.versionName, version.versionCode,
       version.manifest.minSdkVersion ?: 30, version.manifest.maxSdkVersion,
       version.manifest.nativecode, version.file.name, version.file.sha256.lowercase(), size,
