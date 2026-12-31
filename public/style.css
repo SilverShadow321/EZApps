@@ -446,9 +446,8 @@ nav a:hover {
   text-align: center;
 }
 .watch-setup-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
   margin-top: 7px;
   border: 1px solid var(--accent);
   border-radius: 10px;
@@ -457,7 +456,6 @@ nav a:hover {
   font-weight: 600;
 }
 .watch-setup-links a {
-  flex: 1 1 auto;
   min-width: 0;
   min-height: 44px;
   padding: 8px clamp(4px, 2vw - 2px, 12px);
@@ -478,15 +476,30 @@ nav a:hover {
   width: 1px;
   background: var(--accent);
   opacity: 0.45;
-  order: 1;
-  flex: none;
+  grid-area: 1 / 2;
+  align-self: center;
 }
 .watch-setup-links .file-browser-link {
-  order: 2;
   gap: 4px;
-  flex-shrink: 0;
-  max-width: 54%;
 }
+.watch-alternative {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+.watch-alternative a {
+  flex: none;
+  gap: 4px;
+  padding-inline: 4px;
+  color: var(--accent);
+  font-weight: 600;
+}
+#watch-adb-phone .geminiman-link,
 #watch-phone-steps .file-browser-link {
   display: inline-block;
   padding: 3px 4px;

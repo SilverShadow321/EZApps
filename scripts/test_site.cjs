@@ -216,6 +216,11 @@ const path = require("node:path");
     assert.deepEqual(await page.locator(".file-browser-link").evaluateAll(
       links => links.map(link => link.href)), [playLink, playLink]);
     assert.equal(await page.locator("#watch-phone-steps [download]").getAttribute("href"), store.wearDownload);
+    const managerLink = "https://play.google.com/store/apps/details?id=com.geminiman.wearosmanager";
+    assert.deepEqual(await page.locator(".geminiman-link").evaluateAll(
+      links => links.map(link => link.href)), [managerLink, managerLink]);
+    await page.locator("#watch-adb-phone > summary").click();
+    assert.equal(await page.locator("#watch-adb-phone li").count(), 4);
     await watchSetup.locator(":scope > summary").click();
     await page.locator("#download-store").scrollIntoViewIfNeeded();
     const downloadGeometry = [];

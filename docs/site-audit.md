@@ -1,5 +1,11 @@
 # EZ Apps website audit
 
+## GeminiMan alternative in v1.2.15
+
+Checked the alternative setup link, Play destination and expandable guide in
+English, Hebrew and Russian. Used desktop Chrome with phone and desktop viewports.
+The GeminiMan installation flow was not tested on physical devices.
+
 ## Highlighted watch setup links in v1.2.14
 
 Checked the grouped links on the watch download card in light and dark Chrome,

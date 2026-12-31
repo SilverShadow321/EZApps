@@ -14,10 +14,10 @@
     <link id="tab-icon" rel="icon" href="favicon.png?v=theme-1" type="image/png" />
     <noscript><link rel="icon" href="favicon.svg?v=theme-1" type="image/svg+xml" sizes="any" /></noscript>
     <script src="tab-icon.js?v=theme-1" defer></script>
-    <link rel="stylesheet" href="style.css?v=1.2.14" />
-    <script src="language.js?v=1.2.14" defer></script>
-    <script src="store-links.js?v=1.2.14" defer></script>
-    <script src="app.js?v=1.2.14" defer></script>
+    <link rel="stylesheet" href="style.css?v=1.2.15" />
+    <script src="language.js?v=1.2.15" defer></script>
+    <script src="store-links.js?v=1.2.15" defer></script>
+    <script src="app.js?v=1.2.15" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#apps">Skip to apps</a>
@@ -105,6 +105,7 @@
                 <span class="watch-setup-links">
                   <a href="#wear-setup" id="watch-guide-link">Install from phone</a>
                   <a class="file-browser-link" href="https://play.google.com/store/apps/details?id=com.orienlabs.filebrowser.wear" target="_blank" rel="noopener noreferrer" dir="ltr">File Browser<span aria-hidden="true"> ↗</span></a>
+                  <span class="watch-alternative">Or use <a class="geminiman-link" href="https://play.google.com/store/apps/details?id=com.geminiman.wearosmanager" target="_blank" rel="noopener noreferrer" dir="ltr">GeminiMan<span aria-hidden="true"> ↗</span></a></span>
                 </span></span
               >
               <p class="release-line store-release" data-store-release="wear" hidden></p>
@@ -129,6 +130,15 @@
                 <li>On the watch, open File Browser and tap Start Server. Scan the QR code with your phone’s camera to open the transfer page in your browser.</li>
                 <li>On the phone, upload the APK to Files. On the watch, open the uploaded APK and tap Install. Allow File Browser to install apps if prompted, then stop the server when you’re done.</li>
               </ol>
+              <details id="watch-adb-phone">
+                <summary>Alternative: GeminiMan WearOS Manager on your phone</summary>
+                <ol>
+                  <li>Install <a class="geminiman-link" href="https://play.google.com/store/apps/details?id=com.geminiman.wearosmanager" target="_blank" rel="noopener noreferrer" dir="ltr">GeminiMan WearOS Manager</a> on your Android phone. Save the EZ Wear Store APK on the phone and connect both devices to the same Wi-Fi network.</li>
+                  <li>On the watch, open Settings → Developer options. Enable ADB debugging and Wireless debugging, then tap Pair new device.</li>
+                  <li>In GeminiMan on the phone, pair using the address, port and code shown on the watch. Return to the main Wireless debugging screen for the connection port. It may differ from the pairing port.</li>
+                  <li>Connect in GeminiMan, choose Install APK and select the saved APK. Confirm on the watch if asked. Once installed, turn off wireless debugging.</li>
+                </ol>
+              </details>
               <details class="computer-setup">
                 <summary>From a computer with ADB</summary>
                 <p>Save the watch APK as EZWearStore.apk. Connect the watch to your computer using ADB and run this command.</p>
@@ -269,7 +279,7 @@
           height="24" decoding="async" fetchpriority="low" />
       </span>
       <a href="privacy.html">Privacy &amp; licenses</a>
-      <small class="site-version" dir="ltr">v1.2.14</small>
+      <small class="site-version" dir="ltr">v1.2.15</small>
     </footer>
   </body>
 </html>
