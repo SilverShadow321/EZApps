@@ -107,9 +107,9 @@
     bind("#watch-phone-steps li:nth-child(2)", "בטלפון לחצו על | ושמרו את קובץ ה־APK.", "На телефоне нажмите «|» и сохраните APK.");
     bind("#watch-phone-steps li:nth-child(3)", "בשעון פתחו את File Browser ולחצו על Start Server. סרקו את קוד ה־QR במצלמת הטלפון כדי לפתוח את דף ההעברה בדפדפן.", "На часах откройте File Browser и нажмите Start Server. Отсканируйте QR-код камерой телефона, чтобы открыть страницу передачи файлов в браузере.");
     bind("#watch-phone-steps li:nth-child(4)", "בטלפון העלו את קובץ ה־APK לתיקייה Files. בשעון פתחו את הקובץ ולחצו על התקנה. אם תתבקשו, אפשרו התקנת אפליקציות דרך File Browser. בסיום עצרו את השרת.", "На телефоне загрузите APK в раздел Files. На часах откройте файл и нажмите «Установить». Если появится запрос, разрешите установку из File Browser. Когда закончите, остановите сервер.");
-    bind(".watch-guide", "מדריך", "Шаги");
-    bind("#watch-guide-link", "מדריך להתקנה עם File Browser", "Инструкция для File Browser", "aria-label");
-    bind(".watch-guide[href='#watch-adb-phone']", "מדריך להתקנה עם GeminiMan", "Инструкция для GeminiMan", "aria-label");
+    bind(".watch-guide", "מדריך", "Справка");
+    bind("#watch-guide-link", "מדריך להתקנה עם File Browser", "Справка по установке через File Browser", "aria-label");
+    bind(".watch-guide[href='#watch-adb-phone']", "מדריך להתקנה עם GeminiMan", "Справка по установке через GeminiMan", "aria-label");
     bind("#watch-adb-phone > summary", "חלופה: התקנה דרך GeminiMan WearOS Manager בטלפון", "Другой способ: GeminiMan WearOS Manager на телефоне");
     bind("#watch-adb-phone li:nth-child(1)", "התקינו את | בטלפון Android. שמרו בטלפון את קובץ ה־APK של EZ Wear Store וחברו את שני המכשירים לאותה רשת Wi-Fi.", "Установите | на телефон Android. Сохраните на телефоне APK магазина EZ Wear Store и подключите оба устройства к одной сети Wi-Fi.");
     bind("#watch-adb-phone li:nth-child(2)", "בשעון פתחו את ההגדרות ועברו לאפשרויות למפתחים. הפעילו ניפוי באגים באמצעות ADB וניפוי באגים אלחוטי, ואז לחצו על צימוד מכשיר חדש.", "На часах откройте «Настройки» → «Для разработчиков». Включите отладку по ADB и беспроводную отладку, затем нажмите «Подключить новое устройство».");

@@ -1,5 +1,10 @@
 # EZ Apps website audit
 
+## Russian watch setup links in v1.2.17
+
+Checked both «Справка» links at 320 px in Chrome, including their accessible
+names and setup destinations. No physical phone test.
+
 ## Watch installer icons and localized download text in v1.2.16
 
 Checked both installation methods and their separate guide links.
