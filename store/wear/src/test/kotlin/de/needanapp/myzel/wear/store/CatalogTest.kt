@@ -25,7 +25,7 @@ class CatalogTest {
     assertThrows(Exception::class.java) { decode(CatalogBytes(original.entry, original.index + 0)) }
   }
   @Test fun signedCatalogCarriesIconsForNewWatchFaces() {
-    val face = decode().apps.first { it.packageName == "com.silvershadow.ezwatchface3" }
+    val face = decode().apps.first { it.packageName == "com.silvershadow.ezwatchface4" }
     assertNotNull(face.icon)
     assertTrue(face.icon!!.path.contains(face.packageName))
     assertEquals(64, face.icon!!.sha256.length)

@@ -120,12 +120,12 @@ def main():
             seek("Hide help", click=True, up=True)
             seek("Back to apps", click=True)
         print("Checked settings/help/back", flush=True)
-        seek("EZ Watch Face 3", click=True)
+        seek("EZ Watch Face 4", click=True)
         root = tree("face-detail")
         report["faceDetailVisibleText"] = [n.get("text") for n in root.iter() if n.get("text")]
         report["faceBackSwipes"] = seek("Back to apps", click=True)
         if args.compact and not args.smoke:
-            seek("EZ Watch Face 3", click=True)
+            seek("EZ Watch Face 4", click=True)
             seek("Details", click=True)
             tree("face-expanded")
             seek("Hide details", click=True, up=True)

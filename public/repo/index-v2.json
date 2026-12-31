@@ -14,7 +14,7 @@
       }
     },
     "address": "https://silvershadow321.github.io/EZApps/repo",
-    "timestamp": 1798659380000,
+    "timestamp": 1798694231000,
     "categories": {
       "System": {
         "name": {
@@ -1036,63 +1036,6 @@
             "signer": {
               "sha256": [
                 "be2d45c4cee3f026b20cee5361d06c6c201c85cf50ea3684fb5d949ad2faa95b"
-              ]
-            }
-          }
-        }
-      }
-    },
-    "com.silvershadow.ezwatchface3": {
-      "metadata": {
-        "added": 1798309833000,
-        "categories": [
-          "System"
-        ],
-        "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
-        "lastUpdated": 1798309833000,
-        "license": "LicenseRef-Proprietary",
-        "webSite": "https://silvershadow321.github.io/EZApps/#EZWatchFace3",
-        "name": {
-          "en-US": "EZ Watch Face 3"
-        },
-        "summary": {
-          "en-US": "Stacked time beside a compact calendar, with battery and steps on the left."
-        },
-        "description": {
-          "en-US": "Time and calendar\nHours sit above minutes beside a small calendar. Check your steps and battery on the left. In always-on mode, only the clock outline remains.\n\nHighlight today\nChoose from 78 colors for the labels and the circle around today’s date.\n\nSetup: Set up your watch face\nRequires Wear OS 5 or newer. After installation, press and hold the current face, then select this one.\n\nChange the colors\nPress and hold the face, then choose Edit and Item color. Lighter colors are easier to read against black.\n\nShow your steps\nIf the count is missing, choose a step counter in the watch face settings and allow access when prompted. A dash appears when the count is unavailable.\n\nADB: Not required.\n\nShizuku: Not required."
-        },
-        "icon": {
-          "en-US": {
-            "name": "/com.silvershadow.ezwatchface3/en-US/icon_OaIN_e3jWZJmGmDVa0Mx_9XF-S2EsAKSv1vxoYZu-Js=.png",
-            "sha256": "39a20dfdede35992661a60d56b4331ffd5c5f92d84b00292bf5bf1a1866ef89b",
-            "size": 34394
-          }
-        },
-        "preferredSigner": "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a"
-      },
-      "versions": {
-        "3f7be2d3626615c0f1c2bec3c117961e5464204af9a0b3e391055c188726bbc0": {
-          "added": 1798309833000,
-          "file": {
-            "name": "/EZWatchFace3-0.1.5.apk",
-            "sha256": "3f7be2d3626615c0f1c2bec3c117961e5464204af9a0b3e391055c188726bbc0",
-            "size": 34579
-          },
-          "manifest": {
-            "versionName": "0.1.5",
-            "versionCode": 6,
-            "features": [
-              {
-                "name": "android.hardware.type.watch"
-              }
-            ],
-            "usesSdk": {
-              "minSdkVersion": 34,
-              "targetSdkVersion": 36
-            },
-            "signer": {
-              "sha256": [
-                "c28e39fa3f2aaf6aaa3a42b665da813f0e25f9b87f49f1b6e2e932f37c72186a"
               ]
             }
           }

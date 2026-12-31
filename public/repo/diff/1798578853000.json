@@ -6,9 +6,10 @@
         "size": 10021
       }
     },
-    "timestamp": 1798659380000
+    "timestamp": 1798694231000
   },
   "packages": {
+    "com.silvershadow.ezwatchface3": null,
     "com.silvershadow.ezappsstore": {
       "metadata": {
         "added": 1798650748000,
