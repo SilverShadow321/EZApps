@@ -17,11 +17,14 @@ function platformIcon(platform) {
   const lines = watch
     ? ["M6.5 9 8 3.5Q8.4 2 10 2h8q1.6 0 2 1.5L21.5 9M6.5 27 8 32.5q.4 1.5 2 1.5h8q1.6 0 2-1.5l1.5-5.5",
        "M25.5 15v5 M25 18a11 11 0 1 1-22 0 11 11 0 1 1 22 0Z", "M14 12v6l4 2.5"]
-    : ["M8 2h12a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Z",
-       "M11 5.5h6M11 30.5h6"];
-  for (const d of lines) {
+    : ["M7.4 1h13.2A3.4 3.4 0 0 1 24 4.4v27.2a3.4 3.4 0 0 1-3.4 3.4H7.4A3.4 3.4 0 0 1 4 31.6V4.4A3.4 3.4 0 0 1 7.4 1Z",
+       "M5.5 6h17v23h-17Z", "M11.1 3.6h5.8", "M12.7 31.8h2.6"];
+  for (const [index, d] of lines.entries()) {
     const path = document.createElementNS(svg.namespaceURI, "path");
     path.setAttribute("d", d);
+    if (!watch) {
+      path.setAttribute("class", ["frame", "screen", "speaker", "home"][index]);
+    }
     svg.append(path);
   }
   return svg;

@@ -1,5 +1,10 @@
 # EZ Apps website audit
 
+## Phone icon in v1.2.12
+
+Checked the blue frame and pale blue screen on the download card in desktop Chrome.
+Catalog and download cards use the same SVG. Phone hardware was not tested.
+
 ## App Store download wording
 
 The phone download keeps its platform and minimum Android version. The

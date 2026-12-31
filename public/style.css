@@ -672,7 +672,19 @@ code {
 }
 .platform-icon.phone {
   color: #2269bb;
+  stroke: none;
+  fill: currentColor;
+}
+.platform-icon.phone .screen {
   fill: #dcebff;
+}
+.platform-icon.phone .speaker {
+  stroke: white;
+  stroke-width: 1.2;
+}
+.platform-icon.phone .home {
+  stroke: white;
+  stroke-width: 2.2;
 }
 .platform-icon.watch {
   color: #198449;
@@ -1053,8 +1065,7 @@ footer > a:not(.brand) {
     color: #97c5ff;
   }
   .platform-icon.phone {
-    color: #92c8ff;
-    fill: #193a62;
+    color: #4283cb;
   }
   .platform-icon.watch {
     color: #81e4a4;
