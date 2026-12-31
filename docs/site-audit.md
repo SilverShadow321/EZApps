@@ -1,5 +1,12 @@
 # EZ Apps website audit
 
+## File Browser watch setup in v1.2.13
+
+Checked the Google Play destination and matching installer links, guide navigation,
+and English, Russian and Hebrew layouts in desktop Chrome with narrow and wide
+viewports. The user confirmed APK transfer and installation on a OnePlus Watch. Wireless networks,
+permission dialogs on other watches and physical phone browsers were not tested.
+
 ## Phone icon in v1.2.12
 
 Checked the blue frame and pale blue screen on the download card in desktop Chrome.

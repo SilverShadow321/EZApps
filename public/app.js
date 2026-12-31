@@ -30,6 +30,18 @@ function platformIcon(platform) {
   return svg;
 }
 
+const watchSetup = document.getElementById("wear-setup");
+function showWatchSetup() {
+  watchSetup.open = true;
+  watchSetup.querySelector("summary").focus({ preventScroll: true });
+  watchSetup.scrollIntoView({ block: "start" });
+}
+document.getElementById("watch-guide-link").addEventListener("click", showWatchSetup);
+if (location.hash === "#wear-setup") showWatchSetup();
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#wear-setup") showWatchSetup();
+});
+
 for (const [id, platform] of [["download-store", "Phone"], ["download-wear-store", "Watch"]]) {
   const card = document.getElementById(id)?.closest(".store-download");
   if (card) card.append(platformIcon(platform));

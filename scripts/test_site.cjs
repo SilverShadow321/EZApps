@@ -208,6 +208,16 @@ const path = require("node:path");
       0,
       "Installer QR panel must be removed",
     );
+    const playLink = "https://play.google.com/store/apps/details?id=com.orienlabs.filebrowser.wear";
+    const watchSetup = page.locator("#wear-setup");
+    await page.locator("#watch-guide-link").click();
+    assert.equal(await watchSetup.evaluate(el => el.open), true);
+    assert.equal(await page.locator("#watch-phone-steps li").count(), 4);
+    assert.deepEqual(await page.locator(".file-browser-link").evaluateAll(
+      links => links.map(link => link.href)), [playLink, playLink]);
+    assert.equal(await page.locator("#watch-phone-steps [download]").getAttribute("href"), store.wearDownload);
+    await watchSetup.locator(":scope > summary").click();
+    await page.locator("#download-store").scrollIntoViewIfNeeded();
     const downloadGeometry = [];
     for (const selector of ["#download-store", "#download-wear-store"]) {
       const geometry = await page.locator(selector).evaluate((node) => ({
