@@ -2,6 +2,31 @@
 
 const t = window.EZLanguage?.pick || ((en) => en);
 const platformLabel = value => value === "Phone" ? t("Phone","טלפון","Телефон") : t("Watch","שעון","Часы");
+
+function platformIcon(platform) {
+  const watch = platform === "Watch";
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "platform-icon " + platform.toLowerCase());
+  svg.setAttribute("viewBox", "0 0 28 36");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", platformLabel(platform));
+  svg.setAttribute("focusable", "false");
+  const title = document.createElementNS(svg.namespaceURI, "title");
+  title.textContent = platformLabel(platform);
+  svg.append(title);
+  const lines = watch
+    ? ["M6.5 9 8 3.5Q8.4 2 10 2h8q1.6 0 2 1.5L21.5 9M6.5 27 8 32.5q.4 1.5 2 1.5h8q1.6 0 2-1.5l1.5-5.5",
+       "M25.5 15v5 M25 18a11 11 0 1 1-22 0 11 11 0 1 1 22 0Z", "M14 12v6l4 2.5"]
+    : ["M8 2h12a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Z",
+       "M11 5.5h6M11 30.5h6"];
+  for (const d of lines) {
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+  }
+  return svg;
+}
+
 const showVersion = value => value.replace(/-ez\d+$/i, "");
 const downloadLabel = app => t("Download", "הורדת", "Скачать") + " " + app.name + " " + showVersion(app.version) + " APK";
 const apkLabel = () => t("Download APK", "הורדת APK", "Скачать APK");
@@ -310,11 +335,8 @@ function render() {
     icon.decoding = "async";
     const heading = el("div", "app-heading");
     heading.append(el("h3", "", app.name));
-    const badges = el("div", "badges");
-    badges.append(el("span", "badge " + app.platform.toLowerCase(), platformLabel(app.platform)));
-    if (app.preview) badges.append(el("span", "badge preview", t("Preview", "תצוגה מקדימה", "Предварительная версия")));
-    heading.append(badges);
-    top.append(icon, heading);
+    if (app.preview) heading.append(el("span", "badge preview", t("Preview", "תצוגה מקדימה", "Предварительная версия")));
+    top.append(icon, heading, platformIcon(app.platform));
     card.append(top, el("p", "summary", app.summary));
     card.append(accessNotes(app));
     const actions = el("div", "card-actions");

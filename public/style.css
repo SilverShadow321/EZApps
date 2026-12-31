@@ -652,37 +652,33 @@ code {
   letter-spacing: -0.025em;
   line-height: 1.35;
 }
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
+.platform-icon {
+  flex: none;
+  margin-inline-start: auto;
+  width: 28px;
+  height: 36px;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.platform-icon.phone {
+  color: #2269bb;
+  fill: #dcebff;
+}
+.platform-icon.watch {
+  color: #198449;
+  fill: #c7f3ce;
 }
 .badge {
+  display: inline-block;
+  margin-top: 4px;
   padding: 1px 7px;
   border-radius: 5px;
-  background: var(--soft);
-  color: var(--muted);
   font-size: 0.75rem;
   line-height: 1.5;
   font-weight: 600;
-}
-.badge.phone,
-.badge.watch {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  padding: 1px 8px;
-  border: 1px solid;
-}
-.badge.phone {
-  background: #b6d8ff;
-  border-color: #76afe9;
-  color: #123f79;
-}
-.badge.watch {
-  background: #b4edb8;
-  border-color: #6dc982;
-  color: #10582c;
 }
 .badge.preview {
   background: #f6edd8;
@@ -1049,15 +1045,13 @@ footer > a:not(.brand) {
   .hero-title span {
     color: #97c5ff;
   }
-  .badge.phone {
-    background: #1b467a;
-    border-color: #659fe4;
-    color: #d7ebff;
+  .platform-icon.phone {
+    color: #92c8ff;
+    fill: #193a62;
   }
-  .badge.watch {
-    background: #165432;
-    border-color: #56b778;
-    color: #d0ffd9;
+  .platform-icon.watch {
+    color: #81e4a4;
+    fill: #16482e;
   }
   .badge.preview {
     background: #493b20;
