@@ -667,13 +667,22 @@ code {
   line-height: 1.5;
   font-weight: 600;
 }
+.badge.phone,
+.badge.watch {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border: 1px solid;
+}
 .badge.phone {
-  background: #dcebff;
-  color: #204f82;
+  background: #b6d8ff;
+  border-color: #76afe9;
+  color: #123f79;
 }
 .badge.watch {
-  background: #d8f3e2;
-  color: #155b3a;
+  background: #b4edb8;
+  border-color: #6dc982;
+  color: #10582c;
 }
 .badge.preview {
   background: #f6edd8;
@@ -1041,12 +1050,14 @@ footer > a:not(.brand) {
     color: #97c5ff;
   }
   .badge.phone {
-    background: #253f60;
-    color: #c0dfff;
+    background: #1b467a;
+    border-color: #659fe4;
+    color: #d7ebff;
   }
   .badge.watch {
-    background: #1f4539;
-    color: #b4efd0;
+    background: #165432;
+    border-color: #56b778;
+    color: #d0ffd9;
   }
   .badge.preview {
     background: #493b20;
