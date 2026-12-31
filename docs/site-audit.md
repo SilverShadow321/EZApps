@@ -1,5 +1,11 @@
 # EZ Apps website audit
 
+## Highlighted watch setup links in v1.2.14
+
+Checked the grouped links on the watch download card in light and dark Chrome,
+including 320 px Russian and 360 px Hebrew layouts. Verified both tap targets
+and guide navigation in browser emulation. Physical devices were not tested.
+
 ## File Browser watch setup in v1.2.13
 
 Checked the Google Play destination and matching installer links, guide navigation,

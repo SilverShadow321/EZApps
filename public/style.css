@@ -445,8 +445,49 @@ nav a:hover {
   line-height: 1.55;
   text-align: center;
 }
-#watch-guide-link,
-.file-browser-link {
+.watch-setup-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 7px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.watch-setup-links a {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px clamp(4px, 2vw - 2px, 12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.watch-setup-links a:hover {
+  background: var(--surface);
+}
+.watch-setup-links::before {
+  content: "";
+  height: 1.5em;
+  width: 1px;
+  background: var(--accent);
+  opacity: 0.45;
+  order: 1;
+  flex: none;
+}
+.watch-setup-links .file-browser-link {
+  order: 2;
+  gap: 4px;
+  flex-shrink: 0;
+  max-width: 54%;
+}
+#watch-phone-steps .file-browser-link {
   display: inline-block;
   padding: 3px 4px;
   color: var(--accent);
