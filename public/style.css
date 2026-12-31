@@ -1094,11 +1094,11 @@ footer p {
   min-height: 44px;
   font-weight: 550;
 }
-#visit-counter img {
-  height: 24px;
-  width: auto;
-  max-width: 12rem;
-  padding-inline: 4px;
+#visit-counter bdi {
+  padding: 2px 8px;
+  font: 600 0.875rem/20px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: white;
   background: #193451;
   border-radius: 12px;
 }

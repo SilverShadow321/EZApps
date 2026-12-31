@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const local = "http://127.0.0.1:8765/";
 const hosts = ["https://ezapp.store/", "https://silvershadow321.github.io/EZApps/"];
-const counter = "https://hits.sh/ezapp.store/catalog.svg?style=flat-square&label=%20&color=193451&labelColor=193451";
+const counter = "https://ezapp-visits.ezapp-store.workers.dev/v1/visits";
 
 (async () => {
   const browser = await chromium.launch({channel:"chrome"});
@@ -22,10 +22,11 @@ const counter = "https://hits.sh/ezapp.store/catalog.svg?style=flat-square&label
         const response = await context.request.get(root ? local + url.slice(root.length) : url);
         await route.fulfill({response});
       } else if (url === counter) {
-        calls.push({type:req.resourceType(), headers:await req.allHeaders()});
+        const headers = await req.allHeaders();
+        calls.push({type:req.resourceType(), headers, method:req.method(), body:req.postData()});
         if (blocked) return route.abort();
-        await route.fulfill({contentType:"image/svg+xml", body:
-          '<svg xmlns="http://www.w3.org/2000/svg" width="45" height="20"><rect width="45" height="20" fill="#193451"/><text x="3" y="14" font-size="12" fill="white">12,345</text></svg>'});
+        await route.fulfill({contentType:"application/json", headers:{"Access-Control-Allow-Origin":headers.origin},
+          json: {count:12345}});
       } else {
         unexpected.push(url);
         await route.abort();
@@ -34,10 +35,13 @@ const counter = "https://hits.sh/ezapp.store/catalog.svg?style=flat-square&label
     await page.goto(local);
     await page.waitForSelector(".app-card");
     assert.equal(calls.length,0);
+    const visibleCount = await page.locator(".app-card").count();
+    assert.ok(visibleCount > 0);
     for (const host of hosts) {
       const start = calls.length;
       await page.goto(host+"?lang=en&source=test#apps");
       await page.waitForSelector("#visit-counter");
+      assert.equal(await page.locator("#visit-counter bdi").innerText(),"12,345");
       for (const [lang, name] of [["ru","Посещения"],["he","ביקורים"],["en","Visits"]]) {
         await page.locator('[data-lang="'+lang+'"]').click();
         assert.equal(await page.locator("#visit-counter span").innerText(), name);
@@ -55,23 +59,28 @@ const counter = "https://hits.sh/ezapp.store/catalog.svg?style=flat-square&label
       await page.reload();
       await page.waitForSelector("#visit-counter");
       assert.equal(calls.length,start+2);
+      assert.equal(await page.locator("#visit-counter bdi").innerText(),"12,345");
       await page.goto(host+"privacy.html");
       assert.equal(calls.length,start+2);
       blocked = true;
+      const failed = page.waitForEvent("requestfailed", r=>r.url()===counter);
       await page.goto(host+"index.html");
       await page.waitForSelector(".app-card");
-      await page.waitForFunction(()=>document.querySelector("#visit-counter img").complete);
+      await failed;
       assert.equal(await page.locator("#visit-counter").isVisible(),false);
-      assert.equal(await page.locator(".app-card").count(),16);
+      assert.equal(await page.locator(".app-card").count(),visibleCount);
       assert.equal(calls.length,start+3);
       blocked = false;
     }
     assert.deepEqual(unexpected,[]);
-    for (const {type,headers} of calls) {
-      assert.equal(type,"image");
+    for (const {type,headers,method,body} of calls) {
+      assert.equal(type,"fetch");
+      assert.equal(method,"POST");
+      assert.equal(body,null);
+      assert.ok(hosts.some(host=>new URL(host).origin===headers.origin));
       assert.equal(headers.referer,undefined);
       assert.equal(headers.cookie,undefined);
     }
-    console.log("PASS both live origins simulated, local preview excluded, reload, translations, no referrer, blocked badge and mobile footer");
+    console.log("PASS both live origins simulated, local preview excluded, reload, translations, no referrer, blocked counter and mobile footer");
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error); process.exitCode=1;});

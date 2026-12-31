@@ -1,5 +1,11 @@
 # EZ Apps website audit
 
+## Shared IP counter in v1.2.18
+
+Checked duplicate visits on both catalog addresses, concurrent submissions,
+translations, narrow layouts and an unreachable counter. The historical
+badge counted page loads. Deduplication begins at migration.
+
 ## Russian watch setup links in v1.2.17
 
 Checked both «Справка» links at 320 px in Chrome, including their accessible

@@ -10,10 +10,10 @@
       content="Privacy, source licenses and installation information for EZ Apps."
     />
     <meta name="theme-color" content="#173b68" />
-    <script src="language.js?v=1.2.17" defer></script>
-    <script src="store-links.js?v=1.2.17" defer></script>
+    <script src="language.js?v=1.2.18" defer></script>
+    <script src="store-links.js?v=1.2.18" defer></script>
     <title>Privacy &amp; licenses · App Store</title>
-    <link rel="stylesheet" href="style.css?v=1.2.17" />
+    <link rel="stylesheet" href="style.css?v=1.2.18" />
     <link id="tab-icon" rel="icon" href="favicon.png?v=theme-1" type="image/png" />
     <noscript><link rel="icon" href="favicon.svg?v=theme-1" type="image/svg+xml" sizes="any" /></noscript>
     <script src="tab-icon.js?v=theme-1" defer></script>
@@ -56,10 +56,13 @@
       <div id="visit-notice">
         <h3>Visit counter</h3>
         <p>
-          The catalog loads a counter image from hits.sh without a referring URL.
-          Each successful request, including a refresh, adds to the same total
-          across both site addresses. The total counts page loads, not unique people.
-          See the <a href="https://hits.sh/privacy/" referrerpolicy="no-referrer">Hits privacy policy</a>.
+          The total includes earlier page loads. Since website v1.2.18, both catalog
+          addresses share a counter that adds one visit per distinct public IP address.
+          Refreshing or sharing the same network does not add another visit. A changed
+          address can count again. Our counter uses a secret key to turn your IP
+          address into a code and retains that code for the life of the counter.
+          It does not save the original address or use cookies. The total does not
+          measure individual people.
         </p>
       </div>
       <h2>The apps</h2>
@@ -126,7 +129,7 @@
     </main>
     <footer>
       <a href="./#apps">Explore apps</a><a href="./#install">Get the stores</a>
-      <small class="site-version" dir="ltr">v1.2.17</small>
+      <small class="site-version" dir="ltr">v1.2.18</small>
     </footer>
   </body>
 </html>

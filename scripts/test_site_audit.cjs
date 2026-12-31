@@ -24,10 +24,10 @@ const path = require("node:path");
         screenshots:resources.filter(item=>item.name.includes("/screenshots/") || item.name.endsWith("/store-phone-blue.png?v=blue2")).map(item=>item.name).sort()};
     });
     const published = ["https://ezapp.store/", "https://silvershadow321.github.io/EZApps/"].includes(base);
-    const counter = "https://hits.sh/ezapp.store/catalog.svg?style=flat-square&label=%20&color=193451&labelColor=193451";
+    const counter = "https://ezapp-visits.ezapp-store.workers.dev/v1/visits";
     assert.ok(budget.external.length === 0 ||
       (published && budget.external.length === 1 && budget.external[0] === counter),
-      "Only the production counter image may load from another origin");
+      "Only the production visit counter may load from another origin");
     const hero = ["store-phone-blue.png?v=blue2", "screenshots/EZWearStore/watch-apps.png"]
       .map(file => new URL(file,base).href).sort();
     assert.deepEqual(budget.screenshots,hero,"Only the two store previews should load before opening details");

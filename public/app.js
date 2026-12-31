@@ -492,22 +492,36 @@ fetch("catalog.json", { cache: "no-cache", signal: catalogController.signal })
   })
   .finally(() => clearTimeout(catalogTimeout));
 
-// One shared badge per visible catalog load. Keep local previews and builds
-// out of the count. A failed badge must never delay the catalog or downloads.
+// One request per visible catalog. The server handles deduplication across
+// browsers, reloads and both production sites; never guess an IP in the browser.
 function showVisitCount() {
   const page = location.origin + location.pathname;
   if (!/^https:\/\/(?:ezapp\.store\/|silvershadow321\.github\.io\/EZApps\/)(?:index\.html)?$/.test(page)) return;
   const counter = document.querySelector("#visit-counter");
-  const badge = counter?.querySelector("img");
-  if (!badge) return;
-  function loadBadge() {
+  const total = counter?.querySelector("bdi");
+  if (!total) return;
+  async function recordVisit() {
     if (document.visibilityState !== "visible") return;
-    document.removeEventListener("visibilitychange", loadBadge);
-    badge.addEventListener("load", () => { counter.hidden = false; }, {once: true});
-    // The localized label lives in the page so language changes never reload the image.
-    badge.src = "https://hits.sh/ezapp.store/catalog.svg?style=flat-square&label=%20&color=193451&labelColor=193451";
+    document.removeEventListener("visibilitychange", recordVisit);
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 6000);
+    try {
+      const response = await fetch("https://ezapp-visits.ezapp-store.workers.dev/v1/visits", {
+        method: "POST", mode: "cors", credentials: "omit", cache: "no-store",
+        referrerPolicy: "no-referrer", redirect: "error", signal: abort.signal,
+      });
+      if (!response.ok) return;
+      const { count } = await response.json();
+      if (!Number.isSafeInteger(count) || count < 0) return;
+      total.textContent = count.toLocaleString("en-US");
+      counter.hidden = false;
+    } catch {
+      // A failed measurement should never interfere with downloads or display a false zero.
+    } finally {
+      clearTimeout(timer);
+    }
   }
-  document.addEventListener("visibilitychange", loadBadge);
-  loadBadge();
+  document.addEventListener("visibilitychange", recordVisit);
+  recordVisit();
 }
-window.addEventListener("load", showVisitCount, {once: true});
+window.addEventListener("load", showVisitCount, { once: true });
