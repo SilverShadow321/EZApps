@@ -407,6 +407,7 @@ nav a:hover {
   gap: 16px;
 }
 .store-download {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -428,8 +429,14 @@ nav a:hover {
     }
   }
 }
+.store-download > .platform-icon {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 19px;
+}
 .store-download > .button {
-  width: 100%;
+  width: calc(100% - 64px);
+  padding-inline: 8px;
   max-width: 270px;
 }
 .store-platforms {

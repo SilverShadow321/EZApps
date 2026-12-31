@@ -27,6 +27,11 @@ function platformIcon(platform) {
   return svg;
 }
 
+for (const [id, platform] of [["download-store", "Phone"], ["download-wear-store", "Watch"]]) {
+  const card = document.getElementById(id)?.closest(".store-download");
+  if (card) card.append(platformIcon(platform));
+}
+
 const showVersion = value => value.replace(/-ez\d+$/i, "");
 const downloadLabel = app => t("Download", "הורדת", "Скачать") + " " + app.name + " " + showVersion(app.version) + " APK";
 const apkLabel = () => t("Download APK", "הורדת APK", "Скачать APK");
