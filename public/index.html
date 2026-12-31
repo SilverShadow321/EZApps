@@ -14,10 +14,10 @@
     <link id="tab-icon" rel="icon" href="favicon.png?v=theme-1" type="image/png" />
     <noscript><link rel="icon" href="favicon.svg?v=theme-1" type="image/svg+xml" sizes="any" /></noscript>
     <script src="tab-icon.js?v=theme-1" defer></script>
-    <link rel="stylesheet" href="style.css?v=1.2.15" />
-    <script src="language.js?v=1.2.15" defer></script>
-    <script src="store-links.js?v=1.2.15" defer></script>
-    <script src="app.js?v=1.2.15" defer></script>
+    <link rel="stylesheet" href="style.css?v=1.2.16" />
+    <script src="language.js?v=1.2.16" defer></script>
+    <script src="store-links.js?v=1.2.16" defer></script>
+    <script src="app.js?v=1.2.16" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#apps">Skip to apps</a>
@@ -100,12 +100,18 @@
                 data-store-field="wearDownload"
                 download
                 >Download EZ Wear Store</a
-              ><span class="store-platforms"
+              ><span class="store-platforms watch-platforms"
                 ><span id="watch-platform">Wear OS 3+ · Watch apps only</span>
                 <span class="watch-setup-links">
-                  <a href="#wear-setup" id="watch-guide-link">Install from phone</a>
-                  <a class="file-browser-link" href="https://play.google.com/store/apps/details?id=com.orienlabs.filebrowser.wear" target="_blank" rel="noopener noreferrer" dir="ltr">File Browser<span aria-hidden="true"> ↗</span></a>
-                  <span class="watch-alternative">Or use <a class="geminiman-link" href="https://play.google.com/store/apps/details?id=com.geminiman.wearosmanager" target="_blank" rel="noopener noreferrer" dir="ltr">GeminiMan<span aria-hidden="true"> ↗</span></a></span>
+                  <strong id="watch-setup-title">Install from phone</strong>
+                  <span class="watch-method">
+                    <a class="file-browser-link" href="https://play.google.com/store/apps/details?id=com.orienlabs.filebrowser.wear" target="_blank" rel="noopener noreferrer" dir="ltr"><img src="images/file-browser-wear.png" alt="" width="24" height="24" /><span>File Browser&nbsp;<span aria-hidden="true">↗</span></span></a>
+                    <a class="watch-guide" id="watch-guide-link" href="#wear-setup" aria-label="File Browser setup guide">Guide</a>
+                  </span>
+                  <span class="watch-method">
+                    <a class="geminiman-link" href="https://play.google.com/store/apps/details?id=com.geminiman.wearosmanager" target="_blank" rel="noopener noreferrer" dir="ltr"><img src="images/geminiman-wear.png" alt="" width="24" height="24" /><span>GeminiMan&nbsp;<span aria-hidden="true">↗</span></span></a>
+                    <a class="watch-guide" href="#watch-adb-phone" aria-label="GeminiMan setup guide">Guide</a>
+                  </span>
                 </span></span
               >
               <p class="release-line store-release" data-store-release="wear" hidden></p>
@@ -125,7 +131,7 @@
               <summary>Install EZ Wear Store from your phone or computer</summary>
               <h3 id="watch-phone-title">From your phone with File Browser</h3>
               <ol id="watch-phone-steps">
-                <li>On your watch, install <a class="file-browser-link" href="https://play.google.com/store/apps/details?id=com.orienlabs.filebrowser.wear" target="_blank" rel="noopener noreferrer" dir="ltr">File Browser</a> by Orienlabs LLC from Google Play. Connect the watch and phone to the same Wi-Fi network.</li>
+                <li>On your watch, install <a class="file-browser-link" href="https://play.google.com/store/apps/details?id=com.orienlabs.filebrowser.wear" target="_blank" rel="noopener noreferrer" dir="ltr"><img src="images/file-browser-wear.png" alt="" width="24" height="24" />File Browser</a> by Orienlabs LLC from Google Play. Connect the watch and phone to the same Wi-Fi network.</li>
                 <li>On your phone, tap <a href="installers/EZWearStore-0.1.13.apk" data-store-field="wearDownload" download>Download EZ Wear Store</a> and save the APK.</li>
                 <li>On the watch, open File Browser and tap Start Server. Scan the QR code with your phone’s camera to open the transfer page in your browser.</li>
                 <li>On the phone, upload the APK to Files. On the watch, open the uploaded APK and tap Install. Allow File Browser to install apps if prompted, then stop the server when you’re done.</li>
@@ -133,7 +139,7 @@
               <details id="watch-adb-phone">
                 <summary>Alternative: GeminiMan WearOS Manager on your phone</summary>
                 <ol>
-                  <li>Install <a class="geminiman-link" href="https://play.google.com/store/apps/details?id=com.geminiman.wearosmanager" target="_blank" rel="noopener noreferrer" dir="ltr">GeminiMan WearOS Manager</a> on your Android phone. Save the EZ Wear Store APK on the phone and connect both devices to the same Wi-Fi network.</li>
+                  <li>Install <a class="geminiman-link" href="https://play.google.com/store/apps/details?id=com.geminiman.wearosmanager" target="_blank" rel="noopener noreferrer" dir="ltr"><img src="images/geminiman-wear.png" alt="" width="24" height="24" />GeminiMan WearOS Manager</a> on your Android phone. Save the EZ Wear Store APK on the phone and connect both devices to the same Wi-Fi network.</li>
                   <li>On the watch, open Settings → Developer options. Enable ADB debugging and Wireless debugging, then tap Pair new device.</li>
                   <li>In GeminiMan on the phone, pair using the address, port and code shown on the watch. Return to the main Wireless debugging screen for the connection port. It may differ from the pairing port.</li>
                   <li>Connect in GeminiMan, choose Install APK and select the saved APK. Confirm on the watch if asked. Once installed, turn off wireless debugging.</li>
@@ -279,7 +285,7 @@
           height="24" decoding="async" fetchpriority="low" />
       </span>
       <a href="privacy.html">Privacy &amp; licenses</a>
-      <small class="site-version" dir="ltr">v1.2.15</small>
+      <small class="site-version" dir="ltr">v1.2.16</small>
     </footer>
   </body>
 </html>

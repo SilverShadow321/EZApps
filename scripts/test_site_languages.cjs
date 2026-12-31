@@ -31,6 +31,13 @@ const base = process.env.CATALOG_URL || "http://127.0.0.1:8765/";
       assert.equal(await page.locator(".languages [aria-pressed=true]").getAttribute("data-lang"),lang);
       assert.match(await page.locator(".site-version").innerText(),/^v\d+\.\d+\.\d+$/);
       assert.doesNotMatch(await page.locator("body").innerText(),/-ez\d+/);
+      const downloadStep = page.locator("#watch-phone-steps li:nth-child(2)");
+      assert.equal(await downloadStep.textContent(), {
+        en: "On your phone, tap Download EZ Wear Store and save the APK.",
+        he: "בטלפון לחצו על הורדת EZ Wear Store ושמרו את קובץ ה־APK.",
+        ru: "На телефоне нажмите «Скачать EZ Wear Store» и сохраните APK.",
+      }[lang]);
+      assert.equal(await downloadStep.locator("a").textContent(), await page.locator("#download-wear-store").textContent());
       for(const width of [1440,900,780,600,412,390,360,320]) {
         await page.setViewportSize({width,height:width===320?540:940});
         await noOverflow(lang+" "+width);

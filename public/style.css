@@ -445,9 +445,12 @@ nav a:hover {
   line-height: 1.55;
   text-align: center;
 }
+.watch-platforms {
+  width: 100%;
+  max-width: 270px;
+}
 .watch-setup-links {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  display: block;
   margin-top: 7px;
   border: 1px solid var(--accent);
   border-radius: 10px;
@@ -455,49 +458,55 @@ nav a:hover {
   color: var(--accent);
   font-weight: 600;
 }
-.watch-setup-links a {
+#watch-setup-title {
+  display: block;
+  padding: 5px 8px;
+  color: var(--ink);
+}
+.watch-method {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--border);
+}
+.watch-method a {
   min-width: 0;
   min-height: 44px;
-  padding: 8px clamp(4px, 2vw - 2px, 12px);
+  padding: 6px 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
   text-decoration: underline;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
+  border-radius: 9px;
 }
-.watch-setup-links a:hover {
-  background: var(--surface);
+.watch-method a:first-child {
+  flex: 1;
+  justify-content: flex-start;
+  padding-inline: 6px;
 }
-.watch-setup-links::before {
+.watch-method::before {
   content: "";
   height: 1.5em;
   width: 1px;
   background: var(--accent);
   opacity: 0.45;
-  grid-area: 1 / 2;
-  align-self: center;
+  order: 1;
 }
-.watch-setup-links .file-browser-link {
-  gap: 4px;
-}
-.watch-alternative {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 4px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-weight: 400;
-}
-.watch-alternative a {
-  flex: none;
-  gap: 4px;
+.watch-method .watch-guide {
+  order: 2;
+  flex: 0 0 30%;
   padding-inline: 4px;
-  color: var(--accent);
-  font-weight: 600;
+}
+.watch-method a:hover {
+  background: var(--surface);
+}
+.file-browser-link img,
+.geminiman-link img {
+  flex: none;
+  margin-inline-end: 6px;
+  border-radius: 24%;
+  vertical-align: middle;
 }
 #watch-adb-phone .geminiman-link,
 #watch-phone-steps .file-browser-link {

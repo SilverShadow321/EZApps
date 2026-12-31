@@ -219,6 +219,17 @@ const path = require("node:path");
     const managerLink = "https://play.google.com/store/apps/details?id=com.geminiman.wearosmanager";
     assert.deepEqual(await page.locator(".geminiman-link").evaluateAll(
       links => links.map(link => link.href)), [managerLink, managerLink]);
+    for (const [selector, icon] of [[".file-browser-link", "file-browser"], [".geminiman-link", "geminiman"]]) {
+      const images = page.locator(selector + " img");
+      await images.evaluateAll(nodes => Promise.all(nodes.map(node => node.decode())));
+      assert.deepEqual(await images.evaluateAll(nodes => nodes.map(node => node.getAttribute("src"))),
+        Array(2).fill("images/" + icon + "-wear.png"));
+    }
+    assert.equal(await page.locator(".watch-method").count(), 2);
+    await page.locator(".watch-guide[href='#watch-adb-phone']").click();
+    assert.ok(await page.locator("#watch-adb-phone").evaluate(el => el.open));
+    await page.locator("#watch-guide-link").click();
+    assert.ok(await page.locator("#watch-adb-phone").evaluate(el => !el.open));
     await page.locator("#watch-adb-phone > summary").click();
     assert.equal(await page.locator("#watch-adb-phone li").count(), 4);
     await watchSetup.locator(":scope > summary").click();

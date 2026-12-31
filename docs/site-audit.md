@@ -1,5 +1,16 @@
 # EZ Apps website audit
 
+## Watch installer icons and localized download text in v1.2.16
+
+Checked both installation methods and their separate guide links.
+Checked each language’s complete second instruction and download link against
+the watch download button, including the Russian quotation marks.
+
+Checked the local File Browser and GeminiMan icons against their Play listings,
+including the download card and setup instructions. Reviewed English, Hebrew and
+Russian layouts in desktop Chrome at phone and desktop widths. Physical browsers
+were not tested.
+
 ## GeminiMan alternative in v1.2.15
 
 Checked the alternative setup link, Play destination and expandable guide in
