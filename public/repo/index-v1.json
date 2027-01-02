@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798694231000,
+    "timestamp": 1798880411000,
     "version": 20002,
     "name": "EZ Apps",
     "icon": "repo-icon.png",
@@ -19,18 +19,18 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionName": "0.1.2",
-      "suggestedVersionCode": "36",
-      "description": "Control debugging from your wrist\nOpen DevSwitch Wear or swipe to its Tile. The large button switches wireless debugging on or off. Tap Refresh to check the status and Wi-Fi connection, or enable Tile live updates in the app to follow changes.\n\nKeep a session connected\nThe smaller button beside Keep awake helps maintain the connection while the screen sleeps. Tap Open app to choose an auto-off timer from 10 minutes to 6 hours. Keep awake uses extra battery, so turn it off when you finish.\n\nSetup: First-time setup\nConnect your watch to a computer using ADB. Run the command below to let DevSwitch change system settings.\n\nAdd the Tile\nSwipe sideways from your watch face, touch and hold a Tile, then tap + and choose DevSwitch. Use the arrows to move it closer to your watch face.\n\nIf you see \u201cNeeds setup\u201d\nTap Open app and scroll to Power & auto-off. To use Keep awake, tap Turn on keep awake and allow notifications and background battery use when prompted.\n\nMoving from the original app\nVersion 0.1.2 installs separately. Settings, permissions and Tiles do not transfer. Turn off Keep awake in the old app before removing it.\n\nADB: Required. One-time setup after installation. Grants broad system-settings access so the app can control wireless debugging. Grant only if you trust the app; repeat after reinstalling. Connect ADB to the watch first.\nadb shell pm grant com.silvershadow.devswitchwear android.permission.WRITE_SECURE_SETTINGS\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.2-source.zip",
+      "suggestedVersionName": "0.1.4",
+      "suggestedVersionCode": "38",
+      "description": "Control debugging from your wrist\nOpen DevSwitch Wear or swipe to its Tile. The large button switches wireless debugging on or off. Tap Refresh to check the status and Wi-Fi connection, or enable Tile live updates in the app to follow changes.\n\nKeep a session connected\nThe smaller button beside Keep awake helps maintain the connection while the screen sleeps. Tap Open app to choose an auto-off timer from 10 minutes to 6 hours. Keep awake uses extra battery, so turn it off when you finish.\n\nSetup: First-time setup\nConnect your watch to a computer using ADB. Run the command below to let DevSwitch change system settings.\n\nAdd the Tile\nSwipe sideways from your watch face, touch and hold a Tile, then tap + and choose DevSwitch. Use the arrows to move it closer to your watch face.\n\nIf you see \u201cNeeds setup\u201d\nTap Open app and scroll to Power & auto-off. To use Keep awake, tap Turn on keep awake and allow notifications and background battery use when prompted.\n\nMoving from the original app\nVersion 0.1.4 installs separately. Settings, permissions and Tiles do not transfer. Turn off Keep awake in the old app before removing it.\n\nADB: Required. One-time setup after installation. Grants broad system-settings access so the app can control wireless debugging. Grant only if you trust the app; repeat after reinstalling. Connect ADB to the watch first.\nadb shell pm grant com.silvershadow.devswitchwear android.permission.WRITE_SECURE_SETTINGS\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.4-source.zip",
       "issueTracker": "https://github.com/SilverShadow321/EZApps/issues",
       "license": "GPL-3.0-or-later",
       "name": "DevSwitch Wear",
-      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.2-source.zip",
+      "sourceCode": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.4-source.zip",
       "summary": "Turn wireless debugging on or off from a Wear OS Tile.",
       "webSite": "https://silvershadow321.github.io/EZApps/#DevSwitchWear",
-      "added": 1798046641000,
+      "added": 1798880406000,
       "packageName": "com.silvershadow.devswitchwear",
-      "lastUpdated": 1798046641000,
+      "lastUpdated": 1798880406000,
       "localized": {
         "en-US": {
           "icon": "icon_TTlnZSQCRNJK32msDuJ7vFPuHTrhEk72ClB13SApHPg=.png"
@@ -54,9 +54,9 @@
       "sourceCode": "https://silvershadow321.github.io/EZApps/sources/EZAppsStore-0.24.11-source.zip",
       "summary": "Install and update EZ apps on your Android phone.",
       "webSite": "https://silvershadow321.github.io/EZApps/#install",
-      "added": 1798650748000,
+      "added": 1798880408000,
       "packageName": "com.silvershadow.ezappsstore",
-      "lastUpdated": 1798659377000,
+      "lastUpdated": 1798880408000,
       "localized": {
         "en-US": {
           "icon": "icon_G88kodvJVVkcQdvN4O_QTAHvrN2WqVcTCIj7tAKbV-I=.png"
@@ -404,18 +404,18 @@
   "packages": {
     "com.silvershadow.devswitchwear": [
       {
-        "added": 1798046641000,
-        "apkName": "DevSwitchWear-0.1.2.apk",
+        "added": 1798880406000,
+        "apkName": "DevSwitchWear-0.1.4.apk",
         "features": [
           "android.hardware.type.watch"
         ],
-        "hash": "d3624b2ac0573bb580d3de198f500243a6b0ad6ca5bb82f5591a3552343e22de",
+        "hash": "7b5839bedf68ba12691878f900d2265b9d069463744a8b95b632dee836faab8c",
         "hashType": "sha256",
         "minSdkVersion": 30,
         "packageName": "com.silvershadow.devswitchwear",
         "sig": "7688a963d0e9068e879e797b7809cd2b",
         "signer": "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387",
-        "size": 475748,
+        "size": 475860,
         "targetSdkVersion": 36,
         "uses-permission": [
           [
@@ -463,13 +463,13 @@
             null
           ]
         ],
-        "versionCode": 36,
-        "versionName": "0.1.2"
+        "versionCode": 38,
+        "versionName": "0.1.4"
       }
     ],
     "com.silvershadow.ezappsstore": [
       {
-        "added": 1798659377000,
+        "added": 1798880408000,
         "apkName": "EZAppsStore-0.24.11.apk",
         "hash": "6787d81f9b3d8fa86d92e0bd21b6ce53510a764a1dc2369b26bf7e8a22ba540c",
         "hashType": "sha256",
@@ -587,7 +587,7 @@
         "versionName": "0.24.11"
       },
       {
-        "added": 1798650748000,
+        "added": 1798880408000,
         "apkName": "EZWearStore-0.1.13.apk",
         "features": [
           "android.hardware.type.watch"

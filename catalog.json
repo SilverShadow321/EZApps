@@ -502,7 +502,7 @@
           "caption": "The top button turns off debugging. The smaller one stops Keep awake."
         }
       ],
-      "apk": "DevSwitchWear-0.1.2.apk",
+      "apk": "DevSwitchWear-0.1.4.apk",
       "name": "DevSwitch Wear",
       "platform": "Watch",
       "preview": false,
@@ -513,7 +513,7 @@
         "ru": {
           "summary": "Включайте и выключайте беспроводную отладку с плитки Wear OS.",
           "description": "Управление с часов\nОткройте DevSwitch Wear или смахните до его плитки. Большая кнопка включает и выключает беспроводную отладку. Нажмите Refresh, чтобы проверить состояние отладки и Wi-Fi, или включите в приложении автоматическое обновление плитки.\n\nПоддержание связи\nМаленькая кнопка рядом с Keep awake помогает сохранить соединение при выключенном экране. Нажмите Open app и выберите время автоотключения от 10 минут до 6 часов. Этот режим расходует дополнительный заряд, поэтому выключайте его после работы.",
-          "setup": "Первая настройка\nПодключите часы к компьютеру через ADB. Выполните команду ниже, чтобы разрешить DevSwitch менять системные настройки.\n\nКак добавить плитку\nСмахните вбок от циферблата и нажмите и удерживайте любую плитку. Нажмите «+» и выберите DevSwitch. Стрелками можно изменить положение плитки.\n\nЕсли появилось сообщение Needs setup\nНажмите Open app и прокрутите до раздела Power & auto-off. Чтобы использовать Keep awake, нажмите Turn on keep awake и разрешите уведомления и работу в фоновом режиме по запросу.\n\nПереход со старой версии\nВерсия 0.1.2 устанавливается отдельно. Настройки, разрешения и плитки не переносятся. Перед удалением старой версии отключите в ней функцию Keep awake.",
+          "setup": "Первая настройка\nПодключите часы к компьютеру через ADB. Выполните команду ниже, чтобы разрешить DevSwitch менять системные настройки.\n\nКак добавить плитку\nСмахните вбок от циферблата и нажмите и удерживайте любую плитку. Нажмите «+» и выберите DevSwitch. Стрелками можно изменить положение плитки.\n\nЕсли появилось сообщение Needs setup\nНажмите Open app и прокрутите до раздела Power & auto-off. Чтобы использовать Keep awake, нажмите Turn on keep awake и разрешите уведомления и работу в фоновом режиме по запросу.\n\nПереход со старой версии\nВерсия 0.1.4 устанавливается отдельно. Настройки, разрешения и плитки не переносятся. Перед удалением старой версии отключите в ней функцию Keep awake.",
           "screenshots": {
             "controls.png": {
               "alt": "Статус отладки, кнопка включения и состояние Wi-Fi",
@@ -539,7 +539,7 @@
         "he": {
           "summary": "הפעילו או כבו ניפוי באגים אלחוטי ישירות מאריח ב־Wear OS.",
           "description": "שליטה מהשעון\nפתחו את DevSwitch Wear או החליקו אל האריח שלו. הכפתור הגדול מפעיל ומכבה ניפוי באגים אלחוטי. הקישו על Refresh לבדיקת המצב והחיבור ל־Wi-Fi או הפעילו באפליקציה עדכונים בזמן אמת לאריח.\n\nשמירה על החיבור\nהכפתור הקטן לצד Keep awake עוזר לשמור על החיבור גם כשהמסך כבוי. הקישו על Open app ובחרו כיבוי אוטומטי אחרי 10 דקות עד 6 שעות. האפשרות צורכת יותר סוללה, לכן כדאי לכבות אותה בסיום.",
-          "setup": "הגדרה ראשונית\nחברו את השעון למחשב באמצעות ADB. הריצו את הפקודה שבהמשך כדי לאפשר ל־DevSwitch לשנות את הגדרות המערכת.\n\nהוספת האריח\nהחליקו הצדה מלוח השעון, לחצו לחיצה ארוכה על אריח, הקישו על סימן הפלוס ובחרו ב־DevSwitch. השתמשו בחצים כדי לשנות את מיקום האריח.\n\nאם מופיע הכיתוב Needs setup\nהקישו על Open app וגללו אל Power & auto-off. כדי להשתמש ב־Keep awake הקישו על Turn on keep awake ואשרו התראות ושימוש בסוללה ברקע כשתתבקשו.\n\nמעבר מהיישום המקורי\nגרסה 0.1.2 מותקנת בנפרד. ההגדרות, ההרשאות והאריחים אינם עוברים אוטומטית. כבו את האפשרות להשארת המסך דולק ביישום הישן לפני הסרתו.",
+          "setup": "הגדרה ראשונית\nחברו את השעון למחשב באמצעות ADB. הריצו את הפקודה שבהמשך כדי לאפשר ל־DevSwitch לשנות את הגדרות המערכת.\n\nהוספת האריח\nהחליקו הצדה מלוח השעון, לחצו לחיצה ארוכה על אריח, הקישו על סימן הפלוס ובחרו ב־DevSwitch. השתמשו בחצים כדי לשנות את מיקום האריח.\n\nאם מופיע הכיתוב Needs setup\nהקישו על Open app וגללו אל Power & auto-off. כדי להשתמש ב־Keep awake הקישו על Turn on keep awake ואשרו התראות ושימוש בסוללה ברקע כשתתבקשו.\n\nמעבר מהיישום המקורי\nגרסה 0.1.4 מותקנת בנפרד. ההגדרות, ההרשאות והאריחים אינם עוברים אוטומטית. כבו את האפשרות להשארת המסך דולק ביישום הישן לפני הסרתו.",
           "screenshots": {
             "controls.png": {
               "alt": "מצב ניפוי הבאגים, כפתור הפעלה ומצב החיבור האלחוטי",
@@ -563,15 +563,15 @@
           }
         }
       },
-      "setup": "First-time setup\nConnect your watch to a computer using ADB. Run the command below to let DevSwitch change system settings.\n\nAdd the Tile\nSwipe sideways from your watch face, touch and hold a Tile, then tap + and choose DevSwitch. Use the arrows to move it closer to your watch face.\n\nIf you see “Needs setup”\nTap Open app and scroll to Power & auto-off. To use Keep awake, tap Turn on keep awake and allow notifications and background battery use when prompted.\n\nMoving from the original app\nVersion 0.1.2 installs separately. Settings, permissions and Tiles do not transfer. Turn off Keep awake in the old app before removing it.",
+      "setup": "First-time setup\nConnect your watch to a computer using ADB. Run the command below to let DevSwitch change system settings.\n\nAdd the Tile\nSwipe sideways from your watch face, touch and hold a Tile, then tap + and choose DevSwitch. Use the arrows to move it closer to your watch face.\n\nIf you see “Needs setup”\nTap Open app and scroll to Power & auto-off. To use Keep awake, tap Turn on keep awake and allow notifications and background battery use when prompted.\n\nMoving from the original app\nVersion 0.1.4 installs separately. Settings, permissions and Tiles do not transfer. Turn off Keep awake in the old app before removing it.",
       "license": "GPL-3.0-or-later",
-      "sourceArchive": "DevSwitchWear-0.1.2-source.zip",
-      "sourceSha256": "60e521288094cbbb6761b488f274ea2cb5b5b44b9309af2bcd692456f4a7220b",
+      "sourceArchive": "DevSwitchWear-0.1.4-source.zip",
+      "sourceSha256": "a139a5c761d35a4aefc341e627006a46a494f510e3afcc6c5d34032e30cc8e50",
       "signer": "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387",
-      "sha256": "d3624b2ac0573bb580d3de198f500243a6b0ad6ca5bb82f5591a3552343e22de",
+      "sha256": "7b5839bedf68ba12691878f900d2265b9d069463744a8b95b632dee836faab8c",
       "package": "com.silvershadow.devswitchwear",
-      "versionCode": 36,
-      "version": "0.1.2",
+      "versionCode": 38,
+      "version": "0.1.4",
       "packageReplacement": {
         "from": "app.devswitch.wear",
         "approvedOn": "2026-12-23"

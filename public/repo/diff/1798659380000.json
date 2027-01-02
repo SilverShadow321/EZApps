@@ -1,8 +1,96 @@
 {
   "repo": {
-    "timestamp": 1798694231000
+    "timestamp": 1798880411000
   },
   "packages": {
-    "com.silvershadow.ezwatchface3": null
+    "com.silvershadow.ezwatchface3": null,
+    "com.silvershadow.devswitchwear": {
+      "metadata": {
+        "added": 1798880406000,
+        "lastUpdated": 1798880406000,
+        "sourceCode": "https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.4-source.zip",
+        "description": {
+          "en-US": "Control debugging from your wrist\nOpen DevSwitch Wear or swipe to its Tile. The large button switches wireless debugging on or off. Tap Refresh to check the status and Wi-Fi connection, or enable Tile live updates in the app to follow changes.\n\nKeep a session connected\nThe smaller button beside Keep awake helps maintain the connection while the screen sleeps. Tap Open app to choose an auto-off timer from 10 minutes to 6 hours. Keep awake uses extra battery, so turn it off when you finish.\n\nSetup: First-time setup\nConnect your watch to a computer using ADB. Run the command below to let DevSwitch change system settings.\n\nAdd the Tile\nSwipe sideways from your watch face, touch and hold a Tile, then tap + and choose DevSwitch. Use the arrows to move it closer to your watch face.\n\nIf you see “Needs setup”\nTap Open app and scroll to Power & auto-off. To use Keep awake, tap Turn on keep awake and allow notifications and background battery use when prompted.\n\nMoving from the original app\nVersion 0.1.4 installs separately. Settings, permissions and Tiles do not transfer. Turn off Keep awake in the old app before removing it.\n\nADB: Required. One-time setup after installation. Grants broad system-settings access so the app can control wireless debugging. Grant only if you trust the app; repeat after reinstalling. Connect ADB to the watch first.\nadb shell pm grant com.silvershadow.devswitchwear android.permission.WRITE_SECURE_SETTINGS\n\nShizuku: Not required.\n\nCorresponding source: https://silvershadow321.github.io/EZApps/sources/DevSwitchWear-0.1.4-source.zip"
+        }
+      },
+      "versions": {
+        "d3624b2ac0573bb580d3de198f500243a6b0ad6ca5bb82f5591a3552343e22de": null,
+        "7b5839bedf68ba12691878f900d2265b9d069463744a8b95b632dee836faab8c": {
+          "added": 1798880406000,
+          "file": {
+            "name": "/DevSwitchWear-0.1.4.apk",
+            "sha256": "7b5839bedf68ba12691878f900d2265b9d069463744a8b95b632dee836faab8c",
+            "size": 475860
+          },
+          "manifest": {
+            "versionName": "0.1.4",
+            "versionCode": 38,
+            "features": [
+              {
+                "name": "android.hardware.type.watch"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 30,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d3739fff50dea814f497cb1e762923e5f7b1601194689eb52849749c99486387"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.WRITE_SECURE_SETTINGS"
+              },
+              {
+                "name": "android.permission.ACCESS_WIFI_STATE"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.CHANGE_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "com.silvershadow.ezappsstore": {
+      "metadata": {
+        "added": 1798880408000,
+        "lastUpdated": 1798880408000
+      },
+      "versions": {
+        "6787d81f9b3d8fa86d92e0bd21b6ce53510a764a1dc2369b26bf7e8a22ba540c": {
+          "added": 1798880408000
+        },
+        "0d166343f14a5b7f863278a599fd94e8dc6ba5eb28e40c3cda9c53cba9d84bae": {
+          "added": 1798880408000
+        }
+      }
+    }
   }
 }
